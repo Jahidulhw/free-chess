@@ -1,0 +1,35 @@
+{
+  "id": "polish-opening",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 83,
+  "side": "w",
+  "category": "white",
+  "title": "Polish Opening (Sokolsky)",
+  "eco": "A00",
+  "intro": "White grabs queenside space immediately with 1.b4 and prepares a quick fianchetto, offering the pawn in some lines for active piece play.",
+  "line": [
+    { "move": "b4", "why": "The Polish Opening (Sokolsky) — grabs queenside space immediately and prepares a quick fianchetto." },
+    { "move": "e5" },
+    { "move": "Bb2", "why": "Completes the fianchetto, aiming at the long diagonal; Black's e5 pawn blocks it for now." },
+    { "move": "Bxb4" },
+    { "move": "Bxe5", "why": "Takes the pawn since Black grabbed the b-pawn, keeping the material balanced while staying active." },
+    { "move": "Nf6" },
+    { "move": "Nf3", "why": "Develops naturally, defending the bishop and adding central pressure." },
+    { "move": "O-O" },
+    { "move": "e3", "why": "Solid, modest development, preparing to develop the rest of the pieces." },
+    { "move": "d5" },
+    { "move": "Be2", "why": "Completes development, keeping the position safe and flexible." }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "Bb2", "why": "Completes the fianchetto regardless of Black's move order." },
+        { "move": "e6" },
+        { "move": "b5", "why": "Advances further, gaining more queenside space while Black's center is still unresolved." }
+      ]
+    }
+  ]
+}

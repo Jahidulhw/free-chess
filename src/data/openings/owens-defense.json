@@ -1,0 +1,36 @@
+{
+  "id": "owens-defense",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 85,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Owen's Defense",
+  "eco": "B00",
+  "intro": "Black immediately fianchettoes the queen's bishop to pressure e4 from the flank instead of contesting the center with a pawn.",
+  "line": [
+    { "move": "e4" },
+    { "move": "b6", "why": "Owen's Defense — immediately fianchettoes the bishop to pressure e4 from the flank." },
+    { "move": "d4" },
+    { "move": "Bb7", "why": "Completes the fianchetto, aiming at the long diagonal and the e4 pawn." },
+    { "move": "Bd3" },
+    { "move": "e6", "why": "Solid support, opening the f8 bishop's diagonal." },
+    { "move": "Nf3" },
+    { "move": "Nf6", "why": "Develops and adds a second attacker to e4." },
+    { "move": "Qe2" },
+    { "move": "c5", "why": "Strikes at White's center from the flank, keeping the position flexible." },
+    { "move": "c3" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." }
+  ],
+  "branches": [
+    {
+      "afterPly": 1,
+      "line": [
+        { "move": "Nc3" },
+        { "move": "Bb7", "why": "Continues the fianchetto plan regardless of White's move order." },
+        { "move": "d4" },
+        { "move": "e6", "why": "Solid support, keeping the setup flexible." }
+      ]
+    }
+  ]
+}

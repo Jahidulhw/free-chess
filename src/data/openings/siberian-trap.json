@@ -1,0 +1,38 @@
+{
+  "id": "siberian-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 96,
+  "side": "b",
+  "category": "trap",
+  "title": "Siberian Trap (Smith-Morra Gambit)",
+  "eco": "B21",
+  "intro": "Against the Smith-Morra Gambit, Black can safely accept both gambit pawns and simply return the extra one with calm, solid development, avoiding any of White's sharper attacking tries.",
+  "line": [
+    { "move": "e4" },
+    { "move": "c5", "why": "The Sicilian — fights for the center asymmetrically." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops, keeping options flexible." },
+    { "move": "d4" },
+    { "move": "cxd4", "why": "Trades into an Open Sicilian-type structure." },
+    { "move": "c3" },
+    { "move": "dxc3", "why": "Grabs the second gambit pawn, accepting the full Smith-Morra Gambit." },
+    { "move": "Nxc3" },
+    { "move": "d6", "why": "Solid and flexible, giving back the structure's extra tension in exchange for simple, safe development." },
+    { "move": "Bc4" },
+    { "move": "e6", "why": "Blunts the bishop's diagonal and prepares to develop the rest of the pieces safely." },
+    { "move": "O-O" },
+    { "move": "Nf6", "why": "Completes development, keeping a solid, well-defended structure against White's piece activity." }
+  ],
+  "branches": [
+    {
+      "afterPly": 1,
+      "line": [
+        { "move": "Nc3" },
+        { "move": "Nc6", "why": "Develops naturally regardless of White's move order." },
+        { "move": "Nf3" },
+        { "move": "d6", "why": "Solid, flexible development, preparing to meet whichever setup White chooses." }
+      ]
+    }
+  ]
+}

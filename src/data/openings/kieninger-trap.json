@@ -1,0 +1,30 @@
+{
+  "id": "kieninger-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 100,
+  "side": "b",
+  "category": "trap",
+  "title": "Kieninger Trap (Budapest Gambit)",
+  "eco": "A52",
+  "intro": "One of the most famous traps in chess — if White grabs the bishop with axb4 at just the wrong moment, a single knight move delivers immediate checkmate.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Flexible development." },
+    { "move": "c4" },
+    { "move": "e5", "why": "The Budapest Gambit — offers a central pawn to open lines and create tactical chances quickly." },
+    { "move": "dxe5" },
+    { "move": "Ng4", "why": "Attacks the e5 pawn and f2, aiming to regain the material with activity." },
+    { "move": "Bf4" },
+    { "move": "Nc6", "why": "Develops with threats against the e5 pawn as well." },
+    { "move": "Nf3" },
+    { "move": "Bb4+", "why": "A useful check that disrupts White's development." },
+    { "move": "Nbd2" },
+    { "move": "Qe7", "why": "Adds another attacker to e5 and sets up the Kieninger Trap's key tactical point." },
+    { "move": "a3" },
+    { "move": "Ngxe5", "why": "Regains the pawn, keeping all the pieces coordinated for the trap." },
+    { "move": "axb4" },
+    { "move": "Nd3#", "why": "Checkmate — if White grabs the bishop with axb4, this knight fork delivers mate immediately, since the king has no escape and the check can't be blocked." }
+  ]
+}

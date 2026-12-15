@@ -1,0 +1,42 @@
+{
+  "id": "lasker-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 89,
+  "side": "b",
+  "category": "trap",
+  "title": "Lasker Trap (Albin Countergambit)",
+  "eco": "D08",
+  "intro": "Within the Albin Countergambit, White can be tempted to win back the advanced d4 pawn with both queenside pieces at once — but Black simply has enough defenders to come out ahead in the trades.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "e5", "why": "The Albin Countergambit — immediately strikes back, offering a pawn to seize the initiative." },
+    { "move": "dxe5" },
+    { "move": "d4", "why": "Pushes forward instead of recapturing, cramping White's position with the advanced pawn." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and adds support toward the advanced d4 pawn." },
+    { "move": "Nbd2" },
+    { "move": "Bg4", "why": "Pins the knight on f3, adding pressure and development with tempo." },
+    { "move": "a3" },
+    { "move": "Qd7", "why": "Prepares to castle queenside, clearing d8 for the rook and king safety." },
+    { "move": "Nb3" },
+    { "move": "O-O-O", "why": "Castles queenside, keeping all the pieces coordinated and well defended." },
+    { "move": "Nbxd4" },
+    { "move": "Nxd4", "why": "Recaptures the knight, keeping the material balance even for the moment." },
+    { "move": "Nxd4" },
+    { "move": "Qxd4", "why": "The point of the Lasker Trap — recaptures the second knight, ending up a clean knight for a pawn since White tried to win the d4 pawn with too many pieces at once." }
+  ],
+  "branches": [
+    {
+      "afterPly": 13,
+      "line": [
+        { "move": "e3" },
+        { "move": "dxe3", "why": "Captures the pawn since e3 directly challenged the advanced d4 pawn, keeping active piece play." },
+        { "move": "fxe3" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "hippopotamus-defense",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 84,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Hippopotamus Defense",
+  "eco": "A00",
+  "intro": "Black keeps every central pawn back one square and fianchettoes both bishops, waiting to see White's plan before striking back anywhere on the board.",
+  "line": [
+    { "move": "e4" },
+    { "move": "g6", "why": "A very flexible, hyper-modern setup — fianchettoes immediately without committing the central pawns." },
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Develops naturally." },
+    { "move": "Nc3" },
+    { "move": "d6", "why": "Solid support, keeping options flexible before deciding on a central plan." },
+    { "move": "Nf3" },
+    { "move": "e6", "why": "The Hippopotamus setup — fianchettoes both bishops and keeps all central pawns back one square, waiting to see White's plan before striking." },
+    { "move": "Be2" },
+    { "move": "b6", "why": "Prepares the second fianchetto, aiming at the long diagonal from the other side." },
+    { "move": "O-O" },
+    { "move": "Bb7", "why": "Completes the double fianchetto, pressuring the center from both long diagonals." },
+    { "move": "Re1" },
+    { "move": "a6", "why": "A useful waiting move, preparing ...b5 later and taking away the b5 square from White's pieces." }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "englund-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 94,
+  "side": "b",
+  "category": "trap",
+  "title": "Englund Trap",
+  "eco": "A40",
+  "intro": "Within the Englund Gambit, a quick check and queen raid can net Black a clean pawn if White doesn't find the precise defensive move order.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "d4" },
+    { "move": "e5", "why": "Offers a central pawn to open lines and create tactical chances quickly." },
+    { "move": "dxe5" },
+    { "move": "Nc6", "why": "Develops, adding pressure toward the extra pawn White grabbed." },
+    { "move": "Nf3" },
+    { "move": "Qe7", "why": "Prepares ...Qb4+ next, eyeing the long diagonal and White's queenside." },
+    { "move": "Bf4" },
+    { "move": "Qb4+", "why": "Checks immediately, since White hasn't developed a piece that blocks this yet." },
+    { "move": "Bd2" },
+    { "move": "Qxb2", "why": "Grabs the pawn — if White doesn't find the precise response, this just nets material safely." },
+    { "move": "Bc3" },
+    { "move": "Bb4", "why": "Pins the bishop against the king, preparing to trade favorably and keep the extra pawn." },
+    { "move": "Qd2" },
+    { "move": "Bxc3", "why": "Trades the bishop for the one pinning it, simplifying into a position where Black keeps the extra pawn." },
+    { "move": "Qxc3" },
+    { "move": "Qc1#", "why": "Checkmate — an even faster finish than simply recapturing the queen, since the back rank is completely exposed." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "Nbd2" },
+        { "move": "Qxf4", "why": "Even stronger — captures the bishop outright, since Nbd2 left it completely undefended." }
+      ]
+    }
+  ]
+}

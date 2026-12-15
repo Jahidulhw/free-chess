@@ -1,0 +1,34 @@
+{
+  "id": "fishing-pole-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 90,
+  "side": "b",
+  "category": "trap",
+  "title": "Fishing Pole Trap",
+  "eco": "C65",
+  "intro": "Black develops the knight to g4, daring White to kick it with h3 — some players then offer the h-pawn with ...h5 for swindling chances, though simply retreating stays perfectly sound.",
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center directly." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and defends e5." },
+    { "move": "Bb5" },
+    { "move": "a6", "why": "Questions the bishop immediately." },
+    { "move": "Ba4" },
+    { "move": "Nf6", "why": "Develops and attacks e4." },
+    { "move": "Nc3" },
+    { "move": "Ng4", "why": "The Fishing Pole's bait — threatens ...Qh4 ideas and dares White to kick it with h3." },
+    { "move": "h3" },
+    { "move": "Nf6", "why": "Simply retreats — the knight has done its job provoking h3, a small weakening White would rather not have." }
+  ],
+  "branches": [
+    {
+      "afterPly": 9,
+      "line": [
+        { "move": "d4" },
+        { "move": "exd4", "why": "Takes the pawn since it's offered, keeping active piece play." }
+      ]
+    }
+  ]
+}

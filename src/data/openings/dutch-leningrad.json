@@ -1,0 +1,38 @@
+{
+  "id": "dutch-leningrad",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 81,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Dutch Defense: Leningrad Variation",
+  "eco": "A87",
+  "intro": "Black combines the Dutch's kingside space grab with a King's Indian-style fianchetto, aiming the dark-squared bishop at the long diagonal instead of locking the center Stonewall-style.",
+  "line": [
+    { "move": "d4" },
+    { "move": "f5", "why": "The Dutch Defense — grabs kingside space and fights for e4 right away." },
+    { "move": "g3" },
+    { "move": "Nf6", "why": "Develops and supports a future ...g6 and ...Bg7 fianchetto." },
+    { "move": "Bg2" },
+    { "move": "g6", "why": "The Leningrad setup — fianchettoes the bishop instead of locking the center Stonewall-style." },
+    { "move": "Nf3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, aiming at the long diagonal alongside the f5 pawn." },
+    { "move": "O-O" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "c4" },
+    { "move": "d6", "why": "Solid, flexible, supporting a future ...e5 break." },
+    { "move": "Nc3" },
+    { "move": "Qe8", "why": "Prepares to swing the queen to h5 or g6, supporting a kingside attack." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "c4" },
+        { "move": "Bg7", "why": "Continues the fianchetto regardless of White's move order." },
+        { "move": "Nc3" },
+        { "move": "O-O", "why": "Castles into safety, keeping to the normal Leningrad plan." }
+      ]
+    }
+  ]
+}

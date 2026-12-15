@@ -1,0 +1,42 @@
+{
+  "id": "rubinstein-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 98,
+  "side": "b",
+  "category": "trap",
+  "title": "Rubinstein Trap",
+  "eco": "D52",
+  "intro": "A sharper cousin of the Cambridge Springs idea — Black adds a second pin along the a5-e1 diagonal, piling maximum pressure on White's position after the central trade.",
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "e6", "why": "Solid, flexible, preparing normal development." },
+    { "move": "Nc3" },
+    { "move": "Nf6", "why": "Develops naturally." },
+    { "move": "Bg5" },
+    { "move": "Nbd7", "why": "Develops the other knight before committing to how to meet Bg5." },
+    { "move": "e3" },
+    { "move": "c6", "why": "Supports d5 a second way, preparing ...Qa5 with tempo — the Cambridge Springs setup." },
+    { "move": "Nf3" },
+    { "move": "Qa5", "why": "Pins the knight on c3, the key idea behind this whole plan." },
+    { "move": "cxd5" },
+    { "move": "Nxd5", "why": "Recaptures centrally after the trade, keeping the pin on c3 relevant." },
+    { "move": "Qd2" },
+    { "move": "Bb4", "why": "Adds a second pin along the long diagonal, piling more pressure on White's position — the point behind the Rubinstein treatment of this structure." },
+    { "move": "Rc1" },
+    { "move": "O-O", "why": "Castles into safety, keeping all the pressure while the king is tucked away." }
+  ],
+  "branches": [
+    {
+      "afterPly": 13,
+      "line": [
+        { "move": "Bd3" },
+        { "move": "Nxc3", "why": "Wins the pawn anyway — the knight on c3 is still pinned to the queen and simply undefended once it's captured." },
+        { "move": "bxc3" },
+        { "move": "Qxc3+", "why": "Picks up the pawn with check, finishing the combination." }
+      ]
+    }
+  ]
+}

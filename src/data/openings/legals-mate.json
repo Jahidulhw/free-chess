@@ -1,0 +1,38 @@
+{
+  "id": "legals-mate",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 88,
+  "side": "w",
+  "category": "trap",
+  "title": "Légal's Mate",
+  "eco": "C50",
+  "intro": "One of the oldest and most famous traps in chess — if Black pins the knight and then overextends, White sacrifices the queen for a forced mate.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "d6" },
+    { "move": "Bc4", "why": "Aims at f7, the Italian Game idea." },
+    { "move": "Bg4" },
+    { "move": "Nc3", "why": "Develops, adding more pieces toward the kingside." },
+    { "move": "g6" },
+    { "move": "Nxe5", "why": "Légal's Mate — sacrifices the queen since Black's last move left the king critically exposed, aiming for a forced mate instead." },
+    { "move": "Bxd1" },
+    { "move": "Bxf7+", "why": "Continues the combination with check, dragging the king out." },
+    { "move": "Ke7" },
+    { "move": "Nd5#", "why": "Checkmate — the point of the whole combination, delivered with the remaining pieces instead of the queen." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "Nc6" },
+        { "move": "h3", "why": "Simple development, challenging the pinning bishop since the mating trick isn't available here." },
+        { "move": "Bh5" },
+        { "move": "Nxe5", "why": "Simply grabs the pawn, since nothing special is happening here and e5 is adequately loose." }
+      ]
+    }
+  ]
+}

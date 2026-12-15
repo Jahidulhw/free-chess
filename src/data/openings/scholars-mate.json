@@ -1,0 +1,32 @@
+{
+  "id": "scholars-mate",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 87,
+  "side": "w",
+  "category": "trap",
+  "title": "Scholar's Mate (and How to Defend It)",
+  "eco": "C20",
+  "intro": "A very fast mating attack against f7 that only works if Black ignores the threat. Every player should know both how it works and how to simply defend against it.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Bc4", "why": "Aims at f7 immediately, the Scholar's Mate setup." },
+    { "move": "Bc5" },
+    { "move": "Qh5", "why": "Adds a second attacker to f7 and threatens mate next move if Black doesn't defend." },
+    { "move": "Nf6" },
+    { "move": "Qxf7#", "why": "Checkmate — Black ignored the threat on f7 instead of defending it." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "Qe7" },
+        { "move": "Nf3", "why": "Simple development, since the mate threat has been defended; White still has a comfortable, safe position." },
+        { "move": "Nf6" },
+        { "move": "Qxe5", "why": "Simply grabs the pawn, trading into a simple, comfortable position since the pawn was only defended by the queen." }
+      ]
+    }
+  ]
+}

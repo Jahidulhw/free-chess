@@ -1,0 +1,42 @@
+{
+  "id": "magnus-smith-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 99,
+  "side": "b",
+  "category": "trap",
+  "title": "Magnus Smith Trap",
+  "eco": "B90",
+  "intro": "In the Najdorf Sicilian, developing the queenside knight before securing ...e6 can walk into a well-known tactical idea that gives White lasting compensation.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "e4" },
+    { "move": "c5", "why": "The Sicilian — fights for the center asymmetrically." },
+    { "move": "Nf3" },
+    { "move": "d6", "why": "Flexible preparation for ...Nf6." },
+    { "move": "d4" },
+    { "move": "cxd4", "why": "Trades into the Open Sicilian." },
+    { "move": "Nxd4" },
+    { "move": "Nf6", "why": "Develops and attacks e4." },
+    { "move": "Nc3" },
+    { "move": "a6", "why": "Prevents Nb5 ideas, the Najdorf's signature move." },
+    { "move": "Bg5" },
+    { "move": "Nbd7", "why": "Develops the other knight — but prematurely, before ...e6 has been played, walking into a known tactical idea." },
+    { "move": "Bxf6" },
+    { "move": "Nxf6", "why": "Recaptures, but now the knight is awkwardly placed and White has a strong follow-up." },
+    { "move": "Ndb5" },
+    { "move": "axb5", "why": "Forced, removing the knight that was threatening a dangerous jump to d6." },
+    { "move": "Nd5" }
+  ],
+  "branches": [
+    {
+      "afterPly": 9,
+      "line": [
+        { "move": "Be2" },
+        { "move": "e6", "why": "Plays the safer move order, avoiding the tactical idea entirely by securing e6 before developing the queenside knight." },
+        { "move": "O-O" },
+        { "move": "Be7", "why": "Simple, solid development, completing the Najdorf setup safely." }
+      ]
+    }
+  ]
+}

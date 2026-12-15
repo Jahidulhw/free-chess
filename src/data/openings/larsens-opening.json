@@ -1,0 +1,36 @@
+{
+  "id": "larsens-opening",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 82,
+  "side": "w",
+  "category": "white",
+  "title": "Larsen's Opening",
+  "eco": "A01",
+  "intro": "White fianchettoes the queen's bishop on move one, keeping every option about the center and the rest of the setup completely open.",
+  "line": [
+    { "move": "b3", "why": "Larsen's Opening — fianchettoes the bishop immediately, keeping maximum flexibility about the rest of the setup." },
+    { "move": "e5" },
+    { "move": "Bb2", "why": "Completes the fianchetto, aiming at the long diagonal and e5 in particular." },
+    { "move": "Nc6" },
+    { "move": "e3", "why": "Solid, modest, preparing to develop the king's bishop and knight." },
+    { "move": "Nf6" },
+    { "move": "Bb5", "why": "Develops actively, pinning the knight and adding pressure toward e5." },
+    { "move": "Bd6" },
+    { "move": "Nf3", "why": "Develops, adding a second attacker to e5." },
+    { "move": "Qe7" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "O-O" }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "Bb2", "why": "Completes the fianchetto regardless of Black's move order." },
+        { "move": "e6" },
+        { "move": "e3", "why": "Solid, flexible development, keeping multiple plans open." }
+      ]
+    }
+  ]
+}

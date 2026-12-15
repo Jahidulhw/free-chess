@@ -237,6 +237,10 @@ async function cachedEvaluate(engine, fen, depth) {
 }
 
 async function checkMoveQuality(engine, context, label, index, fenBefore, san) {
+  // Checkmate ends the game, so Stockfish can't search the resulting
+  // position (no legal moves) and would otherwise score it as a loss.
+  // A mating move is by definition optimal — nothing to compare against.
+  if (san.endsWith('#')) return
   const before = await cachedEvaluate(engine, fenBefore, SEARCH_DEPTH)
   const scratch = new Chess(fenBefore)
   scratch.move(san)

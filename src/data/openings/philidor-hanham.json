@@ -1,0 +1,38 @@
+{
+  "id": "philidor-hanham",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 86,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Philidor Defense: Hanham Variation",
+  "eco": "C41",
+  "intro": "Black develops the knight to d7 first, keeping ...Ngf6 and ...c6 flexible and avoiding any early piece commitments that could be exploited tactically.",
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center directly." },
+    { "move": "Nf3" },
+    { "move": "d6", "why": "The Philidor — supports e5 with a pawn instead of a piece." },
+    { "move": "d4" },
+    { "move": "Nd7", "why": "The Hanham Variation — develops the knight to d7 first, keeping ...Ngf6 and ...c6 flexible and avoiding early piece commitments." },
+    { "move": "Bc4" },
+    { "move": "Ngf6", "why": "Adds a second defender to e5 right away, before committing the bishop anywhere." },
+    { "move": "O-O" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." },
+    { "move": "a4" },
+    { "move": "c6", "why": "Prepares ...Qc7 and takes away the b5/d5 squares from White's minor pieces." },
+    { "move": "Re1" },
+    { "move": "O-O", "why": "Castles into safety, with a solid, well-defended setup typical of the Hanham." }
+  ],
+  "branches": [
+    {
+      "afterPly": 9,
+      "line": [
+        { "move": "c3" },
+        { "move": "a6", "why": "A useful waiting move, keeping flexible regardless of White's move order." },
+        { "move": "Re1" },
+        { "move": "O-O", "why": "Castles into safety, finishing the solid Hanham setup." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "elephant-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 92,
+  "side": "b",
+  "category": "trap",
+  "title": "Elephant Trap",
+  "eco": "D51",
+  "intro": "In the Queen's Gambit Declined, a knight that looks pinned and unable to recapture safely turns out to be completely fine — thanks to a check two moves down the road.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "e6", "why": "Solid, flexible, preparing normal QGD development." },
+    { "move": "Nc3" },
+    { "move": "Nf6", "why": "Develops naturally." },
+    { "move": "Bg5" },
+    { "move": "Nbd7", "why": "Develops the other knight, preparing to meet Bg5 without weakening the kingside with ...h6 yet." },
+    { "move": "cxd5" },
+    { "move": "exd5", "why": "Recaptures after the trade, maintaining a solid structure." },
+    { "move": "Nxd5" },
+    { "move": "Nxd5", "why": "The Elephant Trap's point — even though this knight looks pinned by the bishop on g5, recapturing is completely safe thanks to a tactical point two moves ahead." },
+    { "move": "Bxd8" },
+    { "move": "Bb4+", "why": "A key zwischenzug — checks before recapturing the bishop, since grabbing it immediately would let White's king escape the coming tactics." },
+    { "move": "Qd2" },
+    { "move": "Bxd2+", "why": "Wins the queen with check, continuing the forced sequence." },
+    { "move": "Kxd2" },
+    { "move": "Kxd8", "why": "Recaptures the last piece, finishing the combination a clean knight for a pawn." }
+  ],
+  "branches": [
+    {
+      "afterPly": 9,
+      "line": [
+        { "move": "e3" },
+        { "move": "Be7", "why": "Simple, solid development since White avoided the trap." },
+        { "move": "Nf3" },
+        { "move": "O-O", "why": "Castles into safety, continuing normal QGD development." }
+      ]
+    }
+  ]
+}

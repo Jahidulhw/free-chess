@@ -1,0 +1,33 @@
+{
+  "id": "mortimer-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 95,
+  "side": "b",
+  "category": "trap",
+  "title": "Mortimer Trap",
+  "eco": "C70",
+  "intro": "A known tactical trick in some Ruy Lopez lines where White grabs the e5 pawn without real support behind it, letting Black win it straight back with simple tactics.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center directly." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and defends e5." },
+    { "move": "Bb5" },
+    { "move": "Nge7", "why": "An unusual-looking setup, developing the knight to e7 instead of f6 — but it still defends e5 just as well via the other knight." },
+    { "move": "Nxe5" },
+    { "move": "Nxe5", "why": "Simply recaptures — White's knight had no real support after grabbing the pawn, so the trap is really just basic tactical awareness." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "O-O" },
+        { "move": "g6", "why": "Continues normal development since White didn't fall for any tricks." },
+        { "move": "c3" },
+        { "move": "Bg7", "why": "Completes a flexible fianchetto setup." }
+      ]
+    }
+  ]
+}

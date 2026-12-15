@@ -1,0 +1,43 @@
+{
+  "id": "noahs-ark-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 93,
+  "side": "b",
+  "category": "trap",
+  "title": "Noah's Ark Trap",
+  "eco": "C70",
+  "intro": "In the Ruy Lopez, Black's queenside pawns can box White's light-squared bishop in completely, trapping it with no safe retreat.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center directly." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and defends e5." },
+    { "move": "Bb5" },
+    { "move": "a6", "why": "Questions the bishop immediately." },
+    { "move": "Ba4" },
+    { "move": "Nf6", "why": "Develops and attacks e4." },
+    { "move": "O-O" },
+    { "move": "b5", "why": "Gains queenside space, continuing to push the bishop back." },
+    { "move": "Bb3" },
+    { "move": "d6", "why": "Solid support for e5, while the bishop remains stuck on the b3-f7 diagonal." },
+    { "move": "c3" },
+    { "move": "Na5", "why": "Attacks the bishop directly, the first step of the Noah's Ark Trap — boxing it in with queenside pawns." },
+    { "move": "Bc2" },
+    { "move": "c5", "why": "Continues gaining space, preparing to trap the bishop permanently with a further ...c4 push." },
+    { "move": "d4" },
+    { "move": "Qc7", "why": "Simple, useful development, keeping flexible before springing the trap." },
+    { "move": "Nbd2" },
+    { "move": "c4", "why": "The point of the Noah's Ark Trap — the bishop on c2 now has nowhere safe to go, since Na5 covers b3 and the queen blocks d1." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "Bxc6" },
+        { "move": "dxc6", "why": "Recaptures, sidestepping the whole Noah's Ark idea by trading the bishop off before it could ever get trapped." }
+      ]
+    }
+  ]
+}

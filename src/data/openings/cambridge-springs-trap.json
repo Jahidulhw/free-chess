@@ -1,0 +1,42 @@
+{
+  "id": "cambridge-springs-trap",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 97,
+  "side": "b",
+  "category": "trap",
+  "title": "Cambridge Springs Trap",
+  "eco": "D52",
+  "intro": "Black's queen sortie to a5 pins White's knight on c3 against the king's bishop's old square, creating tactical pressure that's easy to misjudge.",
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "e6", "why": "Solid, flexible, preparing normal development." },
+    { "move": "Nc3" },
+    { "move": "Nf6", "why": "Develops naturally." },
+    { "move": "Bg5" },
+    { "move": "Nbd7", "why": "Develops the other knight before committing to how to meet Bg5." },
+    { "move": "e3" },
+    { "move": "c6", "why": "Supports d5 a second way, preparing ...Qa5 with tempo — the Cambridge Springs setup." },
+    { "move": "Nf3" },
+    { "move": "Qa5", "why": "Pins the knight on c3, the key idea behind this whole plan." },
+    { "move": "Bd3" },
+    { "move": "dxc4", "why": "Grabs the pawn now that the pin on c3 makes recapturing awkward for White." },
+    { "move": "Bxc4" },
+    { "move": "Ne4", "why": "Centralizes actively, adding pressure to the pinned knight and the position generally." }
+  ],
+  "branches": [
+    {
+      "afterPly": 11,
+      "line": [
+        { "move": "cxd5" },
+        { "move": "Nxd5", "why": "Recaptures in the center, maintaining pressure on the pinned knight." },
+        { "move": "Bd3" },
+        { "move": "Nxc3", "why": "Wins the pawn anyway — the knight on c3 is still pinned to the queen and simply undefended once it's captured." },
+        { "move": "bxc3" },
+        { "move": "Qxc3+", "why": "Picks up the pawn with check, finishing the combination." }
+      ]
+    }
+  ]
+}

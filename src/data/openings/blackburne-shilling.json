@@ -1,0 +1,37 @@
+{
+  "id": "blackburne-shilling",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 91,
+  "side": "b",
+  "category": "trap",
+  "title": "Blackburne Shilling Gambit",
+  "eco": "C50",
+  "intro": "A tricky knight move offers a pawn, hoping White grabs material greedily — the resulting tactics can win the queen or even deliver mate against an unprepared opponent.",
+  "allowOpponentBlunders": true,
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center directly." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and defends e5." },
+    { "move": "Bc4" },
+    { "move": "Nd4", "why": "The Blackburne Shilling Gambit — offers a pawn with a tricky knight move, hoping White grabs material greedily." },
+    { "move": "Nxe5" },
+    { "move": "Qg5", "why": "Attacks both the knight on e5 and the pawn on g2, the trap's key double threat." },
+    { "move": "Nxf7" },
+    { "move": "Qxg2", "why": "Takes the pawn and attacks the rook on h1, continuing to punish White's greed." },
+    { "move": "Rf1" },
+    { "move": "Qxe4+", "why": "Wins another pawn with check, since White's last move didn't address the real danger." },
+    { "move": "Be2" },
+    { "move": "Nf3#", "why": "Checkmate — the knight delivers the final blow with the queen controlling all the escape squares." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "Nxd4" },
+        { "move": "exd4", "why": "Simply recaptures, reaching a normal, balanced position since White avoided the trap." }
+      ]
+    }
+  ]
+}
