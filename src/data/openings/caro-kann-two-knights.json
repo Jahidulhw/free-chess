@@ -1,0 +1,37 @@
+{
+  "id": "caro-kann-two-knights",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 25,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Caro-Kann: Two Knights Attack",
+  "eco": "B10",
+  "intro": "White develops both knights before committing to d4, a flexible move order. Black meets it with an active bishop development that the main Caro-Kann lines don't always get to use so easily.",
+  "line": [
+    { "move": "e4" },
+    { "move": "c6", "why": "Prepares ...d5 while keeping options flexible, the standard Caro-Kann idea." },
+    { "move": "Nc3" },
+    { "move": "d5", "why": "Strikes the center directly." },
+    { "move": "Nf3" },
+    { "move": "Bg4", "why": "Develops actively and pins the knight before playing ...e6, avoiding the Caro-Kann's typical bad-bishop problem." },
+    { "move": "h3" },
+    { "move": "Bxf3", "why": "Trades the bishop for the knight since it's being kicked anyway, damaging White's kingside structure." },
+    { "move": "Qxf3" },
+    { "move": "Nf6", "why": "Develops naturally, attacking e4." },
+    { "move": "d3" },
+    { "move": "e6", "why": "Solidifies the center and prepares to develop the rest of the pieces." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "dxe4" , "why": "Captures the e4 pawn immediately rather than pinning first." },
+        { "move": "Nxe4" },
+        { "move": "Nf6", "why": "Develops while attacking the centralized knight." },
+        { "move": "Nxf6+" },
+        { "move": "exf6", "why": "Recaptures, accepting an isolated but open structure in exchange for active piece play." }
+      ]
+    }
+  ]
+}

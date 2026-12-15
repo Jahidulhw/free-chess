@@ -1,0 +1,38 @@
+{
+  "id": "french-winawer",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 22,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "French Defense: Winawer",
+  "eco": "C15",
+  "intro": "Black pins White's knight immediately, often trading the bishop for it to double White's pawns and strike at the fixed center with ...c5.",
+  "line": [
+    { "move": "e4" },
+    { "move": "e6", "why": "Solid and flexible, preparing ...d5 to challenge the center." },
+    { "move": "d4" },
+    { "move": "d5", "why": "Strikes directly at White's center." },
+    { "move": "Nc3" },
+    { "move": "Bb4", "why": "The Winawer's defining move — pins the knight before White can support e4 with it." },
+    { "move": "e5" },
+    { "move": "c5", "why": "Strikes back at White's center now that it's been fixed by e5." },
+    { "move": "a3" },
+    { "move": "Bxc3+", "why": "Trades the bishop for the knight, doubling White's pawns and removing a key defender." },
+    { "move": "bxc3" },
+    { "move": "Ne7", "why": "Develops toward the key f5 and g6 squares, keeping flexible." },
+    { "move": "Qg4" },
+    { "move": "Qc7", "why": "Eyes the c3 pawn and prepares ...O-O or ...b6 next." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "Nf3" },
+        { "move": "Qc7", "why": "Develops the queen actively, eyeing e5 and preparing ...Ne7." },
+        { "move": "Bd2" },
+        { "move": "Bxc3", "why": "Trades for the knight right away since White's bishop is already poised to recapture on c3 without doubling pawns, so there's no benefit to waiting." }
+      ]
+    }
+  ]
+}

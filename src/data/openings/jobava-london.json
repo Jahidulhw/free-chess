@@ -1,0 +1,37 @@
+{
+  "id": "jobava-london",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 36,
+  "side": "w",
+  "category": "white",
+  "title": "Jobava London System",
+  "eco": "D00",
+  "intro": "A sharper, more aggressive cousin of the regular London System — White develops the queen's knight early and sometimes jumps it to b5 for quick threats.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "d5" },
+    { "move": "Nc3", "why": "Develops before committing the e-pawn, a flexible 'Jobava' move order." },
+    { "move": "Nf6" },
+    { "move": "Bf4", "why": "Develops the bishop actively outside the pawn chain before playing e3." },
+    { "move": "e6" },
+    { "move": "Nb5", "why": "An ambitious try, eyeing c7 and d6 while Black's development is still slow." },
+    { "move": "Na6" },
+    { "move": "e3", "why": "Solid support for d4 and opens the way for the f1 bishop." },
+    { "move": "c6" },
+    { "move": "Nc3", "why": "Retreats back to a natural square since the knight's raid achieved its point of provoking weaknesses." },
+    { "move": "Bd6" },
+    { "move": "Bg3", "why": "Retreats to a safe, flexible square, keeping the bishop's diagonal open." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "c6" },
+        { "move": "e3", "why": "Simple, solid development since the knight raid to b5 is less effective against this setup." },
+        { "move": "Bf5" },
+        { "move": "Nf3", "why": "Develops naturally, keeping a solid, flexible position." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "evans-gambit",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 27,
+  "side": "w",
+  "category": "white",
+  "title": "Evans Gambit",
+  "eco": "C51",
+  "intro": "A sharp gambit from the Italian Game — White offers the b-pawn to gain time attacking the bishop and build a powerful center.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "Bc4", "why": "Aims at f7, the Italian Game setup." },
+    { "move": "Bc5" },
+    { "move": "b4", "why": "The Evans Gambit — offers a pawn to gain time attacking the bishop and build a big center." },
+    { "move": "Bxb4" },
+    { "move": "c3", "why": "Prepares d4 and supports a future recapture, gaining even more time on the bishop." },
+    { "move": "Ba5" },
+    { "move": "d4", "why": "Strikes the center while Black's bishop is still being chased around." },
+    { "move": "exd4" },
+    { "move": "O-O", "why": "Castles into safety, keeping a big lead in development for the sacrificed pawn." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "Bb6" },
+        { "move": "a4", "why": "Gains more space and prepares a4-a5 to harass the bishop further." },
+        { "move": "a6" },
+        { "move": "b5", "why": "Gains a tempo on the knight while keeping the extra space advantage from the gambit." }
+      ]
+    }
+  ]
+}

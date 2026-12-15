@@ -1,0 +1,38 @@
+{
+  "id": "modern-benoni",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 39,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Modern Benoni",
+  "eco": "A61",
+  "intro": "Black accepts a cramped pawn structure in exchange for active piece play and a later queenside pawn break — a sharp, double-edged fighting defense.",
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Flexible development." },
+    { "move": "c4" },
+    { "move": "c5", "why": "Challenges the center immediately, aiming for an asymmetric, dynamic game." },
+    { "move": "d5" },
+    { "move": "e6", "why": "Strikes at White's d5 pawn before it can be supported further." },
+    { "move": "Nc3" },
+    { "move": "exd5", "why": "Trades, opening the position before White can consolidate the extra space." },
+    { "move": "cxd5" },
+    { "move": "d6", "why": "The Modern Benoni's signature structure — accepts a cramped position for active piece play and a later ...b5 break." },
+    { "move": "e4" },
+    { "move": "g6", "why": "Prepares the fianchetto, aiming at the long diagonal and the backward e4 pawn." },
+    { "move": "Nf3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, pressuring White's center from a distance." }
+  ],
+  "branches": [
+    {
+      "afterPly": 9,
+      "line": [
+        { "move": "Nf3" },
+        { "move": "g6", "why": "Continues the normal Benoni fianchetto plan regardless of White's move order." },
+        { "move": "e4" },
+        { "move": "Bg7", "why": "Completes development, keeping the usual Benoni plans in mind." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "pirc-defense",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 21,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Pirc Defense",
+  "eco": "B07",
+  "intro": "Black lets White build a center, then strikes back with a kingside fianchetto and piece pressure — a hypermodern, flexible answer to 1.e4.",
+  "line": [
+    { "move": "e4" },
+    { "move": "d6", "why": "Flexible, delays committing the central pawns and prepares ...Nf6 and ...g6." },
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Develops and attacks e4." },
+    { "move": "Nc3" },
+    { "move": "g6", "why": "Prepares the Pirc's kingside fianchetto." },
+    { "move": "Nf3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, aiming at the long diagonal." },
+    { "move": "Be2" },
+    { "move": "O-O", "why": "Castles into safety before deciding on a central break." },
+    { "move": "O-O" },
+    { "move": "c6", "why": "Prepares ...Qa5 or ...b5 ideas and solidifies d5 as an option." }
+  ],
+  "branches": [
+    {
+      "afterPly": 1,
+      "line": [
+        { "move": "f4" },
+        { "move": "Nf6", "why": "Develops and pressures e4, a standard reply to the aggressive Austrian Attack." },
+        { "move": "Nc3" },
+        { "move": "g6", "why": "Continues with the normal Pirc fianchetto plan despite White's more aggressive setup." },
+        { "move": "Bc4" },
+        { "move": "Bg7", "why": "Completes development, keeping flexible about the central tension." }
+      ]
+    }
+  ]
+}

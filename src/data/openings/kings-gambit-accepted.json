@@ -1,0 +1,39 @@
+{
+  "id": "kings-gambit-accepted",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 26,
+  "side": "w",
+  "category": "white",
+  "title": "King's Gambit Accepted",
+  "eco": "C34",
+  "intro": "One of the oldest gambits in chess — White sacrifices the f-pawn to open the f-file and build a dominant center.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "f4", "why": "The King's Gambit — offers a pawn to open the f-file and build a big center." },
+    { "move": "exf4" },
+    { "move": "Nf3", "why": "Develops and prevents ...Qh4+ tricks." },
+    { "move": "g5" },
+    { "move": "h4", "why": "Challenges Black's g5 pawn, which is defending the extra f4 pawn." },
+    { "move": "g4" },
+    { "move": "Ne5", "why": "Jumps into the center; if ...gxh4 Black loses the extra pawn back with interest." },
+    { "move": "Nf6" },
+    { "move": "d4", "why": "Builds a full center while the knight on e5 is strongly placed." },
+    { "move": "d6" },
+    { "move": "Nd3", "why": "Retreats actively, keeping an eye on f4 and supporting a future recapture." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "d6" },
+        { "move": "d4", "why": "Builds a full center since Black hasn't challenged g5/h4 yet." },
+        { "move": "g5" },
+        { "move": "h4", "why": "Challenges the pawn chain supporting the extra f4 pawn." },
+        { "move": "g4" },
+        { "move": "Ng1", "why": "Retreats cautiously since the central e5 square is covered by the d6 pawn here, planning to reroute the knight via e2." }
+      ]
+    }
+  ]
+}

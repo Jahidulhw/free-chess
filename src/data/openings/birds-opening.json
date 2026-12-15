@@ -1,0 +1,38 @@
+{
+  "id": "birds-opening",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 35,
+  "side": "w",
+  "category": "white",
+  "title": "Bird's Opening",
+  "eco": "A02",
+  "intro": "A reversed Dutch Defense — White grabs kingside space and fights for e5 right from move one.",
+  "line": [
+    { "move": "f4", "why": "Grabs kingside space and fights for the e5 square — a reversed Dutch Defense." },
+    { "move": "d5" },
+    { "move": "Nf3", "why": "Develops naturally." },
+    { "move": "Nf6" },
+    { "move": "e3", "why": "Solid, modest setup, preparing to develop the bishop and castle quickly." },
+    { "move": "g6" },
+    { "move": "Be2", "why": "Simple development, keeping the structure safe." },
+    { "move": "Bg7" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "O-O" },
+    { "move": "d3", "why": "Flexible, supports e4 for later and keeps the position solid." },
+    { "move": "c5" }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "e5" },
+        { "move": "fxe5", "why": "Accepts the gambit pawn since declining helps Black's development instead." },
+        { "move": "d6" },
+        { "move": "exd6", "why": "Takes the second pawn — Black needs quick, accurate play to prove enough compensation." },
+        { "move": "Bxd6" },
+        { "move": "Nf3", "why": "Develops and defends against ...Qh4+ ideas, the critical point of the whole gambit." }
+      ]
+    }
+  ]
+}

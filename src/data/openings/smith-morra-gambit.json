@@ -1,0 +1,37 @@
+{
+  "id": "smith-morra-gambit",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 37,
+  "side": "w",
+  "category": "white",
+  "title": "Smith-Morra Gambit",
+  "eco": "B21",
+  "intro": "White offers a second pawn against the Sicilian to open lines quickly and seize a big lead in development.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "c5" },
+    { "move": "d4", "why": "Strikes the center, offering to trade into an Open Sicilian." },
+    { "move": "cxd4" },
+    { "move": "c3", "why": "The Smith-Morra Gambit — offers a second pawn to open lines quickly for a big lead in development." },
+    { "move": "dxc3" },
+    { "move": "Nxc3", "why": "Recaptures with the knight, already ahead in development for the pawn." },
+    { "move": "Nc6" },
+    { "move": "Nf3", "why": "Completes development of both knights before committing the bishops." },
+    { "move": "d6" },
+    { "move": "Bc4", "why": "Develops actively toward f7, a key target in these gambit structures." },
+    { "move": "e6" },
+    { "move": "O-O", "why": "Castles into safety while keeping a strong initiative for the pawn." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "e5", "why": "Gains space and kicks the knight, keeping the initiative even though Black declined the gambit." },
+        { "move": "Nd5" },
+        { "move": "cxd4", "why": "Recaptures the pawn, reaching a comfortable position with good central control." }
+      ]
+    }
+  ]
+}

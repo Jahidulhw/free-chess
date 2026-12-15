@@ -1,0 +1,40 @@
+{
+  "id": "grunfeld-exchange",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 31,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Grünfeld Defense: Exchange Variation",
+  "eco": "D85",
+  "intro": "Black lets White build a big pawn center, then attacks it with pieces from the flank — a dynamic, deeply theoretical counter to 1.d4.",
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Flexible development." },
+    { "move": "c4" },
+    { "move": "g6", "why": "Prepares the Grünfeld's fianchetto." },
+    { "move": "Nc3" },
+    { "move": "d5", "why": "Strikes the center immediately — the Grünfeld's signature counter, challenging c4/d4 with a piece-based approach." },
+    { "move": "cxd5" },
+    { "move": "Nxd5", "why": "Recaptures centrally, keeping the position open and dynamic." },
+    { "move": "e4" },
+    { "move": "Nxc3", "why": "Trades off, accepting doubled pawns for White in exchange for undermining the center later with ...c5." },
+    { "move": "bxc3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, aiming the bishop at White's center." },
+    { "move": "Nf3" },
+    { "move": "c5", "why": "Strikes immediately at White's big pawn center, the whole point of the Grünfeld." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "Nf3" },
+        { "move": "Bg7", "why": "Completes the fianchetto; without e4, White's center is more modest." },
+        { "move": "e4" },
+        { "move": "Nb6", "why": "Retreats to a safe square now that the center has been claimed." },
+        { "move": "Be2" },
+        { "move": "O-O", "why": "Castles into safety, keeping pressure on d4 for later." }
+      ]
+    }
+  ]
+}

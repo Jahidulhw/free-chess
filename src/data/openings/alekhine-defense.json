@@ -1,0 +1,38 @@
+{
+  "id": "alekhine-defense",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 38,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Alekhine's Defense",
+  "eco": "B02",
+  "intro": "A provocative defense — Black invites White to chase the knight with pawns and overextend, then strikes back at the resulting stretched-out center.",
+  "line": [
+    { "move": "e4" },
+    { "move": "Nf6", "why": "The Alekhine Defense — invites White to overextend the pawns by chasing the knight around." },
+    { "move": "e5" },
+    { "move": "Nd5", "why": "Retreats to a central outpost, baiting White into further pawn advances." },
+    { "move": "d4" },
+    { "move": "d6", "why": "Strikes back at White's extended center immediately." },
+    { "move": "Nf3" },
+    { "move": "g6", "why": "Prepares the fianchetto, aiming at White's center from a distance." },
+    { "move": "Bc4" },
+    { "move": "Nb6", "why": "Retreats to a safe square, out of reach of further pawn attacks." },
+    { "move": "Bb3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, adding pressure on the long diagonal." }
+  ],
+  "branches": [
+    {
+      "afterPly": 3,
+      "line": [
+        { "move": "c4" },
+        { "move": "Nb6", "why": "Retreats to safety before White can gain even more space." },
+        { "move": "d4" },
+        { "move": "d6", "why": "Strikes back at the broad pawn center immediately, the standard Alekhine counter." },
+        { "move": "f4" },
+        { "move": "dxe5", "why": "Trades off before White's center becomes overwhelming." }
+      ]
+    }
+  ]
+}

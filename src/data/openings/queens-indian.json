@@ -1,0 +1,40 @@
+{
+  "id": "queens-indian",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 32,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Queen's Indian Defense",
+  "eco": "E12",
+  "intro": "Black fianchettoes the light-squared bishop to fight for the e4 square from the flank — a flexible, strategically rich defense to 1.d4.",
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Flexible development." },
+    { "move": "c4" },
+    { "move": "e6", "why": "Prepares a solid structure and opens the f8 bishop's diagonal." },
+    { "move": "Nf3" },
+    { "move": "b6", "why": "The Queen's Indian — prepares ...Bb7, fighting for the e4 square from the flank." },
+    { "move": "g3" },
+    { "move": "Bb7", "why": "Develops onto the long diagonal, pressuring e4 and the center." },
+    { "move": "Bg2" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." },
+    { "move": "O-O" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "Nc3" },
+    { "move": "Ne4", "why": "Centralizes the knight actively, challenging White's center and eyeing c3 and d2." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "a3" },
+        { "move": "Ba6", "why": "The thematic response to a3 — targets the weakened a3-f8 diagonal and makes it harder for White to recapture on c4 later." },
+        { "move": "Qc2" },
+        { "move": "Bb7", "why": "Retreats back to the long diagonal since White defended against the immediate threat." },
+        { "move": "Nc3" },
+        { "move": "d5", "why": "Strikes the center now that development is underway." }
+      ]
+    }
+  ]
+}

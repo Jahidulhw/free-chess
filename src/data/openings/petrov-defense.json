@@ -1,0 +1,40 @@
+{
+  "id": "petrov-defense",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 28,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Petrov Defense",
+  "eco": "C42",
+  "intro": "Instead of defending e5, Black counterattacks e4 right away — a solid, well-respected defense that often leads to symmetric, balanced positions.",
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center symmetrically." },
+    { "move": "Nf3" },
+    { "move": "Nf6", "why": "The Petrov — counterattacks e4 immediately instead of defending e5." },
+    { "move": "Nxe5" },
+    { "move": "d6", "why": "Safely regains the pawn's worth of tempo by kicking the knight back first." },
+    { "move": "Nf3" },
+    { "move": "Nxe4", "why": "Recaptures the central pawn now that it's safe to do so." },
+    { "move": "d4" },
+    { "move": "d5", "why": "Supports the knight on e4 and grabs central space." },
+    { "move": "Bd3" },
+    { "move": "Nc6", "why": "Develops and adds pressure toward d4." },
+    { "move": "O-O" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." }
+  ],
+  "branches": [
+    {
+      "afterPly": 3,
+      "line": [
+        { "move": "d4" },
+        { "move": "exd4", "why": "Takes the pawn since it's offered, a standard reaction." },
+        { "move": "e5" },
+        { "move": "Ne4", "why": "The knight is kicked but finds an active central square rather than retreating." },
+        { "move": "Qxd4" },
+        { "move": "d5", "why": "Gains space and prepares to develop, while the knight on e4 is well placed." }
+      ]
+    }
+  ]
+}

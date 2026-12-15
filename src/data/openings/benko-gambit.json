@@ -1,0 +1,38 @@
+{
+  "id": "benko-gambit",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 40,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Benko Gambit",
+  "eco": "A57",
+  "intro": "Black sacrifices a queenside pawn to rip open the a- and b-files, trading short-term material for long-lasting pressure that can last well into the endgame.",
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Flexible development." },
+    { "move": "c4" },
+    { "move": "c5", "why": "Challenges the center immediately." },
+    { "move": "d5" },
+    { "move": "b5", "why": "The Benko Gambit — offers a queenside pawn to rip open the a- and b-files for long-term pressure." },
+    { "move": "cxb5" },
+    { "move": "a6", "why": "Continues the gambit, aiming to open more lines even if the first pawn is held." },
+    { "move": "bxa6" },
+    { "move": "Bxa6", "why": "Recaptures, developing the bishop actively onto the long diagonal while keeping the open lines." },
+    { "move": "Nc3" },
+    { "move": "d6", "why": "Solid support for e5 later and keeps development flexible before committing the king's position." },
+    { "move": "e4" },
+    { "move": "Bxf1", "why": "Trades off the light-squared bishop for White's since keeping it would mean losing castling rights anyway, equalizing structural damage." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "b6" },
+        { "move": "Qxb6", "why": "Simply recaptures the pawn, since declining this way doesn't actually save material for White." },
+        { "move": "Nc3" },
+        { "move": "d6", "why": "Solid development, maintaining pressure along the long diagonal and queenside files." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "caro-kann-advance",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 24,
+  "side": "w",
+  "category": "white",
+  "title": "Caro-Kann: Advance Variation",
+  "eco": "B12",
+  "intro": "White pushes the e-pawn forward for extra space, giving Black's light-squared bishop a slightly harder time finding its best diagonal.",
+  "line": [
+    { "move": "e4", "why": "Central push." },
+    { "move": "c6" },
+    { "move": "d4", "why": "Builds a broad center." },
+    { "move": "d5" },
+    { "move": "e5", "why": "The Advance Variation — gains space and fixes the structure." },
+    { "move": "Bf5" },
+    { "move": "Nf3", "why": "Develops, avoiding early complications." },
+    { "move": "e6" },
+    { "move": "Be2", "why": "Simple, solid development, keeping the structure intact." },
+    { "move": "Nd7" },
+    { "move": "O-O", "why": "Castles into safety before deciding on a further plan like c3 and Nbd2." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "c5" },
+        { "move": "c3", "why": "Supports the center before Black can pile pressure on d4." },
+        { "move": "Nc6" },
+        { "move": "Nf3", "why": "Develops and adds a second defender to d4." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "dutch-classical",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 30,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Dutch Defense: Classical",
+  "eco": "A96",
+  "intro": "Black grabs kingside space and fights for e4 right from move one — an ambitious, combative answer to 1.d4 that leads to rich, unbalanced positions.",
+  "line": [
+    { "move": "d4" },
+    { "move": "f5", "why": "The Dutch Defense — grabs kingside space and fights for the e4 square right away." },
+    { "move": "g3" },
+    { "move": "Nf6", "why": "Develops and supports a future ...e5 while guarding e4 a second time." },
+    { "move": "Bg2" },
+    { "move": "e6", "why": "Solid and flexible, opening the f8 bishop's diagonal and preparing ...Be7 or ...Bd6." },
+    { "move": "Nf3" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." },
+    { "move": "O-O" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "c4" },
+    { "move": "d6", "why": "Supports a future ...e5 break and keeps the position flexible, the Classical Dutch setup." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "c4" },
+        { "move": "Be7", "why": "Continues normal development regardless of White's move order." },
+        { "move": "Nf3" },
+        { "move": "O-O", "why": "Castles into safety." },
+        { "move": "O-O" },
+        { "move": "d6", "why": "Prepares the thematic ...e5 break, the Classical Dutch's main plan." }
+      ]
+    }
+  ]
+}

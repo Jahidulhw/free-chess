@@ -1,0 +1,37 @@
+{
+  "id": "french-exchange",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 23,
+  "side": "w",
+  "category": "white",
+  "title": "French Defense: Exchange Variation",
+  "eco": "C01",
+  "intro": "White trades off the central tension to reach a symmetric, simplified structure — a quiet, low-risk way to meet the French.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e6" },
+    { "move": "d4", "why": "Builds a full center." },
+    { "move": "d5" },
+    { "move": "exd5", "why": "The Exchange Variation — trades off the central tension to reach a symmetric, simpler structure." },
+    { "move": "exd5" },
+    { "move": "Nf3", "why": "Develops naturally." },
+    { "move": "Nf6" },
+    { "move": "Bd3", "why": "Develops actively on the long diagonal toward h7." },
+    { "move": "Bd6" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "O-O" },
+    { "move": "c4", "why": "Strikes at Black's d5 pawn, trying to create some imbalance in an otherwise symmetric position." }
+  ],
+  "branches": [
+    {
+      "afterPly": 8,
+      "line": [
+        { "move": "Bg4" },
+        { "move": "h3", "why": "Challenges the bishop before deciding whether to trade or push it back." },
+        { "move": "Bh5" },
+        { "move": "O-O", "why": "Castles into safety, keeping options open for a later g4 to question the bishop further." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "catalan",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 33,
+  "side": "w",
+  "category": "white",
+  "title": "Catalan Opening",
+  "eco": "E00",
+  "intro": "White combines a Queen's Gambit pawn structure with a kingside fianchetto, putting constant long-term pressure on Black's queenside and the long diagonal.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "Nf6" },
+    { "move": "c4", "why": "Challenges Black's center, Queen's Gambit-style." },
+    { "move": "e6" },
+    { "move": "g3", "why": "The Catalan's key idea — fianchettoes the bishop to pressure the long diagonal and support a later recapture on c4." },
+    { "move": "d5" },
+    { "move": "Bg2", "why": "Completes the fianchetto, eyeing d5, b7 and the whole long diagonal." },
+    { "move": "Be7" },
+    { "move": "Nf3", "why": "Develops naturally toward castling." },
+    { "move": "O-O" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "dxc4" },
+    { "move": "Qc2", "why": "Prepares to recapture on c4 with the queen, regaining the pawn while keeping a pleasant position." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "dxc4" },
+        { "move": "Nf3", "why": "Develops before recapturing, since the pawn can be regained comfortably later." },
+        { "move": "a6" },
+        { "move": "O-O", "why": "Castles into safety, planning Qc2 or Ne5 next to win back the pawn." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "philidor-defense",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 29,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Philidor Defense",
+  "eco": "C41",
+  "intro": "Black supports e5 with a pawn instead of the knight. Solid and a little passive, but very hard for White to crack open quickly.",
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center directly." },
+    { "move": "Nf3" },
+    { "move": "d6", "why": "The Philidor — supports e5 with a pawn instead of a piece, keeping things solid but slightly passive." },
+    { "move": "d4" },
+    { "move": "Nd7", "why": "Develops while keeping the e5 pawn defended and preparing ...Ngf6." },
+    { "move": "Bc4" },
+    { "move": "c6", "why": "Takes away the b5 and d5 squares from White's pieces and supports a future ...d5 or ...Qc7." },
+    { "move": "O-O" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." },
+    { "move": "Re1" },
+    { "move": "Ngf6", "why": "Completes development, defending e5 a second time and preparing to castle." }
+  ],
+  "branches": [
+    {
+      "afterPly": 3,
+      "line": [
+        { "move": "Bc4" },
+        { "move": "Be7", "why": "Solid development, preparing to castle before committing further in the center." },
+        { "move": "O-O" },
+        { "move": "Nd7", "why": "Supports e5 and keeps the knight flexible." },
+        { "move": "c3" },
+        { "move": "Ngf6", "why": "Completes development, defending e5 a second time before castling." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "reti-opening",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 34,
+  "side": "w",
+  "category": "white",
+  "title": "Réti Opening",
+  "eco": "A09",
+  "intro": "A hypermodern opening — White develops pieces first and pressures the center from a distance instead of occupying it right away.",
+  "line": [
+    { "move": "Nf3", "why": "A flexible move order — develops first and keeps options open about the central pawn structure." },
+    { "move": "d5" },
+    { "move": "c4", "why": "Challenges Black's d5 pawn from the flank, Réti-style." },
+    { "move": "e6" },
+    { "move": "g3", "why": "Prepares a kingside fianchetto, a natural follow-up." },
+    { "move": "Nf6" },
+    { "move": "Bg2", "why": "Completes the fianchetto, aiming at the long diagonal and Black's queenside." },
+    { "move": "Be7" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "O-O" },
+    { "move": "b3", "why": "Prepares a second fianchetto, doubling up the pressure on the long diagonals." },
+    { "move": "c5" },
+    { "move": "Bb2", "why": "Completes the double fianchetto setup, a hallmark Réti idea." }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "c4", "why": "Flexible, keeping multiple central options open." },
+        { "move": "e6" },
+        { "move": "g3", "why": "Prepares the fianchetto regardless of Black's setup." },
+        { "move": "d5" },
+        { "move": "Bg2", "why": "Completes the fianchetto and prepares to meet Black's center with pressure from the flank." }
+      ]
+    }
+  ]
+}
