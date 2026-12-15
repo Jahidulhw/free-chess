@@ -1,0 +1,19 @@
+{
+  "id": "frontal-defense",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 28,
+  "category": "rook",
+  "difficulty": "intermediate",
+  "side": "b",
+  "title": "Frontal Defense",
+  "intro": "Blockading a rook directly in front of an enemy pawn stops it from advancing at all — as long as the attacking king can't force the rook away, this simple, direct defense holds the draw. Your side has no pawn here: just hold the blockade.",
+  "positions": [
+    {
+      "fen": "8/3k4/8/3P4/8/8/3K4/3r4 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Keep your rook directly in front of the pawn — it can never advance past a well-placed blockader."
+    }
+  ]
+}

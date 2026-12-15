@@ -1,0 +1,25 @@
+{
+  "id": "rook-behind-passed-pawn",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 24,
+  "category": "rook",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "A Rook Belongs Behind the Passed Pawn",
+  "intro": "One of the most important rules in rook endings: whichever side the passed pawn belongs to, the strongest square for a rook is directly behind it on the same file. From there, it both supports the pawn's advance and stays safely out of its way.",
+  "positions": [
+    {
+      "fen": "8/8/8/8/3k4/3p4/3K4/3R4 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 25,
+      "hint": "Your rook is already behind the pawn's path on the d-file — use it to stop Black's pawn while your king deals with it."
+    },
+    {
+      "fen": "8/8/8/8/2k5/2p5/2K5/2R5 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 25,
+      "hint": "Keep the rook on the file behind the action — it controls the whole file from a safe distance."
+    }
+  ]
+}

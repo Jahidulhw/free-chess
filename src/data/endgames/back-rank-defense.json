@@ -1,0 +1,19 @@
+{
+  "id": "back-rank-defense",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 21,
+  "category": "rook",
+  "difficulty": "intermediate",
+  "side": "b",
+  "title": "Back-Rank Defense",
+  "intro": "When the attacking pawn is still far from promoting, the defending rook can simply sit on the back rank, ready to give checks the moment the enemy king steps forward. You have no pawn here — just hold the draw with patient rook checks.",
+  "positions": [
+    {
+      "fen": "r3k3/8/8/4K3/4P3/8/8/7R b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Keep your rook ready on the back rank — the moment the white king advances, start checking it from behind."
+    }
+  ]
+}

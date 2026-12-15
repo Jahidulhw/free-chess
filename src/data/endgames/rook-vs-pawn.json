@@ -1,0 +1,31 @@
+{
+  "id": "rook-vs-pawn",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 23,
+  "category": "rook",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "Rook vs. Pawn",
+  "intro": "A lone rook usually beats a lone pawn with ease — unless the pawn is already very advanced and well-supported by its king. Learn when to stop the pawn immediately and when you have time to bring your own king up first.",
+  "positions": [
+    {
+      "fen": "8/8/8/3k4/8/3p4/8/3K2R1 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "The pawn is dangerous but your rook can deal with it from behind or the side — find the quickest way to stop it."
+    },
+    {
+      "fen": "6k1/8/8/8/8/8/5p2/5RK1 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 12,
+      "hint": "The pawn is one step from queening — make sure you stop it immediately rather than chasing it down."
+    },
+    {
+      "fen": "8/8/8/8/2k5/2p5/8/2K3R1 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 18,
+      "hint": "The enemy king is well-placed to support the pawn — use your rook carefully and bring your own king in to help finish the job."
+    }
+  ]
+}

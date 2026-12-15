@@ -1,0 +1,25 @@
+{
+  "id": "active-vs-passive-rook",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 25,
+  "category": "rook",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "Active vs. Passive Rook",
+  "intro": "An active rook — one that's free to roam, attack pawns, and cut off the enemy king — can compensate for a slightly worse position. A passive rook tied down to defending a weak pawn, on the other hand, can turn an otherwise equal position into a losing one.",
+  "positions": [
+    {
+      "fen": "8/8/8/5k2/5p2/8/r4K2/5R2 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Your rook is tied to defending the pawn, but with precise play you can still hold — keep the king nearby and don't let the enemy rook infiltrate."
+    },
+    {
+      "fen": "5r2/5k2/5p2/8/8/8/5K2/5R2 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Both rooks are watching the same pawn — stay active and look for chances to trade into a drawn king and pawn ending."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "rook-pawn-rook-defense",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 22,
+  "category": "rook",
+  "difficulty": "advanced",
+  "side": "b",
+  "title": "Defending Against a Rook and Pawn",
+  "intro": "With your king cut off far away, a rook on the back rank can still hold the draw against a rook and pawn by checking from a safe distance — the attacking king can never find full shelter from the checks without giving up the pawn.",
+  "positions": [
+    {
+      "fen": "r3k3/8/8/1K6/8/1P6/8/7R b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Keep checking from a safe distance — the white king can't escape the checks without abandoning its pawn."
+    },
+    {
+      "fen": "r3k3/8/8/8/1K6/1P6/8/7R b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same drawing idea — patient checks from the back rank hold everything together."
+    }
+  ]
+}

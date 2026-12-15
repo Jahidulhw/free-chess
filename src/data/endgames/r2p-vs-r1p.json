@@ -1,0 +1,25 @@
+{
+  "id": "r2p-vs-r1p",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 26,
+  "category": "rook",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "Rook and Two Pawns vs. Rook and One Pawn",
+  "intro": "An extra pawn on the same side of the board is normally enough to win a rook ending, but it takes real technique — create a second passed pawn or infiltrate with the king while the extra pawn ties the defender down.",
+  "positions": [
+    {
+      "fen": "8/8/5k2/5p2/8/5PP1/5K2/4R2r w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Use your extra pawn to create threats on both sides of the board while your king looks for a way in."
+    },
+    {
+      "fen": "4r3/5k2/5p2/8/5PP1/5K2/8/4R3 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Advance your pawns together and look for the moment to push one through while the rooks are tied up."
+    }
+  ]
+}

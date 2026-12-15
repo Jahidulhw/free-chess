@@ -1,0 +1,25 @@
+{
+  "id": "short-side-defense",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 27,
+  "category": "rook",
+  "difficulty": "advanced",
+  "side": "b",
+  "title": "Short-Side Defense",
+  "intro": "When the defending king gets pushed to the short side of the board (the side with fewer files to the edge), the rook can check from the long side instead — giving it much more room to keep checking from a safe distance. Your side has no pawn here: hold the draw.",
+  "positions": [
+    {
+      "fen": "3k4/8/3K4/3P4/8/8/5r2/2R5 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Your king is on the short side, but your rook has plenty of room to check from the long side of the board."
+    },
+    {
+      "fen": "3k4/8/3K4/3P4/8/8/5r2/2R5 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Keep checking from the long side — the white king can never find full shelter."
+    }
+  ]
+}

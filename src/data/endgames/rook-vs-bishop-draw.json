@@ -1,0 +1,25 @@
+{
+  "id": "rook-vs-bishop-draw",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 29,
+  "category": "rook",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "Rook vs. Bishop: A Draw with Correct Defense",
+  "intro": "A rook is worth more than a bishop, but without pawns on the board it still isn't enough to force checkmate against accurate defense. Keep your king safe in the center or near a corner that matches your bishop's color, and the draw holds.",
+  "positions": [
+    {
+      "fen": "8/8/8/3k4/8/3B4/3K4/3r4 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Keep your king and bishop coordinated — avoid getting pushed into a corner that doesn't match your bishop's color."
+    },
+    {
+      "fen": "8/8/3k4/8/3B4/8/3K4/3r4 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Stay calm and keep the king and bishop working together — there's no way for the rook alone to force a win here."
+    }
+  ]
+}

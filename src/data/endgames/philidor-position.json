@@ -1,0 +1,31 @@
+{
+  "id": "philidor-position",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 20,
+  "category": "rook",
+  "difficulty": "advanced",
+  "side": "b",
+  "title": "The Philidor Position",
+  "intro": "The key defensive technique in rook endings. Keep your rook on the third rank (from your side) to stop the enemy king from crossing — then, the instant the pawn advances to that rank, swing your rook behind it to start checking from the side. Your side has no pawn here: the job is simply to hold the draw.",
+  "positions": [
+    {
+      "fen": "4k3/8/r7/4K3/4P3/8/8/7R b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Keep the rook on the 6th rank until the pawn pushes to the 6th rank itself — then drop the rook behind it to check from afar."
+    },
+    {
+      "fen": "4k3/8/r7/4K3/4P3/8/8/4R3 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same defensive idea — don't let the king cross the 6th rank while the pawn is still behind it."
+    },
+    {
+      "fen": "4k3/8/r7/4K3/8/4P3/8/7R b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "The pawn hasn't even reached the critical rank yet — just hold your rook's post and wait."
+    }
+  ]
+}
