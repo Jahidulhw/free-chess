@@ -5,11 +5,10 @@ import { Board } from '../components/Board'
 import { MoveList } from '../components/MoveList'
 import { GameControls } from '../components/GameControls'
 import { StrengthSlider } from '../components/StrengthSlider'
+import { ColorChoice } from '../components/ColorChoice'
 
 const MIN_MOVE_TIME_MS = 150
 const MAX_MOVE_TIME_MS = 1200
-const PLAYER_COLOR = 'w'
-const BOT_COLOR = 'b'
 
 function moveTimeForSkill(skill) {
   return Math.round(MIN_MOVE_TIME_MS + (skill / 20) * (MAX_MOVE_TIME_MS - MIN_MOVE_TIME_MS))
@@ -29,10 +28,12 @@ export function VsBot() {
     reset,
     resign,
   } = useChessGame()
-  const { isReady, setSkillLevel, getBestMove } = useStockfish()
+  const { isReady, setSkillLevel, getBestMove, stop, newGame } = useStockfish()
   const [skill, setSkill] = useState(10)
+  const [playerColor, setPlayerColor] = useState('w')
+  const botColor = playerColor === 'w' ? 'b' : 'w'
 
-  const isBotTurn = isReady && !isGameOver && turn === BOT_COLOR
+  const isBotTurn = isReady && !isGameOver && turn === botColor
 
   useEffect(() => {
     if (isReady) setSkillLevel(skill)
@@ -54,13 +55,26 @@ export function VsBot() {
     }
   }, [isBotTurn, fen, skill, getBestMove, move])
 
+  function handleNewGame() {
+    newGame()
+    reset()
+  }
+
   function handleUndo() {
+    // Cancel any in-flight search before rewinding so a late bestmove can't land on the wrong position
+    stop()
     // Undo the bot's reply and the player's move so it's the player's turn again
     undo()
     undo()
   }
 
-  const canUserMove = !isGameOver && turn === PLAYER_COLOR
+  function handleColorChange(color) {
+    if (color === playerColor) return
+    setPlayerColor(color)
+    handleNewGame()
+  }
+
+  const canUserMove = !isGameOver && turn === playerColor
 
   let statusText = 'Your move'
   if (result) statusText = result
@@ -78,17 +92,19 @@ export function VsBot() {
             canMove={canUserMove}
             legalMovesFrom={legalMovesFrom}
             onMove={move}
+            boardOrientation={playerColor === 'w' ? 'white' : 'black'}
           />
         </div>
         <p className="game-status">{statusText}</p>
       </div>
       <div className="game-layout__sidebar">
+        <ColorChoice value={playerColor} onChange={handleColorChange} />
         <StrengthSlider value={skill} onChange={setSkill} disabled={isBotTurn} />
         <GameControls
-          onNewGame={reset}
+          onNewGame={handleNewGame}
           onUndo={handleUndo}
-          onResign={() => resign(PLAYER_COLOR)}
-          canUndo={history.length >= 2}
+          onResign={() => resign(playerColor)}
+          canUndo={history.length >= 2 && !isBotTurn}
           canResign={!isGameOver}
         />
         <MoveList history={history} />
