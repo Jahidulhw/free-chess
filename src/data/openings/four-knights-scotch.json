@@ -1,0 +1,37 @@
+{
+  "id": "four-knights-scotch",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 19,
+  "side": "w",
+  "category": "white",
+  "title": "Four Knights Game: Scotch Variation",
+  "eco": "C47",
+  "intro": "Both sides develop knights before committing the bishops, then White strikes the center with d4 — a solid, well-tested way to meet symmetrical development.",
+  "line": [
+    { "move": "e4", "why": "Central space and development." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "Nc3", "why": "The Four Knights setup — develops symmetrically before deciding on a central plan." },
+    { "move": "Nf6" },
+    { "move": "d4", "why": "Strikes the center, transposing into Scotch-like structures with both sides developed." },
+    { "move": "exd4" },
+    { "move": "Nxd4", "why": "Recaptures centrally, keeping a flexible, active knight." },
+    { "move": "Bb4" },
+    { "move": "Nxc6", "why": "Trades to damage Black's pawn structure before continuing development." },
+    { "move": "bxc6" },
+    { "move": "Bd3", "why": "Develops toward the kingside, eyeing future attacking chances on the half-open f-file." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "Bb4" },
+        { "move": "Nd5", "why": "Immediately challenges the bishop with the extra knight, a typical Four Knights motif." },
+        { "move": "Ba5" },
+        { "move": "c3", "why": "Gains space and prepares b4 to question the bishop further while the knight sits safely on d5." }
+      ]
+    }
+  ]
+}

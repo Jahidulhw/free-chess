@@ -1,0 +1,39 @@
+{
+  "id": "scotch-game",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 10,
+  "side": "w",
+  "category": "white",
+  "title": "Scotch Game",
+  "eco": "C45",
+  "intro": "White strikes the center with d4 right away instead of developing the bishop first, leading to open, tactical positions with quick piece activity.",
+  "line": [
+    { "move": "e4", "why": "Opens the center." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "d4", "why": "Strikes the center immediately — the Scotch's defining idea." },
+    { "move": "exd4" },
+    { "move": "Nxd4", "why": "Recaptures centrally, eyeing a strong outpost and quick development." },
+    { "move": "Nf6" },
+    { "move": "Nc3", "why": "Develops the last knight, defends e4, and prepares to meet ...Bb4." },
+    { "move": "Bb4" },
+    { "move": "Nxc6", "why": "Trades off to damage Black's structure before deciding on a further plan." },
+    { "move": "bxc6" },
+    { "move": "Bd3", "why": "Develops toward the kingside, eyeing a later attack along the half-open f-file." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "Bc5" },
+        { "move": "Be3", "why": "Challenges the bishop and supports the knight on d4." },
+        { "move": "Qf6" },
+        { "move": "c3", "why": "Solidly supports the center and prepares to meet any ...Qxd4 tricks." },
+        { "move": "Nge7" },
+        { "move": "Bc4", "why": "Develops actively, eyeing f7 while keeping a flexible position." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "sicilian-open-basics",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 4,
+  "side": "w",
+  "category": "white",
+  "title": "Open Sicilian Basics",
+  "eco": "B50",
+  "intro": "The main way White meets the Sicilian: trade a center pawn for quick development and an open position. This lesson covers the common setup against most Sicilian move orders.",
+  "line": [
+    { "move": "e4", "why": "Opens lines for development and stakes a claim in the center." },
+    { "move": "c5" },
+    { "move": "Nf3", "why": "Develops and prepares d4, the key to playing an Open Sicilian." },
+    { "move": "d6" },
+    { "move": "d4", "why": "Strikes the center; since ...cxd4 is almost forced, this opens the position in White's favor." },
+    { "move": "cxd4" },
+    { "move": "Nxd4", "why": "Recaptures with the knight, centralizing it and keeping options flexible." },
+    { "move": "Nf6" },
+    { "move": "Nc3", "why": "Develops naturally and supports a later e4-e5 push if needed." },
+    { "move": "a6" },
+    { "move": "Be2", "why": "A flexible, solid developing move that avoids early complications." },
+    { "move": "e5" },
+    { "move": "Nb3", "why": "Sidesteps a future ...e5-e4 fork on the knight and repositions toward d2 or c1." }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "Nc6" },
+        { "move": "d4", "why": "Strikes the center immediately; Black's move order doesn't change the plan." },
+        { "move": "cxd4" },
+        { "move": "Nxd4", "why": "Recaptures centrally, same idea as the main line." },
+        { "move": "Nf6" },
+        { "move": "Nc3", "why": "Develops naturally and keeps the center supported." },
+        { "move": "e5" },
+        { "move": "Ndb5", "why": "A typical Sveshnikov-style idea — jumps to b5 to eye the d6 square." }
+      ]
+    }
+  ]
+}

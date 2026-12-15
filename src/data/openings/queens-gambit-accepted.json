@@ -1,0 +1,37 @@
+{
+  "id": "queens-gambit-accepted",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 12,
+  "side": "w",
+  "category": "white",
+  "title": "Queen's Gambit Accepted",
+  "eco": "D20",
+  "intro": "Black grabs the c-pawn, but White regains it quickly with active development, usually ending up with a small but lasting edge in the center and development.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "d5" },
+    { "move": "c4", "why": "Offers the gambit pawn to open lines and gain time." },
+    { "move": "dxc4" },
+    { "move": "Nf3", "why": "Develops before recapturing the pawn, since c4 can wait." },
+    { "move": "Nf6" },
+    { "move": "e3", "why": "Prepares to recapture the pawn with the bishop and opens lines for development." },
+    { "move": "e6" },
+    { "move": "Bxc4", "why": "Regains the pawn and develops actively toward f7." },
+    { "move": "c5" },
+    { "move": "O-O", "why": "Castles into safety before Black can generate counterplay." },
+    { "move": "a6" }
+  ],
+  "branches": [
+    {
+      "afterPly": 3,
+      "line": [
+        { "move": "e3", "why": "A calm way to prepare recapturing the pawn without committing the knight yet." },
+        { "move": "Nf6" },
+        { "move": "Bxc4", "why": "Regains the pawn now that e3 supports the bishop's retreat if attacked." },
+        { "move": "e6" },
+        { "move": "Nf3", "why": "Develops naturally, transposing back toward the main lines." }
+      ]
+    }
+  ]
+}

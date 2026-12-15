@@ -1,0 +1,38 @@
+{
+  "id": "slav-defense",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 16,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Slav Defense",
+  "eco": "D10",
+  "intro": "Black supports d5 with the c-pawn instead of the e-pawn, keeping the light-squared bishop free to develop outside the pawn chain — the Slav's key advantage over the QGD.",
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "c6", "why": "Supports d5 while keeping the light-squared bishop free — the Slav's key idea." },
+    { "move": "Nf3" },
+    { "move": "Nf6", "why": "Develops naturally toward castling." },
+    { "move": "Nc3" },
+    { "move": "dxc4", "why": "Grabs the pawn since it can be held or returned later for good development." },
+    { "move": "a4" },
+    { "move": "Bf5", "why": "Develops the bishop actively outside the pawn chain before playing ...e6." },
+    { "move": "e3" },
+    { "move": "e6", "why": "Solidifies the center and prepares to meet White's play calmly." },
+    { "move": "Bxc4" },
+    { "move": "Bb4", "why": "Pins the knight and develops actively, adding pressure to White's center." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "e3" },
+        { "move": "b5", "why": "Defends the extra pawn while keeping development on track." },
+        { "move": "a4" },
+        { "move": "b4", "why": "Pushes forward to kick the knight immediately, keeping the extra pawn with tempo." }
+      ]
+    }
+  ]
+}

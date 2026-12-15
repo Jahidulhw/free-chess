@@ -1,0 +1,37 @@
+{
+  "id": "vienna-game",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 11,
+  "side": "w",
+  "category": "white",
+  "title": "Vienna Game",
+  "eco": "C25",
+  "intro": "A flexible way to meet 1...e5 — develop the queen's knight before deciding whether to strike with f4, King's Gambit style, or play more quietly.",
+  "line": [
+    { "move": "e4", "why": "Central space and development." },
+    { "move": "e5" },
+    { "move": "Nc3", "why": "Develops toward a future f4, the Vienna's signature idea." },
+    { "move": "Nf6" },
+    { "move": "f4", "why": "Strikes at e5 King's Gambit-style, but with the knight already developed first." },
+    { "move": "d5" },
+    { "move": "fxe5", "why": "Grabs the pawn since Black's central push allowed it." },
+    { "move": "Nxe4" },
+    { "move": "Nf3", "why": "Guards against ...Qh4+ ideas and develops toward castling." },
+    { "move": "Be7" },
+    { "move": "d4", "why": "Builds a strong center and supports the e5 pawn." }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "Nc6" },
+        { "move": "Bc4", "why": "Develops toward f7, similar themes to the Italian Game." },
+        { "move": "Nf6" },
+        { "move": "d3", "why": "A solid, flexible setup supporting e4 without early commitments." },
+        { "move": "Bc5" },
+        { "move": "f4", "why": "Strikes in the center now that development is further along." }
+      ]
+    }
+  ]
+}

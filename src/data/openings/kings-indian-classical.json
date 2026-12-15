@@ -1,0 +1,40 @@
+{
+  "id": "kings-indian-classical",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 13,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "King's Indian Defense: Classical",
+  "eco": "E90",
+  "intro": "Black lets White build a big pawn center, then strikes back with pieces and pawn breaks. One of the most dynamic and fighting replies to 1.d4.",
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Develops flexibly without committing the center pawns yet." },
+    { "move": "c4" },
+    { "move": "g6", "why": "Prepares the King's Indian fianchetto, the defense's signature setup." },
+    { "move": "Nc3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, aiming at the long diagonal and supporting a future ...e5." },
+    { "move": "e4" },
+    { "move": "d6", "why": "Solid and flexible, preparing ...e5 while keeping options for ...Nbd7." },
+    { "move": "Nf3" },
+    { "move": "O-O", "why": "Gets the king to safety before committing to a central pawn break." },
+    { "move": "Be2" },
+    { "move": "e5", "why": "The thematic central break, challenging White's center and fighting for the initiative." },
+    { "move": "O-O" },
+    { "move": "Nc6", "why": "Adds pressure to d4 and keeps the central tension for now." },
+    { "move": "d5" },
+    { "move": "Ne7", "why": "Rerouted toward g6 or f5 — the typical King's Indian plan of a kingside pawn storm." }
+  ],
+  "branches": [
+    {
+      "afterPly": 13,
+      "line": [
+        { "move": "dxe5" },
+        { "move": "dxe5", "why": "Recaptures symmetrically rather than allowing doubled pawns." },
+        { "move": "Qxd8" },
+        { "move": "Rxd8", "why": "Recaptures with the rook; the position is balanced but Black's development is sound." }
+      ]
+    }
+  ]
+}

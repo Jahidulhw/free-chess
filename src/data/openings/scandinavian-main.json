@@ -1,0 +1,38 @@
+{
+  "id": "scandinavian-main",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 8,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Scandinavian Defense: Main Line",
+  "eco": "B01",
+  "intro": "A direct way to meet 1.e4 — strike the center immediately and trade off White's e-pawn. The queen looks a little exposed, but Black gets quick, simple development.",
+  "line": [
+    { "move": "e4" },
+    { "move": "d5", "why": "Strikes the center immediately — the whole point of the Scandinavian." },
+    { "move": "exd5" },
+    { "move": "Qxd5", "why": "Recaptures at once; the queen looks exposed but White can't easily exploit it yet." },
+    { "move": "Nc3" },
+    { "move": "Qa5", "why": "Retreats to a safe, active square, keeping an eye on e5 and a later ...Bb4 pin." },
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Develops naturally and prepares ...c6 and ...Bf5." },
+    { "move": "Nf3" },
+    { "move": "c6", "why": "Gives the queen a retreat square on c7 and solidifies the d5 square." },
+    { "move": "Bc4" },
+    { "move": "Bf5", "why": "Develops the bishop actively before playing ...e6, avoiding the bad-bishop problem." }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "Nf6", "why": "The modern approach — develops first and recaptures the pawn next move instead of bringing the queen out early." },
+        { "move": "d4" },
+        { "move": "Nxd5", "why": "Recaptures the pawn now that it was left undefended." },
+        { "move": "c4" },
+        { "move": "Nb6", "why": "Retreats to a safe square, keeping an eye on the c4 and d5 squares." },
+        { "move": "Nc3" }
+      ]
+    }
+  ]
+}

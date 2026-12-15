@@ -1,0 +1,38 @@
+{
+  "id": "ruy-lopez-berlin",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 18,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Ruy Lopez: Berlin Defense",
+  "eco": "C65",
+  "intro": "Instead of defending e5 passively, Black counterattacks e4. The main line heads for an early queen trade and an endgame-like middlegame that's famously hard to break down — the 'Berlin Wall'.",
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center directly, classical and principled." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and defends e5." },
+    { "move": "Bb5" },
+    { "move": "Nf6", "why": "The Berlin Defense — develops and counterattacks e4 instead of defending e5 passively." },
+    { "move": "O-O" },
+    { "move": "Nxe4", "why": "Grabs the pawn; the famous 'Berlin Wall' leads to a position that's very hard to crack." },
+    { "move": "d4" },
+    { "move": "Nd6", "why": "Retreats the knight to a safe square, keeping an eye on the c4 and e4 squares." },
+    { "move": "Bxc6" },
+    { "move": "dxc6", "why": "Recaptures, accepting doubled pawns for the bishop pair and open lines." },
+    { "move": "dxe5" },
+    { "move": "Nf5", "why": "Repositions the knight actively, eyeing d4 and e3 after the coming queen trade." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "d3" },
+        { "move": "Bc5", "why": "Develops actively since White hasn't challenged the center yet." },
+        { "move": "c3" },
+        { "move": "O-O", "why": "Castles into safety, maintaining a flexible, comfortable position." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "queens-gambit-declined",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 5,
+  "side": "w",
+  "category": "white",
+  "title": "Queen's Gambit Declined",
+  "eco": "D30",
+  "intro": "One of the oldest and most respected openings. White offers the c-pawn to pull Black's d-pawn off center, and builds a classical setup with Bg5 pressuring the f6-knight.",
+  "line": [
+    { "move": "d4", "why": "Grabs the center and opens the queen's bishop's diagonal." },
+    { "move": "d5" },
+    { "move": "c4", "why": "Challenges Black's d5 pawn — the defining idea of the Queen's Gambit." },
+    { "move": "e6" },
+    { "move": "Nc3", "why": "Develops and adds pressure toward d5." },
+    { "move": "Nf6" },
+    { "move": "Bg5", "why": "Pins the knight and prepares to meet ...Nbd7 with increasing pressure on d5." },
+    { "move": "Be7" },
+    { "move": "e3", "why": "Solid development — keeps options for the f1-bishop and supports d4." },
+    { "move": "O-O" },
+    { "move": "Nf3", "why": "Completes kingside development before castling." },
+    { "move": "h6" },
+    { "move": "Bh4", "why": "Maintains the pin rather than trading, keeping more tension in the position." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "Nbd7" },
+        { "move": "cxd5", "why": "Exchanges before Black can recapture with the e-pawn, aiming for an edge in development." },
+        { "move": "exd5" },
+        { "move": "Nf3", "why": "Simple development; White is slightly ahead in the race to control the center." },
+        { "move": "c6" },
+        { "move": "e3", "why": "Solid setup, preparing to meet ...Be7 and ...O-O with natural development now that d5 is well defended." }
+      ]
+    }
+  ]
+}

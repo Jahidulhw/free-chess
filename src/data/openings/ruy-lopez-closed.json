@@ -1,0 +1,40 @@
+{
+  "id": "ruy-lopez-closed",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 6,
+  "side": "w",
+  "category": "white",
+  "title": "Ruy Lopez: Closed",
+  "eco": "C84",
+  "intro": "The 'Spanish Game' — one of the oldest and most strategically rich openings. White pins Black's knight to pressure e5 and quietly builds a long-term central space advantage.",
+  "line": [
+    { "move": "e4", "why": "Central pawn push, opening lines for quick development." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Attacks e5 and develops toward castling." },
+    { "move": "Nc6" },
+    { "move": "Bb5", "why": "Pins the knight defending e5 — the main point of the Ruy Lopez." },
+    { "move": "a6" },
+    { "move": "Ba4", "why": "Keeps the pin alive rather than trading it off immediately." },
+    { "move": "Nf6" },
+    { "move": "O-O", "why": "Castles into safety before committing further in the center." },
+    { "move": "Be7" },
+    { "move": "Re1", "why": "Supports a future e4-e5 push and adds pressure down the e-file." },
+    { "move": "b5" },
+    { "move": "Bb3", "why": "Tucks the bishop safely away from ...Na5 ideas while still eyeing f7." },
+    { "move": "d6" }
+  ],
+  "branches": [
+    {
+      "afterPly": 8,
+      "line": [
+        { "move": "Nxe4" },
+        { "move": "d4", "why": "Strikes the center immediately — the main try against the Open Variation." },
+        { "move": "b5" },
+        { "move": "Bb3", "why": "Retreats safely, keeping the bishop active on the long diagonal." },
+        { "move": "d5" },
+        { "move": "dxe5", "why": "Opens lines and leaves Black's knight needing to find a good square." }
+      ]
+    }
+  ]
+}

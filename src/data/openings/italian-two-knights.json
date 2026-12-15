@@ -1,0 +1,42 @@
+{
+  "id": "italian-two-knights",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 9,
+  "side": "w",
+  "category": "white",
+  "title": "Italian Game: Two Knights Defense",
+  "eco": "C57",
+  "allowOpponentBlunders": true,
+  "intro": "Black develops the king's knight instead of the bishop, inviting sharp tactics. This lesson covers the sound main line, plus the famous Fried Liver Attack if Black recaptures incorrectly.",
+  "line": [
+    { "move": "e4", "why": "Central pawn push, claiming space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "Bc4", "why": "Aims at f7, the same idea as the Italian Game." },
+    { "move": "Nf6" },
+    { "move": "Ng5", "why": "The critical try in the Two Knights — attacks f7 a second time, forcing Black to react accurately." },
+    { "move": "d5" },
+    { "move": "exd5", "why": "Opens the center and wins the pawn back after Black's central strike." },
+    { "move": "Na5" },
+    { "move": "Bb5+", "why": "A useful check that gains a tempo while Black's king is still in the center." },
+    { "move": "c6" },
+    { "move": "dxc6", "why": "Takes the pawn, leaving Black with doubled c-pawns to show for the bishop pair." },
+    { "move": "bxc6" },
+    { "move": "Be2", "why": "A quiet, safe retreat, keeping the extra structural edge without risk." }
+  ],
+  "branches": [
+    {
+      "afterPly": 8,
+      "line": [
+        { "move": "Nxd5" },
+        { "move": "Nxf7", "why": "The Fried Liver sacrifice — wins a pawn and drags the king into the open." },
+        { "move": "Kxf7" },
+        { "move": "Qf3+", "why": "Check that gains time while the king has nowhere safe to go." },
+        { "move": "Ke6" },
+        { "move": "Nc3", "why": "Develops with threats on d5 and keeps attacking the exposed king." }
+      ]
+    }
+  ]
+}

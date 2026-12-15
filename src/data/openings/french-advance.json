@@ -1,0 +1,37 @@
+{
+  "id": "french-advance",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 7,
+  "side": "w",
+  "category": "white",
+  "title": "French Defense: Advance Variation",
+  "eco": "C02",
+  "intro": "White's most ambitious try against the French — push the e-pawn forward, grab space, and give the position a fixed pawn structure that favors active piece play.",
+  "line": [
+    { "move": "e4", "why": "Central space; Black must decide how to meet it." },
+    { "move": "e6" },
+    { "move": "d4", "why": "Builds a big pawn center after ...e6." },
+    { "move": "d5" },
+    { "move": "e5", "why": "The Advance Variation — gains space and fixes the structure in White's favor." },
+    { "move": "c5" },
+    { "move": "c3", "why": "Supports d4 before Black can pile pressure on it with ...Nc6 and ...Qb6." },
+    { "move": "Nc6" },
+    { "move": "Nf3", "why": "Defends d4 a second time and develops naturally." },
+    { "move": "Qb6" },
+    { "move": "a3", "why": "A useful prophylactic move, stopping ...Nb4 ideas and preparing b4 later." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "b6" },
+        { "move": "Nf3", "why": "Simple development; Black's setup here is slower, so there's no rush." },
+        { "move": "Ba6" },
+        { "move": "Bxa6", "why": "Trades off the bishop since keeping it is awkward, simplifying into a favorable structure." },
+        { "move": "Nxa6" },
+        { "move": "O-O", "why": "Completes development and keeps the extra space gained from e5." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "nimzo-indian",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 20,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Nimzo-Indian Defense",
+  "eco": "E20",
+  "intro": "Black pins White's knight before White can build a full e4 center. A deeply respected, flexible defense that favors long-term strategic play over sharp tactics.",
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Flexible development, keeping options open for several Indian setups." },
+    { "move": "c4" },
+    { "move": "e6", "why": "Prepares ...Bb4, the Nimzo-Indian's key idea of pinning the knight before White gets a big center." },
+    { "move": "Nc3" },
+    { "move": "Bb4", "why": "Pins the knight on c3, preventing White from freely playing e4 and claiming the whole center." },
+    { "move": "e3" },
+    { "move": "O-O", "why": "Castles into safety while keeping the central tension." },
+    { "move": "Bd3" },
+    { "move": "d5", "why": "Strikes the center now that ...Bb4 has slowed White down, fighting for central space." },
+    { "move": "Nf3" },
+    { "move": "c5", "why": "Adds more pressure on White's center, a typical Nimzo-Indian follow-up." },
+    { "move": "O-O" },
+    { "move": "Nc6", "why": "Develops the last knight and keeps pressure on d4." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "Qc2" },
+        { "move": "O-O", "why": "Castles into safety; Qc2 avoids doubled pawns but is slower to develop." },
+        { "move": "a3" },
+        { "move": "Bxc3+", "why": "Trades the bishop for the knight now, since retreating would lose time to a3." },
+        { "move": "Qxc3" },
+        { "move": "b6", "why": "Prepares a King's Indian-style fianchetto plan to pressure e4 later." }
+      ]
+    }
+  ]
+}

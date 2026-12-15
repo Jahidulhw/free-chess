@@ -1,0 +1,40 @@
+{
+  "id": "sicilian-najdorf",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 14,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Sicilian Defense: Najdorf",
+  "eco": "B90",
+  "intro": "The most popular and deeply analyzed Sicilian variation. The quiet-looking ...a6 prevents White's pieces from jumping to b5 and prepares flexible plans with ...e5 or ...b5.",
+  "line": [
+    { "move": "e4" },
+    { "move": "c5", "why": "The Sicilian — fights for the center asymmetrically and avoids early simplifications." },
+    { "move": "Nf3" },
+    { "move": "d6", "why": "Prepares ...Nf6 without allowing e5 tricks, a flexible move order." },
+    { "move": "d4" },
+    { "move": "cxd4", "why": "Trades the c-pawn for White's d-pawn, the standard Open Sicilian exchange." },
+    { "move": "Nxd4" },
+    { "move": "Nf6", "why": "Develops and attacks e4." },
+    { "move": "Nc3" },
+    { "move": "a6", "why": "The Najdorf's signature move — stops Nb5/Bb5 ideas and prepares ...e5 or ...b5 next." },
+    { "move": "Be2" },
+    { "move": "e5", "why": "Grabs central space now that Nb5 is prevented, a key Najdorf idea." },
+    { "move": "Nb3" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." }
+  ],
+  "branches": [
+    {
+      "afterPly": 9,
+      "line": [
+        { "move": "Bg5" },
+        { "move": "e6", "why": "Solid preparation, keeping flexible before committing further." },
+        { "move": "f4" },
+        { "move": "Be7", "why": "Develops and prepares to castle, meeting White's kingside space grab calmly." },
+        { "move": "Qf3" },
+        { "move": "Qc7", "why": "A flexible developing move, connecting rooks eventually and eyeing ...b5 next." }
+      ]
+    }
+  ]
+}

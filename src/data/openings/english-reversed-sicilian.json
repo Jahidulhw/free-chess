@@ -1,0 +1,40 @@
+{
+  "id": "english-reversed-sicilian",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 17,
+  "side": "w",
+  "category": "white",
+  "title": "English Opening: Reversed Sicilian",
+  "eco": "A21",
+  "intro": "White plays a Sicilian Defense with an extra tempo. A flexible flank opening that often leads to a kingside fianchetto and a slow maneuvering game.",
+  "line": [
+    { "move": "c4", "why": "A flexible flank opening — like a Sicilian with colors reversed and an extra tempo." },
+    { "move": "e5" },
+    { "move": "Nc3", "why": "Develops and supports central ideas like d5 or e4." },
+    { "move": "Nf6" },
+    { "move": "Nf3", "why": "Develops naturally, keeping options for d4 or g3 open." },
+    { "move": "Nc6" },
+    { "move": "g3", "why": "Prepares a kingside fianchetto, a very natural setup in the English." },
+    { "move": "d5" },
+    { "move": "cxd5", "why": "Trades to open lines before Black can build too much of a center." },
+    { "move": "Nxd5" },
+    { "move": "Bg2", "why": "Completes the fianchetto, eyeing the long diagonal toward Black's queenside." },
+    { "move": "Nb6" },
+    { "move": "O-O", "why": "Castles into safety before deciding on a central plan like d4." },
+    { "move": "Be7" }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "Nc3", "why": "Develops flexibly, ready to meet several Black setups." },
+        { "move": "c5" },
+        { "move": "Nf3", "why": "Simple development, often transposing to Symmetrical English structures." },
+        { "move": "Nc6" },
+        { "move": "g3", "why": "The fianchetto plan works well against most Black setups in the English." }
+      ]
+    }
+  ]
+}

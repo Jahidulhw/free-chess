@@ -1,0 +1,38 @@
+{
+  "id": "sicilian-dragon",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 15,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Sicilian Defense: Dragon",
+  "eco": "B70",
+  "intro": "Black fianchettoes the dark-squared bishop at g7, aiming it down the long diagonal. Leads to sharp, opposite-side-castling attacking races.",
+  "line": [
+    { "move": "e4" },
+    { "move": "c5", "why": "Fights for the center asymmetrically, Sicilian-style." },
+    { "move": "Nf3" },
+    { "move": "d6", "why": "Flexible preparation for ...Nf6 and ...g6." },
+    { "move": "d4" },
+    { "move": "cxd4", "why": "Trades into the Open Sicilian." },
+    { "move": "Nxd4" },
+    { "move": "Nf6", "why": "Develops and pressures e4." },
+    { "move": "Nc3" },
+    { "move": "g6", "why": "The Dragon's defining fianchetto, aiming the bishop at the long diagonal." },
+    { "move": "Be3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, the Dragon bishop's most powerful post." },
+    { "move": "f3" },
+    { "move": "O-O", "why": "Castles into safety — though in the Dragon this often means an opposite-side attacking race." }
+  ],
+  "branches": [
+    {
+      "afterPly": 11,
+      "line": [
+        { "move": "Be2" },
+        { "move": "O-O", "why": "Castles into safety; the Classical setup is calmer than the sharp Yugoslav Attack." },
+        { "move": "O-O" },
+        { "move": "Nc6", "why": "Develops the last minor piece and adds pressure to d4." }
+      ]
+    }
+  ]
+}
