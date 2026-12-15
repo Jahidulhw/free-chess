@@ -28,6 +28,7 @@ export function Board({
   legalMovesFrom,
   onMove,
   boardOrientation = 'white',
+  arrows = [],
 }) {
   const [selectedSquare, setSelectedSquare] = useState(null)
   const [legalMoves, setLegalMoves] = useState([])
@@ -97,6 +98,7 @@ export function Board({
     boardOrientation,
     allowDragging: canInteract,
     squareStyles,
+    arrows,
     canDragPiece: ({ piece }) => canInteract && piece.pieceType[0] === turn,
     onPieceDrop: ({ sourceSquare, targetSquare }) => {
       if (!targetSquare) {

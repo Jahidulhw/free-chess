@@ -222,3 +222,138 @@
 .move-list__number {
   opacity: 0.6;
 }
+
+.learn-home__intro {
+  margin: 0 0 20px;
+  color: var(--text-h);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.learn-home__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lesson-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-bg);
+  padding: 16px;
+}
+
+.lesson-card__info h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  display: inline-block;
+}
+
+.lesson-card__eco {
+  margin-left: 8px;
+  font-size: 12px;
+  opacity: 0.6;
+  font-family: var(--mono);
+}
+
+.lesson-card__info p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.8;
+  max-width: 48ch;
+}
+
+.lesson-card__actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lesson-card__actions button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 8px 16px;
+}
+
+.lesson-card__actions button:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.lesson__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.lesson__back {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.lesson__title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.board-wrapper--correct {
+  box-shadow: 0 0 0 4px rgba(40, 180, 90, 0.65);
+}
+
+.board-wrapper--wrong {
+  box-shadow: 0 0 0 4px rgba(220, 40, 40, 0.65);
+}
+
+.lesson-panel {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-bg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-panel__intro {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.75;
+  line-height: 1.5;
+}
+
+.lesson-panel__why {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.lesson-panel__attempts,
+.lesson-panel__progress {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.lesson-panel__restart {
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 6px 14px;
+  font-size: 13px;
+}

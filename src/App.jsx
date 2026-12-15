@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { LocalTwoPlayer } from './modes/LocalTwoPlayer'
 import { VsBot } from './modes/VsBot'
+import { LearnSection } from './learn/LearnSection'
 import './App.css'
 
 const MODES = {
   bot: { label: 'Vs Bot', Component: VsBot },
   local: { label: 'Local 2-player', Component: LocalTwoPlayer },
+  learn: { label: 'Learn', Component: LearnSection },
 }
 
 function App() {
