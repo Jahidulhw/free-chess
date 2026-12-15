@@ -1,0 +1,31 @@
+{
+  "id": "stalemate-tricks",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 44,
+  "category": "practical",
+  "difficulty": "intermediate",
+  "side": "b",
+  "title": "Stalemate Tricks",
+  "intro": "When you're down to a bare king with no other resource, look for ways to force stalemate — a cornered king with nowhere safe to go can turn a hopeless position into a draw. These positions are only drawn with precise defense, so look for the one safe square every time.",
+  "positions": [
+    {
+      "fen": "k7/P7/1K6/8/8/8/8/8 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Watch for the exact square that avoids both capture and stalemate traps for White — your only move may be forced, but it holds."
+    },
+    {
+      "fen": "7k/7P/6K1/8/8/8/8/8 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same corner idea on the h-file — stay put and let White's own king get in the way."
+    },
+    {
+      "fen": "8/P7/k1K5/8/8/8/8/8 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "The white king is well-placed to support its pawn, but you still have the resources to hold the draw."
+    }
+  ]
+}

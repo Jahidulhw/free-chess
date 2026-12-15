@@ -1,0 +1,31 @@
+{
+  "id": "queen-vs-rook",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 40,
+  "category": "queen",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "Queen vs. Rook",
+  "intro": "A lone queen beats a lone rook with correct technique, though it takes patience: drive the enemy king and rook toward the edge of the board, separate the rook from its king, and win it with a fork or a decisive check.",
+  "positions": [
+    {
+      "fen": "8/8/8/4k3/8/4K3/8/3QR3 w - - 0 1",
+      "goal": "win-material",
+      "moveLimit": 25,
+      "hint": "Use your queen to cut the king off from its rook, then look for a fork or a winning check."
+    },
+    {
+      "fen": "8/8/8/4k3/8/4K3/8/4R2Q w - - 0 1",
+      "goal": "win-material",
+      "moveLimit": 25,
+      "hint": "Push the defending king toward the edge — the rook will eventually have to separate from it."
+    },
+    {
+      "fen": "6k1/8/6K1/8/8/8/8/2Q2r2 w - - 0 1",
+      "goal": "win-material",
+      "moveLimit": 15,
+      "hint": "The king is already cornered — look for a way to pick off the rook with a check or fork."
+    }
+  ]
+}

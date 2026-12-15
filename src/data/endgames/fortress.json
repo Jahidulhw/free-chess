@@ -1,0 +1,25 @@
+{
+  "id": "fortress",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 45,
+  "category": "practical",
+  "difficulty": "advanced",
+  "side": "b",
+  "title": "Building a Fortress",
+  "intro": "Sometimes the best defense isn't counterplay — it's building a structure the attacker simply can't break through, no matter how much material or time they have. Keep your king and pawn locked together on squares the attacker's bishop can't touch, and the draw holds forever.",
+  "positions": [
+    {
+      "fen": "6k1/6p1/6K1/8/8/8/5B2/8 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Keep your king and pawn together — the bishop alone can't break through a well-built fortress."
+    },
+    {
+      "fen": "5k2/5p2/5K2/8/8/8/4B3/8 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same fortress idea on the f-file — there's no way in for White no matter how patient they are."
+    }
+  ]
+}

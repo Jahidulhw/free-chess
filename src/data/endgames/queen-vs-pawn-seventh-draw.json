@@ -1,0 +1,25 @@
+{
+  "id": "queen-vs-pawn-seventh-draw",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 39,
+  "category": "queen",
+  "difficulty": "advanced",
+  "side": "b",
+  "title": "Drawing Against a Queen with a Rook or Bishop Pawn",
+  "intro": "A rook pawn or bishop pawn on the 7th rank is a special case: with the defending king on exactly the right square and the attacker's king too far to help, the queen can never make progress without allowing a stalemate. You play the defender here — just avoid giving the queen an escape from the draw.",
+  "positions": [
+    {
+      "fen": "7K/8/8/8/8/8/kp6/7Q b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Stay in the corner — any attempt by White to approach risks stalemate, and the white king is too far to help."
+    },
+    {
+      "fen": "7K/8/8/8/8/8/1kp5/7Q w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same drawing idea with a bishop pawn — hold your ground near the pawn and don't let the queen force you out."
+    }
+  ]
+}

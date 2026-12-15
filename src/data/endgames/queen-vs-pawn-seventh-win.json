@@ -1,0 +1,25 @@
+{
+  "id": "queen-vs-pawn-seventh-win",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 38,
+  "category": "queen",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "Queen Beats a Center or Knight Pawn",
+  "intro": "Against a pawn on the 7th rank that isn't a rook or bishop pawn, the queen always wins — there's no safe drawing square for the defending king. Bring your own king up carefully and convert.",
+  "positions": [
+    {
+      "fen": "4k3/8/8/8/8/8/3p4/3QK3 w - - 0 1",
+      "goal": "win-material",
+      "moveLimit": 20,
+      "hint": "A center pawn has no safe drawing square for the defender — bring your king up and win the pawn."
+    },
+    {
+      "fen": "8/8/8/8/3k4/8/3p4/4K2Q w - - 0 1",
+      "goal": "win-material",
+      "moveLimit": 20,
+      "hint": "Same idea — a center pawn always loses against a queen, no matter where the defending king stands."
+    }
+  ]
+}

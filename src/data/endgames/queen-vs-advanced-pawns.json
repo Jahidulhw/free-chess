@@ -1,0 +1,19 @@
+{
+  "id": "queen-vs-advanced-pawns",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 42,
+  "category": "queen",
+  "difficulty": "advanced",
+  "side": "b",
+  "title": "Queen vs. Advanced Connected Pawns",
+  "intro": "It sounds backwards, but it's true: three connected passed pawns, far advanced and supported by their king, can hold a draw against a lone queen if the queen's own king is too far away to help corral them. You play the pawns here.",
+  "positions": [
+    {
+      "fen": "7K/8/8/8/1k6/ppp5/8/4Q3 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 30,
+      "hint": "Keep your pawns connected and your king close by — the queen alone can't stop all three pawns from advancing."
+    }
+  ]
+}

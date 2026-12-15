@@ -1,0 +1,31 @@
+{
+  "id": "zugzwang",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 46,
+  "category": "practical",
+  "difficulty": "intermediate",
+  "side": "b",
+  "title": "Zugzwang",
+  "intro": "Zugzwang means being forced to move when every available move makes your position worse. These exact same positions would be a draw if it were White's turn to move — but with Black forced to move first, the position collapses. Here it's White to move, so the draw holds; study why flipping the turn would lose.",
+  "positions": [
+    {
+      "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "With White to move, you can mirror the king and hold the draw — if it were your move instead, you'd be in zugzwang and lose."
+    },
+    {
+      "fen": "8/8/1k6/8/1K6/1P6/8/8 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Keep the opposition — White has to commit to a plan first, which lets you hold."
+    },
+    {
+      "fen": "8/8/8/3k4/8/3K4/3P4/8 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same zugzwang idea — the side that has to move first here is at a disadvantage, and it's not you."
+    }
+  ]
+}

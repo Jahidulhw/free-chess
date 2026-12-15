@@ -1,0 +1,25 @@
+{
+  "id": "perpetual-check",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 43,
+  "category": "queen",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "Perpetual Check to Save a Draw",
+  "intro": "When you're in trouble and can't win, look for a string of checks that the enemy king can never escape. If every check can be repeated indefinitely, the game is a draw by repetition — a vital resource to recognize instead of playing on and losing.",
+  "positions": [
+    {
+      "fen": "6k1/8/8/8/8/8/5q2/K6Q w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Look for a sequence of checks the black king can never fully escape — repeat them to secure the draw."
+    },
+    {
+      "fen": "6k1/5q2/8/8/8/8/8/K6Q w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Keep checking from a safe distance — there's no way for the black king to find permanent shelter."
+    }
+  ]
+}

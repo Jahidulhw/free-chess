@@ -1,0 +1,25 @@
+{
+  "id": "queen-and-pawn-vs-queen",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 41,
+  "category": "queen",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "Queen and Pawn vs. Queen",
+  "intro": "An extra pawn in a queen ending is often enough to win, but the defending queen's endless checks make it tricky — the winning side usually needs to shelter the king near the pawn so the checks run out, then push the pawn through.",
+  "positions": [
+    {
+      "fen": "6k1/6P1/8/8/8/8/6q1/6QK w - - 0 1",
+      "goal": "win-material",
+      "moveLimit": 15,
+      "hint": "Your pawn is one step from promoting and your king shelters it — look for the winning check or trade into a won king and pawn ending."
+    },
+    {
+      "fen": "6k1/8/8/8/8/7q/6P1/6QK w - - 0 1",
+      "goal": "win-material",
+      "moveLimit": 15,
+      "hint": "Use your king to block checks while escorting the pawn home."
+    }
+  ]
+}
