@@ -1,0 +1,31 @@
+{
+  "id": "opposite-colored-bishops",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 31,
+  "category": "minor-pieces",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "Opposite-Colored Bishops",
+  "intro": "Opposite-colored bishop endings are famously drawish — the defender's bishop can often blockade a passed pawn single-handedly on a square its own color controls, no matter how far ahead the attacker is on paper.",
+  "positions": [
+    {
+      "fen": "8/8/4k3/4p3/4P3/4K3/8/2B2b2 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "The black bishop can blockade the pawn from a square of its own color — there's no way through."
+    },
+    {
+      "fen": "8/3p4/3k4/3P4/3K4/8/8/2B2b2 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same blockade idea — the defending bishop controls the key square in front of the pawn."
+    },
+    {
+      "fen": "8/4p3/4k3/4P3/4K3/8/8/2B2b2 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "However you try to make progress, the bishop of the opposite color can always cover the blockading square."
+    }
+  ]
+}

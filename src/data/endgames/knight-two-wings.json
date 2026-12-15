@@ -1,0 +1,25 @@
+{
+  "id": "knight-two-wings",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 35,
+  "category": "minor-pieces",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "Knight Helping Convert Pawns on Both Wings",
+  "intro": "A knight can support passed pawns on either side of the board, hopping from flank to flank — but its short-range moves mean it needs careful timing. A lone king defending against pawns on both wings, with no piece of its own, is usually lost once the attacker creates two separate threats.",
+  "positions": [
+    {
+      "fen": "8/8/3k4/3p4/P6P/3K4/8/5N2 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Push on both wings — the knight can hop over to whichever side needs it."
+    },
+    {
+      "fen": "8/8/4k3/4p3/P6P/4K3/8/5N2 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Same two-weakness idea — advance the far pawn while the black king is tied to the center."
+    }
+  ]
+}

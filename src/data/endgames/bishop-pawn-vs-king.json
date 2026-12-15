@@ -1,0 +1,25 @@
+{
+  "id": "bishop-pawn-vs-king",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 36,
+  "category": "minor-pieces",
+  "difficulty": "beginner",
+  "side": "w",
+  "title": "Bishop and Pawn vs. King",
+  "intro": "With a bishop and a pawn (not a rook pawn) against a bare king, the win is straightforward: escort the pawn to promotion with your king and bishop working together, and don't allow any stalemate tricks near the edge of the board.",
+  "positions": [
+    {
+      "fen": "7k/8/6K1/5P2/8/8/8/5B2 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "Advance the pawn with your king's support — there's no defense against a well-escorted pawn here."
+    },
+    {
+      "fen": "6k1/8/5K2/5P2/8/8/8/5B2 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "Push the pawn forward carefully, keeping the king in front to clear the way."
+    }
+  ]
+}
