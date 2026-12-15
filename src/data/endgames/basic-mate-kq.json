@@ -1,0 +1,31 @@
+{
+  "id": "basic-mate-kq-vs-k",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 2,
+  "category": "basic-mates",
+  "difficulty": "beginner",
+  "side": "w",
+  "title": "King and Queen vs. King",
+  "intro": "The queen alone can box in the enemy king quickly, but be careful not to get too close too soon — a queen right next to the king with no support can stalemate it. Use the queen to shrink the box a knight's move away, then bring your own king up to finish.",
+  "positions": [
+    {
+      "fen": "4k3/8/8/8/8/8/8/K2Q4 w - - 0 1",
+      "goal": "mate",
+      "moveLimit": 20,
+      "hint": "Shrink the box with the queen a knight's-move away from the enemy king, then walk your king closer."
+    },
+    {
+      "fen": "8/8/8/4k3/8/2KQ4/8/8 w - - 0 1",
+      "goal": "mate",
+      "moveLimit": 15,
+      "hint": "Your king is already close — avoid checks that let the king slip away, and watch out for stalemate as the box shrinks."
+    },
+    {
+      "fen": "7k/8/6K1/6Q1/8/8/8/8 w - - 0 1",
+      "goal": "mate",
+      "moveLimit": 8,
+      "hint": "The king is already cornered — find the precise mate without allowing a stalemate escape."
+    }
+  ]
+}

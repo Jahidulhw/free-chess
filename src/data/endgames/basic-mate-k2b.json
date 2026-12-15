@@ -1,0 +1,25 @@
+{
+  "id": "basic-mate-k2b-vs-k",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 4,
+  "category": "basic-mates",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "King and Two Bishops vs. King",
+  "intro": "Two bishops on opposite-colored squares work together to build a diagonal barrier that drives the enemy king to a corner, where your own king helps deliver the final mate.",
+  "positions": [
+    {
+      "fen": "4k3/8/8/8/8/8/8/K3BB2 w - - 0 1",
+      "goal": "mate",
+      "moveLimit": 30,
+      "hint": "Keep the bishops a knight's-move apart on adjacent diagonals to build a wall, then herd the king toward a corner."
+    },
+    {
+      "fen": "7k/8/8/8/2B2B2/8/8/4K3 w - - 0 1",
+      "goal": "mate",
+      "moveLimit": 25,
+      "hint": "The king is already near a corner — bring your own king up while the bishops keep it boxed in."
+    }
+  ]
+}

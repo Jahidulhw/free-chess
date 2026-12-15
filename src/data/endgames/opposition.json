@@ -1,0 +1,31 @@
+{
+  "id": "opposition",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 7,
+  "category": "king-pawn",
+  "difficulty": "beginner",
+  "side": "w",
+  "title": "The Opposition",
+  "intro": "When the two kings face each other with one square between them, whoever is NOT forced to move \"has the opposition\" — a huge advantage in king and pawn endings. The very same position can be a win or a draw depending purely on whose turn it is.",
+  "positions": [
+    {
+      "fen": "4k3/8/8/4K3/4P3/8/8/8 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "White has the opposition here and can win — but any careless pawn push can throw it away. Keep the kings in front and let the opposition do the work."
+    },
+    {
+      "fen": "4k3/8/8/4K3/4P3/8/8/8 b - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "The exact same position, but it's Black to move — now Black has the opposition and can hold the draw. Your opponent will defend correctly, so just don't let the position slip into a loss."
+    },
+    {
+      "fen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+      "goal": "promote",
+      "moveLimit": 24,
+      "hint": "Black must move first here and has no good square to go to — use this zugzwang to advance your king and win."
+    }
+  ]
+}

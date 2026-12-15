@@ -1,0 +1,31 @@
+{
+  "id": "basic-mate-kbn-vs-k",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 5,
+  "category": "basic-mates",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "King, Bishop, and Knight vs. King",
+  "intro": "The hardest of the basic mates — the king can only be mated in the corner that matches your bishop's color. Use the king and knight to herd the enemy king toward that corner while the bishop controls key diagonals, then bring the knight in to finish.",
+  "positions": [
+    {
+      "fen": "4k3/8/8/8/8/8/8/K3BN2 w - - 0 1",
+      "goal": "mate",
+      "moveLimit": 45,
+      "hint": "Figure out which corner matches your bishop's color, then drive the enemy king toward that corner — not the other one."
+    },
+    {
+      "fen": "8/8/4k3/8/8/4BN2/8/4K3 w - - 0 1",
+      "goal": "mate",
+      "moveLimit": 40,
+      "hint": "Keep your king and knight working together to cut off escape squares while steering the king to the right-colored corner."
+    },
+    {
+      "fen": "6k1/8/8/4B3/8/5N2/8/4K3 w - - 0 1",
+      "goal": "mate",
+      "moveLimit": 30,
+      "hint": "The king is already near a corner — check that it's the correct color for your bishop before forcing it all the way in."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "kp-win-or-draw",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 9,
+  "category": "king-pawn",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "King and Pawn vs. King: Win or Draw?",
+  "intro": "Not every king and pawn ending is a win — recognizing whether a given position is winning or only drawing is a core skill. Sometimes a seemingly similar setup is a clean win, and sometimes the defending king is just in time to hold the draw.",
+  "positions": [
+    {
+      "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 22,
+      "hint": "The king is already two ranks ahead of the pawn — this is winning with correct technique."
+    },
+    {
+      "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "The defending king is just in time here. Your opponent will defend accurately, so the best you can do is avoid losing the pawn for nothing while holding the position."
+    },
+    {
+      "fen": "6k1/8/6K1/6P1/8/8/8/8 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 22,
+      "hint": "Same winning shape as before, just on a different file — use your king to escort the pawn home."
+    }
+  ]
+}
