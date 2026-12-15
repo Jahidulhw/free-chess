@@ -1,0 +1,41 @@
+{
+  "id": "italian-giuoco-piano",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 1,
+  "side": "w",
+  "title": "Italian Game: Giuoco Piano",
+  "eco": "C53",
+  "intro": "A classical, beginner-friendly opening built around fast development and a safe king. The bishop on c4 eyes Black's weakest point, f7.",
+  "line": [
+    { "move": "e4", "why": "Claims the center and opens lines for the bishop and queen." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops a piece and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "Bc4", "why": "Aims the bishop at f7, the weakest point in Black's camp." },
+    { "move": "Bc5" },
+    { "move": "c3", "why": "Prepares d4 to build a strong pawn center." },
+    { "move": "Nf6" },
+    { "move": "d3", "why": "A solid way to support e4 without allowing early tactics; keeps the position flexible." },
+    { "move": "d6" },
+    { "move": "O-O", "why": "Gets the king to safety before starting any action." },
+    { "move": "O-O" }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "Ng5", "why": "Attacks f7 a second time now that Black's last move doesn't defend it, setting up sharp tactics." },
+        { "move": "d5" },
+        { "move": "exd5", "why": "Grabs the pawn and opens the center before Black can consolidate." },
+        { "move": "Nxd5" },
+        { "move": "Nxf7", "why": "The Fried Liver sacrifice — trades the knight for a pawn but drags Black's king into the open." },
+        { "move": "Kxf7" },
+        { "move": "Qf3+", "why": "A check that gains a tempo while Black's king is stuck in the center." },
+        { "move": "Ke6" },
+        { "move": "Nc3", "why": "Develops with threats on d5 and keeps piling pressure on the exposed king." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "caro-kann-classical",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 20,
+  "side": "b",
+  "title": "Caro-Kann Defense: Classical",
+  "eco": "B18",
+  "intro": "A solid, low-risk reply to 1.e4. Black gets the light-squared bishop out before closing the pawn chain, avoiding the cramped structures of the French Defense.",
+  "line": [
+    { "move": "e4" },
+    { "move": "c6", "why": "Prepares ...d5 without blocking in the light-squared bishop the way 1...e6 would." },
+    { "move": "d4" },
+    { "move": "d5", "why": "Challenges the center right away while c6 supports the pawn." },
+    { "move": "Nc3" },
+    { "move": "dxe4", "why": "Trades off the center pawn so the knight that recaptures can be harassed next." },
+    { "move": "Nxe4" },
+    { "move": "Bf5", "why": "Gets the bishop outside the pawn chain before playing ...e6 — the whole point of the Caro-Kann." },
+    { "move": "Ng3" },
+    { "move": "Bg6", "why": "Keeps the bishop rather than trading it; retreats to a safe square that still eyes the long diagonal." },
+    { "move": "h4" },
+    { "move": "h6", "why": "Stops h5 from kicking the bishop any further back." },
+    { "move": "Nf3" },
+    { "move": "Nd7", "why": "Develops toward ...Ngf6 and ...e6 without blocking the bishop's diagonal or the f-pawn." }
+  ],
+  "branches": [
+    {
+      "afterPly": 3,
+      "line": [
+        { "move": "e5" },
+        { "move": "Bf5", "why": "The point of the Advance Variation — get the bishop out immediately, since the pawn chain will seal it in otherwise." },
+        { "move": "Nf3" },
+        { "move": "e6", "why": "Supports a future ...c5 break and keeps the position solid." },
+        { "move": "Be2" },
+        { "move": "c5", "why": "Strikes at White's center pawn chain from the side — the main plan against the Advance Variation." }
+      ]
+    }
+  ]
+}

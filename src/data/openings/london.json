@@ -1,0 +1,40 @@
+{
+  "id": "london-system",
+  "type": "opening",
+  "tier": 1,
+  "popularity": 9,
+  "side": "w",
+  "title": "London System",
+  "eco": "D02",
+  "intro": "A low-theory setup for White: the same few moves work against almost anything Black tries, which makes it a favorite for club players.",
+  "line": [
+    { "move": "d4", "why": "Grabs central space and opens the path for the dark-squared bishop." },
+    { "move": "d5" },
+    { "move": "Nf3", "why": "Develops naturally and also discourages an early ...e5 from Black." },
+    { "move": "Nf6" },
+    { "move": "Bf4", "why": "The key London idea — develop this bishop outside the pawn chain before playing e3." },
+    { "move": "c5" },
+    { "move": "e3", "why": "Supports d4 and frees the queen or f1-bishop, without boxing in the bishop on f4." },
+    { "move": "Nc6" },
+    { "move": "c3", "why": "Builds a solid pawn triangle (c3-d4-e3) that's very hard for Black to break down." },
+    { "move": "e6" },
+    { "move": "Nbd2", "why": "Develops the last knight; c3 means it can't go to its usual square on c3's neighbor." },
+    { "move": "Bd6" },
+    { "move": "Bg3", "why": "Retreats from the attack on f4 while staying on the long diagonal and avoiding a trade." }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "Nf3", "why": "Keep developing naturally and wait to see Black's setup before committing the bishop." },
+        { "move": "g6" },
+        { "move": "Bf4", "why": "The same London idea works against a kingside fianchetto too — get the bishop out before e3." },
+        { "move": "Bg7" },
+        { "move": "e3", "why": "Solid and flexible; supports d4 and prepares Bd3 or Be2 depending on Black's plan." },
+        { "move": "O-O" },
+        { "move": "Bd3", "why": "Aims at h7 and prepares a quick O-O — a typical London try against the King's Indian setup." }
+      ]
+    }
+  ]
+}
