@@ -1,0 +1,36 @@
+{
+  "id": "stafford-gambit-refutation",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 47,
+  "side": "w",
+  "category": "white",
+  "title": "Meeting the Stafford Gambit",
+  "eco": "C42",
+  "allowOpponentBlunders": true,
+  "intro": "A popular online trap after the Petrov move order — Black offers a piece for quick threats against f2 and the king. Simple, accurate development refutes it with an extra pawn and no real danger.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nf6" },
+    { "move": "Nxe5", "why": "Simply takes the free pawn — the Stafford Gambit relies on tricks after this, but accurate play just keeps the extra pawn." },
+    { "move": "Nc6" },
+    { "move": "Nxc6", "why": "Trades off the knight before Black can generate real threats, simplifying toward a safe extra pawn." },
+    { "move": "dxc6" },
+    { "move": "d3", "why": "A quiet, solid move — avoids all the known tactical tricks by not grabbing further material too greedily." },
+    { "move": "Bc5" },
+    { "move": "Be2", "why": "Completes development safely, keeping the extra pawn with no real compensation for Black." }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "Nc6" },
+        { "move": "Bb5", "why": "Transposes to a normal Ruy Lopez-style position since Black avoided the Stafford setup altogether." },
+        { "move": "Nf6" },
+        { "move": "O-O", "why": "Simple development, no special tricks needed outside the gambit line." }
+      ]
+    }
+  ]
+}

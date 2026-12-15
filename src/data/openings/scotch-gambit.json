@@ -1,0 +1,37 @@
+{
+  "id": "scotch-gambit",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 58,
+  "side": "w",
+  "category": "white",
+  "title": "Scotch Gambit",
+  "eco": "C44",
+  "intro": "White offers the d-pawn for quick development, often transposing into sharp Italian Game-like attacking positions.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "d4", "why": "Strikes the center, offering the pawn for quick development — the Scotch Gambit's main idea." },
+    { "move": "exd4" },
+    { "move": "Bc4", "why": "Develops actively instead of recapturing immediately, keeping the initiative." },
+    { "move": "Nf6" },
+    { "move": "e5", "why": "Gains space and kicks the knight before Black can consolidate." },
+    { "move": "d5" },
+    { "move": "Bb5", "why": "Pins the knight to the king, adding pressure while Black's center is overextended." },
+    { "move": "Ne4" },
+    { "move": "Nxd4", "why": "Finally regains the pawn, having built a strong lead in development in the meantime." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "Bc5" },
+        { "move": "c3", "why": "Challenges the pawn and prepares to meet ...dxc3 or support a recapture." },
+        { "move": "dxc3" },
+        { "move": "Nxc3", "why": "Recaptures, reaching a comfortable position with a lead in development for the pawn." }
+      ]
+    }
+  ]
+}

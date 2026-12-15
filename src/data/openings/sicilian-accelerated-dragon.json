@@ -1,0 +1,42 @@
+{
+  "id": "sicilian-accelerated-dragon",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 41,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Sicilian Defense: Accelerated Dragon",
+  "eco": "B35",
+  "intro": "Black fianchettoes the dark-squared bishop a tempo faster than the regular Dragon by skipping ...d6, aiming for a quicker ...d5 break.",
+  "line": [
+    { "move": "e4" },
+    { "move": "c5", "why": "The Sicilian — fights for the center asymmetrically." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and keeps options flexible before committing the kingside structure." },
+    { "move": "d4" },
+    { "move": "cxd4", "why": "Trades into the Open Sicilian." },
+    { "move": "Nxd4" },
+    { "move": "g6", "why": "The Accelerated Dragon — fianchettoes immediately, skipping ...d6 to save a tempo for a quicker ...d5 break later." },
+    { "move": "Nc3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, aiming at the long diagonal." },
+    { "move": "Be3" },
+    { "move": "Nf6", "why": "Develops and pressures e4." },
+    { "move": "Bc4" },
+    { "move": "O-O", "why": "Castles into safety before deciding on a central plan." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "c4" },
+        { "move": "Bg7", "why": "Continues the fianchetto regardless, aiming to pressure the bind from a distance." },
+        { "move": "Be3" },
+        { "move": "Bxd4", "why": "Trades for the strong centralized knight before White can fully consolidate the bind." },
+        { "move": "Bxd4" },
+        { "move": "Nf6", "why": "Develops and adds pressure on e4." },
+        { "move": "Bxf6" },
+        { "move": "exf6", "why": "Recaptures, accepting a slightly weakened structure in exchange for the bishop pair and open lines for the rooks." }
+      ]
+    }
+  ]
+}

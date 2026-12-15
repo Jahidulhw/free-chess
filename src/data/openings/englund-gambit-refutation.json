@@ -1,0 +1,37 @@
+{
+  "id": "englund-gambit-refutation",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 48,
+  "side": "w",
+  "category": "white",
+  "title": "Meeting the Englund Gambit",
+  "eco": "A40",
+  "allowOpponentBlunders": true,
+  "intro": "Black offers a pawn right away hoping White overreaches. Simply taking the pawn and developing soundly — meeting any checks with a piece, not a weakening pawn move — leaves White safely up material.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "dxe5", "why": "Simply takes the pawn; the gambit offers no real compensation if met accurately." },
+    { "move": "Nc6" },
+    { "move": "Nf3", "why": "Develops and defends against the coming ...Qb4+ check cleanly." },
+    { "move": "Qe7" },
+    { "move": "Bf4", "why": "Develops actively, defending e5 a second time." },
+    { "move": "Qb4+" },
+    { "move": "Bd2", "why": "Blocks the check while attacking the queen, gaining a tempo rather than retreating a knight passively." },
+    { "move": "Qb6" },
+    { "move": "Nc3", "why": "Develops naturally, keeping a comfortable extra pawn with easy development." },
+    { "move": "d6" },
+    { "move": "Nd5", "why": "Jumps into a strong central square that also attacks the queen, piling up the advantage." },
+    { "move": "Qa5" }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "Nxe5" },
+        { "move": "Bxe5", "why": "Recaptures with the bishop rather than the knight, keeping it safely developed instead of inviting a further trade on e5." }
+      ]
+    }
+  ]
+}

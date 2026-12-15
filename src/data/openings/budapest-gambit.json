@@ -1,0 +1,38 @@
+{
+  "id": "budapest-gambit",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 49,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Budapest Gambit",
+  "eco": "A52",
+  "intro": "Black offers a central pawn to open lines and generate quick tactical chances with the knights, aiming to regain the pawn with active piece play.",
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Flexible development." },
+    { "move": "c4" },
+    { "move": "e5", "why": "The Budapest Gambit — offers a central pawn to open lines and create tactical chances quickly." },
+    { "move": "dxe5" },
+    { "move": "Ng4", "why": "Attacks the e5 pawn and f2, the gambit's main point, aiming to regain the material with activity." },
+    { "move": "Bf4" },
+    { "move": "Nc6", "why": "Develops with threats against the e5 pawn as well, building pressure before recapturing." },
+    { "move": "Nf3" },
+    { "move": "Bb4+", "why": "A useful check that disrupts White's development while preparing to regain the pawn." },
+    { "move": "Nbd2" },
+    { "move": "Qe7", "why": "Adds another attacker to e5 and prepares to castle or recapture." },
+    { "move": "a3" },
+    { "move": "Ngxe5", "why": "Finally regains the pawn, having built up piece activity and development in the meantime." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "Nf3" },
+        { "move": "Bc5", "why": "Develops actively, eyeing f2 and preparing to meet e3 or e4 with more tricks." },
+        { "move": "e3" },
+        { "move": "Nc6", "why": "Develops and adds pressure, planning to recapture the e5 pawn soon." }
+      ]
+    }
+  ]
+}

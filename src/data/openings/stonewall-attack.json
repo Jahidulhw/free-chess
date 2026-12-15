@@ -1,0 +1,39 @@
+{
+  "id": "stonewall-attack",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 53,
+  "side": "w",
+  "category": "white",
+  "title": "Stonewall Attack",
+  "eco": "D00",
+  "intro": "White locks the center with pawns on d4, e3, and f4, then builds a kingside attack with pieces behind the solid wall.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "d5" },
+    { "move": "e3", "why": "Prepares to support a Stonewall pawn structure without blocking the bishop too early." },
+    { "move": "Nf6" },
+    { "move": "Bd3", "why": "Develops the bishop before playing f4, aiming at h7." },
+    { "move": "e6" },
+    { "move": "f4", "why": "Completes the Stonewall structure, gaining kingside space for a later attack with pieces." },
+    { "move": "c5" },
+    { "move": "Nf3", "why": "Develops, keeping the structure solid." },
+    { "move": "Nc6" },
+    { "move": "c3", "why": "Supports d4 and keeps the center firm." },
+    { "move": "Bd6" },
+    { "move": "Nbd2", "why": "Develops the last knight, often rerouting toward f3 and e5 later." }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "g6" },
+        { "move": "Bd3", "why": "Continues the Stonewall plan regardless of Black's setup." },
+        { "move": "Bg7" },
+        { "move": "f4", "why": "Completes the Stonewall structure, aiming for kingside expansion." },
+        { "move": "Nf6" },
+        { "move": "Nf3", "why": "Develops naturally, keeping the solid structure intact." }
+      ]
+    }
+  ]
+}

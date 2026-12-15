@@ -1,0 +1,39 @@
+{
+  "id": "kings-indian-attack",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 54,
+  "side": "w",
+  "category": "white",
+  "title": "King's Indian Attack",
+  "eco": "A07",
+  "intro": "White sets up a King's Indian-style formation with colors reversed — fianchetto, castle early, then break in the center with e4 once fully developed.",
+  "line": [
+    { "move": "Nf3", "why": "A flexible move order, delaying the central commitment." },
+    { "move": "d5" },
+    { "move": "g3", "why": "Prepares the King's Indian Attack's signature fianchetto." },
+    { "move": "Nf6" },
+    { "move": "Bg2", "why": "Completes the fianchetto, eyeing the long diagonal." },
+    { "move": "c5" },
+    { "move": "O-O", "why": "Castles into safety early, since the plan doesn't depend on the center yet." },
+    { "move": "Nc6" },
+    { "move": "d3", "why": "Keeps the center flexible, preparing e4 once development is complete." },
+    { "move": "e5" },
+    { "move": "Nbd2", "why": "Develops the last knight before breaking with e4." },
+    { "move": "Be7" },
+    { "move": "e4", "why": "The thematic central break, aiming to open the position once development is finished." }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "g3", "why": "Continues the same King's Indian Attack plan regardless of Black's move order." },
+        { "move": "d5" },
+        { "move": "Bg2", "why": "Completes the fianchetto, keeping the setup flexible." },
+        { "move": "c5" },
+        { "move": "O-O", "why": "Castles into safety early, as the plan doesn't depend on the center yet." }
+      ]
+    }
+  ]
+}

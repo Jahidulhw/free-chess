@@ -1,0 +1,37 @@
+{
+  "id": "ruy-lopez-exchange",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 59,
+  "side": "w",
+  "category": "white",
+  "title": "Ruy Lopez: Exchange Variation",
+  "eco": "C68",
+  "intro": "White trades the bishop for the knight right away, giving Black doubled pawns in exchange for the bishop pair — a simple, well-respected way to reach a favorable structure.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Attacks e5 and develops." },
+    { "move": "Nc6" },
+    { "move": "Bb5", "why": "Pins the knight, the main Ruy Lopez idea." },
+    { "move": "a6" },
+    { "move": "Bxc6", "why": "The Exchange Variation — trades the bishop for the knight right away, giving Black doubled pawns in exchange for the bishop pair." },
+    { "move": "dxc6" },
+    { "move": "O-O", "why": "Castles into safety, since the position is simplified and safe." },
+    { "move": "f6" },
+    { "move": "d4", "why": "Strikes the center, challenging Black's structure directly." },
+    { "move": "exd4" },
+    { "move": "Nxd4", "why": "Recaptures centrally, reaching a favorable structure against Black's doubled pawns." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "O-O", "why": "Simple development; without ...a6 played, the position is more flexible for both sides." },
+        { "move": "Nxe4" },
+        { "move": "d4", "why": "Strikes the center immediately, the main try against the Open Variation." }
+      ]
+    }
+  ]
+}

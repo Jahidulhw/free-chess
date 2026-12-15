@@ -1,0 +1,39 @@
+{
+  "id": "closed-sicilian",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 44,
+  "side": "w",
+  "category": "white",
+  "title": "Closed Sicilian",
+  "eco": "B23",
+  "intro": "White sidesteps all the sharp Open Sicilian theory by developing naturally instead of playing an early d4, often following up with a kingside pawn storm.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "c5" },
+    { "move": "Nc3", "why": "The Closed Sicilian — develops naturally instead of challenging the center with d4." },
+    { "move": "Nc6" },
+    { "move": "g3", "why": "Prepares a kingside fianchetto, mirroring Black's typical setup." },
+    { "move": "g6" },
+    { "move": "Bg2", "why": "Completes the fianchetto, eyeing the long diagonal." },
+    { "move": "Bg7" },
+    { "move": "d3", "why": "Solid, flexible, keeps the center firm without committing to d4." },
+    { "move": "d6" },
+    { "move": "f4", "why": "Gains kingside space and prepares a potential pawn storm with f5 later." },
+    { "move": "e6" },
+    { "move": "Nf3", "why": "Completes development, defending e5 ideas and preparing to castle." }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "g6" },
+        { "move": "g3", "why": "Mirrors Black's setup, keeping the position flexible and symmetric for now." },
+        { "move": "Bg7" },
+        { "move": "Bg2", "why": "Completes the fianchetto, matching Black's plan on the opposite side." },
+        { "move": "d6" },
+        { "move": "f4", "why": "Gains kingside space and begins the standard Closed Sicilian attacking plan." }
+      ]
+    }
+  ]
+}

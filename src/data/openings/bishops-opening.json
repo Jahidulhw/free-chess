@@ -1,0 +1,37 @@
+{
+  "id": "bishops-opening",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 57,
+  "side": "w",
+  "category": "white",
+  "title": "Bishop's Opening",
+  "eco": "C24",
+  "intro": "White develops the bishop before the knight, keeping flexible about where the king's knight will go — often transposing into Italian Game structures.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Bc4", "why": "The Bishop's Opening — develops the bishop immediately, keeping flexible about where the knight goes." },
+    { "move": "Nf6" },
+    { "move": "d3", "why": "Solid, supports e4 and keeps options flexible for the king's knight." },
+    { "move": "Bc5" },
+    { "move": "Nf3", "why": "Develops naturally, transposing toward Italian Game-like structures." },
+    { "move": "Nc6" },
+    { "move": "c3", "why": "Prepares d4 later and supports a central expansion." },
+    { "move": "d6" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "O-O" },
+    { "move": "Bg5", "why": "Develops actively, pinning the knight and adding pressure." }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "Bc5" },
+        { "move": "Nf3", "why": "Develops naturally, transposing toward typical Italian Game structures." },
+        { "move": "Nc6" },
+        { "move": "c3", "why": "Prepares d4, the standard central expansion plan." }
+      ]
+    }
+  ]
+}

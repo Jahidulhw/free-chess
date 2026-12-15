@@ -1,0 +1,37 @@
+{
+  "id": "center-game",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 56,
+  "side": "w",
+  "category": "white",
+  "title": "Center Game",
+  "eco": "C22",
+  "intro": "White recaptures in the center with the queen early, trading long-term safety for quick development and central control.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "d4", "why": "Strikes the center immediately." },
+    { "move": "exd4" },
+    { "move": "Qxd4", "why": "Recaptures with the queen early, trading long-term safety for quick central control and development tempo." },
+    { "move": "Nc6" },
+    { "move": "Qe3", "why": "Retreats to a safe square, eyeing e5 and a7 while avoiding further tempo losses." },
+    { "move": "Nf6" },
+    { "move": "Nc3", "why": "Develops naturally, adding central support." },
+    { "move": "Bb4" },
+    { "move": "Bd2", "why": "Prepares long castling and connects the rooks quickly." },
+    { "move": "O-O" },
+    { "move": "O-O-O", "why": "Castles queenside, getting the king to safety while keeping attacking chances on the kingside." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "g6" },
+        { "move": "Nc3", "why": "Develops naturally, continuing with normal development regardless of Black's setup." },
+        { "move": "Bg7" },
+        { "move": "Nf3", "why": "Completes development, keeping flexible about where to castle." }
+      ]
+    }
+  ]
+}

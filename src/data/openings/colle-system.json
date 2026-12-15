@@ -1,0 +1,37 @@
+{
+  "id": "colle-system",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 52,
+  "side": "w",
+  "category": "white",
+  "title": "Colle System",
+  "eco": "D05",
+  "intro": "A simple, reliable setup for White that doesn't depend much on what Black plays — develop quickly, keep the structure solid, and break with e4 once ready.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "d5" },
+    { "move": "Nf3", "why": "Develops naturally." },
+    { "move": "Nf6" },
+    { "move": "e3", "why": "The Colle System — keeps the structure modest and solid, preparing a quick, simple development." },
+    { "move": "e6" },
+    { "move": "Bd3", "why": "Aims at h7, a key idea behind the Colle's setup." },
+    { "move": "c5" },
+    { "move": "c3", "why": "Supports d4 and keeps the center firm." },
+    { "move": "Nc6" },
+    { "move": "Nbd2", "why": "Develops the last knight, preparing e4 later with full support." },
+    { "move": "Bd6" },
+    { "move": "O-O", "why": "Castles into safety before pushing e4." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "b6" },
+        { "move": "O-O", "why": "Castles into safety, continuing the standard Colle development plan." },
+        { "move": "Bb7" },
+        { "move": "Nbd2", "why": "Develops the last knight, preparing e4 with full support regardless of Black's setup." }
+      ]
+    }
+  ]
+}

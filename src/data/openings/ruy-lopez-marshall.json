@@ -1,0 +1,40 @@
+{
+  "id": "ruy-lopez-marshall",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 60,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Ruy Lopez: Marshall Attack",
+  "eco": "C89",
+  "intro": "Black sacrifices a pawn to rip open the center and attack White's king, trading material for a long-lasting initiative that's claimed many scalps at the top level.",
+  "line": [
+    { "move": "e4" },
+    { "move": "e5", "why": "Meets the center directly, classical and principled." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and defends e5." },
+    { "move": "Bb5" },
+    { "move": "a6", "why": "Immediately questions the bishop, gaining a tempo later if it retreats." },
+    { "move": "Ba4" },
+    { "move": "Nf6", "why": "Develops and attacks e4." },
+    { "move": "O-O" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." },
+    { "move": "Re1" },
+    { "move": "b5", "why": "Gains queenside space and prepares the Marshall's central pawn sacrifice with ...d5." },
+    { "move": "Bb3" },
+    { "move": "O-O", "why": "Castles into safety before springing the gambit." },
+    { "move": "c3" },
+    { "move": "d5", "why": "The Marshall Attack — sacrifices a pawn to rip open the center and attack the king, trading material for a long-lasting initiative." }
+  ],
+  "branches": [
+    {
+      "afterPly": 13,
+      "line": [
+        { "move": "h3" },
+        { "move": "Bb7", "why": "A natural response to the Anti-Marshall, developing the bishop actively since the direct ...d5 gambit isn't as effective here." },
+        { "move": "d3" },
+        { "move": "d5", "why": "Strikes the center anyway now that development is complete, even without the full gambit point." }
+      ]
+    }
+  ]
+}

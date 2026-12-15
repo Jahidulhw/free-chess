@@ -1,0 +1,37 @@
+{
+  "id": "alapin-sicilian",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 45,
+  "side": "w",
+  "category": "white",
+  "title": "Alapin Variation vs. the Sicilian",
+  "eco": "B22",
+  "intro": "White sidesteps the main Open Sicilian theory by playing c3, preparing a classical d4 center instead of trading in the center right away.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "c5" },
+    { "move": "c3", "why": "The Alapin — prepares d4 to build a full classical center, sidestepping the main Open Sicilian theory." },
+    { "move": "Nf6" },
+    { "move": "e5", "why": "Gains space and kicks the knight, since ...Nf6 attacked e4." },
+    { "move": "Nd5" },
+    { "move": "Nf3", "why": "Develops naturally, keeping options for d4 open." },
+    { "move": "Nc6" },
+    { "move": "Bc4", "why": "Develops actively toward the d5 and f7 squares." },
+    { "move": "Nb6" },
+    { "move": "Bb3", "why": "Tucks the bishop safely away from ...Nb4 and ...Na5 tricks while staying on the long diagonal." },
+    { "move": "d5" },
+    { "move": "exd6", "why": "Opens the position since Black challenged the e5 pawn; the resulting structure favors White's lead in development." }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "d5" },
+        { "move": "exd5", "why": "Takes the pawn since it's offered." },
+        { "move": "Qxd5" },
+        { "move": "d4", "why": "Strikes the center, preparing quick development that will soon harass Black's exposed queen." }
+      ]
+    }
+  ]
+}

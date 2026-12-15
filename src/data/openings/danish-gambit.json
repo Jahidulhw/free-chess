@@ -1,0 +1,37 @@
+{
+  "id": "danish-gambit",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 46,
+  "side": "w",
+  "category": "white",
+  "title": "Danish Gambit",
+  "eco": "C21",
+  "intro": "White sacrifices two pawns to open lines fast, aiming both bishops at Black's king for a huge, quick attack.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "d4", "why": "Strikes the center." },
+    { "move": "exd4" },
+    { "move": "c3", "why": "The Danish Gambit — offers a second pawn to open lines fast." },
+    { "move": "dxc3" },
+    { "move": "Bc4", "why": "Develops actively instead of immediately recapturing, since the pawn on b2 can wait." },
+    { "move": "cxb2" },
+    { "move": "Bxb2", "why": "Recaptures, completing the double pawn sacrifice for a huge lead in development and two powerful bishops." },
+    { "move": "d5" },
+    { "move": "Bxd5", "why": "Takes the pawn and keeps the initiative, since Black's center collapses quickly." },
+    { "move": "Nf6" },
+    { "move": "Bxf7+", "why": "A powerful shot, dragging the king into the open with devastating effect." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "d5" },
+        { "move": "exd5", "why": "Takes the pawn since it was offered, keeping the extra material and the initiative." },
+        { "move": "Qxd5" },
+        { "move": "cxd4", "why": "Recaptures the original pawn, reaching a comfortable position with good central control." }
+      ]
+    }
+  ]
+}

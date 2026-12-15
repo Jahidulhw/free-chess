@@ -1,0 +1,38 @@
+{
+  "id": "modern-defense",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 50,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Modern Defense",
+  "eco": "B06",
+  "intro": "Black fianchettoes the bishop immediately without committing any central pawns — a flexible, hypermodern way to meet 1.e4.",
+  "line": [
+    { "move": "e4" },
+    { "move": "g6", "why": "The Modern Defense — fianchettoes immediately without committing the central pawns, a flexible hypermodern setup." },
+    { "move": "d4" },
+    { "move": "Bg7", "why": "Completes the fianchetto, aiming at the long diagonal and White's center." },
+    { "move": "Nc3" },
+    { "move": "d6", "why": "Solid support, preparing ...Nf6 and ...e5 or ...c5 depending on White's setup." },
+    { "move": "Nf3" },
+    { "move": "Nf6", "why": "Develops naturally." },
+    { "move": "Be2" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "O-O" },
+    { "move": "c6", "why": "Prepares ...Qa5 or ...b5 ideas and solidifies d5 as an option." }
+  ],
+  "branches": [
+    {
+      "afterPly": 1,
+      "line": [
+        { "move": "Nc3" },
+        { "move": "Bg7", "why": "Continues the fianchetto regardless of White's move order." },
+        { "move": "f4" },
+        { "move": "d6", "why": "Solid, flexible, preparing to meet White's bigger center with normal development." },
+        { "move": "Nf3" },
+        { "move": "Nf6", "why": "Develops and adds pressure toward e4." }
+      ]
+    }
+  ]
+}

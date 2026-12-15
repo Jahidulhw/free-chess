@@ -1,0 +1,40 @@
+{
+  "id": "sicilian-kan",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 42,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Sicilian Defense: Taimanov / Kan",
+  "eco": "B44",
+  "intro": "Black delays committing the kingside knight or pawn structure, staying flexible with an early ...e6 and ...a6 before deciding on the best setup.",
+  "line": [
+    { "move": "e4" },
+    { "move": "c5", "why": "The Sicilian — fights for the center asymmetrically." },
+    { "move": "Nf3" },
+    { "move": "e6", "why": "The Taimanov/Kan setup — flexible, delays committing the kingside knight or pawn structure." },
+    { "move": "d4" },
+    { "move": "cxd4", "why": "Trades into the Open Sicilian." },
+    { "move": "Nxd4" },
+    { "move": "Nc6", "why": "Develops and adds pressure to d4." },
+    { "move": "Nc3" },
+    { "move": "Qc7", "why": "A flexible developing move, avoiding knight trades and eyeing the e5 square and c-file." },
+    { "move": "Be2" },
+    { "move": "a6", "why": "Prevents Nb5 ideas and prepares a later ...b5 expansion." },
+    { "move": "O-O" },
+    { "move": "Nf6", "why": "Develops and completes the setup, ready to meet White's plans in the center." }
+  ],
+  "branches": [
+    {
+      "afterPly": 3,
+      "line": [
+        { "move": "Nc3" },
+        { "move": "a6", "why": "The Kan Variation — immediately prevents Nb5 and keeps maximum flexibility." },
+        { "move": "g3" },
+        { "move": "Qc7", "why": "Develops the queen actively, preparing ...Nf6 and ...Bc5 or ...b5 depending on White's setup." },
+        { "move": "Bg2" },
+        { "move": "Nc6", "why": "Develops naturally, adding central pressure now that the structure is clear." }
+      ]
+    }
+  ]
+}

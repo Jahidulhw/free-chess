@@ -1,0 +1,36 @@
+{
+  "id": "trompowsky-attack",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 51,
+  "side": "w",
+  "category": "white",
+  "title": "Trompowsky Attack",
+  "eco": "A45",
+  "intro": "White pins Black's knight immediately, sidestepping mainstream Indian Defense theory and heading for original, less-charted positions.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "Nf6" },
+    { "move": "Bg5", "why": "The Trompowsky — pins the knight immediately, before Black can decide on a setup." },
+    { "move": "e6" },
+    { "move": "e4", "why": "Builds a full center while the knight is pinned and can't easily challenge it." },
+    { "move": "h6" },
+    { "move": "Bxf6", "why": "Trades the bishop for the knight to double Black's pawns, forcing an awkward queen recapture." },
+    { "move": "Qxf6" },
+    { "move": "Nc3", "why": "Develops naturally, supporting the center." },
+    { "move": "d6" },
+    { "move": "Nf3", "why": "Completes development, preparing to castle." },
+    { "move": "Nd7" }
+  ],
+  "branches": [
+    {
+      "afterPly": 2,
+      "line": [
+        { "move": "d5" },
+        { "move": "Bxf6", "why": "Trades immediately since Black's center commitment makes the doubled pawns more significant." },
+        { "move": "exf6" },
+        { "move": "e3", "why": "Simple, solid development, keeping a small structural edge from Black's doubled f-pawns." }
+      ]
+    }
+  ]
+}

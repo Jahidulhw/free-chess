@@ -1,0 +1,37 @@
+{
+  "id": "ponziani-opening",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 55,
+  "side": "w",
+  "category": "white",
+  "title": "Ponziani Opening",
+  "eco": "C44",
+  "intro": "White prepares d4 with extra support from c3, aiming to build a bigger center than the usual Italian or Ruy Lopez main lines.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "c3", "why": "The Ponziani — prepares d4 to claim a bigger center than the usual main lines." },
+    { "move": "Nf6" },
+    { "move": "d4", "why": "Strikes the center with extra support from c3." },
+    { "move": "Nxe4" },
+    { "move": "d5", "why": "Gains a tempo on the knight while grabbing more space." },
+    { "move": "Ne7" },
+    { "move": "Nxe5", "why": "Takes the pawn since Black's last move didn't defend it, keeping a material edge." },
+    { "move": "Ng6" },
+    { "move": "Nxg6", "why": "Trades off, damaging Black's kingside pawn structure while staying up material." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "d5" },
+        { "move": "Qa4", "why": "The main try — pins the knight to the king and keeps the central tension favorable." },
+        { "move": "f6" },
+        { "move": "Bb5", "why": "Adds another attacker toward the pinned knight, maintaining pressure." }
+      ]
+    }
+  ]
+}

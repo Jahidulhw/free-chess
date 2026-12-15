@@ -1,0 +1,38 @@
+{
+  "id": "sicilian-sveshnikov",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 43,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Sicilian Defense: Sveshnikov",
+  "eco": "B33",
+  "intro": "A committal, highly theoretical line — Black grabs central space with ...e5 at the cost of a permanent hole on d5, relying on active piece play to compensate.",
+  "line": [
+    { "move": "e4" },
+    { "move": "c5", "why": "The Sicilian — fights for the center asymmetrically." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops, keeping options flexible." },
+    { "move": "d4" },
+    { "move": "cxd4", "why": "Trades into the Open Sicilian." },
+    { "move": "Nxd4" },
+    { "move": "Nf6", "why": "Develops and attacks e4." },
+    { "move": "Nc3" },
+    { "move": "e5", "why": "The Sveshnikov's committal central strike — gains space but creates a permanent hole on d5." },
+    { "move": "Ndb5" },
+    { "move": "d6", "why": "Supports the e5 pawn now that the knight has been chased away from d4." },
+    { "move": "Bg5" },
+    { "move": "a6", "why": "Kicks the knight before it can settle on d5 or jump elsewhere with tempo." }
+  ],
+  "branches": [
+    {
+      "afterPly": 9,
+      "line": [
+        { "move": "Nb3" },
+        { "move": "Be7", "why": "Simple development now that White retreated quietly instead of jumping to b5." },
+        { "move": "Nd5" },
+        { "move": "O-O", "why": "Castles into safety first, since the knight on d5 isn't yet dangerous enough to deal with immediately." }
+      ]
+    }
+  ]
+}
