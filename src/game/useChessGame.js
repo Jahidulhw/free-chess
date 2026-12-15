@@ -31,13 +31,15 @@ function statusFromGame(game) {
     isCheck,
     checkedKingSquare: isCheck ? findKingSquare(game, game.turn()) : null,
     isGameOver: game.isGameOver(),
+    isCheckmate: game.isCheckmate(),
+    isDrawnPosition: game.isDraw(),
     result: describeResult(game),
     history: game.history({ verbose: true }),
   }
 }
 
-export function useChessGame() {
-  const [game] = useState(() => new Chess())
+export function useChessGame(initialFen) {
+  const [game] = useState(() => (initialFen ? new Chess(initialFen) : new Chess()))
   // chess.js mutates `game` in place; bumping this forces a recompute of status.
   const [version, setVersion] = useState(0)
   const [resigned, setResigned] = useState(null)
@@ -77,6 +79,17 @@ export function useChessGame() {
     sync()
   }, [game, sync])
 
+  // Loads an arbitrary starting position (endgame drills, opening lessons
+  // that don't start from the standard position).
+  const load = useCallback(
+    (fen) => {
+      game.load(fen)
+      setResigned(null)
+      sync()
+    },
+    [game, sync],
+  )
+
   const resign = useCallback((color) => {
     setResigned(color)
   }, [])
@@ -92,11 +105,14 @@ export function useChessGame() {
     checkedKingSquare: status.checkedKingSquare,
     history: status.history,
     isGameOver,
+    isCheckmate: status.isCheckmate,
+    isDrawnPosition: status.isDrawnPosition,
     result,
     move,
     legalMovesFrom,
     undo,
     reset,
+    load,
     resign,
   }
 }

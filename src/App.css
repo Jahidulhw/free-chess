@@ -223,11 +223,83 @@
   opacity: 0.6;
 }
 
-.learn-home__intro {
-  margin: 0 0 20px;
+.learn-home__tabs {
+  display: inline-flex;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  background: var(--panel-bg);
+  margin-bottom: 16px;
+}
+
+.learn-home__tabs button {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.learn-home__tabs button.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.learn-home__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.learn-home__search {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-bg);
   color: var(--text-h);
+  padding: 8px 12px;
   font-size: 14px;
-  line-height: 1.5;
+  max-width: 320px;
+}
+
+.learn-home__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.learn-home__filters button {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.learn-home__filters button.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.learn-home__empty {
+  opacity: 0.7;
+  font-size: 14px;
+}
+
+.learn-home__group {
+  margin-bottom: 24px;
+}
+
+.learn-home__group-title {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.65;
+  margin: 0 0 10px;
 }
 
 .learn-home__list {
@@ -259,6 +331,29 @@
   font-size: 12px;
   opacity: 0.6;
   font-family: var(--mono);
+}
+
+.lesson-card__badge {
+  margin-left: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--border);
+  color: var(--text-h);
+}
+
+.lesson-card__badge--beginner {
+  background: rgba(46, 139, 87, 0.2);
+}
+
+.lesson-card__badge--intermediate {
+  background: rgba(200, 150, 30, 0.2);
+}
+
+.lesson-card__badge--advanced {
+  background: rgba(200, 60, 60, 0.2);
 }
 
 .lesson-card__info p {
@@ -346,6 +441,12 @@
   margin: 0;
   font-size: 13px;
   opacity: 0.7;
+}
+
+.lesson-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .lesson-panel__restart {

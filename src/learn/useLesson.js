@@ -18,12 +18,15 @@ function pickLineEntries(lesson) {
   return candidates[Math.floor(Math.random() * candidates.length)]
 }
 
-// Replays the SAN line on a scratch board to resolve each move to
-// from/to/promotion, since that's what we compare the player's drag/click
-// against.
-function buildPlies(side, entries) {
-  const chess = new Chess()
+// Replays the SAN line on a scratch board (starting from the lesson's `fen`
+// when given) to resolve each move to from/to/promotion, since that's what
+// we compare the player's drag/click against.
+function buildPlies(lesson, entries) {
+  const chess = lesson.fen ? new Chess(lesson.fen) : new Chess()
+  const startTurn = chess.turn()
   return entries.map((entry, index) => {
+    const moverIsStartColor = index % 2 === 0
+    const mover = moverIsStartColor ? startTurn : startTurn === 'w' ? 'b' : 'w'
     const result = chess.move(entry.move)
     return {
       san: result.san,
@@ -31,13 +34,13 @@ function buildPlies(side, entries) {
       to: result.to,
       promotion: result.promotion,
       why: entry.why,
-      isMine: side === 'w' ? index % 2 === 0 : index % 2 === 1,
+      isMine: mover === lesson.side,
     }
   })
 }
 
 export function useLesson(lesson, mode) {
-  const { fen, turn, checkedKingSquare, history, move, legalMovesFrom, reset } = useChessGame()
+  const { fen, turn, checkedKingSquare, history, move, legalMovesFrom, reset, load } = useChessGame(lesson.fen)
   const [attemptSeed, setAttemptSeed] = useState(0)
   const [currentPly, setCurrentPly] = useState(0)
   const [missCount, setMissCount] = useState(0)
@@ -46,17 +49,18 @@ export function useLesson(lesson, mode) {
   const [lineStatus, setLineStatus] = useState('playing') // 'playing' | 'failed'
 
   // eslint-disable-next-line react-hooks/exhaustive-deps -- attemptSeed is a re-pick trigger, not read in the body
-  const plies = useMemo(() => buildPlies(lesson.side, pickLineEntries(lesson)), [lesson, attemptSeed])
+  const plies = useMemo(() => buildPlies(lesson, pickLineEntries(lesson)), [lesson, attemptSeed])
 
   const restart = useCallback(() => {
-    reset()
+    if (lesson.fen) load(lesson.fen)
+    else reset()
     setCurrentPly(0)
     setMissCount(0)
     setHintLevel(0)
     setFeedback(null)
     setLineStatus('playing')
     setAttemptSeed((seed) => seed + 1)
-  }, [reset])
+  }, [lesson.fen, reset, load])
 
   // Auto-plays the opponent's half of the line after a short delay.
   useEffect(() => {

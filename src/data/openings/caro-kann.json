@@ -4,6 +4,7 @@
   "tier": 1,
   "popularity": 20,
   "side": "b",
+  "category": "black-vs-e4",
   "title": "Caro-Kann Defense: Classical",
   "eco": "B18",
   "intro": "A solid, low-risk reply to 1.e4. Black gets the light-squared bishop out before closing the pawn chain, avoiding the cramped structures of the French Defense.",

@@ -4,8 +4,10 @@
   "tier": 1,
   "popularity": 1,
   "side": "w",
+  "category": "white",
   "title": "Italian Game: Giuoco Piano",
   "eco": "C53",
+  "allowOpponentBlunders": true,
   "intro": "A classical, beginner-friendly opening built around fast development and a safe king. The bishop on c4 eyes Black's weakest point, f7.",
   "line": [
     { "move": "e4", "why": "Claims the center and opens lines for the bishop and queen." },

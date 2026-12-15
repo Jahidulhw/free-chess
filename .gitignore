@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Validator caches (regenerated on demand; see scripts/validate-lessons.mjs)
+scripts/.engine-cache.json
+scripts/.tb-cache.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
