@@ -1,0 +1,35 @@
+{
+  "id": "vienna-gambit",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 61,
+  "side": "w",
+  "category": "white",
+  "title": "Vienna Gambit",
+  "eco": "C27",
+  "intro": "White offers the f-pawn to open lines and build a strong center after Black grabs it — a sharper cousin of the main Vienna Game.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nc3", "why": "Develops before committing to the kingside structure." },
+    { "move": "Nf6" },
+    { "move": "f4", "why": "The Vienna Gambit — offers the f-pawn to open lines and build a strong center." },
+    { "move": "exf4" },
+    { "move": "e5", "why": "Gains space and kicks the knight, since Black grabbed the f-pawn instead of contesting the center." },
+    { "move": "Ng8" },
+    { "move": "Nf3", "why": "Develops and keeps an eye on the extra pawn, while the knight on g8 shows how far Black's position has been pushed back." },
+    { "move": "d6" },
+    { "move": "Bc4", "why": "Develops actively toward f7, keeping a strong lead in development for the sacrificed pawn." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "d6" },
+        { "move": "Nf3", "why": "Develops normally since Black declined the sharper central complications." },
+        { "move": "Nc6" },
+        { "move": "Bc4", "why": "Develops actively toward f7, similar to Italian Game themes." }
+      ]
+    }
+  ]
+}

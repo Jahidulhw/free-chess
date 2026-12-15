@@ -1,0 +1,36 @@
+{
+  "id": "chigorin-defense",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 72,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Chigorin Defense",
+  "eco": "D07",
+  "intro": "Black develops the queen's knight actively instead of supporting d5 with a pawn, accepting some central tension in exchange for quick piece play.",
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "Nc6", "why": "The Chigorin Defense — develops the knight actively instead of supporting d5 with a pawn, accepting some central tension for piece activity." },
+    { "move": "Nf3" },
+    { "move": "Bg4", "why": "Pins the knight and develops actively, adding pressure to the center." },
+    { "move": "Nc3" },
+    { "move": "e6", "why": "Solid support, preparing to develop the rest of the pieces." },
+    { "move": "Bf4" },
+    { "move": "Nf6", "why": "Completes development, adding pressure toward e4 and d5." },
+    { "move": "e3" },
+    { "move": "Bb4", "why": "Pins the other knight, keeping up the pressure and preparing to meet e3 with more activity." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "cxd5" },
+        { "move": "Bxf3", "why": "Trades the bishop for the knight since it was attacked, before deciding how to recapture the pawn." },
+        { "move": "gxf3" },
+        { "move": "Qxd5", "why": "Recaptures the pawn, reaching an unbalanced position with chances for both sides." }
+      ]
+    }
+  ]
+}

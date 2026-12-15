@@ -1,0 +1,33 @@
+{
+  "id": "two-knights-traxler",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 63,
+  "side": "w",
+  "category": "white",
+  "title": "Meeting the Traxler Counterattack",
+  "eco": "C57",
+  "intro": "If Black ignores the attack on f7 and counterattacks with ...Bc5 instead of defending, the position gets extremely sharp. Rather than wading into the deepest forced tactics, striking back in the center with d4 is a safe, strong practical choice.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "Bc4", "why": "Aims at f7, the Italian Game idea." },
+    { "move": "Nf6" },
+    { "move": "Ng5", "why": "Attacks f7 a second time; the sharp Traxler Counterattack arises if Black ignores the threat instead of defending it." },
+    { "move": "Bc5" },
+    { "move": "d4", "why": "Strikes back in the center immediately rather than getting drawn into the sharpest tactics, a safe and strong practical choice." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "d5" },
+        { "move": "exd5", "why": "Opens the center and transposes back to normal Two Knights theory if Black avoids the Traxler." },
+        { "move": "Na5" },
+        { "move": "Bb5+", "why": "Continues with standard, safe Two Knights technique." }
+      ]
+    }
+  ]
+}

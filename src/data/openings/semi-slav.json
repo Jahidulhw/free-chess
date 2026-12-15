@@ -1,0 +1,38 @@
+{
+  "id": "semi-slav",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 70,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Semi-Slav Defense",
+  "eco": "D43",
+  "intro": "Black blends Slav and Queen's Gambit Declined ideas, supporting d5 with both the c- and e-pawns for a very solid, flexible structure.",
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "c6", "why": "Supports d5 while keeping options flexible, the Slav idea." },
+    { "move": "Nc3" },
+    { "move": "Nf6", "why": "Develops naturally." },
+    { "move": "Nf3" },
+    { "move": "e6", "why": "The Semi-Slav — adds support to d5 a second way and opens the bishop's diagonal, blending Slav and QGD ideas." },
+    { "move": "e3" },
+    { "move": "Nbd7", "why": "Develops the other knight, preparing to meet White's plans flexibly." },
+    { "move": "Bd3" },
+    { "move": "dxc4", "why": "Grabs the pawn now that development is ready to support holding or returning it." },
+    { "move": "Bxc4" },
+    { "move": "b5", "why": "Defends the extra pawn, aiming to keep it with ...a6 and ...Bb7 to follow, the Meran idea." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "Bg5" },
+        { "move": "h6", "why": "Challenges the bishop immediately, a standard reaction in these sharp Semi-Slav lines." },
+        { "move": "Bh4" },
+        { "move": "dxc4", "why": "Grabs the pawn, heading toward sharp Botvinnik-style complications." }
+      ]
+    }
+  ]
+}

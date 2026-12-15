@@ -1,0 +1,38 @@
+{
+  "id": "qgd-tarrasch",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 69,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Tarrasch Defense",
+  "eco": "D32",
+  "intro": "Black accepts an isolated queen pawn in exchange for active piece play and open lines — a dynamic alternative to the main Queen's Gambit Declined.",
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "e6", "why": "Solid, flexible, preparing ...c5 to challenge the center." },
+    { "move": "Nc3" },
+    { "move": "c5", "why": "The Tarrasch Defense — strikes back immediately, accepting an isolated queen pawn for active piece play." },
+    { "move": "cxd5" },
+    { "move": "exd5", "why": "Recaptures, reaching the Tarrasch's characteristic isolated d-pawn structure." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops actively, supporting the d5 pawn and eyeing e4 and b4 outposts." },
+    { "move": "g3" },
+    { "move": "Nf6", "why": "Develops and keeps pressure on the center." },
+    { "move": "Bg2" },
+    { "move": "Be7", "why": "Simple, solid development, preparing to castle." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "Nf3" },
+        { "move": "Nf6", "why": "Develops normally, keeping options open about when to resolve the central tension." },
+        { "move": "cxd5" },
+        { "move": "exd5", "why": "Recaptures, reaching the usual Tarrasch structure regardless of move order." }
+      ]
+    }
+  ]
+}

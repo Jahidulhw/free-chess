@@ -1,0 +1,37 @@
+{
+  "id": "four-knights-spanish",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 62,
+  "side": "w",
+  "category": "white",
+  "title": "Four Knights Game: Spanish Variation",
+  "eco": "C48",
+  "intro": "Both sides develop knights symmetrically, then White adds a Ruy Lopez-style pin — a solid, strategically rich way to meet symmetrical development.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e5" },
+    { "move": "Nf3", "why": "Develops and attacks e5." },
+    { "move": "Nc6" },
+    { "move": "Nc3", "why": "The Four Knights setup — develops symmetrically before deciding on a central plan." },
+    { "move": "Nf6" },
+    { "move": "Bb5", "why": "Adds the Ruy Lopez-style pin, a key idea in this Spanish treatment of the Four Knights." },
+    { "move": "Bb4" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "O-O" },
+    { "move": "d3", "why": "Solid, flexible, supporting e4 without early commitments." },
+    { "move": "d6" },
+    { "move": "Bg5", "why": "Develops actively, pinning the knight and adding pressure." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "Nd4" },
+        { "move": "Nxd4", "why": "Trades off the centralized knight immediately rather than retreating the bishop repeatedly." },
+        { "move": "exd4" },
+        { "move": "e5", "why": "Gains space and kicks the knight, keeping the initiative instead of castling right away." }
+      ]
+    }
+  ]
+}

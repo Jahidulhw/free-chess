@@ -1,0 +1,37 @@
+{
+  "id": "french-tarrasch",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 64,
+  "side": "w",
+  "category": "white",
+  "title": "French Defense: Tarrasch Variation",
+  "eco": "C03",
+  "intro": "White develops the knight to d2 instead of c3, sidestepping the Winawer pin while still building a strong center.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "e6" },
+    { "move": "d4", "why": "Builds a full center." },
+    { "move": "d5" },
+    { "move": "Nd2", "why": "The Tarrasch Variation — develops the knight to d2 instead of c3, avoiding the pin from ...Bb4." },
+    { "move": "Nf6" },
+    { "move": "e5", "why": "Gains space and fixes the structure once Black commits with ...Nf6." },
+    { "move": "Nfd7" },
+    { "move": "Bd3", "why": "Develops actively, supporting a later f4 or just eyeing h7." },
+    { "move": "c5" },
+    { "move": "c3", "why": "Supports d4 and keeps the center firm." },
+    { "move": "Nc6" },
+    { "move": "Ne2", "why": "Completes development, keeping the knight flexible to reroute toward f4 or g3." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "c5" },
+        { "move": "Ngf3", "why": "Develops naturally, keeping flexible about the central structure." },
+        { "move": "Nf6" },
+        { "move": "e5", "why": "Gains the same space-grabbing idea regardless of Black's move order." }
+      ]
+    }
+  ]
+}

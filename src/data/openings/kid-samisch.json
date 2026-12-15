@@ -1,0 +1,37 @@
+{
+  "id": "kid-samisch",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 73,
+  "side": "w",
+  "category": "white",
+  "title": "King's Indian: Sämisch Variation",
+  "eco": "E80",
+  "intro": "White supports a full center with f3, freeing the dark-squared bishop and preparing a kingside pawn storm with g4 against Black's King's Indian setup.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "Nf6" },
+    { "move": "c4", "why": "Challenges Black's setup, Queen's Gambit-style." },
+    { "move": "g6" },
+    { "move": "Nc3", "why": "Develops naturally, supporting e4." },
+    { "move": "Bg7" },
+    { "move": "e4", "why": "Builds a full center." },
+    { "move": "d6" },
+    { "move": "f3", "why": "The Sämisch Variation — supports e4 with a pawn, freeing the dark-squared bishop and preparing a kingside pawn storm with g4 later." },
+    { "move": "O-O" },
+    { "move": "Be3", "why": "Develops actively, preparing Qd2 and long castling." },
+    { "move": "e5" },
+    { "move": "Nge2", "why": "Develops flexibly, keeping the f-pawn free to advance later." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "O-O" },
+        { "move": "f3", "why": "Continues the Sämisch setup regardless of Black's move order." },
+        { "move": "d6" },
+        { "move": "Be3", "why": "Develops actively, preparing Qd2 and long castling." }
+      ]
+    }
+  ]
+}

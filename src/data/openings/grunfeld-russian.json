@@ -1,0 +1,37 @@
+{
+  "id": "grunfeld-russian",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 75,
+  "side": "w",
+  "category": "white",
+  "title": "Grünfeld Defense: Russian System",
+  "eco": "D97",
+  "intro": "White attacks d5 a second time with the queen before Black can fully consolidate, aiming to force concessions early.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "Nf6" },
+    { "move": "c4", "why": "Challenges Black's setup." },
+    { "move": "g6" },
+    { "move": "Nc3", "why": "Develops, adding pressure toward d5." },
+    { "move": "d5" },
+    { "move": "Nf3", "why": "Develops naturally." },
+    { "move": "Bg7" },
+    { "move": "Qb3", "why": "The Russian System — attacks d5 a second time before Black can fully consolidate, forcing a decision." },
+    { "move": "dxc4" },
+    { "move": "Qxc4", "why": "Recaptures, keeping a comfortable lead in central space." },
+    { "move": "O-O" },
+    { "move": "e4", "why": "Builds a full classical center, the point of meeting the Grünfeld this way." }
+  ],
+  "branches": [
+    {
+      "afterPly": 8,
+      "line": [
+        { "move": "c6" },
+        { "move": "cxd5", "why": "Trades off since Black supported the pawn instead of grabbing on c4." },
+        { "move": "cxd5" },
+        { "move": "Bg5", "why": "Pins the knight instead of grabbing the pawn immediately, keeping more pressure on the position." }
+      ]
+    }
+  ]
+}

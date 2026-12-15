@@ -1,0 +1,38 @@
+{
+  "id": "albin-countergambit",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 71,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Albin Countergambit",
+  "eco": "D08",
+  "intro": "Black offers a pawn to seize the initiative, pushing a cramping passed pawn to d4 instead of recapturing — a sharp, ambitious try against the Queen's Gambit.",
+  "line": [
+    { "move": "d4" },
+    { "move": "d5", "why": "Occupies the center directly." },
+    { "move": "c4" },
+    { "move": "e5", "why": "The Albin Countergambit — immediately strikes back, offering a pawn to seize the initiative." },
+    { "move": "dxe5" },
+    { "move": "d4", "why": "Pushes forward instead of recapturing, cramping White's position with the advanced pawn." },
+    { "move": "Nf3" },
+    { "move": "Nc6", "why": "Develops and adds support toward the advanced d4 pawn." },
+    { "move": "g3" },
+    { "move": "Bg4", "why": "Pins the knight, adding pressure and preparing to meet Bg2 with more activity." },
+    { "move": "Bg2" },
+    { "move": "Qd7", "why": "Prepares to castle queenside and connects with the idea of ...Bh3 to trade off White's fianchetto bishop." },
+    { "move": "O-O" },
+    { "move": "O-O-O", "why": "Castles queenside, getting the king to safety while keeping the kingside pawns ready to attack." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "a3" },
+        { "move": "Nc6", "why": "Develops normally regardless of White's prophylactic move." },
+        { "move": "Nf3" },
+        { "move": "Bg4", "why": "Pins the knight, keeping to the standard Albin plan." }
+      ]
+    }
+  ]
+}

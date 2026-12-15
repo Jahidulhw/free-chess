@@ -1,0 +1,39 @@
+{
+  "id": "english-symmetrical",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 78,
+  "side": "w",
+  "category": "white",
+  "title": "English Opening: Symmetrical Variation",
+  "eco": "A30",
+  "intro": "Black mirrors White's flank opening, leading to a flexible, strategically rich middlegame where either side can break the symmetry first.",
+  "line": [
+    { "move": "c4", "why": "A flexible flank opening, mirroring Black's typical Sicilian-like setups." },
+    { "move": "c5" },
+    { "move": "Nf3", "why": "Develops naturally." },
+    { "move": "Nf6" },
+    { "move": "Nc3", "why": "Develops, keeping multiple central plans open." },
+    { "move": "Nc6" },
+    { "move": "g3", "why": "Prepares a kingside fianchetto, a natural setup in the Symmetrical English." },
+    { "move": "g6" },
+    { "move": "Bg2", "why": "Completes the fianchetto, eyeing the long diagonal." },
+    { "move": "Bg7" },
+    { "move": "O-O", "why": "Castles into safety." },
+    { "move": "O-O" },
+    { "move": "d4", "why": "Strikes the center now that development is complete, trying to seize an edge from the symmetry." }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "Nc3", "why": "Develops flexibly, ready to meet several Black setups." },
+        { "move": "c5" },
+        { "move": "g3", "why": "Continues with the normal fianchetto plan regardless of move order." },
+        { "move": "Nc6" },
+        { "move": "Bg2", "why": "Completes the fianchetto, keeping the setup flexible." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "dutch-stonewall",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 80,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Dutch Defense: Stonewall Variation",
+  "eco": "A90",
+  "intro": "Black locks the center with pawns on d5, e6, and f5, trading central flexibility for a long-term kingside attacking plan with the pieces.",
+  "line": [
+    { "move": "d4" },
+    { "move": "f5", "why": "The Dutch Defense — grabs kingside space and fights for e4 right away." },
+    { "move": "g3" },
+    { "move": "Nf6", "why": "Develops and supports a future ...e4 push or ...d5 center." },
+    { "move": "Bg2" },
+    { "move": "e6", "why": "Solid, flexible, opening the bishop's diagonal." },
+    { "move": "Nf3" },
+    { "move": "d5", "why": "The Stonewall structure — locks the center with pawns on d5, e6, and f5, supporting a long-term kingside attack." },
+    { "move": "O-O" },
+    { "move": "Bd6", "why": "Develops actively on the long diagonal, aiming at h2 and supporting a future ...Qe7 and ...Ng4 attack." },
+    { "move": "c4" },
+    { "move": "c6", "why": "Solidifies d5 further and prepares ...Qc7 or ...Nbd7." },
+    { "move": "Nc3" },
+    { "move": "O-O", "why": "Castles into safety before beginning the kingside attacking plan." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "c4" },
+        { "move": "c6", "why": "Continues the Stonewall setup regardless of White's move order." },
+        { "move": "Nf3" },
+        { "move": "d5", "why": "Locks in the Stonewall structure, the main point of this setup." }
+      ]
+    }
+  ]
+}

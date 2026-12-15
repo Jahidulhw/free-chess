@@ -1,0 +1,38 @@
+{
+  "id": "bogo-indian",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 77,
+  "side": "b",
+  "category": "black-vs-d4",
+  "title": "Bogo-Indian Defense",
+  "eco": "E11",
+  "intro": "Black checks immediately with the bishop instead of waiting for Nc3, forcing an early decision from White about how to block the check.",
+  "line": [
+    { "move": "d4" },
+    { "move": "Nf6", "why": "Flexible development." },
+    { "move": "c4" },
+    { "move": "e6", "why": "Solid, flexible, preparing ...Bb4+." },
+    { "move": "Nf3" },
+    { "move": "Bb4+", "why": "The Bogo-Indian — checks immediately since Nc3 hasn't been played, forcing White to block or move the king." },
+    { "move": "Bd2" },
+    { "move": "Qe7", "why": "Keeps the bishop pin relevant and prepares to meet the coming Bg2 with ...Bxd2+ at a good moment." },
+    { "move": "g3" },
+    { "move": "Nc6", "why": "Develops, adding pressure to d4 while keeping the king safe for now." },
+    { "move": "Bg2" },
+    { "move": "Bxd2+", "why": "Trades the bishop for the one blocking the check, simplifying slightly while keeping a solid position." },
+    { "move": "Qxd2" },
+    { "move": "d6", "why": "Solid support, preparing to develop the rest of the pieces and castle." }
+  ],
+  "branches": [
+    {
+      "afterPly": 5,
+      "line": [
+        { "move": "Nbd2" },
+        { "move": "O-O", "why": "Castles into safety since White blocked with a knight instead, keeping the bishop pin's pressure for later." },
+        { "move": "a3" },
+        { "move": "Be7", "why": "Retreats the bishop safely, having achieved the goal of provoking a slight weakening with a3." }
+      ]
+    }
+  ]
+}

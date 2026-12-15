@@ -1,0 +1,37 @@
+{
+  "id": "caro-kann-panov",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 66,
+  "side": "w",
+  "category": "white",
+  "title": "Caro-Kann: Panov-Botvinnik Attack",
+  "eco": "B13",
+  "intro": "White trades in the center, then immediately challenges Black's resulting pawn with c4, often leaving Black with an isolated queen pawn to pressure for the rest of the game.",
+  "line": [
+    { "move": "e4", "why": "Central space." },
+    { "move": "c6" },
+    { "move": "d4", "why": "Builds a full center." },
+    { "move": "d5" },
+    { "move": "exd5", "why": "The Exchange structure — trades off the center, but then challenges it again with c4, the Panov Attack's idea." },
+    { "move": "cxd5" },
+    { "move": "c4", "why": "Strikes immediately at Black's isolated d5 pawn, the Panov Attack's defining idea." },
+    { "move": "Nf6" },
+    { "move": "Nc3", "why": "Develops naturally, adding pressure toward d5." },
+    { "move": "e6" },
+    { "move": "Nf3", "why": "Completes development, defending the center further." },
+    { "move": "Be7" },
+    { "move": "cxd5", "why": "Trades, leaving Black with an isolated queen pawn that White can pressure for the rest of the game." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "e6" },
+        { "move": "Nc3", "why": "Develops naturally regardless of Black's move order." },
+        { "move": "Nf6" },
+        { "move": "Nf3", "why": "Completes development, keeping pressure on d5." }
+      ]
+    }
+  ]
+}

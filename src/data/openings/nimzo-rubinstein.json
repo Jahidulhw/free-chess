@@ -1,0 +1,37 @@
+{
+  "id": "nimzo-rubinstein",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 76,
+  "side": "w",
+  "category": "white",
+  "title": "Nimzo-Indian: Rubinstein Variation",
+  "eco": "E40",
+  "intro": "White meets the Nimzo-Indian pin modestly with e3, preparing to develop the bishop and castle before deciding on a central plan.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "Nf6" },
+    { "move": "c4", "why": "Challenges Black's setup." },
+    { "move": "e6" },
+    { "move": "Nc3", "why": "Develops naturally." },
+    { "move": "Bb4" },
+    { "move": "e3", "why": "The Rubinstein Variation — modest and flexible, preparing to develop the bishop and meet the pin calmly." },
+    { "move": "O-O" },
+    { "move": "Bd3", "why": "Develops actively, aiming toward h7." },
+    { "move": "d5" },
+    { "move": "Nf3", "why": "Completes development, preparing to castle." },
+    { "move": "c5" },
+    { "move": "O-O", "why": "Castles into safety, keeping a flexible position with multiple plans." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "c5" },
+        { "move": "Bd3", "why": "Continues normal development regardless of Black's move order." },
+        { "move": "Nc6" },
+        { "move": "Nf3", "why": "Completes development, preparing to castle and meet the center tension." }
+      ]
+    }
+  ]
+}

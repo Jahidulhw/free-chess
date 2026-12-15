@@ -1,0 +1,38 @@
+{
+  "id": "french-rubinstein",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 65,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "French Defense: Rubinstein Variation",
+  "eco": "C10",
+  "intro": "Black trades off the central tension early, aiming for a solid, slightly passive but very safe structure with no weaknesses.",
+  "line": [
+    { "move": "e4" },
+    { "move": "e6", "why": "Solid and flexible, preparing ...d5 to challenge the center." },
+    { "move": "d4" },
+    { "move": "d5", "why": "Strikes directly at White's center." },
+    { "move": "Nc3" },
+    { "move": "dxe4", "why": "The Rubinstein Variation — trades off the central tension early, aiming for a solid, slightly passive but very safe structure." },
+    { "move": "Nxe4" },
+    { "move": "Nd7", "why": "Develops toward f6 while keeping the knight flexible and avoiding a pin on f6." },
+    { "move": "Nf3" },
+    { "move": "Ngf6", "why": "Challenges the centralized knight, completing development." },
+    { "move": "Nxf6+" },
+    { "move": "Nxf6", "why": "Recaptures, reaching a solid structure with no weaknesses." },
+    { "move": "Bd3" },
+    { "move": "c5", "why": "Strikes at White's center now that development is complete." }
+  ],
+  "branches": [
+    {
+      "afterPly": 7,
+      "line": [
+        { "move": "Bd3" },
+        { "move": "Ngf6", "why": "Challenges the knight regardless of White's move order." },
+        { "move": "Nxf6+" },
+        { "move": "Nxf6", "why": "Recaptures, reaching the same solid structure." }
+      ]
+    }
+  ]
+}

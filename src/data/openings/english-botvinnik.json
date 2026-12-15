@@ -1,0 +1,39 @@
+{
+  "id": "english-botvinnik",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 79,
+  "side": "w",
+  "category": "white",
+  "title": "English Opening: Botvinnik System",
+  "eco": "A25",
+  "intro": "A classic formation — pawns on c4 and e4, knight on c3, bishop fianchettoed on g2 — that gives White a flexible, hard-to-crack setup against almost anything Black tries.",
+  "line": [
+    { "move": "c4", "why": "A flexible flank opening." },
+    { "move": "e5" },
+    { "move": "Nc3", "why": "Develops, supporting a central e4 push." },
+    { "move": "Nc6" },
+    { "move": "g3", "why": "The Botvinnik System's key idea — fianchettoes before committing the center." },
+    { "move": "g6" },
+    { "move": "Bg2", "why": "Completes the fianchetto, eyeing the long diagonal." },
+    { "move": "Bg7" },
+    { "move": "e4", "why": "Claims full central space, completing the Botvinnik formation." },
+    { "move": "d6" },
+    { "move": "Nge2", "why": "Develops flexibly, keeping f2-f4 available later and not blocking the fianchetto bishop." },
+    { "move": "Nge7" },
+    { "move": "O-O", "why": "Castles into safety, completing the classic Botvinnik setup." }
+  ],
+  "branches": [
+    {
+      "afterPly": 0,
+      "line": [
+        { "move": "Nf6" },
+        { "move": "Nc3", "why": "Develops flexibly, keeping multiple central plans open." },
+        { "move": "e5" },
+        { "move": "g3", "why": "Continues the same Botvinnik fianchetto plan." },
+        { "move": "d6" },
+        { "move": "Bg2", "why": "Completes the fianchetto, keeping the setup flexible regardless of Black's move order." }
+      ]
+    }
+  ]
+}

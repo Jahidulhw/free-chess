@@ -1,0 +1,38 @@
+{
+  "id": "scandinavian-modern",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 67,
+  "side": "b",
+  "category": "black-vs-e4",
+  "title": "Scandinavian Defense: Modern Variation (2...Nf6)",
+  "eco": "B01",
+  "intro": "Instead of recapturing immediately with the queen, Black develops first and regains the pawn with a piece — a safer, more flexible way to meet 1.e4 d5.",
+  "line": [
+    { "move": "e4" },
+    { "move": "d5", "why": "Strikes the center immediately — the whole point of the Scandinavian." },
+    { "move": "exd5" },
+    { "move": "Nf6", "why": "The modern approach — develops first and recaptures the pawn next move instead of bringing the queen out early." },
+    { "move": "d4" },
+    { "move": "Nxd5", "why": "Recaptures the pawn now that it was left undefended." },
+    { "move": "Nf3" },
+    { "move": "g6", "why": "Prepares a kingside fianchetto, aiming at the long diagonal and keeping the king safe." },
+    { "move": "c4" },
+    { "move": "Nb6", "why": "Retreats to a safe square now that c4 attacks the knight, keeping an eye on c4 and d5." },
+    { "move": "Nc3" },
+    { "move": "Bg7", "why": "Completes the fianchetto, pressuring White's center from a distance." },
+    { "move": "h3" },
+    { "move": "O-O", "why": "Castles into safety before deciding on a central plan like ...c5 or ...d6." }
+  ],
+  "branches": [
+    {
+      "afterPly": 3,
+      "line": [
+        { "move": "c4" },
+        { "move": "c6", "why": "Challenges the extra pawn immediately before White can fully consolidate it." },
+        { "move": "dxc6" },
+        { "move": "Nxc6", "why": "Recaptures with the other knight, reaching an open, roughly balanced position with easy development." }
+      ]
+    }
+  ]
+}

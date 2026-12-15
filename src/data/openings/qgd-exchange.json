@@ -1,0 +1,37 @@
+{
+  "id": "qgd-exchange",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 68,
+  "side": "w",
+  "category": "white",
+  "title": "Queen's Gambit Declined: Exchange Variation",
+  "eco": "D35",
+  "intro": "White trades off the central tension early to reach a symmetric structure, then plans a long-term minority attack on the queenside.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "d5" },
+    { "move": "c4", "why": "Challenges Black's center, Queen's Gambit-style." },
+    { "move": "e6" },
+    { "move": "Nc3", "why": "Develops and adds pressure toward d5." },
+    { "move": "Nf6" },
+    { "move": "cxd5", "why": "The Exchange Variation — trades off the central tension to reach a symmetric structure with chances for a minority attack later." },
+    { "move": "exd5" },
+    { "move": "Bg5", "why": "Pins the knight, adding pressure before Black can fully untangle." },
+    { "move": "Be7" },
+    { "move": "e3", "why": "Solid development, keeping options for the f1 bishop and supporting d4." },
+    { "move": "O-O" },
+    { "move": "Bd3", "why": "Develops actively, aiming toward h7 and preparing a kingside buildup alongside the minority attack." }
+  ],
+  "branches": [
+    {
+      "afterPly": 4,
+      "line": [
+        { "move": "c6" },
+        { "move": "cxd5", "why": "Trades into the Exchange structure regardless of Black's move order." },
+        { "move": "exd5" },
+        { "move": "Nf3", "why": "Develops naturally, continuing with the standard Exchange Variation plan." }
+      ]
+    }
+  ]
+}

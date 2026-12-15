@@ -1,0 +1,37 @@
+{
+  "id": "kid-four-pawns",
+  "type": "opening",
+  "tier": 2,
+  "popularity": 74,
+  "side": "w",
+  "category": "white",
+  "title": "King's Indian: Four Pawns Attack",
+  "eco": "E76",
+  "intro": "White grabs maximum central space with four pawns abreast, aiming to overwhelm Black before the pieces can get active.",
+  "line": [
+    { "move": "d4", "why": "Central space." },
+    { "move": "Nf6" },
+    { "move": "c4", "why": "Challenges Black's setup." },
+    { "move": "g6" },
+    { "move": "Nc3", "why": "Develops, supporting e4." },
+    { "move": "Bg7" },
+    { "move": "e4", "why": "Builds a full center." },
+    { "move": "d6" },
+    { "move": "f4", "why": "The Four Pawns Attack — grabs maximum space, aiming to overwhelm Black before the pieces get active." },
+    { "move": "O-O" },
+    { "move": "Nf3", "why": "Develops and defends the e4/e5 squares, since the pawn center needs piece support to hold." },
+    { "move": "c5" },
+    { "move": "d5", "why": "Advances further, closing the center and claiming maximum space, the point of the Four Pawns Attack." }
+  ],
+  "branches": [
+    {
+      "afterPly": 6,
+      "line": [
+        { "move": "O-O" },
+        { "move": "f4", "why": "Continues the Four Pawns plan regardless of Black's move order." },
+        { "move": "d6" },
+        { "move": "Nf3", "why": "Develops and defends the big center before it can be undermined." }
+      ]
+    }
+  ]
+}
