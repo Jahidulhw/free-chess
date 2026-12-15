@@ -1,0 +1,19 @@
+{
+  "id": "distant-opposition",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 15,
+  "category": "king-pawn",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "Distant Opposition",
+  "intro": "The rule of opposition applies even when the kings are far apart on the same file: count the squares between them. If it's an even number, the side NOT to move will claim the opposition once the kings meet.",
+  "positions": [
+    {
+      "fen": "3k4/8/8/8/8/8/3P4/3K4 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 35,
+      "hint": "Count the squares between the kings on the d-file — with the right approach, you'll claim the opposition exactly when it matters."
+    }
+  ]
+}

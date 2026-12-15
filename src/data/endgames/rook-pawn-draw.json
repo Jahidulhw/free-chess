@@ -1,0 +1,25 @@
+{
+  "id": "rook-pawn-draw",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 10,
+  "category": "king-pawn",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "The Rook-Pawn Draw",
+  "intro": "A rook pawn (the a- or h-pawn) is a famous exception to normal king and pawn rules. Because there's no room to outflank the defender on the edge of the board, the defending king can simply shuffle into the corner and hold the draw no matter how close your king gets.",
+  "positions": [
+    {
+      "fen": "k7/8/K7/P7/8/8/8/8 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "There's no way to outflank the king on the edge of the board — your opponent will defend correctly, so just avoid stalemating them while the position holds."
+    },
+    {
+      "fen": "7k/8/7K/7P/8/8/8/8 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea on the h-file — the corner is a fortress for the defender here."
+    }
+  ]
+}

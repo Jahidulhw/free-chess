@@ -1,0 +1,31 @@
+{
+  "id": "lucena-position",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 19,
+  "category": "rook",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "The Lucena Position",
+  "intro": "One of the most famous positions in all of chess — when your king, pawn, and rook are perfectly placed one step from promotion, you can \"build a bridge\" with the rook on the fourth rank to shield your king from checks and force the pawn through.",
+  "positions": [
+    {
+      "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "Build the bridge: bring your rook to the fourth rank so it can block checks from the side once the king steps aside."
+    },
+    {
+      "fen": "1K6/1P2k3/8/8/8/8/r7/2R5 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "The defending king is a little closer this time, but the same bridge technique still wins."
+    },
+    {
+      "fen": "4K3/4P3/8/4k3/8/8/r7/2R5 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "The setup is mirrored on the e-file — use the same bridge-building technique to shepherd the pawn home."
+    }
+  ]
+}

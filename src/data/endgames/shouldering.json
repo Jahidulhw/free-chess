@@ -1,0 +1,19 @@
+{
+  "id": "shouldering",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 16,
+  "category": "king-pawn",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "Shouldering",
+  "intro": "When the enemy king tries to rush over to help stop your pawn, you can physically block its path by stepping in its way — \"shouldering\" it aside — buying the extra tempo your pawn needs to promote.",
+  "positions": [
+    {
+      "fen": "6k1/8/8/8/4P3/4K3/8/8 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 35,
+      "hint": "As the black king rushes toward your pawn, step your own king into its path to block the way and buy the tempo you need."
+    }
+  ]
+}

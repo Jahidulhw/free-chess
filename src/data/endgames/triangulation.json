@@ -1,0 +1,25 @@
+{
+  "id": "triangulation",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 13,
+  "category": "king-pawn",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "Triangulation",
+  "intro": "Sometimes your king has extra room to maneuver that the defending king doesn't. By walking your king in a three-move triangle and returning to the same square, you can pass the move back to your opponent — forcing them into zugzwang while you lose no ground at all.",
+  "positions": [
+    {
+      "fen": "8/8/2k5/8/2K5/8/3P4/8 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 35,
+      "hint": "Your king has a spare square to maneuver with — use it to lose a tempo and force the black king to give ground."
+    },
+    {
+      "fen": "8/2k5/8/2K5/8/3P4/8/8 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Find the king move that keeps all your options open, then triangulate back if the black king doesn't commit first."
+    }
+  ]
+}

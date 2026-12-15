@@ -1,0 +1,25 @@
+{
+  "id": "outside-passed-pawn",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 11,
+  "category": "king-pawn",
+  "difficulty": "intermediate",
+  "side": "w",
+  "title": "The Outside Passed Pawn",
+  "intro": "When the central pawns are locked against each other, a passed pawn on the far side of the board becomes a powerful decoy. Push it to force the enemy king away, then race your own king over to gobble up the central pawn and win.",
+  "positions": [
+    {
+      "fen": "8/8/3k4/3p4/P2P4/3K4/8/8 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Push the outside a-pawn to drag the black king away from the center, then use your own king to win the d-pawn."
+    },
+    {
+      "fen": "8/8/3k4/3p4/P2P4/4K3/8/8 w - - 0 1",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "The outside pawn is further away here — use it as a decoy while your king heads for the center."
+    }
+  ]
+}

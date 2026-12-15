@@ -1,0 +1,25 @@
+{
+  "id": "reti-maneuver",
+  "type": "endgame",
+  "tier": 1,
+  "popularity": 17,
+  "category": "king-pawn",
+  "difficulty": "advanced",
+  "side": "w",
+  "title": "The Réti Maneuver",
+  "intro": "Made famous by Richard Réti's 1921 study, a king can sometimes chase down a pawn that looks hopelessly far away by moving diagonally — a single king move can threaten to catch the enemy pawn AND support your own at the same time.",
+  "positions": [
+    {
+      "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Your king looks too far away to catch the h-pawn — but a diagonal path lets it threaten both the black pawn and support your own c-pawn at once."
+    },
+    {
+      "fen": "K7/8/5P1k/p7/8/8/8/8 w - - 0 1",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "The same idea mirrored on the other side of the board — find the diagonal path that does two jobs at once."
+    }
+  ]
+}
