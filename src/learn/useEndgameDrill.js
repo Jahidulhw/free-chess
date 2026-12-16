@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Chess } from 'chess.js'
 import { useChessGame } from '../game/useChessGame'
 import { useStockfish } from '../game/useStockfish'
-import { isTablebaseEligible, invertCategory, queryTablebase } from './tablebaseClient'
+import { isTablebaseEligible, invertCategory, queryTablebase, resultPreservesGoal } from './tablebaseClient'
 
 const DEFEND_MOVE_TIME_MS = 1500
 
@@ -86,9 +86,7 @@ export function useEndgameDrill(lesson) {
 
       const myCategory = invertCategory(response.category)
       const isDrawGoal = currentPosition.goal === 'draw'
-      const stillOnTrack = isDrawGoal
-        ? myCategory !== 'loss'
-        : myCategory === 'win' || myCategory === 'cursed-win'
+      const stillOnTrack = resultPreservesGoal(myCategory, currentPosition.goal)
 
       if (stillOnTrack) {
         const message = isDrawGoal
@@ -119,7 +117,7 @@ export function useEndgameDrill(lesson) {
   const attemptMove = useCallback(
     ({ from, to, promotion }) => {
       if (drillStatus !== 'playing' || !currentPosition) return false
-      if (turn !== lesson.side) return false
+      if (turn !== currentPosition.side) return false
 
       const fenBeforeMove = fen
       const result = move({ from, to, promotion })
@@ -151,13 +149,13 @@ export function useEndgameDrill(lesson) {
       checkOutcome(fenBeforeMove, fenAfter(fenBeforeMove, result.san), token)
       return true
     },
-    [drillStatus, currentPosition, turn, lesson.side, fen, move, moveCount, checkOutcome],
+    [drillStatus, currentPosition, turn, fen, move, moveCount, checkOutcome],
   )
 
   // Stockfish plays the opposing side.
   useEffect(() => {
     if (drillStatus !== 'playing' || !currentPosition || !isReady || isGameOver) return
-    if (turn === lesson.side) return
+    if (turn === currentPosition.side) return
     let cancelled = false
     getBestMove(fen, { moveTime: DEFEND_MOVE_TIME_MS }).then((uciMove) => {
       if (cancelled || !uciMove || uciMove === '(none)') return
@@ -170,7 +168,7 @@ export function useEndgameDrill(lesson) {
     return () => {
       cancelled = true
     }
-  }, [drillStatus, currentPosition, isReady, isGameOver, turn, fen, lesson.side, getBestMove, move])
+  }, [drillStatus, currentPosition, isReady, isGameOver, turn, fen, getBestMove, move])
 
   // Checkmate/stalemate/draw-by-rule can follow either side's move — derive
   // the outcome at render time rather than in an effect, the same way
@@ -179,7 +177,7 @@ export function useEndgameDrill(lesson) {
   let terminalFeedback = null
   if (drillStatus === 'playing' && currentPosition && isGameOver) {
     if (isCheckmate) {
-      const iWasMated = turn === lesson.side
+      const iWasMated = turn === currentPosition.side
       terminalStatus = iWasMated ? 'failed' : 'success'
       terminalFeedback = iWasMated
         ? { kind: 'mistake', message: 'Checkmated — that ends the drill.' }
@@ -197,8 +195,8 @@ export function useEndgameDrill(lesson) {
 
   const status = currentPosition ? (terminalStatus ?? drillStatus) : 'complete'
   const displayedFeedback = terminalFeedback ?? feedback
-  const canMove = status === 'playing' && turn === lesson.side
-  const isOpponentTurn = status === 'playing' && Boolean(currentPosition) && turn !== lesson.side
+  const canMove = status === 'playing' && Boolean(currentPosition) && turn === currentPosition.side
+  const isOpponentTurn = status === 'playing' && Boolean(currentPosition) && turn !== currentPosition.side
 
   return {
     fen,
@@ -206,7 +204,7 @@ export function useEndgameDrill(lesson) {
     checkedKingSquare,
     history,
     legalMovesFrom,
-    boardOrientation: lesson.side === 'w' ? 'white' : 'black',
+    boardOrientation: (currentPosition?.side ?? 'w') === 'w' ? 'white' : 'black',
     canMove,
     attemptMove,
     isOpponentTurn,

@@ -2,22 +2,38 @@
 // Validates every lesson in src/data/openings and src/data/endgames.
 //
 // Lesson schema (see the brief):
-//   { id, type: "opening"|"endgame", tier, popularity, side, title, eco?,
+//   Opening: { id, type: "opening", tier, popularity, side, title, eco?,
 //     category?, tags?, intro?, allowOpponentBlunders?,
-//     line?: [{ move, why? }], branches?: [{ afterPly, line }],
-//     positions?: [{ fen, goal, moveLimit?, hint? }] }
+//     line: [{ move, why? }], branches?: [{ afterPly, line }] }
+//   Endgame: { id, type: "endgame", tier, popularity, title, category,
+//     difficulty, intro,
+//     positions: [{ fen, side, goal, moveLimit?, hint?, intro?,
+//       line: [{ move, why? }], branches?: [{ afterPly, line }] }] }
+//
+// `side` lives on the lesson for openings, but per-position for endgames
+// (different positions in one lesson can have me on either side — e.g. one
+// position where I'm winning, the next where I'm the defender holding a
+// draw in the exact same position with the other side to move).
 //
 // branches[].afterPly is the 0-based index of the last ply shared with the
 // main `line`; the branch's own `line` replaces everything after that ply.
+// -1 is valid: it means the branch replaces the line from its very first
+// ply (used when the opponent's first move, not mine, has an alternative).
 //
 // Checks:
 //  - chess.js replay of every line/branch (legal moves, valid FENs)
 //  - no duplicate lesson ids, no two lessons sharing an identical main line
-//  - every move of MY side (main line + branches) must not lose more than
-//    100cp vs. Stockfish's best move at depth 16. Opponent moves get the
-//    same check UNLESS the lesson sets allowOpponentBlunders: true.
-//  - every endgame position with <=7 pieces must have its goal confirmed by
-//    the Lichess tablebase (win for mate/promote/win-material, draw for draw)
+//  - opening moves: every move of MY side (main line + branches) must not
+//    lose more than 100cp vs. Stockfish's best move at depth 16. Opponent
+//    moves get the same check UNLESS the lesson sets allowOpponentBlunders.
+//  - endgame positions (all are <=7 pieces, so always tablebase-eligible):
+//    the position itself must confirm the goal for `side` before any move
+//    (win for mate/promote/win-material, draw for draw); every one of MY
+//    scripted moves (main line + branches) must keep that same result
+//    (fail if the resulting position no longer confirms the goal); every
+//    opponent move must equal the tablebase's own top move at that point
+//    (its best/most stubborn continuation) — anything else means the line
+//    doesn't actually describe best defense.
 //
 // Stockfish evaluations and tablebase lookups are cached to
 // scripts/.engine-cache.json / scripts/.tb-cache.json (gitignored) so
@@ -284,20 +300,39 @@ function invertCategory(category) {
   }
 }
 
-async function queryTablebase(fen) {
+// Whether `myCategory` (already from my own perspective) still satisfies a
+// position's goal. Mirrors src/learn/tablebaseClient.js's helper of the
+// same name — kept duplicated rather than imported so this Node script
+// never pulls in that browser-oriented module (it touches localStorage).
+function resultPreservesGoal(myCategory, goal) {
+  if (goal === 'draw') return myCategory !== 'loss'
+  return myCategory === 'win' || myCategory === 'cursed-win'
+}
+
+// Retries on failure rather than silently treating a rate-limit or network
+// blip as "illegal"/"no data" — with a per-ply check now, a single lesson
+// can mean dozens of lookups, so transient failures are much likelier.
+async function queryTablebase(fen, attempt = 1) {
   if (tbCache[fen]) return tbCache[fen]
   tablebaseCallCount += 1
   await sleep(TABLEBASE_DELAY_MS)
+  let response
   try {
-    const response = await nodeFetch(`${TABLEBASE_URL}?fen=${encodeURIComponent(fen)}`)
-    if (!response.ok) return null
-    const data = await response.json()
-    tbCache[fen] = data
-    tbCacheDirty = true
-    return data
+    response = await nodeFetch(`${TABLEBASE_URL}?fen=${encodeURIComponent(fen)}`)
   } catch {
-    return null
+    if (attempt >= 5) return null
+    await sleep(TABLEBASE_DELAY_MS * attempt * 4)
+    return queryTablebase(fen, attempt + 1)
   }
+  if (!response.ok) {
+    if (attempt >= 5) return null
+    await sleep(TABLEBASE_DELAY_MS * attempt * 4)
+    return queryTablebase(fen, attempt + 1)
+  }
+  const data = await response.json()
+  tbCache[fen] = data
+  tbCacheDirty = true
+  return data
 }
 
 // ---------------------------------------------------------------------------
@@ -353,9 +388,9 @@ async function main() {
     if (Array.isArray(lesson.branches) && Array.isArray(lesson.line)) {
       lesson.branches.forEach((branch, branchIndex) => {
         const branchContext = `${context} branch[${branchIndex}]`
-        if (!Number.isInteger(branch.afterPly) || branch.afterPly < 0 || branch.afterPly >= lesson.line.length) {
+        if (!Number.isInteger(branch.afterPly) || branch.afterPly < -1 || branch.afterPly >= lesson.line.length) {
           errors.push(
-            `${branchContext}: "afterPly" (${branch.afterPly}) must be a valid index into the main line (0-${lesson.line.length - 1})`,
+            `${branchContext}: "afterPly" (${branch.afterPly}) must be -1 or a valid index into the main line (0-${lesson.line.length - 1})`,
           )
           return
         }
@@ -375,18 +410,48 @@ async function main() {
         errors.push(`${context}: endgame lessons need a non-empty "positions" array`)
       } else {
         lesson.positions.forEach((position, index) => {
+          const posContext = `${context} positions[${index}]`
           if (!position.fen) {
-            errors.push(`${context}: positions[${index}] missing "fen"`)
+            errors.push(`${posContext}: missing "fen"`)
             return
           }
+          let chess
           try {
-            new Chess(position.fen)
+            chess = new Chess(position.fen)
           } catch (err) {
-            errors.push(`${context}: positions[${index}] invalid FEN "${position.fen}" — ${err.message}`)
+            errors.push(`${posContext}: invalid FEN "${position.fen}" — ${err.message}`)
             return
+          }
+          if (position.side !== 'w' && position.side !== 'b') {
+            errors.push(`${posContext}: "side" must be "w" or "b", got ${JSON.stringify(position.side)}`)
           }
           if (!['mate', 'promote', 'win-material', 'draw'].includes(position.goal)) {
-            errors.push(`${context}: positions[${index}] has an unrecognized goal "${position.goal}"`)
+            errors.push(`${posContext}: has an unrecognized goal "${position.goal}"`)
+          }
+          if (!Array.isArray(position.line) || position.line.length === 0) {
+            errors.push(`${posContext}: needs a non-empty "line" array`)
+            return
+          }
+          replayLine(chess, position.line, 'line', posContext)
+
+          if (Array.isArray(position.branches)) {
+            position.branches.forEach((branch, branchIndex) => {
+              const branchContext = `${posContext} branch[${branchIndex}]`
+              if (!Number.isInteger(branch.afterPly) || branch.afterPly < -1 || branch.afterPly >= position.line.length) {
+                errors.push(
+                  `${branchContext}: "afterPly" (${branch.afterPly}) must be -1 or a valid index into the line (0-${position.line.length - 1})`,
+                )
+                return
+              }
+              if (!Array.isArray(branch.line)) {
+                errors.push(`${branchContext}: missing "line" array`)
+                return
+              }
+              const branchChess = new Chess(position.fen)
+              const sharedPlies = position.line.slice(0, branch.afterPly + 1)
+              replayLine(branchChess, sharedPlies, 'shared line', branchContext)
+              replayLine(branchChess, branch.line, 'branch line', branchContext)
+            })
           }
         })
       }
@@ -422,26 +487,88 @@ async function main() {
   }
 
   // --- Tablebase endgame verification -----------------------------------
+  // All endgame positions are built to stay <=7 pieces (pieces are only
+  // ever captured or promoted-in-place, never added), so every one is
+  // tablebase-eligible; countPieces is still checked as a defensive guard.
   for (const { file, lesson } of endgameLessons) {
     if (!Array.isArray(lesson.positions)) continue
     const context = `${file} (${lesson.id ?? 'no id'})`
     for (let index = 0; index < lesson.positions.length; index += 1) {
       const position = lesson.positions[index]
-      if (!position.fen || countPieces(position.fen) > 7) continue
+      const posContext = `${context} positions[${index}]`
+      if (!position.fen || !Array.isArray(position.line) || countPieces(position.fen) > 7) continue
+
+      // The starting position itself must confirm the goal for `side`,
+      // independent of who moves first.
       // eslint-disable-next-line no-await-in-loop -- sequential by design, see module docstring
-      const data = await queryTablebase(position.fen)
-      if (!data) {
-        errors.push(`${context}: positions[${index}]: tablebase request failed for ${position.fen}`)
+      const startData = await queryTablebase(position.fen)
+      if (!startData) {
+        errors.push(`${posContext}: tablebase request failed for ${position.fen}`)
         continue
       }
-      const fenTurn = position.fen.split(' ')[1]
-      const myCategory = fenTurn === lesson.side ? data.category : invertCategory(data.category)
-      const isDrawGoal = position.goal === 'draw'
-      const ok = isDrawGoal ? myCategory === 'draw' : myCategory === 'win'
-      if (!ok) {
+      const startTurn = position.fen.split(' ')[1]
+      const startCategory = startTurn === position.side ? startData.category : invertCategory(startData.category)
+      if (!resultPreservesGoal(startCategory, position.goal)) {
         errors.push(
-          `${context}: positions[${index}]: tablebase category is "${data.category}" (mine: "${myCategory}") which doesn't confirm goal "${position.goal}" — fen: ${position.fen}`,
+          `${posContext}: tablebase category is "${startData.category}" (mine: "${startCategory}") which doesn't confirm goal "${position.goal}" — fen: ${position.fen}`,
         )
+      }
+
+      const pseudoLesson = { fen: position.fen, side: position.side }
+      const lines = [
+        { label: 'line', entries: position.line, divergesAt: null },
+        ...(position.branches ?? []).map((branch, i) => ({
+          label: `branch[${i}]`,
+          entries: mergeBranch(position.line, branch),
+          // The branch's own first ply is deliberately NOT the tablebase's
+          // top move — that's the point of a branch — so it only needs to
+          // still preserve the goal, same leniency as my own moves. Every
+          // ply after that reverts to best play, same as the main line.
+          divergesAt: branch.afterPly + 1,
+        })),
+      ]
+      for (const { label, entries, divergesAt } of lines) {
+        let plyIndex = 0
+        for (const ply of walkPlies(pseudoLesson, entries)) {
+          const isDivergencePoint = plyIndex === divergesAt
+          if (ply.isMine || isDivergencePoint) {
+            const scratch = new Chess(ply.fenBefore)
+            scratch.move(ply.san)
+            const fenAfter = scratch.fen()
+            // eslint-disable-next-line no-await-in-loop -- sequential by design
+            const data = await queryTablebase(fenAfter)
+            if (!data) {
+              errors.push(`${posContext}: ${label}[${plyIndex}]: tablebase request failed for ${fenAfter}`)
+            } else {
+              // After my move it's the opponent's turn in `data`, so invert
+              // to get my own perspective; after the opponent's (branch
+              // divergence) move it's already my turn, so no inversion.
+              const myCategory = ply.isMine ? invertCategory(data.category) : data.category
+              if (!resultPreservesGoal(myCategory, position.goal)) {
+                const whose = ply.isMine ? 'my move' : "the branch's opponent move"
+                errors.push(
+                  `${posContext}: ${label}[${plyIndex}]: ${whose} "${ply.san}" leaves category "${data.category}" ` +
+                    `(mine: "${myCategory}"), which no longer confirms goal "${position.goal}"`,
+                )
+              }
+            }
+          } else {
+            // eslint-disable-next-line no-await-in-loop -- sequential by design
+            const data = await queryTablebase(ply.fenBefore)
+            if (!data) {
+              errors.push(`${posContext}: ${label}[${plyIndex}]: tablebase request failed for ${ply.fenBefore}`)
+            } else {
+              const best = data.moves?.[0]?.san
+              if (best && best !== ply.san) {
+                errors.push(
+                  `${posContext}: ${label}[${plyIndex}]: opponent move "${ply.san}" isn't the tablebase's best ` +
+                    `defense ("${best}") at ${ply.fenBefore}`,
+                )
+              }
+            }
+          }
+          plyIndex += 1
+        }
       }
     }
   }

@@ -5,27 +5,368 @@
   "popularity": 7,
   "category": "king-pawn",
   "difficulty": "beginner",
-  "side": "w",
   "title": "The Opposition",
   "intro": "When the two kings face each other with one square between them, whoever is NOT forced to move \"has the opposition\" — a huge advantage in king and pawn endings. The very same position can be a win or a draw depending purely on whose turn it is.",
   "positions": [
     {
       "fen": "4k3/8/8/4K3/4P3/8/8/8 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 20,
-      "hint": "White has the opposition here and can win — but any careless pawn push can throw it away. Keep the kings in front and let the opposition do the work."
+      "hint": "White has the opposition here and can win — but any careless pawn push can throw it away. Keep the kings in front and let the opposition do the work.",
+      "line": [
+        {
+          "move": "Ke6",
+          "why": "Step into opposition — your king takes the key square in front of the pawn, which is what wins this ending."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kd6",
+          "why": "Keep the opposition as the kings shuffle; don't rush the pawn forward yet."
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "e5",
+          "why": "Only push the pawn once your king has secured the opposition — now it's safe to advance."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "e6",
+          "why": "Keep advancing behind your king's cover."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "e7",
+          "why": "One step from promoting — your king's position keeps the enemy king from interfering."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Kd7",
+          "why": "Step aside to let the pawn queen, since the enemy king can't reach the queening square in time."
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "e8=Q",
+          "why": "Promote — the opposition you took at the start is what made this possible."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "e5",
+              "why": "Black went to the other side, so push the pawn now while your king still controls the key squares."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Kd6",
+              "why": "Bring your king back to escort the pawn on this side."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "e6",
+              "why": "Keep advancing with king support."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "e7",
+              "why": "One step from queening."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kd7",
+              "why": "Step aside so the pawn can promote safely."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "e8=Q",
+              "why": "Promote — the technique works the same way regardless of which side Black's king runs to."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "4k3/8/8/4K3/4P3/8/8/8 b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "The exact same position, but it's Black to move — now Black has the opposition and can hold the draw. Your opponent will defend correctly, so just don't let the position slip into a loss."
+      "hint": "The exact same position, but it's your move this time — you have the opposition and can hold the draw. Your opponent will defend correctly, so just don't let the position slip into a loss.",
+      "line": [
+        {
+          "move": "Ke7",
+          "why": "Take the opposition — face the white king directly with one square between you, which is what earns the draw here."
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kd6",
+          "why": "Keep matching the white king's shuffling to maintain the opposition."
+        },
+        {
+          "move": "e5+"
+        },
+        {
+          "move": "Kc6",
+          "why": "A check doesn't break your drawing chances — step to the side and keep shadowing the white king."
+        },
+        {
+          "move": "e6"
+        },
+        {
+          "move": "Kd6",
+          "why": "Stay in front of the pawn, keeping the draw in hand."
+        },
+        {
+          "move": "e7"
+        },
+        {
+          "move": "Kxe7",
+          "why": "Capture the pawn the instant it queens — the draw is secured."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf4"
+            },
+            {
+              "move": "Ke6",
+              "why": "Mirror White's king toward the other side, keeping the opposition."
+            },
+            {
+              "move": "e5"
+            },
+            {
+              "move": "Kd7",
+              "why": "Stay in front of the pawn — the draw holds no matter which way White tries."
+            },
+            {
+              "move": "e6+"
+            },
+            {
+              "move": "Kxe6",
+              "why": "Take the pawn as soon as it's capturable — the draw is yours."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd5"
+            },
+            {
+              "move": "Kd7",
+              "why": "Keep facing the white king and staying in front of the pawn."
+            },
+            {
+              "move": "e5"
+            },
+            {
+              "move": "Ke7",
+              "why": "Maintain the opposition as the pawn tries to advance."
+            },
+            {
+              "move": "e6"
+            },
+            {
+              "move": "Ke8",
+              "why": "Step aside only when it's safe — you can still reach the pawn in time."
+            },
+            {
+              "move": "e7"
+            },
+            {
+              "move": "Kxe7",
+              "why": "Capture the newly-promoted queen immediately — the draw holds."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/4k3/8/4K3/4P3/8/8/8 b - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 24,
-      "hint": "Black must move first here and has no good square to go to — use this zugzwang to advance your king and win."
+      "hint": "Black must move first here and has no good square to go to — use this zugzwang to advance your king and win.",
+      "line": [
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kf6",
+          "why": "Black had no good square to go to — now advance your king to seize the key squares."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kf7",
+          "why": "Keep closing in on the pawn's queening square."
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "e5",
+          "why": "Your king controls the key squares now, so it's safe to start pushing the pawn."
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "e6",
+          "why": "Keep advancing with king support."
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "e7",
+          "why": "One step from promoting."
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "e8=Q",
+          "why": "Promote — the zugzwang at the start is what let your king get ahead of the pawn."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kd6",
+              "why": "Black tried the other flank — advance your king toward the pawn just the same."
+            },
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "Kd7",
+              "why": "Keep shepherding the pawn forward."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "e5",
+              "why": "Push now that your king supports the pawn's path."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "e6",
+              "why": "Keep advancing."
+            },
+            {
+              "move": "Kf5"
+            },
+            {
+              "move": "e7",
+              "why": "One step from queening."
+            },
+            {
+              "move": "Ke4"
+            },
+            {
+              "move": "e8=Q+",
+              "why": "Promote with check — the technique works the same on either side."
+            }
+          ]
+        },
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Ke6",
+              "why": "Black retreated instead — bring your king forward to take the key squares."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Kd6",
+              "why": "Keep advancing toward the pawn's queening square."
+            },
+            {
+              "move": "Kc8"
+            },
+            {
+              "move": "e5",
+              "why": "Push the pawn now that your king is ahead of it."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "e6",
+              "why": "Keep advancing with king support."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "e7",
+              "why": "One step from promoting."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kd7",
+              "why": "Step aside so the pawn can queen safely."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "e8=Q",
+              "why": "Promote — the zugzwang at the very start gave you the tempo you needed."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

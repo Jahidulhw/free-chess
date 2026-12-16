@@ -83,3 +83,13 @@ export function invertCategory(category) {
       return category // 'draw' and anything unrecognized stay as-is
   }
 }
+
+// Whether `myCategory` (already from my own perspective — see invertCategory
+// above) still satisfies a lesson position's goal. Shared by the live
+// drill (useEndgameDrill) and the Learn/Practice divergence check
+// (useLesson), so "did I just throw away the win/draw" means the same
+// thing in both places.
+export function resultPreservesGoal(myCategory, goal) {
+  if (goal === 'draw') return myCategory !== 'loss'
+  return myCategory === 'win' || myCategory === 'cursed-win'
+}

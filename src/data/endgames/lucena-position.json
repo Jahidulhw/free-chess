@@ -5,27 +5,321 @@
   "popularity": 19,
   "category": "rook",
   "difficulty": "advanced",
-  "side": "w",
   "title": "The Lucena Position",
   "intro": "One of the most famous positions in all of chess — when your king, pawn, and rook are perfectly placed one step from promotion, you can \"build a bridge\" with the rook on the fourth rank to shield your king from checks and force the pawn through.",
   "positions": [
     {
       "fen": "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 20,
-      "hint": "Build the bridge: bring your rook to the fourth rank so it can block checks from the side once the king steps aside."
+      "hint": "Build the bridge: bring your rook to the fourth rank so it can block checks from the side once the king steps aside.",
+      "line": [
+        {
+          "move": "Rd1+",
+          "why": "Check first to drive the king away, buying time to build the bridge."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Rd4",
+          "why": "This is the bridge: the rook takes the fourth rank, ready to block any check from the side once your king steps aside."
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "Kc7",
+          "why": "Step your king toward the pawn — the rook on the fourth rank will shield it from checks."
+        },
+        {
+          "move": "Rc2+"
+        },
+        {
+          "move": "Kb6",
+          "why": "Continue bringing the king up in front of the pawn."
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Rb4",
+          "why": "Swing the rook over to the pawn's file — it's still shielding your king along the fourth rank."
+        },
+        {
+          "move": "Rf8"
+        },
+        {
+          "move": "Kc6",
+          "why": "Clear the way for the pawn without losing control."
+        },
+        {
+          "move": "Rb8"
+        },
+        {
+          "move": "Rb5",
+          "why": "Keep the rook on the fourth rank, ready to block checks the moment the pawn needs to queen."
+        },
+        {
+          "move": "Rd8"
+        },
+        {
+          "move": "b8=Q",
+          "why": "Promote — the bridge on the fourth rank meant Black's rook could never check you off the queening square."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Rd6",
+              "why": "Keep the rook shielding the king from the side, adjusting to Black's king on e8."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Kc7",
+              "why": "Bring your king up to support the pawn."
+            },
+            {
+              "move": "Rc1+"
+            },
+            {
+              "move": "Rc6",
+              "why": "Shift the rook to the pawn's own file, still on the fourth-rank bridge."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "b8=Q+",
+              "why": "Promote with check — the bridge did its job again."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rd2"
+            },
+            {
+              "move": "Rxd2+",
+              "why": "Simply capture the rook that walked into a check — now you're up a whole rook as well as about to promote."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "Kc7",
+              "why": "With the rook gone, just walk your king up and escort the pawn home."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "b8=Q",
+              "why": "Promote — nothing is left to stop the pawn."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "1K6/1P2k3/8/8/8/8/r7/2R5 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 20,
-      "hint": "The defending king is a little closer this time, but the same bridge technique still wins."
+      "hint": "The defending king is a little closer this time, but the same bridge technique still wins.",
+      "line": [
+        {
+          "move": "Kc7",
+          "why": "Attack the rook directly, forcing it to move and buying time to build the bridge."
+        },
+        {
+          "move": "Ra7"
+        },
+        {
+          "move": "Rc6",
+          "why": "The bridge: your rook takes the fourth rank, ready to block side checks once the king steps aside."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Kb6",
+          "why": "Step toward the pawn, protected by the rook's shield."
+        },
+        {
+          "move": "Rxb7+"
+        },
+        {
+          "move": "Kxb7",
+          "why": "Since Black's rook grabbed the pawn, simply recapture — you're still completely winning with king and rook against a lone king."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kb6",
+          "why": "Shepherd your king back toward the queening corner."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kc7",
+          "why": "Continue walking the king up — there's no rook left to check you."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Kd6",
+          "why": "Keep advancing your king toward Black's king to start driving it back."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Kd7",
+          "why": "Keep closing the distance."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Ke6",
+          "why": "Keep closing the distance."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Ke7",
+          "why": "Take the opposition to push Black's king toward the corner."
+        },
+        {
+          "move": "Kg8"
+        },
+        {
+          "move": "Kf6",
+          "why": "Continue cornering the king."
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "Rc8",
+          "why": "Bring the rook around to deliver mate along the back rank."
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Rh8#",
+          "why": "Checkmate — the king has no flight squares left in the corner."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Rc6",
+              "why": "Still build the bridge on the fourth rank regardless of where the rook goes."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "b8=Q",
+              "why": "Promote — the rook never got the chance to check you off the queening square."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rd2"
+            },
+            {
+              "move": "b8=Q",
+              "why": "The rook isn't even covering the pawn anymore — just promote immediately."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "4K3/4P3/8/4k3/8/8/r7/2R5 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 20,
-      "hint": "The setup is mirrored on the e-file — use the same bridge-building technique to shepherd the pawn home."
+      "hint": "The setup is mirrored on the e-file — use the same bridge-building technique to shepherd the pawn home.",
+      "line": [
+        {
+          "move": "Kd8",
+          "why": "Step toward the pawn, forcing Black's rook to commit to a check."
+        },
+        {
+          "move": "Ra8+"
+        },
+        {
+          "move": "Rc8",
+          "why": "Block the check by interposing your own rook, offering a trade that clears the way for the pawn."
+        },
+        {
+          "move": "Rxc8+"
+        },
+        {
+          "move": "Kxc8",
+          "why": "Recapture — now it's just king and pawn against a lone king, an easy win."
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "e8=Q",
+          "why": "Promote — Black's king is too far away to stop the pawn."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd4"
+            },
+            {
+              "move": "e8=Q",
+              "why": "Without a check to deal with, just push the pawn straight through."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf4"
+            },
+            {
+              "move": "e8=Q",
+              "why": "Same idea on this side — the pawn queens immediately since there's no check to answer."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

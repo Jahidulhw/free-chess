@@ -195,8 +195,14 @@ function EndgamesTab({ onStart }) {
                   <p>{endgame.intro}</p>
                 </div>
                 <div className="lesson-card__actions">
-                  <button type="button" onClick={() => onStart(endgame.id)}>
-                    Drill
+                  <button type="button" onClick={() => onStart(endgame.id, 'learn')}>
+                    Learn
+                  </button>
+                  <button type="button" onClick={() => onStart(endgame.id, 'practice')}>
+                    Practice
+                  </button>
+                  <button type="button" onClick={() => onStart(endgame.id, 'challenge')}>
+                    Challenge
                   </button>
                 </div>
               </div>

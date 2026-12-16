@@ -5,27 +5,493 @@
   "popularity": 1,
   "category": "basic-mates",
   "difficulty": "beginner",
-  "side": "w",
   "title": "King and Rook vs. King",
   "intro": "One of the first checkmating techniques every player should learn. Use the rook to fence the enemy king into a shrinking box along a rank or file, then walk your own king up to help drive it to the edge of the board, where the rook delivers mate.",
   "positions": [
     {
       "fen": "4k3/8/8/8/8/8/8/R3K3 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 20,
-      "hint": "Cut the king off with the rook first, then bring your king closer before trying to check."
+      "hint": "Cut the king off with the rook first, then bring your king closer before trying to check.",
+      "line": [
+        {
+          "move": "Ra7",
+          "why": "Cut the king off along the 8th rank, confining it to the back rank before bringing your king up."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kd1",
+          "why": "Walk your king toward the action — the rook alone can't deliver mate, it needs the king's help."
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Kc2",
+          "why": "Keep approaching; every step closer narrows the box."
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rh7",
+          "why": "No king move makes progress right now, so shift the rook along the same rank instead — a waiting move that keeps the king confined and hands the move back to Black."
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Kb3",
+          "why": "Continue the king's march toward the corner."
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Kc4",
+          "why": "Keep closing the distance."
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Kd5",
+          "why": "Keep closing the distance."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Ke6",
+          "why": "Bring the king level with the rook's cutoff rank."
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Kd6",
+          "why": "Take the opposition, forcing the enemy king back toward the corner."
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Kc6",
+          "why": "Keep squeezing the king toward the corner."
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Kb6",
+          "why": "Your king now controls the key squares next to the corner — the mate is ready."
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rh8#",
+          "why": "Checkmate along the back rank: the king has no escape since your king covers every flight square."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "Kd2",
+              "why": "Same plan on the other side of the board — march your king toward the action."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Kc3",
+              "why": "Continue approaching."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Kb4",
+              "why": "Continue approaching."
+            },
+            {
+              "move": "Kc8"
+            },
+            {
+              "move": "Kb5",
+              "why": "Keep closing in."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Kc5",
+              "why": "Keep closing in."
+            },
+            {
+              "move": "Kc8"
+            },
+            {
+              "move": "Kd6",
+              "why": "Take the opposition to push the king back toward the corner."
+            },
+            {
+              "move": "Kb8"
+            },
+            {
+              "move": "Rc7",
+              "why": "A waiting move with the rook — it keeps the king boxed in while passing the move to Black."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Kc5",
+              "why": "Keep your king central and ready to support the mate."
+            },
+            {
+              "move": "Kb8"
+            },
+            {
+              "move": "Kb6",
+              "why": "Your king controls the escape squares next to the corner."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Rc8#",
+              "why": "Checkmate along the back rank — no escape squares remain."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/8/8/3k4/8/8/8/3KR3 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 16,
-      "hint": "Cut the king off along a file or rank, then march your own king up to support the mate."
+      "hint": "Cut the king off along a file or rank, then march your own king up to support the mate.",
+      "line": [
+        {
+          "move": "Re2",
+          "why": "Cut the king off along a file, confining it to one side of the board."
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Rd2",
+          "why": "Follow the king, keeping the file cutoff while narrowing the box."
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Rc2",
+          "why": "Keep shifting the cutoff file to stay in front of the king as it runs."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Kc1",
+          "why": "Bring your own king up — the rook needs help to finish the mate."
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Kb1",
+          "why": "Continue the king's march toward the corner."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Ka2",
+          "why": "Keep closing the distance toward the king."
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Rb2",
+          "why": "A rook waiting move: it keeps the file cutoff while passing the move to Black, since your king has no useful move right now."
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Rb1",
+          "why": "Another waiting move with the rook to maintain the zugzwang."
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Ka3",
+          "why": "Keep marching your king toward the corner."
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Ka4",
+          "why": "Keep marching your king toward the corner."
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "Ka5",
+          "why": "Keep marching your king toward the corner."
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Kb6",
+          "why": "Take the opposition next to the corner, cutting off the king's last escape squares."
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rc1",
+          "why": "Reposition the rook onto the mating file now that your king controls the key squares."
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Rc8#",
+          "why": "Checkmate — the king is boxed into the corner with no flight squares left."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd4"
+            },
+            {
+              "move": "Kc2",
+              "why": "Bring your king up to help the rook — it can't mate alone."
+            },
+            {
+              "move": "Kc4"
+            },
+            {
+              "move": "Rd2",
+              "why": "Re-establish the file cutoff now that the king has shifted."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Rd4+",
+              "why": "Check from the side to push the king back while your king keeps approaching."
+            },
+            {
+              "move": "Kb5"
+            },
+            {
+              "move": "Kb3",
+              "why": "Keep closing the distance toward the king."
+            },
+            {
+              "move": "Kc5"
+            },
+            {
+              "move": "Rd1",
+              "why": "Shift the rook to a safe waiting square, keeping the cutoff while forcing Black to move."
+            },
+            {
+              "move": "Kb5"
+            },
+            {
+              "move": "Rc1",
+              "why": "Another waiting move to maintain the zugzwang and keep driving the king back."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Kc4",
+              "why": "Keep marching your king toward the corner."
+            },
+            {
+              "move": "Kb6"
+            },
+            {
+              "move": "Kb4",
+              "why": "Keep marching your king toward the corner."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Kc5",
+              "why": "Keep marching your king toward the corner."
+            },
+            {
+              "move": "Kb7"
+            },
+            {
+              "move": "Kb5",
+              "why": "Keep marching your king toward the corner."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Kc6",
+              "why": "Take the key squares next to the corner."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Kc7",
+              "why": "Your king now covers the escape squares — the mate is one move away."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Ra1#",
+              "why": "Checkmate along the open file — no escape squares remain."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kc5"
+            },
+            {
+              "move": "Rd2",
+              "why": "Re-establish the cutoff on the new file."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Rc2",
+              "why": "Shift the cutoff to stay directly in front of the retreating king."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Rc7",
+              "why": "Chase the king toward the corner with the rook, staying a safe distance away."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Rb7",
+              "why": "Keep the rook controlling the file while cornering the king."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Rb1",
+              "why": "A waiting move with the rook — hand the move back to Black since your king isn't ready to approach yet."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Rb2",
+              "why": "Another rook waiting move to keep the zugzwang going."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Kc2",
+              "why": "Now bring your king into the action."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Kc3",
+              "why": "Keep marching your king toward the corner."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Kc4",
+              "why": "Keep marching your king toward the corner."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Kc5",
+              "why": "Keep marching your king toward the corner."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Kc6",
+              "why": "Keep marching your king toward the corner."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Kc7",
+              "why": "Take the key squares next to the corner — the king has nowhere left to run."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Ra2#",
+              "why": "Checkmate along the file — every escape square is covered."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "6k1/8/6K1/8/8/8/8/5R2 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 10,
-      "hint": "The king is already pushed to the edge — use the rook to restrict it further and deliver mate quickly."
+      "hint": "The king is already pushed to the edge — use the rook to restrict it further and deliver mate quickly.",
+      "line": [
+        {
+          "move": "Rf2",
+          "why": "The king is already pinned to the edge — bring the rook in to cut off its last rank and force it into the corner."
+        },
+        {
+          "move": "Kh8"
+        },
+        {
+          "move": "Rf8#",
+          "why": "Checkmate: the king has no flight squares, since your own king covers g7 and h7 and the rook covers the back rank."
+        }
+      ]
     }
   ]
 }

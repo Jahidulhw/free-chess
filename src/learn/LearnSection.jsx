@@ -4,9 +4,10 @@ import { getEndgameById } from '../data/endgames'
 import { LearnHome } from './LearnHome'
 import { LessonScreen } from './LessonScreen'
 import { EndgameScreen } from './EndgameScreen'
+import { EndgameLessonScreen } from './EndgameLessonScreen'
 
 export function LearnSection() {
-  const [selection, setSelection] = useState(null) // { kind: 'opening', lessonId, mode } | { kind: 'endgame', lessonId } | null
+  const [selection, setSelection] = useState(null) // { kind: 'opening', lessonId, mode } | { kind: 'endgame', lessonId, mode } | null
 
   if (selection?.kind === 'opening') {
     const lesson = getOpeningById(selection.lessonId)
@@ -25,14 +26,24 @@ export function LearnSection() {
   if (selection?.kind === 'endgame') {
     const lesson = getEndgameById(selection.lessonId)
     if (lesson) {
-      return <EndgameScreen key={selection.lessonId} lesson={lesson} onExit={() => setSelection(null)} />
+      if (selection.mode === 'challenge') {
+        return <EndgameScreen key={selection.lessonId} lesson={lesson} onExit={() => setSelection(null)} />
+      }
+      return (
+        <EndgameLessonScreen
+          key={`${selection.lessonId}-${selection.mode}`}
+          lesson={lesson}
+          mode={selection.mode}
+          onExit={() => setSelection(null)}
+        />
+      )
     }
   }
 
   return (
     <LearnHome
       onStartOpening={(lessonId, mode) => setSelection({ kind: 'opening', lessonId, mode })}
-      onStartEndgame={(lessonId) => setSelection({ kind: 'endgame', lessonId })}
+      onStartEndgame={(lessonId, mode) => setSelection({ kind: 'endgame', lessonId, mode })}
     />
   )
 }

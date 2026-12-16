@@ -413,6 +413,10 @@
   box-shadow: 0 0 0 4px rgba(220, 40, 40, 0.65);
 }
 
+.board-wrapper--alt {
+  box-shadow: 0 0 0 4px rgba(60, 130, 220, 0.65);
+}
+
 .lesson-panel {
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -455,6 +459,16 @@
   border-radius: 8px;
   background: transparent;
   color: var(--text-h);
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.lesson-panel__next {
+  align-self: flex-start;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-contrast);
   padding: 6px 14px;
   font-size: 13px;
 }

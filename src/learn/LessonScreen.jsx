@@ -2,7 +2,7 @@ import { Board } from '../components/Board'
 import { MoveList } from '../components/MoveList'
 import { useLesson } from './useLesson'
 
-export function LessonScreen({ lesson, mode, onExit }) {
+export function LessonScreen({ lesson, mode, onExit, onNext, positionLabel }) {
   const {
     fen,
     turn,
@@ -17,6 +17,8 @@ export function LessonScreen({ lesson, mode, onExit }) {
     missCount,
     hintLevel,
     feedback,
+    checking,
+    liveMode,
     status,
     attemptMove,
     restart,
@@ -31,15 +33,23 @@ export function LessonScreen({ lesson, mode, onExit }) {
   let headline = ''
   let detail = null
 
-  if (status === 'complete') {
+  if (checking) {
+    headline = 'Checking…'
+  } else if (feedback === 'alt') {
+    headline = 'Also works!'
+  } else if (status === 'complete') {
     headline = 'Lesson complete!'
   } else if (status === 'failed') {
-    headline = `Not quite — the move was ${currentPlyData?.san}.`
-    detail = currentPlyData?.why ?? null
+    headline = liveMode
+      ? 'Not quite — that move changes the result.'
+      : `Not quite — the move was ${currentPlyData?.san}.`
+    detail = liveMode ? null : (currentPlyData?.why ?? null)
   } else if (isOpponentTurn) {
     headline = "Opponent's move…"
   } else if (canMove) {
-    if (mode === 'learn') {
+    if (liveMode) {
+      headline = 'Your move — any move that keeps the result works.'
+    } else if (mode === 'learn') {
       headline = `Play ${currentPlyData.san}`
       detail = currentPlyData.why ?? null
     } else if (hintLevel >= 1) {
@@ -58,6 +68,7 @@ export function LessonScreen({ lesson, mode, onExit }) {
         </button>
         <h2 className="lesson__title">
           {lesson.title} · {mode === 'learn' ? 'Learn' : 'Practice'}
+          {positionLabel ? ` · ${positionLabel}` : ''}
         </h2>
       </div>
       <div className="game-layout">
@@ -88,9 +99,16 @@ export function LessonScreen({ lesson, mode, onExit }) {
             <p className="lesson-panel__progress">
               Move {myMoveNumber} of {myMoveCount}
             </p>
-            <button type="button" className="lesson-panel__restart" onClick={restart}>
-              Restart
-            </button>
+            <div className="lesson-panel__actions">
+              <button type="button" className="lesson-panel__restart" onClick={restart}>
+                Restart
+              </button>
+              {onNext && status === 'complete' && (
+                <button type="button" className="lesson-panel__next" onClick={onNext}>
+                  Next →
+                </button>
+              )}
+            </div>
           </div>
           <MoveList history={history} />
         </div>
