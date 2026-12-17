@@ -5,21 +5,456 @@
   "popularity": 17,
   "category": "king-pawn",
   "difficulty": "advanced",
-  "side": "w",
   "title": "The Réti Maneuver",
   "intro": "Made famous by Richard Réti's 1921 study, a king can sometimes chase down a pawn that looks hopelessly far away by moving diagonally — a single king move can threaten to catch the enemy pawn AND support your own at the same time.",
   "positions": [
     {
       "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "Your king looks too far away to catch the h-pawn — but a diagonal path lets it threaten both the black pawn and support your own c-pawn at once."
+      "hint": "Your king looks too far away to catch the h-pawn — but a diagonal path lets it threaten both the black pawn and support your own c-pawn at once.",
+      "line": [
+        {
+          "move": "Kg7",
+          "why": "Walk the king closer to g7 — it's needed to help finish this."
+        },
+        {
+          "move": "h4"
+        },
+        {
+          "move": "Kf6",
+          "why": "Bring the king up to f6 to support the attack."
+        },
+        {
+          "move": "h3"
+        },
+        {
+          "move": "Ke6",
+          "why": "Keep advancing the king toward e6."
+        },
+        {
+          "move": "h2"
+        },
+        {
+          "move": "c7",
+          "why": "Push the pawn to c7 now that it's safely supported."
+        },
+        {
+          "move": "h1=Q"
+        },
+        {
+          "move": "c8=Q+",
+          "why": "Promote on c8 — the point of the whole maneuver."
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Qc2",
+          "why": "Reposition the queen to c2 to control more squares around the king."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qd2+",
+          "why": "Check with the queen from d2 to drive the king back."
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Qc2+",
+          "why": "Check with the queen from c2 to drive the king back."
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Qd2",
+          "why": "Shift the queen to d2, tightening the net."
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "Qe2",
+          "why": "Reposition the queen to e2 to control more squares around the king."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2",
+          "why": "Shift the queen to c2, tightening the net."
+        },
+        {
+          "move": "Qe1+"
+        },
+        {
+          "move": "Kd5",
+          "why": "Close the distance — step the king to d5."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qd2",
+          "why": "Reposition the queen to d2 to control more squares around the king."
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "Qe2",
+          "why": "Shift the queen to e2, tightening the net."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2",
+          "why": "Reposition the queen to c2 to control more squares around the king."
+        },
+        {
+          "move": "Qe1"
+        },
+        {
+          "move": "Qg2",
+          "why": "Shift the queen to g2, tightening the net."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2",
+          "why": "Reposition the queen to c2 to control more squares around the king."
+        },
+        {
+          "move": "Qe1"
+        },
+        {
+          "move": "Qg2",
+          "why": "Shift the queen to g2, tightening the net."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2",
+          "why": "Reposition the queen to c2 to control more squares around the king."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kb6"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Kf6",
+              "why": "March the king in to f6 to help seal off the king's escape."
+            },
+            {
+              "move": "h4"
+            },
+            {
+              "move": "Ke5",
+              "why": "Centralize the king further by stepping to e5."
+            },
+            {
+              "move": "h3"
+            },
+            {
+              "move": "Kd6",
+              "why": "Walk the king closer to d6 — it's needed to help finish this."
+            },
+            {
+              "move": "h2"
+            },
+            {
+              "move": "c7",
+              "why": "Push the pawn to c7 now that it's safely supported."
+            },
+            {
+              "move": "h1=Q"
+            },
+            {
+              "move": "c8=Q",
+              "why": "Promote on c8 — the point of the whole maneuver."
+            },
+            {
+              "move": "Qa1"
+            },
+            {
+              "move": "Qc2",
+              "why": "Shift the queen to c2, tightening the net."
+            },
+            {
+              "move": "Qe1"
+            },
+            {
+              "move": "Qa2+",
+              "why": "Check with the queen from a2 to drive the king back."
+            },
+            {
+              "move": "Kb6"
+            },
+            {
+              "move": "Qb2+",
+              "why": "Check with the queen from b2 to drive the king back."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Qa2+",
+              "why": "Check with the queen from a2 to drive the king back."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Qb2+",
+              "why": "Check with the queen from b2 to drive the king back."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Qa2+",
+              "why": "Check with the queen from a2 to drive the king back."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Qb2+",
+              "why": "Check with the queen from b2 to drive the king back."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Qa2+",
+              "why": "Check with the queen from a2 to drive the king back."
+            },
+            {
+              "move": "Kb4"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "K7/8/5P1k/p7/8/8/8/8 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "The same idea mirrored on the other side of the board — find the diagonal path that does two jobs at once."
+      "hint": "The same idea mirrored on the other side of the board — find the diagonal path that does two jobs at once.",
+      "line": [
+        {
+          "move": "Kb7",
+          "why": "Walk the king closer to b7 — it's needed to help finish this."
+        },
+        {
+          "move": "a4"
+        },
+        {
+          "move": "Kc6",
+          "why": "Bring the king up to c6 to support the attack."
+        },
+        {
+          "move": "a3"
+        },
+        {
+          "move": "Kd6",
+          "why": "Keep advancing the king toward d6."
+        },
+        {
+          "move": "a2"
+        },
+        {
+          "move": "f7",
+          "why": "Push the pawn to f7 now that it's safely supported."
+        },
+        {
+          "move": "a1=Q"
+        },
+        {
+          "move": "f8=Q+",
+          "why": "Promote on f8 — the point of the whole maneuver."
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Qf2",
+          "why": "Reposition the queen to f2 to control more squares around the king."
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "Qd2+",
+          "why": "Check with the queen from d2 to drive the king back."
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Qe2+",
+          "why": "Check with the queen from e2 to drive the king back."
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "Qd2",
+          "why": "Shift the queen to d2, tightening the net."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2",
+          "why": "Reposition the queen to c2 to control more squares around the king."
+        },
+        {
+          "move": "Qe1"
+        },
+        {
+          "move": "Qa2",
+          "why": "Shift the queen to a2, tightening the net."
+        },
+        {
+          "move": "Qc1"
+        },
+        {
+          "move": "Qe2",
+          "why": "Reposition the queen to e2 to control more squares around the king."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2",
+          "why": "Shift the queen to c2, tightening the net."
+        },
+        {
+          "move": "Qe1"
+        },
+        {
+          "move": "Qa2",
+          "why": "Reposition the queen to a2 to control more squares around the king."
+        },
+        {
+          "move": "Qc1"
+        },
+        {
+          "move": "Qe2",
+          "why": "Shift the queen to e2, tightening the net."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2",
+          "why": "Reposition the queen to c2 to control more squares around the king."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "Kc6",
+              "why": "Close the distance — step the king to c6."
+            },
+            {
+              "move": "Kxf6"
+            },
+            {
+              "move": "Kb5",
+              "why": "March the king in to b5 to help seal off the king's escape."
+            },
+            {
+              "move": "a4"
+            },
+            {
+              "move": "Kxa4",
+              "why": "Scoop up the pawn with the king on a4 — once it's gone, the position simplifies."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Kc6",
+              "why": "Walk the king closer to c6 — it's needed to help finish this."
+            },
+            {
+              "move": "a4"
+            },
+            {
+              "move": "Kd5",
+              "why": "Bring the king up to d5 to support the attack."
+            },
+            {
+              "move": "a3"
+            },
+            {
+              "move": "Ke6",
+              "why": "Keep advancing the king toward e6."
+            },
+            {
+              "move": "a2"
+            },
+            {
+              "move": "f7",
+              "why": "Push the pawn to f7 now that it's safely supported."
+            },
+            {
+              "move": "a1=Q"
+            },
+            {
+              "move": "f8=Q",
+              "why": "Promote on f8 — the point of the whole maneuver."
+            },
+            {
+              "move": "Qb1"
+            },
+            {
+              "move": "Qf2",
+              "why": "Shift the queen to f2, tightening the net."
+            },
+            {
+              "move": "Qa1"
+            },
+            {
+              "move": "Qc2+",
+              "why": "Check with the queen from c2 to drive the king back."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
