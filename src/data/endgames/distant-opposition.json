@@ -5,15 +5,306 @@
   "popularity": 15,
   "category": "king-pawn",
   "difficulty": "advanced",
-  "side": "w",
   "title": "Distant Opposition",
   "intro": "The rule of opposition applies even when the kings are far apart on the same file: count the squares between them. If it's an even number, the side NOT to move will claim the opposition once the kings meet.",
   "positions": [
     {
       "fen": "3k4/8/8/8/8/8/3P4/3K4 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 35,
-      "hint": "Count the squares between the kings on the d-file — with the right approach, you'll claim the opposition exactly when it matters."
+      "hint": "Count the squares between the kings on the d-file — with the right approach, you'll claim the opposition exactly when it matters.",
+      "line": [
+        {
+          "move": "Kc2",
+          "why": "Walk the king closer to c2 — it's needed to help finish this."
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Kc3",
+          "why": "Bring the king up to c3 to support the attack."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "Kd4",
+          "why": "Keep advancing the king toward d4."
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "d3",
+          "why": "Push the pawn to d3 now that it's safely supported."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "Ke5",
+          "why": "Close the distance — step the king to e5."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kd5",
+          "why": "March the king in to d5 to help seal off the king's escape."
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Ke6",
+          "why": "Centralize the king further by stepping to e6."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "d4",
+          "why": "Advance the pawn to d4 — your king clears the way."
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "d5",
+          "why": "Push the pawn to d5 now that it's safely supported."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kd6",
+          "why": "Walk the king closer to d6 — it's needed to help finish this."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Kc7",
+          "why": "Bring the king up to c7 to support the attack."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "d6+",
+          "why": "Advance the pawn to d6 — your king clears the way."
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "d7",
+          "why": "Push the pawn to d7 now that it's safely supported."
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "d8=Q+",
+          "why": "Promote on d8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Kc3",
+              "why": "Keep advancing the king toward c3."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Kd4",
+              "why": "Close the distance — step the king to d4."
+            },
+            {
+              "move": "Kd6"
+            },
+            {
+              "move": "d3",
+              "why": "Push the pawn to d3 now that it's safely supported."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Ke5",
+              "why": "March the king in to e5 to help seal off the king's escape."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Kd5",
+              "why": "Centralize the king further by stepping to d5."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "Ke6",
+              "why": "Walk the king closer to e6 — it's needed to help finish this."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "d4",
+              "why": "Advance the pawn to d4 — your king clears the way."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "d5",
+              "why": "Push the pawn to d5 now that it's safely supported."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Kd6",
+              "why": "Bring the king up to d6 to support the attack."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Kc7",
+              "why": "Keep advancing the king toward c7."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "d6+",
+              "why": "Advance the pawn to d6 — your king clears the way."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "d7",
+              "why": "Push the pawn to d7 now that it's safely supported."
+            },
+            {
+              "move": "Kd5"
+            },
+            {
+              "move": "d8=Q+",
+              "why": "Promote on d8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "Kc3",
+              "why": "Close the distance — step the king to c3."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "Kd4",
+              "why": "March the king in to d4 to help seal off the king's escape."
+            },
+            {
+              "move": "Kd6"
+            },
+            {
+              "move": "d3",
+              "why": "Push the pawn to d3 now that it's safely supported."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Ke5",
+              "why": "Centralize the king further by stepping to e5."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Kd5",
+              "why": "Walk the king closer to d5 — it's needed to help finish this."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "Ke6",
+              "why": "Bring the king up to e6 to support the attack."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "d4",
+              "why": "Advance the pawn to d4 — your king clears the way."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "d5",
+              "why": "Push the pawn to d5 now that it's safely supported."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Kd6",
+              "why": "Keep advancing the king toward d6."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Kc7",
+              "why": "Close the distance — step the king to c7."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "d6+",
+              "why": "Advance the pawn to d6 — your king clears the way."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "d7",
+              "why": "Push the pawn to d7 now that it's safely supported."
+            },
+            {
+              "move": "Kd5"
+            },
+            {
+              "move": "d8=Q+",
+              "why": "Promote on d8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

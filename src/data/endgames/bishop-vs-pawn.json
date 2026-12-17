@@ -5,21 +5,142 @@
   "popularity": 34,
   "category": "minor-pieces",
   "difficulty": "intermediate",
-  "side": "w",
   "title": "Bishop vs. Pawn",
   "intro": "A bishop usually has an easier time than a knight against a lone pawn, since it can control the promotion square from a distance — but when the defending king is close enough to support the pawn, even the bishop can only hold a draw.",
   "positions": [
     {
       "fen": "8/8/8/3k4/8/3p4/8/2BK4 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "The defending king is well-placed — your bishop alone can't make progress here."
+      "hint": "The defending king is well-placed — your bishop alone can't make progress here.",
+      "line": [
+        {
+          "move": "Bb2",
+          "why": "Reposition the bishop to b2 to control more key squares."
+        },
+        {
+          "move": "d2"
+        },
+        {
+          "move": "Kxd2",
+          "why": "Scoop up the pawn with the king on d2 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kc4"
+            },
+            {
+              "move": "Ba1",
+              "why": "Shift the bishop to a1, tightening the net around the king."
+            },
+            {
+              "move": "d2"
+            },
+            {
+              "move": "Kxd2",
+              "why": "Scoop up the pawn with the king on d2 — once it's gone, the position simplifies."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke4"
+            },
+            {
+              "move": "Ba1",
+              "why": "Re-angle the bishop onto a1, cutting off more escape squares."
+            },
+            {
+              "move": "d2"
+            },
+            {
+              "move": "Kxd2",
+              "why": "Scoop up the pawn with the king on d2 — once it's gone, the position simplifies."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/8/8/8/3k4/3p4/8/2BK4 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Keep the bishop watching the promotion square and accept the draw — there's no win here."
+      "hint": "Keep the bishop watching the promotion square and accept the draw — there's no win here.",
+      "line": [
+        {
+          "move": "Bb2+",
+          "why": "Check with the bishop from b2, forcing the king back toward the corner."
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Ba1",
+          "why": "Shift the bishop to a1, tightening the net around the king."
+        },
+        {
+          "move": "d2"
+        },
+        {
+          "move": "Bb2",
+          "why": "Re-angle the bishop onto b2, cutting off more escape squares."
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Kxd2",
+          "why": "Scoop up the pawn with the king on d2 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kc4"
+            },
+            {
+              "move": "Ba1",
+              "why": "Swing the bishop over to a1 to help box in the king."
+            },
+            {
+              "move": "d2"
+            },
+            {
+              "move": "Kxd2",
+              "why": "Scoop up the pawn with the king on d2 — once it's gone, the position simplifies."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke4"
+            },
+            {
+              "move": "Ba1",
+              "why": "Move the bishop to a1 to keep the wall intact."
+            },
+            {
+              "move": "d2"
+            },
+            {
+              "move": "Kxd2",
+              "why": "Scoop up the pawn with the king on d2 — once it's gone, the position simplifies."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

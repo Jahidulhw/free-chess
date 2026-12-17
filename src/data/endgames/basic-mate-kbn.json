@@ -5,27 +5,1280 @@
   "popularity": 5,
   "category": "basic-mates",
   "difficulty": "advanced",
-  "side": "w",
   "title": "King, Bishop, and Knight vs. King",
   "intro": "The hardest of the basic mates — the king can only be mated in the corner that matches your bishop's color. Use the king and knight to herd the enemy king toward that corner while the bishop controls key diagonals, then bring the knight in to finish.",
   "positions": [
     {
       "fen": "4k3/8/8/8/8/8/8/K3BN2 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 45,
-      "hint": "Figure out which corner matches your bishop's color, then drive the enemy king toward that corner — not the other one."
+      "hint": "Figure out which corner matches your bishop's color, then drive the enemy king toward that corner — not the other one.",
+      "line": [
+        {
+          "move": "Ne3",
+          "why": "Reroute the knight to e3 to cover another escape square."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Bg3",
+          "why": "Reposition the bishop to g3 to control more key squares."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "Kb2",
+          "why": "Walk the king closer to b2 — it's needed to help finish this."
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Kb3",
+          "why": "Bring the king up to b3 to support the attack."
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Kc3",
+          "why": "Keep advancing the king toward c3."
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Kd4",
+          "why": "Close the distance — step the king to d4."
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Nc4+",
+          "why": "Check with the knight on c4, driving the king back toward the corner."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Bf2",
+          "why": "Shift the bishop to f2, tightening the net around the king."
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Kd5",
+          "why": "March the king in to d5 to help seal off the king's escape."
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Nd6",
+          "why": "Reposition the knight to d6 to help control the key squares."
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Ne8",
+          "why": "Shift the knight to e8, keeping the king's options limited."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Bd4",
+          "why": "Re-angle the bishop onto d4, cutting off more escape squares."
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Ke4",
+          "why": "Centralize the king further by stepping to e4."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Nc7",
+          "why": "Reroute the knight to c7 to cover another escape square."
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Ke3",
+          "why": "Walk the king closer to e3 — it's needed to help finish this."
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Kd3",
+          "why": "Bring the king up to d3 to support the attack."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Bf2",
+          "why": "Swing the bishop over to f2 to help box in the king."
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Be1",
+          "why": "Move the bishop to e1 to keep the wall intact."
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Nd5",
+          "why": "Hop the knight to d5, boxing the king in further."
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Nb6",
+          "why": "Reposition the knight to b6 to help control the key squares."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "Bg3",
+              "why": "Reposition the bishop to g3 to control more key squares."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Kb2",
+              "why": "Keep advancing the king toward b2."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Kc3",
+              "why": "Close the distance — step the king to c3."
+            },
+            {
+              "move": "Kc5"
+            },
+            {
+              "move": "Bh2",
+              "why": "Shift the bishop to h2, tightening the net around the king."
+            },
+            {
+              "move": "Kb5"
+            },
+            {
+              "move": "Kd4",
+              "why": "March the king in to d4 to help seal off the king's escape."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Nc4+",
+              "why": "Check with the knight on c4, driving the king back toward the corner."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Bg1",
+              "why": "Re-angle the bishop onto g1, cutting off more escape squares."
+            },
+            {
+              "move": "Kb5"
+            },
+            {
+              "move": "Kd5",
+              "why": "Centralize the king further by stepping to d5."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Nd6",
+              "why": "Reroute the knight to d6 to cover another escape square."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Ne8",
+              "why": "Hop the knight to e8, boxing the king in further."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Bd4",
+              "why": "Swing the bishop over to d4 to help box in the king."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Ke4",
+              "why": "Walk the king closer to e4 — it's needed to help finish this."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Nc7",
+              "why": "Reposition the knight to c7 to help control the key squares."
+            },
+            {
+              "move": "Kc4"
+            },
+            {
+              "move": "Ke3",
+              "why": "Bring the king up to e3 to support the attack."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Kd3",
+              "why": "Keep advancing the king toward d3."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Bf2",
+              "why": "Move the bishop to f2 to keep the wall intact."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Be1",
+              "why": "Reposition the bishop to e1 to control more key squares."
+            },
+            {
+              "move": "Kb2"
+            },
+            {
+              "move": "Nd5",
+              "why": "Shift the knight to d5, keeping the king's options limited."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Nb6",
+              "why": "Reroute the knight to b6 to cover another escape square."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Bg3",
+              "why": "Shift the bishop to g3, tightening the net around the king."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Kb2",
+              "why": "Close the distance — step the king to b2."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Kc3",
+              "why": "March the king in to c3 to help seal off the king's escape."
+            },
+            {
+              "move": "Kc5"
+            },
+            {
+              "move": "Bh2",
+              "why": "Re-angle the bishop onto h2, cutting off more escape squares."
+            },
+            {
+              "move": "Kb5"
+            },
+            {
+              "move": "Kd4",
+              "why": "Centralize the king further by stepping to d4."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Nc4+",
+              "why": "Check with the knight on c4, driving the king back toward the corner."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Bg1",
+              "why": "Swing the bishop over to g1 to help box in the king."
+            },
+            {
+              "move": "Kb5"
+            },
+            {
+              "move": "Kd5",
+              "why": "Walk the king closer to d5 — it's needed to help finish this."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Nd6",
+              "why": "Reposition the knight to d6 to help control the key squares."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Ne8",
+              "why": "Shift the knight to e8, keeping the king's options limited."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Bd4",
+              "why": "Move the bishop to d4 to keep the wall intact."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Ke4",
+              "why": "Bring the king up to e4 to support the attack."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Nc7",
+              "why": "Reroute the knight to c7 to cover another escape square."
+            },
+            {
+              "move": "Kc4"
+            },
+            {
+              "move": "Ke3",
+              "why": "Keep advancing the king toward e3."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Kd3",
+              "why": "Close the distance — step the king to d3."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Bf2",
+              "why": "Reposition the bishop to f2 to control more key squares."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Be1",
+              "why": "Shift the bishop to e1, tightening the net around the king."
+            },
+            {
+              "move": "Kb2"
+            },
+            {
+              "move": "Nd5",
+              "why": "Hop the knight to d5, boxing the king in further."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Nb6",
+              "why": "Reposition the knight to b6 to help control the key squares."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/8/4k3/8/8/4BN2/8/4K3 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 40,
-      "hint": "Keep your king and knight working together to cut off escape squares while steering the king to the right-colored corner."
+      "hint": "Keep your king and knight working together to cut off escape squares while steering the king to the right-colored corner.",
+      "line": [
+        {
+          "move": "Nd2",
+          "why": "Reroute the knight to d2 to cover another escape square."
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Ke2",
+          "why": "Walk the king closer to e2 — it's needed to help finish this."
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Nc4+",
+          "why": "Check with the knight on c4, driving the king back toward the corner."
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Nb6",
+          "why": "Reposition the knight to b6 to help control the key squares."
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Bc5",
+          "why": "Reposition the bishop to c5 to control more key squares."
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Bd6+",
+          "why": "Give a check on d6 to keep the king penned in."
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kf2",
+          "why": "Bring the king up to f2 to support the attack."
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kf3",
+          "why": "Keep advancing the king toward f3."
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Ba3",
+          "why": "Re-angle the bishop onto a3, cutting off more escape squares."
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Bc5",
+          "why": "Swing the bishop over to c5 to help box in the king."
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Ke4",
+          "why": "Close the distance — step the king to e4."
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Nc4",
+          "why": "Shift the knight to c4, keeping the king's options limited."
+        },
+        {
+          "move": "Ke2"
+        },
+        {
+          "move": "Be3",
+          "why": "Move the bishop to e3 to keep the wall intact."
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Kf3",
+          "why": "March the king in to f3 to help seal off the king's escape."
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Bf2+",
+          "why": "Give a check on f2 to keep the king penned in."
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Ke3",
+          "why": "Centralize the king further by stepping to e3."
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Nb6",
+          "why": "Reroute the knight to b6 to cover another escape square."
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Be1",
+          "why": "Shift the bishop to e1, tightening the net around the king."
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ba5",
+          "why": "Re-angle the bishop onto a5, cutting off more escape squares."
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kd2",
+          "why": "Walk the king closer to d2 — it's needed to help finish this."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke5"
+            },
+            {
+              "move": "Ke2",
+              "why": "Bring the king up to e2 to support the attack."
+            },
+            {
+              "move": "Kd5"
+            },
+            {
+              "move": "Kd3",
+              "why": "Keep advancing the king toward d3."
+            },
+            {
+              "move": "Ke5"
+            },
+            {
+              "move": "Nc4+",
+              "why": "Check with the knight on c4, driving the king back toward the corner."
+            },
+            {
+              "move": "Kd5"
+            },
+            {
+              "move": "Bd4",
+              "why": "Swing the bishop over to d4 to help box in the king."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Ke4",
+              "why": "Close the distance — step the king to e4."
+            },
+            {
+              "move": "Kb7"
+            },
+            {
+              "move": "Kd5",
+              "why": "March the king in to d5 to help seal off the king's escape."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "Nb6",
+              "why": "Reposition the knight to b6 to help control the key squares."
+            },
+            {
+              "move": "Kb7"
+            },
+            {
+              "move": "Kd6",
+              "why": "Centralize the king further by stepping to d6."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Kc6",
+              "why": "Walk the king closer to c6 — it's needed to help finish this."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Be5",
+              "why": "Move the bishop to e5 to keep the wall intact."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Bb8",
+              "why": "Reposition the bishop to b8 to control more key squares."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Nd5",
+              "why": "Shift the knight to d5, keeping the king's options limited."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Be5",
+              "why": "Shift the bishop to e5, tightening the net around the king."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Ne3",
+              "why": "Reroute the knight to e3 to cover another escape square."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Kb6",
+              "why": "Bring the king up to b6 to support the attack."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Bc3",
+              "why": "Re-angle the bishop onto c3, cutting off more escape squares."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Be1",
+              "why": "Swing the bishop over to e1 to help box in the king."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Bd2",
+              "why": "Move the bishop to d2 to keep the wall intact."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Ka5",
+              "why": "Keep advancing the king toward a5."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf5"
+            },
+            {
+              "move": "Nc4",
+              "why": "Hop the knight to c4, boxing the king in further."
+            },
+            {
+              "move": "Ke4"
+            },
+            {
+              "move": "Kd2",
+              "why": "Close the distance — step the king to d2."
+            },
+            {
+              "move": "Kd5"
+            },
+            {
+              "move": "Kd3",
+              "why": "March the king in to d3 to help seal off the king's escape."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Kd4",
+              "why": "Centralize the king further by stepping to d4."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Na5",
+              "why": "Reposition the knight to a5 to help control the key squares."
+            },
+            {
+              "move": "Kd6"
+            },
+            {
+              "move": "Bf4+",
+              "why": "Give a check on f4 to keep the king penned in."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "Nb3",
+              "why": "Shift the knight to b3, keeping the king's options limited."
+            },
+            {
+              "move": "Kf5"
+            },
+            {
+              "move": "Bc7",
+              "why": "Shift the bishop to c7, tightening the net around the king."
+            },
+            {
+              "move": "Kg4"
+            },
+            {
+              "move": "Ke3",
+              "why": "Walk the king closer to e3 — it's needed to help finish this."
+            },
+            {
+              "move": "Kh4"
+            },
+            {
+              "move": "Nc5",
+              "why": "Reroute the knight to c5 to cover another escape square."
+            },
+            {
+              "move": "Kg4"
+            },
+            {
+              "move": "Bf4",
+              "why": "Re-angle the bishop onto f4, cutting off more escape squares."
+            },
+            {
+              "move": "Kh4"
+            },
+            {
+              "move": "Kf3",
+              "why": "Bring the king up to f3 to support the attack."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Kg3",
+              "why": "Keep advancing the king toward g3."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "Kg4",
+              "why": "Close the distance — step the king to g4."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "Bc7",
+              "why": "Swing the bishop over to c7 to help box in the king."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "Bd8",
+              "why": "Move the bishop to d8 to keep the wall intact."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kf5",
+              "why": "March the king in to f5 to help seal off the king's escape."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Bg5",
+              "why": "Reposition the bishop to g5 to control more key squares."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Ne4",
+              "why": "Hop the knight to e4, boxing the king in further."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "6k1/8/8/4B3/8/5N2/8/4K3 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 30,
-      "hint": "The king is already near a corner — check that it's the correct color for your bishop before forcing it all the way in."
+      "hint": "The king is already near a corner — check that it's the correct color for your bishop before forcing it all the way in.",
+      "line": [
+        {
+          "move": "Kd2",
+          "why": "Walk the king closer to d2 — it's needed to help finish this."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Kd3",
+          "why": "Bring the king up to d3 to support the attack."
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "Ke4",
+          "why": "Keep advancing the king toward e4."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kd5",
+          "why": "Close the distance — step the king to d5."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Nd4",
+          "why": "Reroute the knight to d4 to cover another escape square."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Nf5",
+          "why": "Hop the knight to f5, boxing the king in further."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Bh2",
+          "why": "Reposition the bishop to h2 to control more key squares."
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Kc6",
+          "why": "March the king in to c6 to help seal off the king's escape."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Bg3",
+          "why": "Shift the bishop to g3, tightening the net around the king."
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Ne7+",
+          "why": "Check with the knight on e7, driving the king back toward the corner."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kd6",
+          "why": "Centralize the king further by stepping to d6."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Ke6",
+          "why": "Walk the king closer to e6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Bh2",
+          "why": "Re-angle the bishop onto h2, cutting off more escape squares."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Bc7",
+          "why": "Swing the bishop over to c7 to help box in the king."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Nf5",
+          "why": "Shift the knight to f5, keeping the king's options limited."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Nd6+",
+          "why": "Check with the knight on d6, driving the king back toward the corner."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Kf6",
+          "why": "Bring the king up to f6 to support the attack."
+        },
+        {
+          "move": "Kg8"
+        },
+        {
+          "move": "Kg6",
+          "why": "Keep advancing the king toward g6."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Bd8",
+          "why": "Move the bishop to d8 to keep the wall intact."
+        },
+        {
+          "move": "Kg8"
+        },
+        {
+          "move": "Be7",
+          "why": "Reposition the bishop to e7 to control more key squares."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Nd4",
+              "why": "Hop the knight to d4, boxing the king in further."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "Kd3",
+              "why": "Close the distance — step the king to d3."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Nf5",
+              "why": "Reposition the knight to f5 to help control the key squares."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "Nd6",
+              "why": "Shift the knight to d6, keeping the king's options limited."
+            },
+            {
+              "move": "Kg5"
+            },
+            {
+              "move": "Ke2",
+              "why": "March the king in to e2 to help seal off the king's escape."
+            },
+            {
+              "move": "Kg4"
+            },
+            {
+              "move": "Kf2",
+              "why": "Centralize the king further by stepping to f2."
+            },
+            {
+              "move": "Kh3"
+            },
+            {
+              "move": "Kf3",
+              "why": "Walk the king closer to f3 — it's needed to help finish this."
+            },
+            {
+              "move": "Kh4"
+            },
+            {
+              "move": "Ne4",
+              "why": "Reroute the knight to e4 to cover another escape square."
+            },
+            {
+              "move": "Kh3"
+            },
+            {
+              "move": "Nf2+",
+              "why": "Check with the knight on f2, driving the king back toward the corner."
+            },
+            {
+              "move": "Kh4"
+            },
+            {
+              "move": "Bf6+",
+              "why": "Check with the bishop from f6, forcing the king back toward the corner."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Kf4",
+              "why": "Bring the king up to f4 to support the attack."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "Ne4",
+              "why": "Reposition the knight to e4 to help control the key squares."
+            },
+            {
+              "move": "Kh6"
+            },
+            {
+              "move": "Kf5",
+              "why": "Keep advancing the king toward f5."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Ng3+",
+              "why": "Check with the knight on g3, driving the king back toward the corner."
+            },
+            {
+              "move": "Kh6"
+            },
+            {
+              "move": "Bb2",
+              "why": "Re-angle the bishop onto b2, cutting off more escape squares."
+            },
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Kf6",
+              "why": "Close the distance — step the king to f6."
+            },
+            {
+              "move": "Kh6"
+            },
+            {
+              "move": "Ba3",
+              "why": "Swing the bishop over to a3 to help box in the king."
+            },
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Nf5",
+              "why": "Reroute the knight to f5 to cover another escape square."
+            },
+            {
+              "move": "Kg8"
+            },
+            {
+              "move": "Kg6",
+              "why": "March the king in to g6 to help seal off the king's escape."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "Kc3",
+              "why": "Centralize the king further by stepping to c3."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "Kd4",
+              "why": "Walk the king closer to d4 — it's needed to help finish this."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "Nh4",
+              "why": "Hop the knight to h4, boxing the king in further."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Kd5",
+              "why": "Bring the king up to d5 to support the attack."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "Ng2",
+              "why": "Reposition the knight to g2 to help control the key squares."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Nf4",
+              "why": "Shift the knight to f4, keeping the king's options limited."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "Kc6",
+              "why": "Keep advancing the king toward c6."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Nd5",
+              "why": "Reroute the knight to d5 to cover another escape square."
+            },
+            {
+              "move": "Kc8"
+            },
+            {
+              "move": "Nb6+",
+              "why": "Check with the knight on b6, driving the king back toward the corner."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Bf6+",
+              "why": "Give a check on f6 to keep the king penned in."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Kd6",
+              "why": "Close the distance — step the king to d6."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Nd5",
+              "why": "Reposition the knight to d5 to help control the key squares."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "Ke6",
+              "why": "March the king in to e6 to help seal off the king's escape."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Kf5",
+              "why": "Centralize the king further by stepping to f5."
+            },
+            {
+              "move": "Kh6"
+            },
+            {
+              "move": "Nc7",
+              "why": "Shift the knight to c7, keeping the king's options limited."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Ne6",
+              "why": "Reroute the knight to e6 to cover another escape square."
+            },
+            {
+              "move": "Kh6"
+            },
+            {
+              "move": "Bg5+",
+              "why": "Check with the bishop from g5, forcing the king back toward the corner."
+            },
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Kf6",
+              "why": "Walk the king closer to f6 — it's needed to help finish this."
+            },
+            {
+              "move": "Kg8"
+            },
+            {
+              "move": "Kg6",
+              "why": "Bring the king up to g6 to support the attack."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

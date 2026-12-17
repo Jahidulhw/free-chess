@@ -5,21 +5,118 @@
   "popularity": 45,
   "category": "practical",
   "difficulty": "advanced",
-  "side": "b",
   "title": "Building a Fortress",
   "intro": "Sometimes the best defense isn't counterplay — it's building a structure the attacker simply can't break through, no matter how much material or time they have. Keep your king and pawn locked together on squares the attacker's bishop can't touch, and the draw holds forever.",
   "positions": [
     {
       "fen": "6k1/6p1/6K1/8/8/8/5B2/8 b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 25,
-      "hint": "Keep your king and pawn together — the bishop alone can't break through a well-built fortress."
+      "hint": "Keep your king and pawn together — the bishop alone can't break through a well-built fortress.",
+      "line": [
+        {
+          "move": "Kf8",
+          "why": "Walk the king closer to f8 — it's needed to help finish this."
+        },
+        {
+          "move": "Be1"
+        },
+        {
+          "move": "Ke7",
+          "why": "Bring the king up to e7 to support the attack."
+        },
+        {
+          "move": "Kxg7"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bg1"
+            },
+            {
+              "move": "Ke7",
+              "why": "Keep advancing the king toward e7."
+            },
+            {
+              "move": "Kxg7"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Be3"
+            },
+            {
+              "move": "Ke7",
+              "why": "Close the distance — step the king to e7."
+            },
+            {
+              "move": "Kxg7"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "5k2/5p2/5K2/8/8/8/4B3/8 b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 25,
-      "hint": "Same fortress idea on the f-file — there's no way in for White no matter how patient they are."
+      "hint": "Same fortress idea on the f-file — there's no way in for White no matter how patient they are.",
+      "line": [
+        {
+          "move": "Ke8",
+          "why": "Walk the king closer to e8 — it's needed to help finish this."
+        },
+        {
+          "move": "Bd1"
+        },
+        {
+          "move": "Kd7",
+          "why": "Bring the king up to d7 to support the attack."
+        },
+        {
+          "move": "Kxf7"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bf1"
+            },
+            {
+              "move": "Kd7",
+              "why": "Keep advancing the king toward d7."
+            },
+            {
+              "move": "Kxf7"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bd3"
+            },
+            {
+              "move": "Kd7",
+              "why": "Close the distance — step the king to d7."
+            },
+            {
+              "move": "Kxf7"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

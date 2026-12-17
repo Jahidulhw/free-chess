@@ -5,27 +5,358 @@
   "popularity": 2,
   "category": "basic-mates",
   "difficulty": "beginner",
-  "side": "w",
   "title": "King and Queen vs. King",
   "intro": "The queen alone can box in the enemy king quickly, but be careful not to get too close too soon — a queen right next to the king with no support can stalemate it. Use the queen to shrink the box a knight's move away, then bring your own king up to finish.",
   "positions": [
     {
       "fen": "4k3/8/8/8/8/8/8/K2Q4 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 20,
-      "hint": "Shrink the box with the queen a knight's-move away from the enemy king, then walk your king closer."
+      "hint": "Shrink the box with the queen a knight's-move away from the enemy king, then walk your king closer.",
+      "line": [
+        {
+          "move": "Qh5+",
+          "why": "Check with the queen from h5 to drive the king back."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Ka2",
+          "why": "Walk the king closer to a2 — it's needed to help finish this."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "Qd1",
+          "why": "Shift the queen to d1, tightening the net."
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Qd7",
+          "why": "Reposition the queen to d7 to control more squares around the king."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Qd5",
+          "why": "Shift the queen to d5, tightening the net."
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Qe4",
+          "why": "Reposition the queen to e4 to control more squares around the king."
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Kb2",
+          "why": "Bring the king up to b2 to support the attack."
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Kc3",
+          "why": "Keep advancing the king toward c3."
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Qe1#",
+          "why": "Deliver mate on e1 with the queen."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "Qg6",
+              "why": "Reposition the queen to g6 to control more squares around the king."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "Ka2",
+              "why": "Close the distance — step the king to a2."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "Kb3",
+              "why": "March the king in to b3 to help seal off the king's escape."
+            },
+            {
+              "move": "Kb7"
+            },
+            {
+              "move": "Kb4",
+              "why": "Centralize the king further by stepping to b4."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Qf7+",
+              "why": "Check with the queen from f7 to drive the king back."
+            },
+            {
+              "move": "Kb6"
+            },
+            {
+              "move": "Qd7",
+              "why": "Reposition the queen to d7 to control more squares around the king."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Kc5",
+              "why": "Walk the king closer to c5 — it's needed to help finish this."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Qb5#",
+              "why": "Deliver mate on b5 with the queen."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Qf7",
+              "why": "Reposition the queen to f7 to control more squares around the king."
+            },
+            {
+              "move": "Kc8"
+            },
+            {
+              "move": "Ka2",
+              "why": "Bring the king up to a2 to support the attack."
+            },
+            {
+              "move": "Kb8"
+            },
+            {
+              "move": "Ka3",
+              "why": "Keep advancing the king toward a3."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Ka4",
+              "why": "Close the distance — step the king to a4."
+            },
+            {
+              "move": "Kb8"
+            },
+            {
+              "move": "Kb5",
+              "why": "March the king in to b5 to help seal off the king's escape."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Ka6",
+              "why": "Centralize the king further by stepping to a6."
+            },
+            {
+              "move": "Kb8"
+            },
+            {
+              "move": "Qb7#",
+              "why": "Deliver mate on b7 with the queen."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/8/8/4k3/8/2KQ4/8/8 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 15,
-      "hint": "Your king is already close — avoid checks that let the king slip away, and watch out for stalemate as the box shrinks."
+      "hint": "Your king is already close — avoid checks that let the king slip away, and watch out for stalemate as the box shrinks.",
+      "line": [
+        {
+          "move": "Qf1",
+          "why": "Reposition the queen to f1 to control more squares around the king."
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Qf6",
+          "why": "Shift the queen to f6, tightening the net."
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Qe7",
+          "why": "Reposition the queen to e7 to control more squares around the king."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "Kc4",
+          "why": "Walk the king closer to c4 — it's needed to help finish this."
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Qd7",
+          "why": "Shift the queen to d7, tightening the net."
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Kc5",
+          "why": "Bring the king up to c5 to support the attack."
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Qb5#",
+          "why": "Deliver mate on b5 with the queen."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd5"
+            },
+            {
+              "move": "Qf6",
+              "why": "Shift the queen to f6, tightening the net."
+            },
+            {
+              "move": "Ke4"
+            },
+            {
+              "move": "Qg5",
+              "why": "Reposition the queen to g5 to control more squares around the king."
+            },
+            {
+              "move": "Kf3"
+            },
+            {
+              "move": "Kd3",
+              "why": "Keep advancing the king toward d3."
+            },
+            {
+              "move": "Kf2"
+            },
+            {
+              "move": "Qg4",
+              "why": "Shift the queen to g4, tightening the net."
+            },
+            {
+              "move": "Kf1"
+            },
+            {
+              "move": "Ke3",
+              "why": "Close the distance — step the king to e3."
+            },
+            {
+              "move": "Ke1"
+            },
+            {
+              "move": "Qg1#",
+              "why": "Deliver mate on g1 with the queen."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd6"
+            },
+            {
+              "move": "Qf6+",
+              "why": "Check with the queen from f6 to drive the king back."
+            },
+            {
+              "move": "Kd5"
+            },
+            {
+              "move": "Qe7",
+              "why": "Reposition the queen to e7 to control more squares around the king."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Kc4",
+              "why": "March the king in to c4 to help seal off the king's escape."
+            },
+            {
+              "move": "Kb6"
+            },
+            {
+              "move": "Qd7",
+              "why": "Shift the queen to d7, tightening the net."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Kc5",
+              "why": "Centralize the king further by stepping to c5."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Qb5#",
+              "why": "Deliver mate on b5 with the queen."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "7k/8/6K1/6Q1/8/8/8/8 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 8,
-      "hint": "The king is already cornered — find the precise mate without allowing a stalemate escape."
+      "hint": "The king is already cornered — find the precise mate without allowing a stalemate escape.",
+      "line": [
+        {
+          "move": "Qd8#",
+          "why": "Deliver mate on d8 with the queen."
+        }
+      ]
     }
   ]
 }

@@ -5,21 +5,179 @@
   "popularity": 36,
   "category": "minor-pieces",
   "difficulty": "beginner",
-  "side": "w",
   "title": "Bishop and Pawn vs. King",
   "intro": "With a bishop and a pawn (not a rook pawn) against a bare king, the win is straightforward: escort the pawn to promotion with your king and bishop working together, and don't allow any stalemate tricks near the edge of the board.",
   "positions": [
     {
       "fen": "7k/8/6K1/5P2/8/8/8/5B2 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 15,
-      "hint": "Advance the pawn with your king's support — there's no defense against a well-escorted pawn here."
+      "hint": "Advance the pawn with your king's support — there's no defense against a well-escorted pawn here.",
+      "line": [
+        {
+          "move": "f6",
+          "why": "Push the pawn to f6 now that it's safely supported."
+        },
+        {
+          "move": "Kg8"
+        },
+        {
+          "move": "f7+",
+          "why": "Advance the pawn to f7 — your king clears the way."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Bg2",
+          "why": "Reposition the bishop to g2 to control more key squares."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kg7",
+          "why": "Walk the king closer to g7 — it's needed to help finish this."
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "f8=Q+",
+          "why": "Promote on f8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 2,
+          "line": [
+            {
+              "move": "Kh8"
+            },
+            {
+              "move": "f8=Q#",
+              "why": "Promote on f8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "6k1/8/5K2/5P2/8/8/8/5B2 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 15,
-      "hint": "Push the pawn forward carefully, keeping the king in front to clear the way."
+      "hint": "Push the pawn forward carefully, keeping the king in front to clear the way.",
+      "line": [
+        {
+          "move": "Ke6",
+          "why": "Walk the king closer to e6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "f6+",
+          "why": "Push the pawn to f6 now that it's safely supported."
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "f7",
+          "why": "Advance the pawn to f7 — your king clears the way."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Ke7",
+          "why": "Bring the king up to e7 to support the attack."
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "f8=Q",
+          "why": "Promote on f8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "f6",
+              "why": "Advance the pawn to f6 — your king clears the way."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "f7",
+              "why": "Push the pawn to f7 now that it's safely supported."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Ke7",
+              "why": "Keep advancing the king toward e7."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "f8=Q",
+              "why": "Promote on f8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "f6",
+              "why": "Push the pawn to f6 now that it's safely supported."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "f7+",
+              "why": "Advance the pawn to f7 — your king clears the way."
+            },
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "Be2",
+              "why": "Reposition the bishop to e2 to control more key squares."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Ke7",
+              "why": "Close the distance — step the king to e7."
+            },
+            {
+              "move": "Kh6"
+            },
+            {
+              "move": "f8=Q+",
+              "why": "Promote on f8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

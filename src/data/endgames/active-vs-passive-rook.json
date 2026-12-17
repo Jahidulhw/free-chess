@@ -5,21 +5,466 @@
   "popularity": 25,
   "category": "rook",
   "difficulty": "advanced",
-  "side": "w",
   "title": "Active vs. Passive Rook",
   "intro": "An active rook — one that's free to roam, attack pawns, and cut off the enemy king — can compensate for a slightly worse position. A passive rook tied down to defending a weak pawn, on the other hand, can turn an otherwise equal position into a losing one.",
   "positions": [
     {
       "fen": "8/8/8/5k2/5p2/8/r4K2/5R2 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Your rook is tied to defending the pawn, but with precise play you can still hold — keep the king nearby and don't let the enemy rook infiltrate."
+      "hint": "Your rook is tied to defending the pawn, but with precise play you can still hold — keep the king nearby and don't let the enemy rook infiltrate.",
+      "line": [
+        {
+          "move": "Kg1",
+          "why": "Step off the f-file — with the king out of the way, your rook can swing down and win the pawn."
+        },
+        {
+          "move": "f3"
+        },
+        {
+          "move": "Rxf3+",
+          "why": "Grab the pawn with check. Once it's gone, there's nothing left to fight over and the draw is automatic."
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Rf1",
+          "why": "Pull the rook back to safety now that the material is gone."
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1",
+          "why": "Shuffle the rook along the first rank — there's no way for Black to make progress, so just repeat."
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1",
+          "why": "Keep shuffling; repeating the position is all you need."
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1",
+          "why": "Continue the shuffle toward the draw."
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1",
+          "why": "Repeat the cycle again."
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1",
+          "why": "Same idea — keep repeating."
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1",
+          "why": "Still just repeating."
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1",
+          "why": "One more repetition locks in the draw."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Hold the first rank — the infiltrating rook has no real target."
+            },
+            {
+              "move": "f3"
+            },
+            {
+              "move": "Rc1",
+              "why": "Let the pawn come; your rook stays put on the back rank rather than chasing it."
+            },
+            {
+              "move": "f2+"
+            },
+            {
+              "move": "Kf1",
+              "why": "Meet the pawn's check by stepping your king forward."
+            },
+            {
+              "move": "Ra2"
+            },
+            {
+              "move": "Rb1",
+              "why": "Shuffle along the back rank now that the position has settled."
+            },
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Keep repeating the shuffle."
+            },
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Rc1",
+              "why": "Continue toward the draw."
+            },
+            {
+              "move": "Ra2"
+            },
+            {
+              "move": "Rb1",
+              "why": "Still shuffling — nothing has changed."
+            },
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Repeat again."
+            },
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Rc1",
+              "why": "One more repetition and the draw is secured."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Same idea regardless of which square the rook infiltrates — hold the first rank."
+            },
+            {
+              "move": "f3"
+            },
+            {
+              "move": "Rb1",
+              "why": "Stay flexible on the back rank as the pawn advances."
+            },
+            {
+              "move": "f2+"
+            },
+            {
+              "move": "Kf1",
+              "why": "Step the king forward to meet the check."
+            },
+            {
+              "move": "Ra2"
+            },
+            {
+              "move": "Rc1",
+              "why": "Shuffle the rook to burn moves toward the draw."
+            },
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Keep repeating."
+            },
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Rb1",
+              "why": "Continue the shuffle."
+            },
+            {
+              "move": "Ra2"
+            },
+            {
+              "move": "Rc1",
+              "why": "Still repeating."
+            },
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Repeat again."
+            },
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Rb1",
+              "why": "One more repetition secures the draw."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "5r2/5k2/5p2/8/8/8/5K2/5R2 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Both rooks are watching the same pawn — stay active and look for chances to trade into a drawn king and pawn ending."
+      "hint": "Both rooks are watching the same pawn — stay active and look for chances to trade into a drawn king and pawn ending.",
+      "line": [
+        {
+          "move": "Ra1",
+          "why": "Step the rook off the f-file to the side — you don't need to blockade the pawn directly since your king can meet it instead."
+        },
+        {
+          "move": "f5"
+        },
+        {
+          "move": "Rb1",
+          "why": "Keep shuffling on the first rank; the pawn's advance doesn't need to be stopped by the rook."
+        },
+        {
+          "move": "f4"
+        },
+        {
+          "move": "Ra1",
+          "why": "Stay flexible — let the pawn keep coming."
+        },
+        {
+          "move": "f3"
+        },
+        {
+          "move": "Kxf3",
+          "why": "Scoop up the pawn with the king the moment it's close enough — once it's gone, this is a dead-drawn rook ending."
+        },
+        {
+          "move": "Rb8"
+        },
+        {
+          "move": "Rc1",
+          "why": "Retreat the rook to the back rank now that there's no pawn left to fight over."
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1",
+          "why": "Shuffle along the first rank — repeating the position secures the draw."
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1",
+          "why": "Keep repeating."
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1",
+          "why": "Continue the shuffle."
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1",
+          "why": "Repeat again."
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1",
+          "why": "Still repeating — nothing has changed."
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1",
+          "why": "One more repetition and the draw is locked in."
+        },
+        {
+          "move": "Rb2"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rb8"
+            },
+            {
+              "move": "Rc1",
+              "why": "Trade off worries about targets — slide along the first rank regardless of where Black's rook goes."
+            },
+            {
+              "move": "f5"
+            },
+            {
+              "move": "Ra1",
+              "why": "Keep shuffling as the pawn advances."
+            },
+            {
+              "move": "f4"
+            },
+            {
+              "move": "Rc1",
+              "why": "Stay flexible; the pawn still isn't close enough to worry about."
+            },
+            {
+              "move": "f3"
+            },
+            {
+              "move": "Kxf3",
+              "why": "Take the pawn with the king the instant it arrives — that settles the draw."
+            },
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Shuffle along the first rank now that the pawn is gone."
+            },
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Rb1",
+              "why": "Keep repeating toward the draw."
+            },
+            {
+              "move": "Ra2"
+            },
+            {
+              "move": "Rc1",
+              "why": "Continue the shuffle."
+            },
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Repeat again."
+            },
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Rb1",
+              "why": "Still repeating."
+            },
+            {
+              "move": "Ra2"
+            },
+            {
+              "move": "Rc1",
+              "why": "One more repetition locks in the draw."
+            },
+            {
+              "move": "Rb2"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rc8"
+            },
+            {
+              "move": "Rb1",
+              "why": "Same idea no matter where the rook goes — slide along the first rank."
+            },
+            {
+              "move": "f5"
+            },
+            {
+              "move": "Ra1",
+              "why": "Keep shuffling as Black pushes the pawn."
+            },
+            {
+              "move": "f4"
+            },
+            {
+              "move": "Rb1",
+              "why": "Stay patient; the pawn still needs a few more moves to arrive."
+            },
+            {
+              "move": "f3"
+            },
+            {
+              "move": "Kxf3",
+              "why": "Capture the pawn with the king as soon as it's in range."
+            },
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Shuffle along the first rank now that the position is dead level."
+            },
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Rc1",
+              "why": "Keep repeating toward the draw."
+            },
+            {
+              "move": "Ra2"
+            },
+            {
+              "move": "Rb1",
+              "why": "Continue the shuffle."
+            },
+            {
+              "move": "Rc2"
+            },
+            {
+              "move": "Ra1",
+              "why": "Repeat again."
+            },
+            {
+              "move": "Rb2"
+            },
+            {
+              "move": "Rc1",
+              "why": "Still repeating."
+            },
+            {
+              "move": "Ra2"
+            },
+            {
+              "move": "Rb1",
+              "why": "One more repetition and the draw is secured."
+            },
+            {
+              "move": "Rc2"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

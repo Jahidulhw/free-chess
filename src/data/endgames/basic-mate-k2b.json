@@ -5,21 +5,529 @@
   "popularity": 4,
   "category": "basic-mates",
   "difficulty": "intermediate",
-  "side": "w",
   "title": "King and Two Bishops vs. King",
   "intro": "Two bishops on opposite-colored squares work together to build a diagonal barrier that drives the enemy king to a corner, where your own king helps deliver the final mate.",
   "positions": [
     {
       "fen": "4k3/8/8/8/8/8/8/K3BB2 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 30,
-      "hint": "Keep the bishops a knight's-move apart on adjacent diagonals to build a wall, then herd the king toward a corner."
+      "hint": "Keep the bishops a knight's-move apart on adjacent diagonals to build a wall, then herd the king toward a corner.",
+      "line": [
+        {
+          "move": "Bh3",
+          "why": "Angle the bishop onto a diagonal that will help box in the king."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Bg3",
+          "why": "Pair the bishops a knight's-move apart — together they form a diagonal wall the king can't cross."
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "Ka2",
+          "why": "Bring your own king up; the bishops hold the wall on their own for now."
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Kb3",
+          "why": "Keep walking the king toward the action."
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Kc4",
+          "why": "Continue bringing the king closer — it will be needed to finish the mate."
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Kd5",
+          "why": "Keep closing the distance."
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Bf4",
+          "why": "Shift the bishop wall forward, squeezing the king's space."
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "Bf5",
+          "why": "Keep advancing the bishop wall, cutting off more squares."
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Ke5",
+          "why": "Bring the king in range to help finish the job."
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "Kf6",
+          "why": "Keep closing in with the king."
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Bg3",
+          "why": "Re-angle the bishops to keep tightening the net around the corner."
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Bg4",
+          "why": "Pull the bishop wall in closer, leaving the king almost nowhere to go."
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "Kf7",
+          "why": "Bring the king up for the final approach."
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Bf4+",
+          "why": "Check to force the king back into the corner."
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "Bf5+",
+          "why": "Another check, tightening the net to the corner square."
+        },
+        {
+          "move": "Kh8"
+        },
+        {
+          "move": "Be5#",
+          "why": "Deliver mate — the king has nowhere left to run in the corner."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Bg3",
+              "why": "Same idea regardless of which way the king runs — pair the bishops a knight's-move apart."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "Ka2",
+              "why": "Bring your king up to help finish the job."
+            },
+            {
+              "move": "Kg5"
+            },
+            {
+              "move": "Kb3",
+              "why": "Keep walking the king closer."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Kc4",
+              "why": "Continue closing the distance."
+            },
+            {
+              "move": "Kg5"
+            },
+            {
+              "move": "Kd5",
+              "why": "Keep bringing the king in."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Bf4",
+              "why": "Advance the bishop wall to squeeze the king's space."
+            },
+            {
+              "move": "Kh4"
+            },
+            {
+              "move": "Bf5",
+              "why": "Keep tightening the bishop wall."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Ke5",
+              "why": "Bring the king within range to help finish."
+            },
+            {
+              "move": "Kh4"
+            },
+            {
+              "move": "Kf6",
+              "why": "Keep closing in."
+            },
+            {
+              "move": "Kh5"
+            },
+            {
+              "move": "Bg3",
+              "why": "Re-angle the bishops to keep squeezing toward the corner."
+            },
+            {
+              "move": "Kh6"
+            },
+            {
+              "move": "Bg4",
+              "why": "Pull the wall in tighter."
+            },
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Kf7",
+              "why": "Bring the king up for the final approach."
+            },
+            {
+              "move": "Kh6"
+            },
+            {
+              "move": "Bf4+",
+              "why": "Check to drive the king back into the corner."
+            },
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Bf5+",
+              "why": "Another check, pinning the king to the corner square."
+            },
+            {
+              "move": "Kh8"
+            },
+            {
+              "move": "Be5#",
+              "why": "Mate — the king is boxed in with nowhere to go."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Kb2",
+              "why": "The king ran toward the other corner — redirect your own king that way too."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "Kc3",
+              "why": "Keep closing the distance toward the a8 corner."
+            },
+            {
+              "move": "Kb6"
+            },
+            {
+              "move": "Kc4",
+              "why": "Continue walking the king in."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "Bg3+",
+              "why": "Check to push the king back toward the corner."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "Bh2",
+              "why": "Reposition the bishop onto the long diagonal covering the corner."
+            },
+            {
+              "move": "Kb6"
+            },
+            {
+              "move": "Bd7",
+              "why": "Shift the other bishop to keep cutting off escape squares."
+            },
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Bc7+",
+              "why": "Check again, squeezing the king toward a8."
+            },
+            {
+              "move": "Ka6"
+            },
+            {
+              "move": "Bc8+",
+              "why": "Keep checking to pin the king to the corner."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Kb5",
+              "why": "Bring the king up for the final approach."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Bh2",
+              "why": "Realign the bishop onto the long diagonal."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Kc6",
+              "why": "Keep bringing the king closer to help deliver mate."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Kc7",
+              "why": "One more step — the king is almost in position."
+            },
+            {
+              "move": "Ka7"
+            },
+            {
+              "move": "Bg1+",
+              "why": "Check to force the king back into the exact corner square."
+            },
+            {
+              "move": "Ka8"
+            },
+            {
+              "move": "Bb7#",
+              "why": "Deliver mate — the king has no escape from the corner."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "7k/8/8/8/2B2B2/8/8/4K3 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 25,
-      "hint": "The king is already near a corner — bring your own king up while the bishops keep it boxed in."
+      "hint": "The king is already near a corner — bring your own king up while the bishops keep it boxed in.",
+      "line": [
+        {
+          "move": "Bd3",
+          "why": "Reposition the bishop onto a diagonal that helps box in the king."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Bg5",
+          "why": "Shift the other bishop to keep squeezing the king's space."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Bf5",
+          "why": "Keep tightening the net around the corner."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Ke2",
+          "why": "Bring your king up — the bishops can hold the king in place on their own for now."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Kf3",
+          "why": "Keep walking the king closer."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Kg4",
+          "why": "Continue bringing the king in."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Kh5",
+          "why": "Keep closing the distance toward the corner."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Bg6",
+          "why": "Shift the bishop wall in tighter, cutting off more squares."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Kh6",
+          "why": "Bring the king up for the final approach."
+        },
+        {
+          "move": "Kg8"
+        },
+        {
+          "move": "Be7",
+          "why": "Cut off the escape square, forcing the king to the corner."
+        },
+        {
+          "move": "Kh8"
+        },
+        {
+          "move": "Bb1",
+          "why": "Reposition the bishop onto the long diagonal that covers the corner square."
+        },
+        {
+          "move": "Kg8"
+        },
+        {
+          "move": "Ba2+",
+          "why": "Check along the diagonal, forcing the king back into the corner."
+        },
+        {
+          "move": "Kh8"
+        },
+        {
+          "move": "Bf6#",
+          "why": "Deliver mate — the king is boxed in with no escape."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kg8"
+            },
+            {
+              "move": "Bf5",
+              "why": "Same plan either way — keep tightening the bishop net."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Bg5",
+              "why": "Shift the other bishop to keep squeezing."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Ke2",
+              "why": "Bring the king up to help finish."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kf3",
+              "why": "Keep walking the king closer."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Kg4",
+              "why": "Continue closing in."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kh5",
+              "why": "Keep bringing the king toward the corner."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Bg6",
+              "why": "Tighten the bishop wall further."
+            },
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "Kh6",
+              "why": "Bring the king up for the final approach."
+            },
+            {
+              "move": "Kg8"
+            },
+            {
+              "move": "Be7",
+              "why": "Cut off the escape square."
+            },
+            {
+              "move": "Kh8"
+            },
+            {
+              "move": "Bb1",
+              "why": "Reposition onto the long diagonal covering the corner."
+            },
+            {
+              "move": "Kg8"
+            },
+            {
+              "move": "Ba2+",
+              "why": "Check to force the king back into the corner."
+            },
+            {
+              "move": "Kh8"
+            },
+            {
+              "move": "Bf6#",
+              "why": "Mate — the king has nowhere to go."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
