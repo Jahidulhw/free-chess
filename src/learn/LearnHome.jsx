@@ -182,31 +182,42 @@ function EndgamesTab({ onStart }) {
         <section key={group.key} className="learn-home__group">
           <h3 className="learn-home__group-title">{group.label}</h3>
           <div className="learn-home__list">
-            {group.items.map((endgame) => (
-              <div key={endgame.id} className="lesson-card">
-                <div className="lesson-card__info">
-                  <h3>{endgame.title}</h3>
-                  <span className={`lesson-card__badge lesson-card__badge--${endgame.difficulty}`}>
-                    {endgame.difficulty}
-                  </span>
-                  <span className="lesson-card__eco">
-                    {endgame.positions.length} position{endgame.positions.length === 1 ? '' : 's'}
-                  </span>
-                  <p>{endgame.intro}</p>
+            {group.items.map((endgame) => {
+              // Learn/Practice walk each position's scripted `line`; a
+              // position without one would leave those modes doing nothing,
+              // so only offer them once every position has a line. Challenge
+              // (free play against the tablebase) doesn't need a line.
+              const hasEveryLine = endgame.positions.every((p) => Array.isArray(p.line) && p.line.length > 0)
+              return (
+                <div key={endgame.id} className="lesson-card">
+                  <div className="lesson-card__info">
+                    <h3>{endgame.title}</h3>
+                    <span className={`lesson-card__badge lesson-card__badge--${endgame.difficulty}`}>
+                      {endgame.difficulty}
+                    </span>
+                    <span className="lesson-card__eco">
+                      {endgame.positions.length} position{endgame.positions.length === 1 ? '' : 's'}
+                    </span>
+                    <p>{endgame.intro}</p>
+                  </div>
+                  <div className="lesson-card__actions">
+                    {hasEveryLine && (
+                      <>
+                        <button type="button" onClick={() => onStart(endgame.id, 'learn')}>
+                          Learn
+                        </button>
+                        <button type="button" onClick={() => onStart(endgame.id, 'practice')}>
+                          Practice
+                        </button>
+                      </>
+                    )}
+                    <button type="button" onClick={() => onStart(endgame.id, 'challenge')}>
+                      Challenge
+                    </button>
+                  </div>
                 </div>
-                <div className="lesson-card__actions">
-                  <button type="button" onClick={() => onStart(endgame.id, 'learn')}>
-                    Learn
-                  </button>
-                  <button type="button" onClick={() => onStart(endgame.id, 'practice')}>
-                    Practice
-                  </button>
-                  <button type="button" onClick={() => onStart(endgame.id, 'challenge')}>
-                    Challenge
-                  </button>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </section>
       ))}
