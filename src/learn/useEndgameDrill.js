@@ -152,19 +152,38 @@ export function useEndgameDrill(lesson) {
     [drillStatus, currentPosition, turn, fen, move, moveCount, checkOutcome],
   )
 
-  // Stockfish plays the opposing side.
+  // The opposing side plays the tablebase-perfect defense whenever the
+  // position is covered (same source of truth as the live-mode opponent in
+  // useLesson), so a drill never gets an easier or stranger ride than the
+  // lesson's own verdict checks assume. Stockfish is only a fallback for
+  // positions outside tablebase range or when the lookup is unavailable.
   useEffect(() => {
     if (drillStatus !== 'playing' || !currentPosition || !isReady || isGameOver) return
     if (turn === currentPosition.side) return
     let cancelled = false
-    getBestMove(fen, { moveTime: DEFEND_MOVE_TIME_MS }).then((uciMove) => {
+    const playOpponentMove = async () => {
+      if (isTablebaseEligible(fen)) {
+        const response = await queryTablebase(fen)
+        if (cancelled) return
+        const best = response?.moves?.[0]
+        if (best?.uci) {
+          move({
+            from: best.uci.slice(0, 2),
+            to: best.uci.slice(2, 4),
+            promotion: best.uci.length > 4 ? best.uci[4] : undefined,
+          })
+          return
+        }
+      }
+      const uciMove = await getBestMove(fen, { moveTime: DEFEND_MOVE_TIME_MS })
       if (cancelled || !uciMove || uciMove === '(none)') return
       move({
         from: uciMove.slice(0, 2),
         to: uciMove.slice(2, 4),
         promotion: uciMove.length > 4 ? uciMove[4] : undefined,
       })
-    })
+    }
+    playOpponentMove()
     return () => {
       cancelled = true
     }
