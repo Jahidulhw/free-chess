@@ -5,21 +5,34 @@
   "popularity": 30,
   "category": "minor-pieces",
   "difficulty": "intermediate",
-  "side": "w",
   "title": "Wrong-Colored Bishop with a Rook Pawn",
   "intro": "A bishop and rook pawn (the a- or h-pawn) is usually an easy win — unless the bishop doesn't control the promotion square. Then the defending king simply sits in the corner and can never be dislodged: an extra piece isn't enough to win.",
   "positions": [
     {
       "fen": "7k/8/6K1/7P/8/8/8/5B2 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "Your bishop can't control h8 — the black king just sits in the corner. There's no way to make progress."
+      "hint": "Your bishop can't control h8 — the black king just sits in the corner. There's no way to make progress.",
+      "line": [
+        {
+          "move": "Bc4",
+          "why": "Reposition the bishop to c4 to control more key squares."
+        }
+      ]
     },
     {
       "fen": "k7/8/1K6/P7/8/8/8/2B5 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "Same idea on the other side of the board — the bishop is the wrong color for the a8 corner, so the draw holds."
+      "hint": "Same idea on the other side of the board — the bishop is the wrong color for the a8 corner, so the draw holds.",
+      "line": [
+        {
+          "move": "Bf4",
+          "why": "Reposition the bishop to f4 to control more key squares."
+        }
+      ]
     }
   ]
 }

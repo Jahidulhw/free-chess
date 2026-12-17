@@ -5,21 +5,219 @@
   "popularity": 14,
   "category": "king-pawn",
   "difficulty": "advanced",
-  "side": "w",
   "title": "The Pawn Breakthrough",
   "intro": "When pawns are locked in a standoff, sometimes a sacrifice is the only way through — pushing or trading a pawn can clear a path for another one to promote while the king is too far away to stop it.",
   "positions": [
     {
       "fen": "8/8/8/1pp5/1PP5/8/4K1k1/8 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 18,
-      "hint": "The pawns look locked, but one of them can sacrifice itself to clear the path for the other to queen."
+      "hint": "The pawns look locked, but one of them can sacrifice itself to clear the path for the other to queen.",
+      "line": [
+        {
+          "move": "cxb5",
+          "why": "Capture on b5 with the pawn to simplify the position."
+        },
+        {
+          "move": "c4"
+        },
+        {
+          "move": "b6",
+          "why": "Advance the pawn to b6 — your king clears the way."
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "b5",
+          "why": "Push the pawn to b5 now that it's safely supported."
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "b7",
+          "why": "Advance the pawn to b7 — your king clears the way."
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "b8=Q+",
+          "why": "Promote on b8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "cxb4"
+            },
+            {
+              "move": "b6",
+              "why": "Advance the pawn to b6 — your king clears the way."
+            },
+            {
+              "move": "Kg3"
+            },
+            {
+              "move": "b7",
+              "why": "Push the pawn to b7 now that it's safely supported."
+            },
+            {
+              "move": "Kf4"
+            },
+            {
+              "move": "b8=Q+",
+              "why": "Promote on b8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kh2"
+            },
+            {
+              "move": "bxc5",
+              "why": "Capture on c5 with the pawn to simplify the position."
+            },
+            {
+              "move": "Kg2"
+            },
+            {
+              "move": "b6",
+              "why": "Advance the pawn to b6 — your king clears the way."
+            },
+            {
+              "move": "Kg3"
+            },
+            {
+              "move": "c6",
+              "why": "Push the pawn to c6 now that it's safely supported."
+            },
+            {
+              "move": "Kh3"
+            },
+            {
+              "move": "b7",
+              "why": "Advance the pawn to b7 — your king clears the way."
+            },
+            {
+              "move": "Kg4"
+            },
+            {
+              "move": "b8=Q",
+              "why": "Promote on b8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/8/8/pp6/PP6/8/4K1k1/8 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 18,
-      "hint": "Same idea on the a- and b-files — find the breakthrough that creates an unstoppable passed pawn."
+      "hint": "Same idea on the a- and b-files — find the breakthrough that creates an unstoppable passed pawn.",
+      "line": [
+        {
+          "move": "bxa5",
+          "why": "Capture on a5 with the pawn to simplify the position."
+        },
+        {
+          "move": "b4"
+        },
+        {
+          "move": "a6",
+          "why": "Advance the pawn to a6 — your king clears the way."
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "a7",
+          "why": "Push the pawn to a7 now that it's safely supported."
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "a8=Q",
+          "why": "Promote on a8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "bxa4"
+            },
+            {
+              "move": "a6",
+              "why": "Push the pawn to a6 now that it's safely supported."
+            },
+            {
+              "move": "Kg3"
+            },
+            {
+              "move": "a7",
+              "why": "Advance the pawn to a7 — your king clears the way."
+            },
+            {
+              "move": "Kf4"
+            },
+            {
+              "move": "a8=Q",
+              "why": "Promote on a8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kg1"
+            },
+            {
+              "move": "axb5",
+              "why": "Capture on b5 with the pawn to simplify the position."
+            },
+            {
+              "move": "Kg2"
+            },
+            {
+              "move": "a6",
+              "why": "Push the pawn to a6 now that it's safely supported."
+            },
+            {
+              "move": "Kg3"
+            },
+            {
+              "move": "b6",
+              "why": "Advance the pawn to b6 — your king clears the way."
+            },
+            {
+              "move": "Kh3"
+            },
+            {
+              "move": "a7",
+              "why": "Push the pawn to a7 now that it's safely supported."
+            },
+            {
+              "move": "Kg3"
+            },
+            {
+              "move": "a8=Q",
+              "why": "Promote on a8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

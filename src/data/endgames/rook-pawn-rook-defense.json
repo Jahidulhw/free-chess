@@ -5,21 +5,409 @@
   "popularity": 22,
   "category": "rook",
   "difficulty": "advanced",
-  "side": "b",
   "title": "Defending Against a Rook and Pawn",
   "intro": "With your king cut off far away, a rook on the back rank can still hold the draw against a rook and pawn by checking from a safe distance — the attacking king can never find full shelter from the checks without giving up the pawn.",
   "positions": [
     {
       "fen": "r3k3/8/8/1K6/8/1P6/8/7R b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 25,
-      "hint": "Keep checking from a safe distance — the white king can't escape the checks without abandoning its pawn."
+      "hint": "Keep checking from a safe distance — the white king can't escape the checks without abandoning its pawn.",
+      "line": [
+        {
+          "move": "Rb8+",
+          "why": "Check with the rook from b8 to push the king back."
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Ra8+",
+          "why": "Check with the rook from a8 to push the king back."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Rb8+",
+          "why": "Check with the rook from b8 to push the king back."
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Rb7",
+          "why": "Move the rook to b7, holding the position."
+        },
+        {
+          "move": "b4"
+        },
+        {
+          "move": "Ra7+",
+          "why": "Check with the rook from a7 to push the king back."
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Rb7",
+          "why": "Keep the rook active on b7, ready to check."
+        },
+        {
+          "move": "b5"
+        },
+        {
+          "move": "Rxb5+",
+          "why": "Check with the rook from b5 to push the king back."
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Rb3",
+          "why": "Move the rook to b3, holding the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rxb1+",
+          "why": "Check with the rook from b1 to push the king back."
+        },
+        {
+          "move": "Kxb1"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kc4"
+            },
+            {
+              "move": "Rc8+",
+              "why": "Check with the rook from c8 to push the king back."
+            },
+            {
+              "move": "Kd3"
+            },
+            {
+              "move": "Rc5",
+              "why": "Reposition the rook to c5 — repeating like this is all you need."
+            },
+            {
+              "move": "b4"
+            },
+            {
+              "move": "Re5",
+              "why": "Move the rook to e5, holding the position."
+            },
+            {
+              "move": "b5"
+            },
+            {
+              "move": "Rxb5",
+              "why": "Capture on b5 with the rook — once the material's gone, the draw is simple."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Keep the rook active on b2, ready to check."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Reposition the rook to a2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rf2",
+              "why": "Move the rook to f2, holding the position."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Shuffle the rook to b2 to maintain the cut-off."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Keep the rook active on a2, ready to check."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rf2",
+              "why": "Reposition the rook to f2 — repeating like this is all you need."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Move the rook to b2, holding the position."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ka5"
+            },
+            {
+              "move": "Rxb3",
+              "why": "Capture on b3 with the rook — once the material's gone, the draw is simple."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Keep the rook active on b2, ready to check."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Ra2+",
+              "why": "Check with the rook from a2 to push the king back."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Rb2+",
+              "why": "Check with the rook from b2 to push the king back."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Rd2",
+              "why": "Shuffle the rook to d2 to maintain the cut-off."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep the rook active on c2, ready to check."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rd2",
+              "why": "Reposition the rook to d2 — repeating like this is all you need."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Move the rook to c2, holding the position."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rd2",
+              "why": "Shuffle the rook to d2 to maintain the cut-off."
+            },
+            {
+              "move": "Ra1"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "r3k3/8/8/8/1K6/1P6/8/7R b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 25,
-      "hint": "Same drawing idea — patient checks from the back rank hold everything together."
+      "hint": "Same drawing idea — patient checks from the back rank hold everything together.",
+      "line": [
+        {
+          "move": "Rb8+",
+          "why": "Check with the rook from b8 to push the king back."
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Rb7",
+          "why": "Keep the rook active on b7, ready to check."
+        },
+        {
+          "move": "b4"
+        },
+        {
+          "move": "Ra7+",
+          "why": "Check with the rook from a7 to push the king back."
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Rb7",
+          "why": "Move the rook to b7, holding the position."
+        },
+        {
+          "move": "b5"
+        },
+        {
+          "move": "Rxb5+",
+          "why": "Check with the rook from b5 to push the king back."
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Rb3",
+          "why": "Keep the rook active on b3, ready to check."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rxb1+",
+          "why": "Check with the rook from b1 to push the king back."
+        },
+        {
+          "move": "Kxb1"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kc3"
+            },
+            {
+              "move": "Rb6",
+              "why": "Move the rook to b6, holding the position."
+            },
+            {
+              "move": "b4"
+            },
+            {
+              "move": "Rc6+",
+              "why": "Check with the rook from c6 to push the king back."
+            },
+            {
+              "move": "Kb2"
+            },
+            {
+              "move": "Rb6",
+              "why": "Keep the rook active on b6, ready to check."
+            },
+            {
+              "move": "b5"
+            },
+            {
+              "move": "Rxb5+",
+              "why": "Check with the rook from b5 to push the king back."
+            },
+            {
+              "move": "Ka1"
+            },
+            {
+              "move": "Rb3",
+              "why": "Move the rook to b3, holding the position."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rxb1+",
+              "why": "Check with the rook from b1 to push the king back."
+            },
+            {
+              "move": "Kxb1"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Ra8+",
+              "why": "Check with the rook from a8 to push the king back."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Rb8+",
+              "why": "Check with the rook from b8 to push the king back."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Rb7",
+              "why": "Move the rook to b7, holding the position."
+            },
+            {
+              "move": "b4"
+            },
+            {
+              "move": "Ra7+",
+              "why": "Check with the rook from a7 to push the king back."
+            },
+            {
+              "move": "Kb2"
+            },
+            {
+              "move": "Rb7",
+              "why": "Keep the rook active on b7, ready to check."
+            },
+            {
+              "move": "b5"
+            },
+            {
+              "move": "Rxb5+",
+              "why": "Check with the rook from b5 to push the king back."
+            },
+            {
+              "move": "Ka1"
+            },
+            {
+              "move": "Rb3",
+              "why": "Move the rook to b3, holding the position."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rxb1+",
+              "why": "Check with the rook from b1 to push the king back."
+            },
+            {
+              "move": "Kxb1"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

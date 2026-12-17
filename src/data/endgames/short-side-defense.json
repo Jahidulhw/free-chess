@@ -5,21 +5,420 @@
   "popularity": 27,
   "category": "rook",
   "difficulty": "advanced",
-  "side": "b",
   "title": "Short-Side Defense",
   "intro": "When the defending king gets pushed to the short side of the board (the side with fewer files to the edge), the rook can check from the long side instead — giving it much more room to keep checking from a safe distance. Your side has no pawn here: hold the draw.",
   "positions": [
     {
       "fen": "3k4/8/3K4/3P4/8/8/5r2/2R5 w - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Your king is on the short side, but your rook has plenty of room to check from the long side of the board."
+      "hint": "Your king is on the short side, but your rook has plenty of room to check from the long side of the board.",
+      "line": [
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rf6+",
+          "why": "Check with the rook from f6 to push the king back."
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Rf2",
+          "why": "Keep the rook active on f2, ready to check."
+        },
+        {
+          "move": "d6"
+        },
+        {
+          "move": "Rb2",
+          "why": "Reposition the rook to b2 — repeating like this is all you need."
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kxd7",
+          "why": "Scoop up the pawn with the king on d7 — once it's gone, the position simplifies."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2",
+          "why": "Move the rook to a2, holding the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2+",
+          "why": "Check with the rook from c2 to push the king back."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Ra2",
+          "why": "Keep the rook active on a2, ready to check."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2+",
+          "why": "Check with the rook from b2 to push the king back."
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Rd2",
+          "why": "Move the rook to d2, holding the position."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Shuffle the rook to c2 to maintain the cut-off."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2",
+          "why": "Keep the rook active on d2, ready to check."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Reposition the rook to c2 — repeating like this is all you need."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2",
+          "why": "Move the rook to d2, holding the position."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rf6+",
+              "why": "Check with the rook from f6 to push the king back."
+            },
+            {
+              "move": "Kc5"
+            },
+            {
+              "move": "Rf2",
+              "why": "Keep the rook active on f2, ready to check."
+            },
+            {
+              "move": "d6"
+            },
+            {
+              "move": "Ra2",
+              "why": "Reposition the rook to a2 — repeating like this is all you need."
+            },
+            {
+              "move": "d7"
+            }
+          ]
+        },
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Rd1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Move the rook to a2, holding the position."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra6+",
+              "why": "Check with the rook from a6 to push the king back."
+            },
+            {
+              "move": "Kc5"
+            },
+            {
+              "move": "Ra2",
+              "why": "Keep the rook active on a2, ready to check."
+            },
+            {
+              "move": "d6"
+            },
+            {
+              "move": "Rc2+",
+              "why": "Check with the rook from c2 to push the king back."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Ra2",
+              "why": "Move the rook to a2, holding the position."
+            },
+            {
+              "move": "d7"
+            },
+            {
+              "move": "Kxd7",
+              "why": "Scoop up the pawn with the king on d7 — once it's gone, the position simplifies."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2+",
+              "why": "Check with the rook from b2 to push the king back."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Rd2",
+              "why": "Keep the rook active on d2, ready to check."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Reposition the rook to c2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rd2",
+              "why": "Move the rook to d2, holding the position."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Shuffle the rook to c2 to maintain the cut-off."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rd2",
+              "why": "Keep the rook active on d2, ready to check."
+            },
+            {
+              "move": "Ra1"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "3k4/8/3K4/3P4/8/8/5r2/2R5 b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Keep checking from the long side — the white king can never find full shelter."
+      "hint": "Keep checking from the long side — the white king can never find full shelter.",
+      "line": [
+        {
+          "move": "Ra2",
+          "why": "Shuffle the rook to a2 to maintain the cut-off."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra6+",
+          "why": "Check with the rook from a6 to push the king back."
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Ra2",
+          "why": "Reposition the rook to a2 — repeating like this is all you need."
+        },
+        {
+          "move": "d6"
+        },
+        {
+          "move": "Rc2+",
+          "why": "Check with the rook from c2 to push the king back."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Ra2",
+          "why": "Shuffle the rook to a2 to maintain the cut-off."
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kxd7",
+          "why": "Scoop up the pawn with the king on d7 — once it's gone, the position simplifies."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2+",
+          "why": "Check with the rook from b2 to push the king back."
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Rd2",
+          "why": "Reposition the rook to d2 — repeating like this is all you need."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Move the rook to c2, holding the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2",
+          "why": "Shuffle the rook to d2 to maintain the cut-off."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Keep the rook active on c2, ready to check."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2",
+          "why": "Reposition the rook to d2 — repeating like this is all you need."
+        },
+        {
+          "move": "Ra1"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rd1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Move the rook to b2, holding the position."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rb6+",
+              "why": "Check with the rook from b6 to push the king back."
+            },
+            {
+              "move": "Kc5"
+            },
+            {
+              "move": "Rb2",
+              "why": "Keep the rook active on b2, ready to check."
+            },
+            {
+              "move": "d6"
+            },
+            {
+              "move": "Rc2+",
+              "why": "Check with the rook from c2 to push the king back."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "Rb2+",
+              "why": "Check with the rook from b2 to push the king back."
+            },
+            {
+              "move": "Ka3"
+            },
+            {
+              "move": "Rc2",
+              "why": "Shuffle the rook to c2 to maintain the cut-off."
+            },
+            {
+              "move": "d7"
+            },
+            {
+              "move": "Kxd7",
+              "why": "Scoop up the pawn with the king on d7 — once it's gone, the position simplifies."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rd2",
+              "why": "Keep the rook active on d2, ready to check."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Reposition the rook to c2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rd2",
+              "why": "Move the rook to d2, holding the position."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Shuffle the rook to c2 to maintain the cut-off."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Re1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Keep the rook active on b2, ready to check."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

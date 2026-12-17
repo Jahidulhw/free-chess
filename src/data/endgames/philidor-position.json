@@ -355,6 +355,55 @@
         },
         {
           "move": "e4"
+        },
+        {
+          "move": "Rb2",
+          "why": "Keep the rook active on b2, ready to check."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Reposition the rook to c2 — repeating like this is all you need."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2",
+          "why": "Move the rook to a2, holding the position."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2",
+          "why": "Shuffle the rook to b2 to maintain the cut-off."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Keep the rook active on c2, ready to check."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2",
+          "why": "Reposition the rook to a2 — repeating like this is all you need."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2",
+          "why": "Move the rook to b2, holding the position."
+        },
+        {
+          "move": "Ra1"
         }
       ],
       "branches": [
@@ -366,10 +415,52 @@
             },
             {
               "move": "Rc2",
-              "why": "Keep the rook active on c2, ready to check."
+              "why": "Shuffle the rook to c2 to maintain the cut-off."
             },
             {
               "move": "e4"
+            },
+            {
+              "move": "Ra2",
+              "why": "Keep the rook active on a2, ready to check."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Reposition the rook to b2 — repeating like this is all you need."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Move the rook to c2, holding the position."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Shuffle the rook to a2 to maintain the cut-off."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Keep the rook active on b2, ready to check."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Reposition the rook to c2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rb1"
             }
           ]
         },
@@ -381,10 +472,31 @@
             },
             {
               "move": "Rb2",
-              "why": "Reposition the rook to b2 — repeating like this is all you need."
+              "why": "Move the rook to b2, holding the position."
             },
             {
               "move": "e4"
+            },
+            {
+              "move": "Ra2",
+              "why": "Shuffle the rook to a2 to maintain the cut-off."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep the rook active on c2, ready to check."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Reposition the rook to b2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rc1"
             },
             {
               "move": "Ra2",
@@ -392,6 +504,20 @@
             },
             {
               "move": "Rb1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Shuffle the rook to c2 to maintain the cut-off."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Keep the rook active on b2, ready to check."
+            },
+            {
+              "move": "Rc1"
             }
           ]
         }

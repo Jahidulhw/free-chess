@@ -5,15 +5,56 @@
   "popularity": 3,
   "category": "basic-mates",
   "difficulty": "beginner",
-  "side": "w",
   "title": "Two Rooks: The Ladder Mate",
   "intro": "With two rooks, you don't even need your king. Drive the enemy king to the edge of the board by marching the rooks down the ranks one at a time, each cutting off a new rank while the other stays safe from capture.",
   "positions": [
     {
       "fen": "4k3/8/8/8/8/8/1R6/1R2K3 w - - 0 1",
+      "side": "w",
       "goal": "mate",
       "moveLimit": 15,
-      "hint": "Use one rook to cut off a rank, then leapfrog the other rook past it to cut off the next rank — like climbing a ladder."
+      "hint": "Use one rook to cut off a rank, then leapfrog the other rook past it to cut off the next rank — like climbing a ladder.",
+      "line": [
+        {
+          "move": "Rb7",
+          "why": "Shuffle the rook to b7 to maintain the cut-off."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Rc1",
+          "why": "Keep the rook active on c1, ready to check."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Rc8#",
+          "why": "Deliver mate on c8 with the rook."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "Ra1",
+              "why": "Move the rook to a1, holding the position."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Ra8#",
+              "why": "Deliver mate on a8 with the rook."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

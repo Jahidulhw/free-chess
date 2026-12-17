@@ -5,27 +5,295 @@
   "popularity": 46,
   "category": "practical",
   "difficulty": "intermediate",
-  "side": "b",
   "title": "Zugzwang",
   "intro": "Zugzwang means being forced to move when every available move makes your position worse. These exact same positions would be a draw if it were White's turn to move — but with Black forced to move first, the position collapses. Here it's White to move, so the draw holds; study why flipping the turn would lose.",
   "positions": [
     {
       "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "With White to move, you can mirror the king and hold the draw — if it were your move instead, you'd be in zugzwang and lose."
+      "hint": "With White to move, you can mirror the king and hold the draw — if it were your move instead, you'd be in zugzwang and lose.",
+      "line": [
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Kd4",
+          "why": "Walk the king closer to d4 — it's needed to help finish this."
+        },
+        {
+          "move": "e3+"
+        },
+        {
+          "move": "Kc4",
+          "why": "Bring the king up to c4 to support the attack."
+        },
+        {
+          "move": "e4"
+        },
+        {
+          "move": "Kd4",
+          "why": "Keep advancing the king toward d4."
+        },
+        {
+          "move": "e5"
+        },
+        {
+          "move": "Kxe5",
+          "why": "Scoop up the pawn with the king on e5 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Kf2"
+            },
+            {
+              "move": "Ke4",
+              "why": "March the king in to e4 to help seal off the king's escape."
+            },
+            {
+              "move": "e3"
+            },
+            {
+              "move": "Kd5",
+              "why": "Centralize the king further by stepping to d5."
+            },
+            {
+              "move": "e4+"
+            },
+            {
+              "move": "Kxe4",
+              "why": "Scoop up the pawn with the king on e4 — once it's gone, the position simplifies."
+            }
+          ]
+        },
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Kd3"
+            },
+            {
+              "move": "Kd5",
+              "why": "Bring the king up to d5 to support the attack."
+            },
+            {
+              "move": "e3"
+            },
+            {
+              "move": "Ke5",
+              "why": "Keep advancing the king toward e5."
+            },
+            {
+              "move": "e4"
+            },
+            {
+              "move": "Kd6",
+              "why": "Close the distance — step the king to d6."
+            },
+            {
+              "move": "e5+"
+            },
+            {
+              "move": "Kxe5",
+              "why": "Scoop up the pawn with the king on e5 — once it's gone, the position simplifies."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/8/1k6/8/1K6/1P6/8/8 w - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "Keep the opposition — White has to commit to a plan first, which lets you hold."
+      "hint": "Keep the opposition — White has to commit to a plan first, which lets you hold.",
+      "line": [
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Ka5",
+          "why": "Walk the king closer to a5 — it's needed to help finish this."
+        },
+        {
+          "move": "b4+"
+        },
+        {
+          "move": "Kb5",
+          "why": "Bring the king up to b5 to support the attack."
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Kxb4",
+          "why": "Scoop up the pawn with the king on b4 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Kc3"
+            },
+            {
+              "move": "Kb5",
+              "why": "Close the distance — step the king to b5."
+            },
+            {
+              "move": "b4"
+            },
+            {
+              "move": "Ka6",
+              "why": "March the king in to a6 to help seal off the king's escape."
+            },
+            {
+              "move": "b5+"
+            },
+            {
+              "move": "Kxb5",
+              "why": "Scoop up the pawn with the king on b5 — once it's gone, the position simplifies."
+            }
+          ]
+        },
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "Ka6",
+              "why": "Walk the king closer to a6 — it's needed to help finish this."
+            },
+            {
+              "move": "b4"
+            },
+            {
+              "move": "Kb6",
+              "why": "Bring the king up to b6 to support the attack."
+            },
+            {
+              "move": "b5"
+            },
+            {
+              "move": "Ka7",
+              "why": "Keep advancing the king toward a7."
+            },
+            {
+              "move": "b6+"
+            },
+            {
+              "move": "Kxb6",
+              "why": "Scoop up the pawn with the king on b6 — once it's gone, the position simplifies."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/8/8/3k4/8/3K4/3P4/8 w - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "Same zugzwang idea — the side that has to move first here is at a disadvantage, and it's not you."
+      "hint": "Same zugzwang idea — the side that has to move first here is at a disadvantage, and it's not you.",
+      "line": [
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Kc4",
+          "why": "Walk the king closer to c4 — it's needed to help finish this."
+        },
+        {
+          "move": "d3+"
+        },
+        {
+          "move": "Kb4",
+          "why": "Bring the king up to b4 to support the attack."
+        },
+        {
+          "move": "d4"
+        },
+        {
+          "move": "Kc4",
+          "why": "Keep advancing the king toward c4."
+        },
+        {
+          "move": "d5"
+        },
+        {
+          "move": "Kxd5",
+          "why": "Scoop up the pawn with the king on d5 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Ke2"
+            },
+            {
+              "move": "Kd4",
+              "why": "March the king in to d4 to help seal off the king's escape."
+            },
+            {
+              "move": "d3"
+            },
+            {
+              "move": "Kc5",
+              "why": "Centralize the king further by stepping to c5."
+            },
+            {
+              "move": "d4+"
+            },
+            {
+              "move": "Kxd4",
+              "why": "Scoop up the pawn with the king on d4 — once it's gone, the position simplifies."
+            }
+          ]
+        },
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Kc3"
+            },
+            {
+              "move": "Kc5",
+              "why": "Bring the king up to c5 to support the attack."
+            },
+            {
+              "move": "d3"
+            },
+            {
+              "move": "Kd5",
+              "why": "Keep advancing the king toward d5."
+            },
+            {
+              "move": "d4"
+            },
+            {
+              "move": "Kc6",
+              "why": "Close the distance — step the king to c6."
+            },
+            {
+              "move": "d5+"
+            },
+            {
+              "move": "Kxd5",
+              "why": "Scoop up the pawn with the king on d5 — once it's gone, the position simplifies."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
