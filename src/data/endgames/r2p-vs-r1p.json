@@ -5,21 +5,350 @@
   "popularity": 26,
   "category": "rook",
   "difficulty": "advanced",
-  "side": "w",
   "title": "Rook and Two Pawns vs. Rook and One Pawn",
   "intro": "An extra pawn on the same side of the board is normally enough to win a rook ending, but it takes real technique — create a second passed pawn or infiltrate with the king while the extra pawn ties the defender down.",
   "positions": [
     {
       "fen": "8/8/5k2/5p2/8/5PP1/5K2/4R2r w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 30,
-      "hint": "Use your extra pawn to create threats on both sides of the board while your king looks for a way in."
+      "hint": "Use your extra pawn to create threats on both sides of the board while your king looks for a way in.",
+      "line": [
+        {
+          "move": "Rxh1",
+          "why": "Capture on h1 with the rook — once the material's gone, the draw is simple."
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "g4",
+          "why": "Push the pawn to g4 now that it's safely supported."
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Rg1",
+          "why": "Keep the rook active on g1, ready to check."
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "f4+",
+          "why": "Advance the pawn to f4 — your king clears the way."
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "g5+",
+          "why": "Push the pawn to g5 now that it's safely supported."
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Ke2",
+          "why": "Walk the king closer to e2 — it's needed to help finish this."
+        },
+        {
+          "move": "Kf7"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kg5"
+            },
+            {
+              "move": "f4+",
+              "why": "Advance the pawn to f4 — your king clears the way."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "g4",
+              "why": "Push the pawn to g4 now that it's safely supported."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "g5",
+              "why": "Advance the pawn to g5 — your king clears the way."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "g6",
+              "why": "Push the pawn to g6 now that it's safely supported."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "Rg1",
+              "why": "Reposition the rook to g1 — repeating like this is all you need."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Rg2",
+              "why": "Move the rook to g2, holding the position."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "g7",
+              "why": "Advance the pawn to g7 — your king clears the way."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "g8=Q+",
+              "why": "Promote on g8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "g4",
+              "why": "Advance the pawn to g4 — your king clears the way."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "f4",
+              "why": "Push the pawn to f4 now that it's safely supported."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "g5",
+              "why": "Advance the pawn to g5 — your king clears the way."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "g6",
+              "why": "Push the pawn to g6 now that it's safely supported."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "Rg1",
+              "why": "Shuffle the rook to g1 to maintain the cut-off."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Rg2",
+              "why": "Keep the rook active on g2, ready to check."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "g7",
+              "why": "Advance the pawn to g7 — your king clears the way."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "g8=Q+",
+              "why": "Promote on g8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "4r3/5k2/5p2/8/5PP1/5K2/8/4R3 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 30,
-      "hint": "Advance your pawns together and look for the moment to push one through while the rooks are tied up."
+      "hint": "Advance your pawns together and look for the moment to push one through while the rooks are tied up.",
+      "line": [
+        {
+          "move": "Rxe8",
+          "why": "Capture on e8 with the rook — once the material's gone, the draw is simple."
+        },
+        {
+          "move": "Kxe8"
+        },
+        {
+          "move": "Ke4",
+          "why": "Walk the king closer to e4 — it's needed to help finish this."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Kd5",
+          "why": "Bring the king up to d5 to support the attack."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kc6",
+          "why": "Keep advancing the king toward c6."
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "f5+",
+          "why": "Push the pawn to f5 now that it's safely supported."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kc7",
+          "why": "Close the distance — step the king to c7."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Kd6",
+          "why": "March the king in to d6 to help seal off the king's escape."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Kd7",
+          "why": "Centralize the king further by stepping to d7."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Ke6",
+          "why": "Walk the king closer to e6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Ke7",
+          "why": "Bring the king up to e7 to support the attack."
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Kxf6",
+          "why": "Scoop up the pawn with the king on f6 — once it's gone, the position simplifies."
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "g5",
+          "why": "Advance the pawn to g5 — your king clears the way."
+        },
+        {
+          "move": "Kg8"
+        },
+        {
+          "move": "Ke6",
+          "why": "Close the distance — step the king to e6."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "f6+",
+          "why": "Push the pawn to f6 now that it's safely supported."
+        },
+        {
+          "move": "Kg6"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "f5+",
+              "why": "Advance the pawn to f5 — your king clears the way."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Re1",
+              "why": "Keep the rook active on e1, ready to check."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Ke4",
+              "why": "March the king in to e4 to help seal off the king's escape."
+            },
+            {
+              "move": "Kh6"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "f5",
+              "why": "Push the pawn to f5 now that it's safely supported."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Re1",
+              "why": "Reposition the rook to e1 — repeating like this is all you need."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Ke4",
+              "why": "Centralize the king further by stepping to e4."
+            },
+            {
+              "move": "Kh6"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

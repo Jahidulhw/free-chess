@@ -5,27 +5,506 @@
   "popularity": 31,
   "category": "minor-pieces",
   "difficulty": "intermediate",
-  "side": "w",
   "title": "Opposite-Colored Bishops",
   "intro": "Opposite-colored bishop endings are famously drawish — the defender's bishop can often blockade a passed pawn single-handedly on a square its own color controls, no matter how far ahead the attacker is on paper.",
   "positions": [
     {
       "fen": "8/8/4k3/4p3/4P3/4K3/8/2B2b2 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "The black bishop can blockade the pawn from a square of its own color — there's no way through."
+      "hint": "The black bishop can blockade the pawn from a square of its own color — there's no way through.",
+      "line": [
+        {
+          "move": "Bb2",
+          "why": "Reposition the bishop to b2 to control more key squares."
+        },
+        {
+          "move": "Bg2"
+        },
+        {
+          "move": "Bxe5",
+          "why": "Shift the bishop to e5, tightening the net around the king."
+        },
+        {
+          "move": "Kxe5"
+        },
+        {
+          "move": "Kd2",
+          "why": "Walk the king closer to d2 — it's needed to help finish this."
+        },
+        {
+          "move": "Bxe4"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bh3"
+            },
+            {
+              "move": "Bxe5",
+              "why": "Re-angle the bishop onto e5, cutting off more escape squares."
+            },
+            {
+              "move": "Kxe5"
+            },
+            {
+              "move": "Kd2",
+              "why": "Bring the king up to d2 to support the attack."
+            },
+            {
+              "move": "Kxe4"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bc4"
+            },
+            {
+              "move": "Bxe5",
+              "why": "Swing the bishop over to e5 to help box in the king."
+            },
+            {
+              "move": "Kxe5"
+            },
+            {
+              "move": "Kd2",
+              "why": "Keep advancing the king toward d2."
+            },
+            {
+              "move": "Kxe4"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/3p4/3k4/3P4/3K4/8/8/2B2b2 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Same blockade idea — the defending bishop controls the key square in front of the pawn."
+      "hint": "Same blockade idea — the defending bishop controls the key square in front of the pawn.",
+      "line": [
+        {
+          "move": "Bb2",
+          "why": "Reposition the bishop to b2 to control more key squares."
+        },
+        {
+          "move": "Be2"
+        },
+        {
+          "move": "Ba1",
+          "why": "Shift the bishop to a1, tightening the net around the king."
+        },
+        {
+          "move": "Bd1"
+        },
+        {
+          "move": "Bb2",
+          "why": "Re-angle the bishop onto b2, cutting off more escape squares."
+        },
+        {
+          "move": "Bc2"
+        },
+        {
+          "move": "Ba1",
+          "why": "Swing the bishop over to a1 to help box in the king."
+        },
+        {
+          "move": "Bb1"
+        },
+        {
+          "move": "Bb2",
+          "why": "Move the bishop to b2 to keep the wall intact."
+        },
+        {
+          "move": "Ba2"
+        },
+        {
+          "move": "Ba1",
+          "why": "Reposition the bishop to a1 to control more key squares."
+        },
+        {
+          "move": "Bxd5"
+        },
+        {
+          "move": "Bb2",
+          "why": "Shift the bishop to b2, tightening the net around the king."
+        },
+        {
+          "move": "Bh1"
+        },
+        {
+          "move": "Ba1",
+          "why": "Re-angle the bishop onto a1, cutting off more escape squares."
+        },
+        {
+          "move": "Bg2"
+        },
+        {
+          "move": "Bb2",
+          "why": "Swing the bishop over to b2 to help box in the king."
+        },
+        {
+          "move": "Bf1"
+        },
+        {
+          "move": "Ba1",
+          "why": "Move the bishop to a1 to keep the wall intact."
+        },
+        {
+          "move": "Be2"
+        },
+        {
+          "move": "Bb2",
+          "why": "Reposition the bishop to b2 to control more key squares."
+        },
+        {
+          "move": "Bd1"
+        },
+        {
+          "move": "Ba1",
+          "why": "Shift the bishop to a1, tightening the net around the king."
+        },
+        {
+          "move": "Bc2"
+        },
+        {
+          "move": "Bb2",
+          "why": "Re-angle the bishop onto b2, cutting off more escape squares."
+        },
+        {
+          "move": "Bb1"
+        },
+        {
+          "move": "Ba1",
+          "why": "Swing the bishop over to a1 to help box in the king."
+        },
+        {
+          "move": "Ba2"
+        },
+        {
+          "move": "Bb2",
+          "why": "Move the bishop to b2 to keep the wall intact."
+        },
+        {
+          "move": "Bb1"
+        },
+        {
+          "move": "Ba1",
+          "why": "Reposition the bishop to a1 to control more key squares."
+        },
+        {
+          "move": "Ba2"
+        },
+        {
+          "move": "Bb2",
+          "why": "Shift the bishop to b2, tightening the net around the king."
+        },
+        {
+          "move": "Bb1"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bg2"
+            },
+            {
+              "move": "Ba1",
+              "why": "Re-angle the bishop onto a1, cutting off more escape squares."
+            },
+            {
+              "move": "Bxd5"
+            },
+            {
+              "move": "Bb2",
+              "why": "Swing the bishop over to b2 to help box in the king."
+            },
+            {
+              "move": "Bh1"
+            },
+            {
+              "move": "Ba1",
+              "why": "Move the bishop to a1 to keep the wall intact."
+            },
+            {
+              "move": "Bg2"
+            },
+            {
+              "move": "Bb2",
+              "why": "Reposition the bishop to b2 to control more key squares."
+            },
+            {
+              "move": "Bf1"
+            },
+            {
+              "move": "Ba1",
+              "why": "Shift the bishop to a1, tightening the net around the king."
+            },
+            {
+              "move": "Be2"
+            },
+            {
+              "move": "Bb2",
+              "why": "Re-angle the bishop onto b2, cutting off more escape squares."
+            },
+            {
+              "move": "Bd1"
+            },
+            {
+              "move": "Ba1",
+              "why": "Swing the bishop over to a1 to help box in the king."
+            },
+            {
+              "move": "Bc2"
+            },
+            {
+              "move": "Bb2",
+              "why": "Move the bishop to b2 to keep the wall intact."
+            },
+            {
+              "move": "Bb1"
+            },
+            {
+              "move": "Ba1",
+              "why": "Reposition the bishop to a1 to control more key squares."
+            },
+            {
+              "move": "Ba2"
+            },
+            {
+              "move": "Bb2",
+              "why": "Shift the bishop to b2, tightening the net around the king."
+            },
+            {
+              "move": "Bb1"
+            },
+            {
+              "move": "Ba1",
+              "why": "Re-angle the bishop onto a1, cutting off more escape squares."
+            },
+            {
+              "move": "Ba2"
+            },
+            {
+              "move": "Bb2",
+              "why": "Swing the bishop over to b2 to help box in the king."
+            },
+            {
+              "move": "Bb1"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bh3"
+            },
+            {
+              "move": "Ba1",
+              "why": "Move the bishop to a1 to keep the wall intact."
+            },
+            {
+              "move": "Bf1"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/4p3/4k3/4P3/4K3/8/8/2B2b2 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "However you try to make progress, the bishop of the opposite color can always cover the blockading square."
+      "hint": "However you try to make progress, the bishop of the opposite color can always cover the blockading square.",
+      "line": [
+        {
+          "move": "Bb2",
+          "why": "Reposition the bishop to b2 to control more key squares."
+        },
+        {
+          "move": "Be2"
+        },
+        {
+          "move": "Ba1",
+          "why": "Shift the bishop to a1, tightening the net around the king."
+        },
+        {
+          "move": "Bd1"
+        },
+        {
+          "move": "Bb2",
+          "why": "Re-angle the bishop onto b2, cutting off more escape squares."
+        },
+        {
+          "move": "Bc2+"
+        },
+        {
+          "move": "Ke3",
+          "why": "Walk the king closer to e3 — it's needed to help finish this."
+        },
+        {
+          "move": "Bb1"
+        },
+        {
+          "move": "Ba1",
+          "why": "Swing the bishop over to a1 to help box in the king."
+        },
+        {
+          "move": "Ba2"
+        },
+        {
+          "move": "Bb2",
+          "why": "Move the bishop to b2 to keep the wall intact."
+        },
+        {
+          "move": "Bb1"
+        },
+        {
+          "move": "Ba1",
+          "why": "Reposition the bishop to a1 to control more key squares."
+        },
+        {
+          "move": "Ba2"
+        },
+        {
+          "move": "Bb2",
+          "why": "Shift the bishop to b2, tightening the net around the king."
+        },
+        {
+          "move": "Bb1"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bg2+"
+            },
+            {
+              "move": "Kd3",
+              "why": "Bring the king up to d3 to support the attack."
+            },
+            {
+              "move": "Bf1+"
+            },
+            {
+              "move": "Kc2",
+              "why": "Keep advancing the king toward c2."
+            },
+            {
+              "move": "Be2"
+            },
+            {
+              "move": "Ba1",
+              "why": "Re-angle the bishop onto a1, cutting off more escape squares."
+            },
+            {
+              "move": "Bf1"
+            },
+            {
+              "move": "Bb2",
+              "why": "Swing the bishop over to b2 to help box in the king."
+            },
+            {
+              "move": "Be2"
+            },
+            {
+              "move": "Ba1",
+              "why": "Move the bishop to a1 to keep the wall intact."
+            },
+            {
+              "move": "Bf1"
+            },
+            {
+              "move": "Bb2",
+              "why": "Reposition the bishop to b2 to control more key squares."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Bh3"
+            },
+            {
+              "move": "Ba1",
+              "why": "Shift the bishop to a1, tightening the net around the king."
+            },
+            {
+              "move": "Bf1"
+            },
+            {
+              "move": "Bb2",
+              "why": "Re-angle the bishop onto b2, cutting off more escape squares."
+            },
+            {
+              "move": "Be2"
+            },
+            {
+              "move": "Ba1",
+              "why": "Swing the bishop over to a1 to help box in the king."
+            },
+            {
+              "move": "Bd1"
+            },
+            {
+              "move": "Bb2",
+              "why": "Move the bishop to b2 to keep the wall intact."
+            },
+            {
+              "move": "Bc2+"
+            },
+            {
+              "move": "Ke3",
+              "why": "Close the distance — step the king to e3."
+            },
+            {
+              "move": "Bb1"
+            },
+            {
+              "move": "Ba1",
+              "why": "Reposition the bishop to a1 to control more key squares."
+            },
+            {
+              "move": "Ba2"
+            },
+            {
+              "move": "Bb2",
+              "why": "Shift the bishop to b2, tightening the net around the king."
+            },
+            {
+              "move": "Bb1"
+            },
+            {
+              "move": "Ba1",
+              "why": "Re-angle the bishop onto a1, cutting off more escape squares."
+            },
+            {
+              "move": "Ba2"
+            },
+            {
+              "move": "Bb2",
+              "why": "Swing the bishop over to b2 to help box in the king."
+            },
+            {
+              "move": "Bb1"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

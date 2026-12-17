@@ -3,7 +3,6 @@
   "type": "endgame",
   "tier": 1,
   "popularity": 12,
-  "side": "w",
   "category": "king-pawn",
   "difficulty": "intermediate",
   "title": "The Protected Passed Pawn",
@@ -11,9 +10,70 @@
   "positions": [
     {
       "fen": "8/8/8/2P5/1PK5/8/2k5/8 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 20,
-      "hint": "The c-pawn is protected by the b-pawn, so the black king can never safely take it — use your own king freely to help it through."
+      "hint": "The c-pawn is protected by the b-pawn, so the black king can never safely take it — use your own king freely to help it through.",
+      "line": [
+        {
+          "move": "c6",
+          "why": "Push the pawn to c6 now that it's safely supported."
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "c7",
+          "why": "Advance the pawn to c7 — your king clears the way."
+        },
+        {
+          "move": "Ke2"
+        },
+        {
+          "move": "c8=Q",
+          "why": "Promote on c8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd2"
+            },
+            {
+              "move": "c7",
+              "why": "Advance the pawn to c7 — your king clears the way."
+            },
+            {
+              "move": "Ke2"
+            },
+            {
+              "move": "c8=Q",
+              "why": "Promote on c8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kc1"
+            },
+            {
+              "move": "c7",
+              "why": "Advance the pawn to c7 — your king clears the way."
+            },
+            {
+              "move": "Kd1"
+            },
+            {
+              "move": "c8=Q",
+              "why": "Promote on c8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
