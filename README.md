@@ -1,6 +1,6 @@
-# React + Vite
+# Mahi Chess
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A browser-based chess app — play vs. a Stockfish bot, play locally with a friend, or work through opening and endgame lessons — built with React and Vite.
 
 Currently, two official plugins are available:
 

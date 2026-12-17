@@ -23,7 +23,7 @@ function AppShell() {
   return (
     <div className={`app${playlist.length > 0 ? ' app--with-player' : ''}`}>
       <header className="app__header">
-        <h1>Free Chess</h1>
+        <h1>Mahi Chess</h1>
         <nav className="mode-select">
           {Object.entries(MODES).map(([key, { label }]) => (
             <button
