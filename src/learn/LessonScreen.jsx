@@ -17,8 +17,6 @@ export function LessonScreen({ lesson, mode, onExit, onNext, positionLabel, onTr
     missCount,
     hintLevel,
     feedback,
-    checking,
-    liveMode,
     status,
     attemptMove,
     restart,
@@ -33,23 +31,15 @@ export function LessonScreen({ lesson, mode, onExit, onNext, positionLabel, onTr
   let headline = ''
   let detail = null
 
-  if (checking) {
-    headline = 'Checking…'
-  } else if (feedback === 'alt') {
-    headline = 'Also works!'
-  } else if (status === 'complete') {
+  if (status === 'complete') {
     headline = 'Lesson complete!'
   } else if (status === 'failed') {
-    headline = liveMode
-      ? 'Not quite — that move changes the result.'
-      : `Not quite — the move was ${currentPlyData?.san}.`
-    detail = liveMode ? null : (currentPlyData?.why ?? null)
+    headline = `Not quite — the move was ${currentPlyData?.san}.`
+    detail = currentPlyData?.why ?? null
   } else if (isOpponentTurn) {
     headline = "Opponent's move…"
   } else if (canMove) {
-    if (liveMode) {
-      headline = 'Your move — any move that keeps the result works.'
-    } else if (mode === 'learn') {
+    if (mode === 'learn') {
       headline = `Play ${currentPlyData.san}`
       detail = currentPlyData.why ?? null
     } else if (hintLevel >= 1) {
