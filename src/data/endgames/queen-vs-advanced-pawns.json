@@ -300,6 +300,113 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "K7/8/8/8/6k1/5ppp/8/3Q4 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 30,
+      "hint": "Same idea, mirrored to the kingside — keep your pawns connected and your king close by; the queen alone can't stop all three.",
+      "line": [
+        {
+          "move": "h2",
+          "why": "Push the pawn to h2 now that it's safely supported."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "f2",
+          "why": "Advance the pawn to f2 — your king clears the way."
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "h1=Q+",
+          "why": "Promote on h1 — the point of the whole maneuver."
+        },
+        {
+          "move": "Qxh1"
+        },
+        {
+          "move": "Kf4",
+          "why": "Walk the king closer to f4 — it's needed to help finish this."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Kf3",
+          "why": "Bring the king up to f3 to support the attack."
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "g2",
+          "why": "Advance the pawn to g2 — your king clears the way."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Kg3",
+          "why": "Keep advancing the king toward g3."
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "g1=Q",
+          "why": "Promote on g1 — the point of the whole maneuver."
+        },
+        {
+          "move": "Qd3+"
+        },
+        {
+          "move": "Kh2",
+          "why": "Close the distance — step the king to h2."
+        },
+        {
+          "move": "Qh7+"
+        },
+        {
+          "move": "Kg2",
+          "why": "March the king in to g2 to help seal off the king's escape."
+        },
+        {
+          "move": "Qe4+"
+        },
+        {
+          "move": "Kf1",
+          "why": "Centralize the king further by stepping to f1."
+        },
+        {
+          "move": "Qb1+"
+        },
+        {
+          "move": "Kg2",
+          "why": "Walk the king closer to g2 — it's needed to help finish this."
+        },
+        {
+          "move": "Qe4+"
+        },
+        {
+          "move": "Kf1",
+          "why": "Bring the king up to f1 to support the attack."
+        },
+        {
+          "move": "Qb1+"
+        },
+        {
+          "move": "Kg2",
+          "why": "Keep advancing the king toward g2."
+        },
+        {
+          "move": "Qe4+"
+        }
+      ]
     }
   ]
 }

@@ -224,6 +224,29 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/4k3/8/4P3/8/8/4K3/4r3 w - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — keep your rook directly in front of the pawn; it can never get past a well-placed blockader.",
+      "line": [
+        {
+          "move": "Kxe1"
+        },
+        {
+          "move": "Ke6",
+          "why": "Walk the king closer to e6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Kxe5",
+          "why": "Scoop up the pawn with the king on e5 — once it's gone, the position simplifies."
+        }
+      ]
     }
   ]
 }

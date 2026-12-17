@@ -200,6 +200,75 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "1k6/8/8/8/3P4/3K4/8/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 35,
+      "hint": "Same idea, mirrored to the queenside — as the black king rushes over, step your own king into its path to shoulder it aside and win the tempo you need.",
+      "line": [
+        {
+          "move": "Ke4",
+          "why": "Walk the king closer to e4 — it's needed to help finish this."
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Ke5",
+          "why": "Bring the king up to e5 to support the attack."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kd5",
+          "why": "Keep advancing the king toward d5."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kc6",
+          "why": "Close the distance — step the king to c6."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Kc7",
+          "why": "March the king in to c7 to help seal off the king's escape."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "d5",
+          "why": "Push the pawn to d5 now that it's safely supported."
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "d6",
+          "why": "Advance the pawn to d6 — your king clears the way."
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "d7",
+          "why": "Push the pawn to d7 now that it's safely supported."
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "d8=Q+",
+          "why": "Promote on d8 — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

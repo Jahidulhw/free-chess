@@ -74,6 +74,73 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/8/4P3/3PK3/8/4k3/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "Same idea, two files over — the e-pawn is protected by the d-pawn, so the black king can never safely take it. Use your own king freely to help it through.",
+      "line": [
+        {
+          "move": "e6",
+          "why": "Push the pawn to e6 now that it's safely supported."
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "e7",
+          "why": "Advance the pawn to e7 — your king clears the way."
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "e8=Q",
+          "why": "Promote on e8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf2"
+            },
+            {
+              "move": "e7",
+              "why": "Advance the pawn to e7 — your king clears the way."
+            },
+            {
+              "move": "Ke1"
+            },
+            {
+              "move": "e8=Q",
+              "why": "Promote on e8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke1"
+            },
+            {
+              "move": "e7",
+              "why": "Advance the pawn to e7 — your king clears the way."
+            },
+            {
+              "move": "Kd1"
+            },
+            {
+              "move": "e8=Q",
+              "why": "Promote on e8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

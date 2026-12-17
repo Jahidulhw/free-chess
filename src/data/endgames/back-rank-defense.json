@@ -174,6 +174,173 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "r3k3/8/8/3K4/3P4/8/8/7R b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, one file over — keep your rook shuffling along ranks 1 and 2, ready to start checking the instant the white king steps forward.",
+      "line": [
+        {
+          "move": "Ra2",
+          "why": "Bring your rook down to an open rank, ready to start checking the white king the moment it tries to escort the pawn forward."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Shuffle along the rank — as long as the white king can't make progress, you can shuffle indefinitely."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2",
+          "why": "Keep shuffling; there's no need to commit to checks yet since the king hasn't advanced."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2",
+          "why": "Continue the shuffle — repeating the position is all you need for the draw."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Still shuffling; the position just repeats."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2",
+          "why": "Keep repeating."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2",
+          "why": "One more repetition and the draw holds."
+        },
+        {
+          "move": "Rb1"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Mirror whichever square White's rook goes to — stay on the same rank, ready to check."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep shuffling along the rank."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Continue the repetition."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Still shuffling toward the draw."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep repeating."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "One more repetition secures the draw."
+            },
+            {
+              "move": "Rc1"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rd1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Same idea no matter where White's rook sits — stay ready on the rank."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep shuffling."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Continue repeating."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Still shuffling toward the draw."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep repeating."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Continue toward the draw."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "One more repetition locks in the draw."
+            },
+            {
+              "move": "Ra1"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

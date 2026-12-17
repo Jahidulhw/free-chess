@@ -305,6 +305,110 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 35,
+      "hint": "Same idea, one file over — count the squares between the kings on the e-file, and claim the opposition exactly when it matters.",
+      "line": [
+        {
+          "move": "Kd2",
+          "why": "Walk the king closer to d2 — it's needed to help finish this."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kd3",
+          "why": "Bring the king up to d3 to support the attack."
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Ke4",
+          "why": "Keep advancing the king toward e4."
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "e3",
+          "why": "Push the pawn to e3 now that it's safely supported."
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Kf5",
+          "why": "Close the distance — step the king to f5."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Ke5",
+          "why": "March the king in to e5 to help seal off the king's escape."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kf6",
+          "why": "Centralize the king further by stepping to f6."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "e4",
+          "why": "Advance the pawn to e4 — your king clears the way."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "e5",
+          "why": "Push the pawn to e5 now that it's safely supported."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Ke6",
+          "why": "Walk the king closer to e6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kf7",
+          "why": "Bring the king up to f7 to support the attack."
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "e6",
+          "why": "Advance the pawn to e6 — your king clears the way."
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "e7",
+          "why": "Push the pawn to e7 now that it's safely supported."
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "e8=Q",
+          "why": "Promote on e8 — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

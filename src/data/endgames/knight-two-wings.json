@@ -253,6 +253,54 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/3k4/3p4/P6P/3K4/8/2N5 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Same two-weakness idea, mirrored — advance the far pawn while the black king is tied to the center.",
+      "line": [
+        {
+          "move": "a5",
+          "why": "Push the pawn to a5 now that it's safely supported."
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "h5",
+          "why": "Advance the pawn to h5 — your king clears the way."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "h6",
+          "why": "Push the pawn to h6 now that it's safely supported."
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "a6",
+          "why": "Advance the pawn to a6 — your king clears the way."
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "a7",
+          "why": "Push the pawn to a7 now that it's safely supported."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "a8=Q+",
+          "why": "Promote on a8 — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

@@ -55,6 +55,54 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "3k4/8/8/8/8/8/6R1/3K2R1 w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — use one rook to cut off a rank, then leapfrog the other rook past it to cut off the next rank.",
+      "line": [
+        {
+          "move": "Rg7",
+          "why": "Shuffle the rook to g7 to maintain the cut-off."
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Rf1",
+          "why": "Keep the rook active on f1, ready to check."
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rf8#",
+          "why": "Deliver mate on f8 with the rook."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "Rf1",
+              "why": "Move the rook to f1, holding the position."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "Rf8#",
+              "why": "Deliver mate on f8 with the rook."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

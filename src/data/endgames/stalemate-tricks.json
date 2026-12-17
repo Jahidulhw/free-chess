@@ -20,6 +20,19 @@
           "why": "Scoop up the pawn with the king on a7 — once it's gone, the position simplifies."
         }
       ]
+    },
+    {
+      "fen": "8/7P/5K1k/8/8/8/8/8 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored into the other corner — the white king is well-placed, but you still have the resources to hold the draw.",
+      "line": [
+        {
+          "move": "Kxh7",
+          "why": "Scoop up the pawn with the king on h7 — once it's gone, the position simplifies."
+        }
+      ]
     }
   ]
 }
