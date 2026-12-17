@@ -1,16 +1,23 @@
 import { useMemo, useState } from 'react'
 import { Chessboard } from 'react-chessboard'
+import { useTheme } from '../theme/ThemeContext'
 
-const SELECTED_STYLE = { backgroundColor: 'rgba(255, 215, 0, 0.45)' }
-const CHECK_STYLE = { backgroundColor: 'rgba(220, 40, 40, 0.55)' }
+const SELECTED_STYLE = {
+  backgroundColor: 'rgba(255, 215, 0, 0.45)',
+  boxShadow: 'inset 0 0 0 3px rgba(255, 255, 255, 0.7)',
+}
+const CHECK_STYLE = {
+  backgroundColor: 'rgba(220, 40, 40, 0.55)',
+  boxShadow: 'inset 0 0 0 3px rgba(255, 255, 255, 0.7)',
+}
 const LEGAL_MOVE_STYLE = {
   backgroundImage:
-    'radial-gradient(circle, rgba(20,20,20,0.3) 22%, transparent 26%)',
+    'radial-gradient(circle, rgba(255,255,255,0.9) 24%, rgba(20,20,20,0.45) 26%, transparent 30%)',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',
 }
 const LEGAL_CAPTURE_STYLE = {
-  boxShadow: 'inset 0 0 0 5px rgba(20,20,20,0.3)',
+  boxShadow: 'inset 0 0 0 3px rgba(255,255,255,0.8), inset 0 0 0 6px rgba(20,20,20,0.45)',
 }
 
 const PROMOTION_PIECES = ['q', 'r', 'b', 'n']
@@ -30,6 +37,7 @@ export function Board({
   boardOrientation = 'white',
   arrows = [],
 }) {
+  const { styles: themeStyles } = useTheme()
   const [selectedSquare, setSelectedSquare] = useState(null)
   const [legalMoves, setLegalMoves] = useState([])
   const [pendingPromotion, setPendingPromotion] = useState(null)
@@ -97,6 +105,13 @@ export function Board({
     position: fen,
     boardOrientation,
     allowDragging: canInteract,
+    boardStyle: themeStyles.boardStyle,
+    lightSquareStyle: themeStyles.lightSquareStyle,
+    darkSquareStyle: themeStyles.darkSquareStyle,
+    lightSquareNotationStyle: themeStyles.notationStyle,
+    darkSquareNotationStyle: themeStyles.notationStyle,
+    alphaNotationStyle: themeStyles.notationStyle,
+    numericNotationStyle: themeStyles.notationStyle,
     squareStyles,
     arrows,
     canDragPiece: ({ piece }) => canInteract && piece.pieceType[0] === turn,
