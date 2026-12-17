@@ -5,27 +5,397 @@
   "popularity": 20,
   "category": "rook",
   "difficulty": "advanced",
-  "side": "b",
   "title": "The Philidor Position",
   "intro": "The key defensive technique in rook endings. Keep your rook on the third rank (from your side) to stop the enemy king from crossing — then, the instant the pawn advances to that rank, swing your rook behind it to start checking from the side. Your side has no pawn here: the job is simply to hold the draw.",
   "positions": [
     {
       "fen": "4k3/8/r7/4K3/4P3/8/8/7R b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Keep the rook on the 6th rank until the pawn pushes to the 6th rank itself — then drop the rook behind it to check from afar."
+      "hint": "Keep the rook on the 6th rank until the pawn pushes to the 6th rank itself — then drop the rook behind it to check from afar.",
+      "line": [
+        {
+          "move": "Ra2",
+          "why": "Shuffle the rook to a2 to maintain the cut-off."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Keep the rook active on c2, ready to check."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2",
+          "why": "Reposition the rook to b2 — repeating like this is all you need."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2",
+          "why": "Move the rook to a2, holding the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Shuffle the rook to c2 to maintain the cut-off."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2",
+          "why": "Keep the rook active on b2, ready to check."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2",
+          "why": "Reposition the rook to a2 — repeating like this is all you need."
+        },
+        {
+          "move": "Rb1"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Move the rook to b2, holding the position."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Shuffle the rook to c2 to maintain the cut-off."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Keep the rook active on a2, ready to check."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Reposition the rook to b2 — repeating like this is all you need."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Move the rook to c2, holding the position."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Shuffle the rook to a2 to maintain the cut-off."
+            },
+            {
+              "move": "Rc1"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rd1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Keep the rook active on b2, ready to check."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Reposition the rook to c2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Move the rook to a2, holding the position."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Shuffle the rook to b2 to maintain the cut-off."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep the rook active on c2, ready to check."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Reposition the rook to a2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Move the rook to b2, holding the position."
+            },
+            {
+              "move": "Ra1"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "4k3/8/r7/4K3/4P3/8/8/4R3 b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Same defensive idea — don't let the king cross the 6th rank while the pawn is still behind it."
+      "hint": "Same defensive idea — don't let the king cross the 6th rank while the pawn is still behind it.",
+      "line": [
+        {
+          "move": "Ra2",
+          "why": "Shuffle the rook to a2 to maintain the cut-off."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Keep the rook active on c2, ready to check."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2",
+          "why": "Reposition the rook to b2 — repeating like this is all you need."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2",
+          "why": "Move the rook to a2, holding the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2",
+          "why": "Shuffle the rook to c2 to maintain the cut-off."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2",
+          "why": "Keep the rook active on b2, ready to check."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2",
+          "why": "Reposition the rook to a2 — repeating like this is all you need."
+        },
+        {
+          "move": "Rb1"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Move the rook to b2, holding the position."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Shuffle the rook to c2 to maintain the cut-off."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Keep the rook active on a2, ready to check."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Reposition the rook to b2 — repeating like this is all you need."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Move the rook to c2, holding the position."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Shuffle the rook to a2 to maintain the cut-off."
+            },
+            {
+              "move": "Rc1"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rd1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Keep the rook active on b2, ready to check."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Reposition the rook to c2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Move the rook to a2, holding the position."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Shuffle the rook to b2 to maintain the cut-off."
+            },
+            {
+              "move": "Ra1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep the rook active on c2, ready to check."
+            },
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Ra2",
+              "why": "Reposition the rook to a2 — repeating like this is all you need."
+            },
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Move the rook to b2, holding the position."
+            },
+            {
+              "move": "Ra1"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "4k3/8/r7/4K3/8/4P3/8/7R b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "The pawn hasn't even reached the critical rank yet — just hold your rook's post and wait."
+      "hint": "The pawn hasn't even reached the critical rank yet — just hold your rook's post and wait.",
+      "line": [
+        {
+          "move": "Ra2",
+          "why": "Shuffle the rook to a2 to maintain the cut-off."
+        },
+        {
+          "move": "e4"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rb1"
+            },
+            {
+              "move": "Rc2",
+              "why": "Keep the rook active on c2, ready to check."
+            },
+            {
+              "move": "e4"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Rc1"
+            },
+            {
+              "move": "Rb2",
+              "why": "Reposition the rook to b2 — repeating like this is all you need."
+            },
+            {
+              "move": "e4"
+            },
+            {
+              "move": "Ra2",
+              "why": "Move the rook to a2, holding the position."
+            },
+            {
+              "move": "Rb1"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -5,21 +5,219 @@
   "popularity": 43,
   "category": "queen",
   "difficulty": "intermediate",
-  "side": "w",
   "title": "Perpetual Check to Save a Draw",
   "intro": "When you're in trouble and can't win, look for a string of checks that the enemy king can never escape. If every check can be repeated indefinitely, the game is a draw by repetition — a vital resource to recognize instead of playing on and losing.",
   "positions": [
     {
       "fen": "6k1/8/8/8/8/8/5q2/K6Q w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "Look for a sequence of checks the black king can never fully escape — repeat them to secure the draw."
+      "hint": "Look for a sequence of checks the black king can never fully escape — repeat them to secure the draw.",
+      "line": [
+        {
+          "move": "Qb1",
+          "why": "Reposition the queen to b1 to control more squares around the king."
+        },
+        {
+          "move": "Qd2"
+        },
+        {
+          "move": "Qf1",
+          "why": "Shift the queen to f1, tightening the net."
+        },
+        {
+          "move": "Qc2"
+        },
+        {
+          "move": "Qb1",
+          "why": "Reposition the queen to b1 to control more squares around the king."
+        },
+        {
+          "move": "Qxb1+"
+        },
+        {
+          "move": "Kxb1",
+          "why": "Scoop up the pawn with the king on b1 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Qe2"
+            },
+            {
+              "move": "Qc1",
+              "why": "Shift the queen to c1, tightening the net."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Qg2"
+            },
+            {
+              "move": "Qc1",
+              "why": "Reposition the queen to c1 to control more squares around the king."
+            },
+            {
+              "move": "Qe2"
+            },
+            {
+              "move": "Qb1",
+              "why": "Shift the queen to b1, tightening the net."
+            },
+            {
+              "move": "Qd2"
+            },
+            {
+              "move": "Qf1",
+              "why": "Reposition the queen to f1 to control more squares around the king."
+            },
+            {
+              "move": "Qc2"
+            },
+            {
+              "move": "Qb1",
+              "why": "Shift the queen to b1, tightening the net."
+            },
+            {
+              "move": "Qxb1+"
+            },
+            {
+              "move": "Kxb1",
+              "why": "Scoop up the pawn with the king on b1 — once it's gone, the position simplifies."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "6k1/5q2/8/8/8/8/8/K6Q w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 15,
-      "hint": "Keep checking from a safe distance — there's no way for the black king to find permanent shelter."
+      "hint": "Keep checking from a safe distance — there's no way for the black king to find permanent shelter.",
+      "line": [
+        {
+          "move": "Qb1",
+          "why": "Reposition the queen to b1 to control more squares around the king."
+        },
+        {
+          "move": "Qf2"
+        },
+        {
+          "move": "Qc1",
+          "why": "Shift the queen to c1, tightening the net."
+        },
+        {
+          "move": "Qe2"
+        },
+        {
+          "move": "Qb1",
+          "why": "Reposition the queen to b1 to control more squares around the king."
+        },
+        {
+          "move": "Qd2"
+        },
+        {
+          "move": "Qf1",
+          "why": "Shift the queen to f1, tightening the net."
+        },
+        {
+          "move": "Qc2"
+        },
+        {
+          "move": "Qb1",
+          "why": "Reposition the queen to b1 to control more squares around the king."
+        },
+        {
+          "move": "Qxb1+"
+        },
+        {
+          "move": "Kxb1",
+          "why": "Scoop up the pawn with the king on b1 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Qf3"
+            },
+            {
+              "move": "Qc1",
+              "why": "Shift the queen to c1, tightening the net."
+            },
+            {
+              "move": "Qe2"
+            },
+            {
+              "move": "Qb1",
+              "why": "Reposition the queen to b1 to control more squares around the king."
+            },
+            {
+              "move": "Qd2"
+            },
+            {
+              "move": "Qf1",
+              "why": "Shift the queen to f1, tightening the net."
+            },
+            {
+              "move": "Qc2"
+            },
+            {
+              "move": "Qb1",
+              "why": "Reposition the queen to b1 to control more squares around the king."
+            },
+            {
+              "move": "Qxb1+"
+            },
+            {
+              "move": "Kxb1",
+              "why": "Scoop up the pawn with the king on b1 — once it's gone, the position simplifies."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Qc4"
+            },
+            {
+              "move": "Qd1",
+              "why": "Shift the queen to d1, tightening the net."
+            },
+            {
+              "move": "Qc3+"
+            },
+            {
+              "move": "Kb1",
+              "why": "Keep advancing the king toward b1."
+            },
+            {
+              "move": "Qa3"
+            },
+            {
+              "move": "Qc1",
+              "why": "Reposition the queen to c1 to control more squares around the king."
+            },
+            {
+              "move": "Qxc1+"
+            },
+            {
+              "move": "Kxc1",
+              "why": "Scoop up the pawn with the king on c1 — once it's gone, the position simplifies."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
