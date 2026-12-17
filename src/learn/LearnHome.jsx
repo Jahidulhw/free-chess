@@ -186,7 +186,9 @@ function EndgamesTab({ onStart }) {
               // Learn/Practice walk each position's scripted `line`; a
               // position without one would leave those modes doing nothing,
               // so only offer them once every position has a line. Challenge
-              // (free play against the tablebase) doesn't need a line.
+              // mode still exists (free play against Stockfish for a single
+              // position) but it's only reachable from a Practice
+              // completion screen now, not from the card.
               const hasEveryLine = endgame.positions.every((p) => Array.isArray(p.line) && p.line.length > 0)
               return (
                 <div key={endgame.id} className="lesson-card">
@@ -200,21 +202,16 @@ function EndgamesTab({ onStart }) {
                     </span>
                     <p>{endgame.intro}</p>
                   </div>
-                  <div className="lesson-card__actions">
-                    {hasEveryLine && (
-                      <>
-                        <button type="button" onClick={() => onStart(endgame.id, 'learn')}>
-                          Learn
-                        </button>
-                        <button type="button" onClick={() => onStart(endgame.id, 'practice')}>
-                          Practice
-                        </button>
-                      </>
-                    )}
-                    <button type="button" onClick={() => onStart(endgame.id, 'challenge')}>
-                      Challenge
-                    </button>
-                  </div>
+                  {hasEveryLine && (
+                    <div className="lesson-card__actions">
+                      <button type="button" onClick={() => onStart(endgame.id, 'learn')}>
+                        Learn
+                      </button>
+                      <button type="button" onClick={() => onStart(endgame.id, 'practice')}>
+                        Practice
+                      </button>
+                    </div>
+                  )}
                 </div>
               )
             })}

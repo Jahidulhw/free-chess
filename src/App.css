@@ -472,3 +472,13 @@
   padding: 6px 14px;
   font-size: 13px;
 }
+
+.lesson-panel__challenge {
+  align-self: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 6px 14px;
+  font-size: 13px;
+}

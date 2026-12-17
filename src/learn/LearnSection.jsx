@@ -3,7 +3,6 @@ import { getOpeningById } from '../data/openings'
 import { getEndgameById } from '../data/endgames'
 import { LearnHome } from './LearnHome'
 import { LessonScreen } from './LessonScreen'
-import { EndgameScreen } from './EndgameScreen'
 import { EndgameLessonScreen } from './EndgameLessonScreen'
 
 export function LearnSection() {
@@ -26,9 +25,6 @@ export function LearnSection() {
   if (selection?.kind === 'endgame') {
     const lesson = getEndgameById(selection.lessonId)
     if (lesson) {
-      if (selection.mode === 'challenge') {
-        return <EndgameScreen key={selection.lessonId} lesson={lesson} onExit={() => setSelection(null)} />
-      }
       return (
         <EndgameLessonScreen
           key={`${selection.lessonId}-${selection.mode}`}

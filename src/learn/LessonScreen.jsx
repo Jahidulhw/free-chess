@@ -2,7 +2,7 @@ import { Board } from '../components/Board'
 import { MoveList } from '../components/MoveList'
 import { useLesson } from './useLesson'
 
-export function LessonScreen({ lesson, mode, onExit, onNext, positionLabel }) {
+export function LessonScreen({ lesson, mode, onExit, onNext, positionLabel, onTryChallenge }) {
   const {
     fen,
     turn,
@@ -106,6 +106,11 @@ export function LessonScreen({ lesson, mode, onExit, onNext, positionLabel }) {
               {onNext && status === 'complete' && (
                 <button type="button" className="lesson-panel__next" onClick={onNext}>
                   Next →
+                </button>
+              )}
+              {onTryChallenge && mode === 'practice' && status === 'complete' && (
+                <button type="button" className="lesson-panel__challenge" onClick={onTryChallenge}>
+                  Try it vs Stockfish
                 </button>
               )}
             </div>

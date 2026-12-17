@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { LessonScreen } from './LessonScreen'
+import { EndgameScreen } from './EndgameScreen'
 
 // Learn/Practice for an endgame lesson reuses LessonScreen one position at a
 // time — each position becomes a single-line pseudo-lesson, same shape as
@@ -23,9 +24,18 @@ function buildPositionLesson(lesson, position, index) {
 
 export function EndgameLessonScreen({ lesson, mode, onExit }) {
   const [positionIndex, setPositionIndex] = useState(0)
+  const [challenging, setChallenging] = useState(false)
   const position = lesson.positions[positionIndex]
   const positionLesson = buildPositionLesson(lesson, position, positionIndex)
   const hasNext = positionIndex + 1 < lesson.positions.length
+
+  // "Try it vs Stockfish" reuses the old free-play Challenge mode, scoped to
+  // just the position that was practiced — not the whole multi-position
+  // lesson. There's no way back into Learn/Practice from here, same as
+  // Challenge mode launched directly used to work.
+  if (challenging) {
+    return <EndgameScreen lesson={{ ...lesson, positions: [position] }} onExit={onExit} />
+  }
 
   return (
     <LessonScreen
@@ -35,6 +45,7 @@ export function EndgameLessonScreen({ lesson, mode, onExit }) {
       onExit={onExit}
       positionLabel={lesson.positions.length > 1 ? `Position ${positionIndex + 1} of ${lesson.positions.length}` : null}
       onNext={hasNext ? () => setPositionIndex((i) => i + 1) : undefined}
+      onTryChallenge={() => setChallenging(true)}
     />
   )
 }
