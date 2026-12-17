@@ -5,27 +5,309 @@
   "popularity": 9,
   "category": "king-pawn",
   "difficulty": "intermediate",
-  "side": "w",
   "title": "King and Pawn vs. King: Win or Draw?",
   "intro": "Not every king and pawn ending is a win — recognizing whether a given position is winning or only drawing is a core skill. Sometimes a seemingly similar setup is a clean win, and sometimes the defending king is just in time to hold the draw.",
   "positions": [
     {
       "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 22,
-      "hint": "The king is already two ranks ahead of the pawn — this is winning with correct technique."
+      "hint": "The king is already two ranks ahead of the pawn — this is winning with correct technique.",
+      "line": [
+        {
+          "move": "Kd6",
+          "why": "Walk the king closer to d6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "e6+",
+          "why": "Push the pawn to e6 now that it's safely supported."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Kd7",
+          "why": "Bring the king up to d7 to support the attack."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "e7",
+          "why": "Advance the pawn to e7 — your king clears the way."
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "e8=Q",
+          "why": "Promote on e8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "e6",
+              "why": "Advance the pawn to e6 — your king clears the way."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "e7",
+              "why": "Push the pawn to e7 now that it's safely supported."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kd7",
+              "why": "Keep advancing the king toward d7."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "e8=Q",
+              "why": "Promote on e8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "e6",
+              "why": "Push the pawn to e6 now that it's safely supported."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "e7",
+              "why": "Advance the pawn to e7 — your king clears the way."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kd7",
+              "why": "Close the distance — step the king to d7."
+            },
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "e8=Q",
+              "why": "Promote on e8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/4k3/8/4K3/4P3/8/8/8 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "The defending king is just in time here. Your opponent will defend accurately, so the best you can do is avoid losing the pawn for nothing while holding the position."
+      "hint": "The defending king is just in time here. Your opponent will defend accurately, so the best you can do is avoid losing the pawn for nothing while holding the position.",
+      "line": [
+        {
+          "move": "Kd4",
+          "why": "Walk the king closer to d4 — it's needed to help finish this."
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "e5+",
+          "why": "Push the pawn to e5 now that it's safely supported."
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "e6",
+          "why": "Advance the pawn to e6 — your king clears the way."
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "e7",
+          "why": "Push the pawn to e7 now that it's safely supported."
+        },
+        {
+          "move": "Kxe7"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "e5",
+              "why": "Advance the pawn to e5 — your king clears the way."
+            },
+            {
+              "move": "Kd7"
+            },
+            {
+              "move": "e6+",
+              "why": "Push the pawn to e6 now that it's safely supported."
+            },
+            {
+              "move": "Kxe6"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "e5",
+              "why": "Advance the pawn to e5 — your king clears the way."
+            },
+            {
+              "move": "Kc7"
+            },
+            {
+              "move": "e6",
+              "why": "Push the pawn to e6 now that it's safely supported."
+            },
+            {
+              "move": "Kd6"
+            },
+            {
+              "move": "e7",
+              "why": "Advance the pawn to e7 — your king clears the way."
+            },
+            {
+              "move": "Kxe7"
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "6k1/8/6K1/6P1/8/8/8/8 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 22,
-      "hint": "Same winning shape as before, just on a different file — use your king to escort the pawn home."
+      "hint": "Same winning shape as before, just on a different file — use your king to escort the pawn home.",
+      "line": [
+        {
+          "move": "Kh6",
+          "why": "Walk the king closer to h6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "g6+",
+          "why": "Push the pawn to g6 now that it's safely supported."
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Kh7",
+          "why": "Bring the king up to h7 to support the attack."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "g7",
+          "why": "Advance the pawn to g7 — your king clears the way."
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "g8=Q",
+          "why": "Promote on g8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "g6",
+              "why": "Advance the pawn to g6 — your king clears the way."
+            },
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "g7",
+              "why": "Push the pawn to g7 now that it's safely supported."
+            },
+            {
+              "move": "Kd6"
+            },
+            {
+              "move": "g8=Q",
+              "why": "Promote on g8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kh8"
+            },
+            {
+              "move": "g6",
+              "why": "Push the pawn to g6 now that it's safely supported."
+            },
+            {
+              "move": "Kg8"
+            },
+            {
+              "move": "g7",
+              "why": "Advance the pawn to g7 — your king clears the way."
+            },
+            {
+              "move": "Kf7"
+            },
+            {
+              "move": "Kh7",
+              "why": "Keep advancing the king toward h7."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "g8=Q+",
+              "why": "Promote on g8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

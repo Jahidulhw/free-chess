@@ -5,21 +5,179 @@
   "popularity": 41,
   "category": "queen",
   "difficulty": "advanced",
-  "side": "w",
   "title": "Queen and Pawn vs. Queen",
   "intro": "An extra pawn in a queen ending is often enough to win, but the defending queen's endless checks make it tricky — the winning side usually needs to shelter the king near the pawn so the checks run out, then push the pawn through.",
   "positions": [
     {
       "fen": "6k1/6P1/8/8/8/8/6q1/6QK w - - 0 1",
+      "side": "w",
       "goal": "win-material",
       "moveLimit": 15,
-      "hint": "Your pawn is one step from promoting and your king shelters it — look for the winning check or trade into a won king and pawn ending."
+      "hint": "Your pawn is one step from promoting and your king shelters it — look for the winning check or trade into a won king and pawn ending.",
+      "line": [
+        {
+          "move": "Qxg2",
+          "why": "Capture on g2 with the queen, simplifying the position."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "g8=Q+",
+          "why": "Promote on g8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "g8=Q+",
+              "why": "Promote on g8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "6k1/8/8/8/8/7q/6P1/6QK w - - 0 1",
+      "side": "w",
       "goal": "win-material",
       "moveLimit": 15,
-      "hint": "Use your king to block checks while escorting the pawn home."
+      "hint": "Use your king to block checks while escorting the pawn home.",
+      "line": [
+        {
+          "move": "gxh3+",
+          "why": "Capture on h3 with the pawn to simplify the position."
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "h4",
+          "why": "Advance the pawn to h4 — your king clears the way."
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "h5",
+          "why": "Push the pawn to h5 now that it's safely supported."
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "h6",
+          "why": "Advance the pawn to h6 — your king clears the way."
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "h7",
+          "why": "Push the pawn to h7 now that it's safely supported."
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "h8=Q",
+          "why": "Promote on h8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "Qa7",
+              "why": "Reposition the queen to a7 to control more squares around the king."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "h4",
+              "why": "Push the pawn to h4 now that it's safely supported."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "h5",
+              "why": "Advance the pawn to h5 — your king clears the way."
+            },
+            {
+              "move": "Kc8"
+            },
+            {
+              "move": "h6",
+              "why": "Push the pawn to h6 now that it's safely supported."
+            },
+            {
+              "move": "Kd8"
+            },
+            {
+              "move": "h7",
+              "why": "Advance the pawn to h7 — your king clears the way."
+            },
+            {
+              "move": "Kc8"
+            },
+            {
+              "move": "h8=Q#",
+              "why": "Promote on h8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "h4",
+              "why": "Advance the pawn to h4 — your king clears the way."
+            },
+            {
+              "move": "Kh8"
+            },
+            {
+              "move": "h5",
+              "why": "Push the pawn to h5 now that it's safely supported."
+            },
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Qg2",
+              "why": "Shift the queen to g2, tightening the net."
+            },
+            {
+              "move": "Kh8"
+            },
+            {
+              "move": "h6",
+              "why": "Advance the pawn to h6 — your king clears the way."
+            },
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "Qg7#",
+              "why": "Deliver mate on g7 with the queen."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

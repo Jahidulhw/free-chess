@@ -5,21 +5,193 @@
   "popularity": 37,
   "category": "minor-pieces",
   "difficulty": "beginner",
-  "side": "w",
   "title": "Knight and Pawn vs. King",
   "intro": "A knight and pawn against a bare king usually wins easily, but watch out for stalemate: an advanced pawn with the king boxed in can sometimes let the defender escape with a draw if you're careless about which square the king ends up on.",
   "positions": [
     {
       "fen": "7k/8/6K1/5P2/8/8/8/5N2 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 15,
-      "hint": "Bring your king around to support the pawn's advance, using the knight to cut off escape squares."
+      "hint": "Bring your king around to support the pawn's advance, using the knight to cut off escape squares.",
+      "line": [
+        {
+          "move": "Kf7",
+          "why": "Walk the king closer to f7 — it's needed to help finish this."
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "f6",
+          "why": "Push the pawn to f6 now that it's safely supported."
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Ke6",
+          "why": "Bring the king up to e6 to support the attack."
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "f7",
+          "why": "Advance the pawn to f7 — your king clears the way."
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "f8=Q+",
+          "why": "Promote on f8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 2,
+          "line": [
+            {
+              "move": "Kh8"
+            },
+            {
+              "move": "Ke7",
+              "why": "Keep advancing the king toward e7."
+            },
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "f7",
+              "why": "Advance the pawn to f7 — your king clears the way."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "f8=Q",
+              "why": "Promote on f8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "6k1/8/5K2/5P2/8/8/8/5N2 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 15,
-      "hint": "Coordinate king, knight, and pawn carefully — watch for any stalemate tricks as the black king runs out of squares."
+      "hint": "Coordinate king, knight, and pawn carefully — watch for any stalemate tricks as the black king runs out of squares.",
+      "line": [
+        {
+          "move": "Ke6",
+          "why": "Walk the king closer to e6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "f6+",
+          "why": "Push the pawn to f6 now that it's safely supported."
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "f7",
+          "why": "Advance the pawn to f7 — your king clears the way."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Ke7",
+          "why": "Bring the king up to e7 to support the attack."
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "f8=Q",
+          "why": "Promote on f8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kh7"
+            },
+            {
+              "move": "f6",
+              "why": "Advance the pawn to f6 — your king clears the way."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "f7",
+              "why": "Push the pawn to f7 now that it's safely supported."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Ke7",
+              "why": "Keep advancing the king toward e7."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "f8=Q",
+              "why": "Promote on f8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "f6",
+              "why": "Push the pawn to f6 now that it's safely supported."
+            },
+            {
+              "move": "Ke8"
+            },
+            {
+              "move": "f7+",
+              "why": "Advance the pawn to f7 — your king clears the way."
+            },
+            {
+              "move": "Kf8"
+            },
+            {
+              "move": "Ne3",
+              "why": "Reroute the knight to e3 to cover another escape square."
+            },
+            {
+              "move": "Kg7"
+            },
+            {
+              "move": "Ke7",
+              "why": "Close the distance — step the king to e7."
+            },
+            {
+              "move": "Kg6"
+            },
+            {
+              "move": "f8=Q",
+              "why": "Promote on f8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

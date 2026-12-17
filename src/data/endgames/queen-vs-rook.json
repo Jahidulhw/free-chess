@@ -5,27 +5,89 @@
   "popularity": 40,
   "category": "queen",
   "difficulty": "advanced",
-  "side": "w",
   "title": "Queen vs. Rook",
   "intro": "A lone queen beats a lone rook with correct technique, though it takes patience: drive the enemy king and rook toward the edge of the board, separate the rook from its king, and win it with a fork or a decisive check.",
   "positions": [
     {
       "fen": "8/8/8/4k3/8/4K3/8/3QR3 w - - 0 1",
+      "side": "w",
       "goal": "win-material",
       "moveLimit": 25,
-      "hint": "Use your queen to cut the king off from its rook, then look for a fork or a winning check."
+      "hint": "Use your queen to cut the king off from its rook, then look for a fork or a winning check.",
+      "line": [
+        {
+          "move": "Qd7",
+          "why": "Reposition the queen to d7 to control more squares around the king."
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "Kf4",
+          "why": "Walk the king closer to f4 — it's needed to help finish this."
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Rh1",
+          "why": "Shuffle the rook to h1 to maintain the cut-off."
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "Rh6#",
+          "why": "Deliver mate on h6 with the rook."
+        }
+      ]
     },
     {
       "fen": "8/8/8/4k3/8/4K3/8/4R2Q w - - 0 1",
+      "side": "w",
       "goal": "win-material",
       "moveLimit": 25,
-      "hint": "Push the defending king toward the edge — the rook will eventually have to separate from it."
+      "hint": "Push the defending king toward the edge — the rook will eventually have to separate from it.",
+      "line": [
+        {
+          "move": "Qc6",
+          "why": "Reposition the queen to c6 to control more squares around the king."
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Rg1",
+          "why": "Shuffle the rook to g1 to maintain the cut-off."
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Rg5#",
+          "why": "Deliver mate on g5 with the rook."
+        }
+      ]
     },
     {
       "fen": "6k1/8/6K1/8/8/8/8/2Q2r2 w - - 0 1",
+      "side": "w",
       "goal": "win-material",
       "moveLimit": 15,
-      "hint": "The king is already cornered — look for a way to pick off the rook with a check or fork."
+      "hint": "The king is already cornered — look for a way to pick off the rook with a check or fork.",
+      "line": [
+        {
+          "move": "Qxf1",
+          "why": "Capture on f1 with the queen, simplifying the position."
+        },
+        {
+          "move": "Kh8"
+        },
+        {
+          "move": "Qf8#",
+          "why": "Deliver mate on f8 with the queen."
+        }
+      ]
     }
   ]
 }

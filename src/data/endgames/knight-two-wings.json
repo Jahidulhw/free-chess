@@ -5,21 +5,254 @@
   "popularity": 35,
   "category": "minor-pieces",
   "difficulty": "intermediate",
-  "side": "w",
   "title": "Knight Helping Convert Pawns on Both Wings",
   "intro": "A knight can support passed pawns on either side of the board, hopping from flank to flank — but its short-range moves mean it needs careful timing. A lone king defending against pawns on both wings, with no piece of its own, is usually lost once the attacker creates two separate threats.",
   "positions": [
     {
       "fen": "8/8/3k4/3p4/P6P/3K4/8/5N2 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 30,
-      "hint": "Push on both wings — the knight can hop over to whichever side needs it."
+      "hint": "Push on both wings — the knight can hop over to whichever side needs it.",
+      "line": [
+        {
+          "move": "a5",
+          "why": "Push the pawn to a5 now that it's safely supported."
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "h5",
+          "why": "Advance the pawn to h5 — your king clears the way."
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "a6",
+          "why": "Push the pawn to a6 now that it's safely supported."
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "a7",
+          "why": "Advance the pawn to a7 — your king clears the way."
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "a8=Q",
+          "why": "Promote on a8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke5"
+            },
+            {
+              "move": "h5",
+              "why": "Advance the pawn to h5 — your king clears the way."
+            },
+            {
+              "move": "Kf4"
+            },
+            {
+              "move": "a6",
+              "why": "Push the pawn to a6 now that it's safely supported."
+            },
+            {
+              "move": "Kf3"
+            },
+            {
+              "move": "h6",
+              "why": "Advance the pawn to h6 — your king clears the way."
+            },
+            {
+              "move": "Kf2"
+            },
+            {
+              "move": "a7",
+              "why": "Push the pawn to a7 now that it's safely supported."
+            },
+            {
+              "move": "Kxf1"
+            },
+            {
+              "move": "a8=Q",
+              "why": "Promote on a8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "h5",
+              "why": "Push the pawn to h5 now that it's safely supported."
+            },
+            {
+              "move": "Kb5"
+            },
+            {
+              "move": "h6",
+              "why": "Advance the pawn to h6 — your king clears the way."
+            },
+            {
+              "move": "Ka4"
+            },
+            {
+              "move": "a6",
+              "why": "Push the pawn to a6 now that it's safely supported."
+            },
+            {
+              "move": "Kb5"
+            },
+            {
+              "move": "a7",
+              "why": "Advance the pawn to a7 — your king clears the way."
+            },
+            {
+              "move": "Kc6"
+            },
+            {
+              "move": "a8=Q+",
+              "why": "Promote on a8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     },
     {
       "fen": "8/8/4k3/4p3/P6P/4K3/8/5N2 w - - 0 1",
+      "side": "w",
       "goal": "promote",
       "moveLimit": 30,
-      "hint": "Same two-weakness idea — advance the far pawn while the black king is tied to the center."
+      "hint": "Same two-weakness idea — advance the far pawn while the black king is tied to the center.",
+      "line": [
+        {
+          "move": "h5",
+          "why": "Push the pawn to h5 now that it's safely supported."
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "a5",
+          "why": "Advance the pawn to a5 — your king clears the way."
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "a6",
+          "why": "Push the pawn to a6 now that it's safely supported."
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "h6",
+          "why": "Advance the pawn to h6 — your king clears the way."
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "h7",
+          "why": "Push the pawn to h7 now that it's safely supported."
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "h8=Q+",
+          "why": "Promote on h8 — the point of the whole maneuver."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kf6"
+            },
+            {
+              "move": "a5",
+              "why": "Push the pawn to a5 now that it's safely supported."
+            },
+            {
+              "move": "Kf5"
+            },
+            {
+              "move": "a6",
+              "why": "Advance the pawn to a6 — your king clears the way."
+            },
+            {
+              "move": "Kg4"
+            },
+            {
+              "move": "h6",
+              "why": "Push the pawn to h6 now that it's safely supported."
+            },
+            {
+              "move": "Kf5"
+            },
+            {
+              "move": "a7",
+              "why": "Advance the pawn to a7 — your king clears the way."
+            },
+            {
+              "move": "Ke6"
+            },
+            {
+              "move": "a8=Q",
+              "why": "Promote on a8 — the point of the whole maneuver."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke7"
+            },
+            {
+              "move": "a5",
+              "why": "Advance the pawn to a5 — your king clears the way."
+            },
+            {
+              "move": "Kd6"
+            },
+            {
+              "move": "h6",
+              "why": "Push the pawn to h6 now that it's safely supported."
+            },
+            {
+              "move": "Kc5"
+            },
+            {
+              "move": "h7",
+              "why": "Advance the pawn to h7 — your king clears the way."
+            },
+            {
+              "move": "Kb4"
+            },
+            {
+              "move": "h8=Q",
+              "why": "Promote on h8 — the point of the whole maneuver."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

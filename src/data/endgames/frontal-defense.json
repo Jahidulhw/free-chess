@@ -5,15 +5,225 @@
   "popularity": 28,
   "category": "rook",
   "difficulty": "intermediate",
-  "side": "b",
   "title": "Frontal Defense",
   "intro": "Blockading a rook directly in front of an enemy pawn stops it from advancing at all — as long as the attacking king can't force the rook away, this simple, direct defense holds the draw. Your side has no pawn here: just hold the blockade.",
   "positions": [
     {
       "fen": "8/3k4/8/3P4/8/8/3K4/3r4 w - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Keep your rook directly in front of the pawn — it can never advance past a well-placed blockader."
+      "hint": "Keep your rook directly in front of the pawn — it can never advance past a well-placed blockader.",
+      "line": [
+        {
+          "move": "Kxd1"
+        },
+        {
+          "move": "Kd6",
+          "why": "Walk the king closer to d6 — it's needed to help finish this."
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Kxd5",
+          "why": "Scoop up the pawn with the king on d5 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Ke2"
+            },
+            {
+              "move": "Rxd5",
+              "why": "Capture on d5 with the rook — once the material's gone, the draw is simple."
+            },
+            {
+              "move": "Ke3"
+            },
+            {
+              "move": "Kd6",
+              "why": "Keep advancing the king toward d6."
+            },
+            {
+              "move": "Ke2"
+            },
+            {
+              "move": "Re5+",
+              "why": "Check with the rook from e5 to push the king back."
+            },
+            {
+              "move": "Kd2"
+            },
+            {
+              "move": "Kc5",
+              "why": "Close the distance — step the king to c5."
+            },
+            {
+              "move": "Kd3"
+            },
+            {
+              "move": "Re6",
+              "why": "Reposition the rook to e6 — repeating like this is all you need."
+            },
+            {
+              "move": "Kc2"
+            },
+            {
+              "move": "Rd6",
+              "why": "Move the rook to d6, holding the position."
+            },
+            {
+              "move": "Kb3"
+            },
+            {
+              "move": "Rd3+",
+              "why": "Check with the rook from d3 to push the king back."
+            },
+            {
+              "move": "Ka2"
+            },
+            {
+              "move": "Rc3",
+              "why": "Keep the rook active on c3, ready to check."
+            },
+            {
+              "move": "Ka1"
+            },
+            {
+              "move": "Rb3",
+              "why": "Reposition the rook to b3 — repeating like this is all you need."
+            },
+            {
+              "move": "Ka2"
+            },
+            {
+              "move": "Kb4",
+              "why": "March the king in to b4 to help seal off the king's escape."
+            },
+            {
+              "move": "Ka1"
+            },
+            {
+              "move": "Kc3",
+              "why": "Centralize the king further by stepping to c3."
+            },
+            {
+              "move": "Ka2"
+            },
+            {
+              "move": "Kc2",
+              "why": "Walk the king closer to c2 — it's needed to help finish this."
+            },
+            {
+              "move": "Ka1"
+            },
+            {
+              "move": "Ra3#",
+              "why": "Deliver mate on a3 with the rook."
+            }
+          ]
+        },
+        {
+          "afterPly": -1,
+          "line": [
+            {
+              "move": "Ke3"
+            },
+            {
+              "move": "Rxd5",
+              "why": "Capture on d5 with the rook — once the material's gone, the draw is simple."
+            },
+            {
+              "move": "Kf4"
+            },
+            {
+              "move": "Kd6",
+              "why": "Bring the king up to d6 to support the attack."
+            },
+            {
+              "move": "Ke3"
+            },
+            {
+              "move": "Ke5",
+              "why": "Keep advancing the king toward e5."
+            },
+            {
+              "move": "Kf3"
+            },
+            {
+              "move": "Rd3+",
+              "why": "Check with the rook from d3 to push the king back."
+            },
+            {
+              "move": "Ke2"
+            },
+            {
+              "move": "Kd4",
+              "why": "Close the distance — step the king to d4."
+            },
+            {
+              "move": "Kf2"
+            },
+            {
+              "move": "Re3",
+              "why": "Reposition the rook to e3 — repeating like this is all you need."
+            },
+            {
+              "move": "Kf1"
+            },
+            {
+              "move": "Kd3",
+              "why": "March the king in to d3 to help seal off the king's escape."
+            },
+            {
+              "move": "Kf2"
+            },
+            {
+              "move": "Kd2",
+              "why": "Centralize the king further by stepping to d2."
+            },
+            {
+              "move": "Kf1"
+            },
+            {
+              "move": "Re2",
+              "why": "Move the rook to e2, holding the position."
+            },
+            {
+              "move": "Kg1"
+            },
+            {
+              "move": "Ke1",
+              "why": "Walk the king closer to e1 — it's needed to help finish this."
+            },
+            {
+              "move": "Kh1"
+            },
+            {
+              "move": "Kf2",
+              "why": "Bring the king up to f2 to support the attack."
+            },
+            {
+              "move": "Kh2"
+            },
+            {
+              "move": "Re3",
+              "why": "Shuffle the rook to e3 to maintain the cut-off."
+            },
+            {
+              "move": "Kh1"
+            },
+            {
+              "move": "Rh3#",
+              "why": "Deliver mate on h3 with the rook."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

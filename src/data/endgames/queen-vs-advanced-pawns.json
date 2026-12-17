@@ -5,15 +5,301 @@
   "popularity": 42,
   "category": "queen",
   "difficulty": "advanced",
-  "side": "b",
   "title": "Queen vs. Advanced Connected Pawns",
   "intro": "It sounds backwards, but it's true: three connected passed pawns, far advanced and supported by their king, can hold a draw against a lone queen if the queen's own king is too far away to help corral them. You play the pawns here.",
   "positions": [
     {
       "fen": "7K/8/8/8/1k6/ppp5/8/4Q3 b - - 0 1",
+      "side": "b",
       "goal": "draw",
       "moveLimit": 30,
-      "hint": "Keep your pawns connected and your king close by — the queen alone can't stop all three pawns from advancing."
+      "hint": "Keep your pawns connected and your king close by — the queen alone can't stop all three pawns from advancing.",
+      "line": [
+        {
+          "move": "a2",
+          "why": "Push the pawn to a2 now that it's safely supported."
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "c2",
+          "why": "Advance the pawn to c2 — your king clears the way."
+        },
+        {
+          "move": "Qc1"
+        },
+        {
+          "move": "a1=Q+",
+          "why": "Promote on a1 — the point of the whole maneuver."
+        },
+        {
+          "move": "Qxa1"
+        },
+        {
+          "move": "Kc4",
+          "why": "Walk the king closer to c4 — it's needed to help finish this."
+        },
+        {
+          "move": "Qc1"
+        },
+        {
+          "move": "Kc3",
+          "why": "Bring the king up to c3 to support the attack."
+        },
+        {
+          "move": "Qa1+"
+        },
+        {
+          "move": "b2",
+          "why": "Advance the pawn to b2 — your king clears the way."
+        },
+        {
+          "move": "Qe1+"
+        },
+        {
+          "move": "Kb3",
+          "why": "Keep advancing the king toward b3."
+        },
+        {
+          "move": "Qf1"
+        },
+        {
+          "move": "b1=Q",
+          "why": "Promote on b1 — the point of the whole maneuver."
+        },
+        {
+          "move": "Qd3+"
+        },
+        {
+          "move": "Ka2",
+          "why": "Close the distance — step the king to a2."
+        },
+        {
+          "move": "Qa6+"
+        },
+        {
+          "move": "Kb2",
+          "why": "March the king in to b2 to help seal off the king's escape."
+        },
+        {
+          "move": "Qf6+"
+        },
+        {
+          "move": "Kc1",
+          "why": "Centralize the king further by stepping to c1."
+        },
+        {
+          "move": "Qf1+"
+        },
+        {
+          "move": "Kb2",
+          "why": "Walk the king closer to b2 — it's needed to help finish this."
+        },
+        {
+          "move": "Qf6+"
+        },
+        {
+          "move": "Kc1",
+          "why": "Bring the king up to c1 to support the attack."
+        },
+        {
+          "move": "Qf1+"
+        },
+        {
+          "move": "Kb2",
+          "why": "Keep advancing the king toward b2."
+        },
+        {
+          "move": "Qf6+"
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Qc1"
+            },
+            {
+              "move": "a1=Q",
+              "why": "Promote on a1 — the point of the whole maneuver."
+            },
+            {
+              "move": "Qxa1"
+            },
+            {
+              "move": "c2",
+              "why": "Push the pawn to c2 now that it's safely supported."
+            },
+            {
+              "move": "Qc1"
+            },
+            {
+              "move": "Kc3",
+              "why": "Close the distance — step the king to c3."
+            },
+            {
+              "move": "Qa1+"
+            },
+            {
+              "move": "b2",
+              "why": "Advance the pawn to b2 — your king clears the way."
+            },
+            {
+              "move": "Qe1+"
+            },
+            {
+              "move": "Kb3",
+              "why": "March the king in to b3 to help seal off the king's escape."
+            },
+            {
+              "move": "Qf1"
+            },
+            {
+              "move": "b1=Q",
+              "why": "Promote on b1 — the point of the whole maneuver."
+            },
+            {
+              "move": "Qd3+"
+            },
+            {
+              "move": "Ka2",
+              "why": "Centralize the king further by stepping to a2."
+            },
+            {
+              "move": "Qa6+"
+            },
+            {
+              "move": "Kb2",
+              "why": "Walk the king closer to b2 — it's needed to help finish this."
+            },
+            {
+              "move": "Qf6+"
+            },
+            {
+              "move": "Kc1",
+              "why": "Bring the king up to c1 to support the attack."
+            },
+            {
+              "move": "Qf1+"
+            },
+            {
+              "move": "Kb2",
+              "why": "Keep advancing the king toward b2."
+            },
+            {
+              "move": "Qf6+"
+            },
+            {
+              "move": "Kc1",
+              "why": "Close the distance — step the king to c1."
+            },
+            {
+              "move": "Qf1+"
+            },
+            {
+              "move": "Kb2",
+              "why": "March the king in to b2 to help seal off the king's escape."
+            },
+            {
+              "move": "Qf6+"
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Qd1"
+            },
+            {
+              "move": "a1=Q",
+              "why": "Promote on a1 — the point of the whole maneuver."
+            },
+            {
+              "move": "Qxa1"
+            },
+            {
+              "move": "c2",
+              "why": "Push the pawn to c2 now that it's safely supported."
+            },
+            {
+              "move": "Qc1"
+            },
+            {
+              "move": "Kc3",
+              "why": "Centralize the king further by stepping to c3."
+            },
+            {
+              "move": "Qa1+"
+            },
+            {
+              "move": "b2",
+              "why": "Advance the pawn to b2 — your king clears the way."
+            },
+            {
+              "move": "Qe1+"
+            },
+            {
+              "move": "Kb3",
+              "why": "Walk the king closer to b3 — it's needed to help finish this."
+            },
+            {
+              "move": "Qf1"
+            },
+            {
+              "move": "b1=Q",
+              "why": "Promote on b1 — the point of the whole maneuver."
+            },
+            {
+              "move": "Qd3+"
+            },
+            {
+              "move": "Ka2",
+              "why": "Bring the king up to a2 to support the attack."
+            },
+            {
+              "move": "Qa6+"
+            },
+            {
+              "move": "Kb2",
+              "why": "Keep advancing the king toward b2."
+            },
+            {
+              "move": "Qf6+"
+            },
+            {
+              "move": "Kc1",
+              "why": "Close the distance — step the king to c1."
+            },
+            {
+              "move": "Qf1+"
+            },
+            {
+              "move": "Kb2",
+              "why": "March the king in to b2 to help seal off the king's escape."
+            },
+            {
+              "move": "Qf6+"
+            },
+            {
+              "move": "Kc1",
+              "why": "Centralize the king further by stepping to c1."
+            },
+            {
+              "move": "Qf1+"
+            },
+            {
+              "move": "Kb2",
+              "why": "Walk the king closer to b2 — it's needed to help finish this."
+            },
+            {
+              "move": "Qf6+"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

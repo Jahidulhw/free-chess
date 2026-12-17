@@ -5,27 +5,80 @@
   "popularity": 33,
   "category": "minor-pieces",
   "difficulty": "intermediate",
-  "side": "w",
   "title": "Knight vs. Pawn",
   "intro": "A knight alone can usually only draw against a single pawn once both kings are nearby — it has to burn tempo moves getting into position, and often can't do so without losing track of the pawn. Recognizing when the knight can only hold the balance is as useful as knowing when it wins.",
   "positions": [
     {
       "fen": "8/8/8/3k4/8/3p4/8/2NK4 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "The pawn is too far advanced and well-defended for the knight to win it — settle for keeping it blockaded."
+      "hint": "The pawn is too far advanced and well-defended for the knight to win it — settle for keeping it blockaded.",
+      "line": [
+        {
+          "move": "Nxd3",
+          "why": "Reroute the knight to d3 to cover another escape square."
+        }
+      ]
     },
     {
       "fen": "8/8/8/8/3k4/3p4/8/2NK4 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Same idea one rank closer to promotion — the knight still can't make progress against careful defense."
+      "hint": "Same idea one rank closer to promotion — the knight still can't make progress against careful defense.",
+      "line": [
+        {
+          "move": "Nxd3",
+          "why": "Reroute the knight to d3 to cover another escape square."
+        }
+      ]
     },
     {
       "fen": "8/8/8/3k4/8/3p4/8/3NK3 w - - 0 1",
+      "side": "w",
       "goal": "draw",
       "moveLimit": 20,
-      "hint": "Blockade the pawn with the knight and don't overextend — there's no way to win material here."
+      "hint": "Blockade the pawn with the knight and don't overextend — there's no way to win material here.",
+      "line": [
+        {
+          "move": "Nb2",
+          "why": "Reroute the knight to b2 to cover another escape square."
+        },
+        {
+          "move": "d2+"
+        },
+        {
+          "move": "Kxd2",
+          "why": "Scoop up the pawn with the king on d2 — once it's gone, the position simplifies."
+        }
+      ],
+      "branches": [
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Kd4"
+            },
+            {
+              "move": "Nxd3",
+              "why": "Hop the knight to d3, boxing the king in further."
+            }
+          ]
+        },
+        {
+          "afterPly": 0,
+          "line": [
+            {
+              "move": "Ke4"
+            },
+            {
+              "move": "Nxd3",
+              "why": "Reposition the knight to d3 to help control the key squares."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
