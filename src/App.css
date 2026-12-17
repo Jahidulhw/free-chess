@@ -670,3 +670,242 @@
   padding: 6px 14px;
   font-size: 13px;
 }
+
+.app--with-player {
+  padding-bottom: 104px;
+}
+
+.music-youtube-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mini-player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: var(--panel-bg);
+  border-top: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 10px 16px;
+}
+
+.mini-player--collapsed {
+  padding: 0;
+}
+
+.mini-player__expand {
+  width: 100%;
+  border: none;
+  background: var(--panel-bg);
+  color: var(--text-h);
+  padding: 8px 16px;
+  font-size: 13px;
+  text-align: left;
+}
+
+.mini-player__error {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: rgb(200, 60, 60);
+}
+
+.mini-player__row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mini-player__track {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.mini-player__name {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-player__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.mini-player__controls button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.mini-player__controls button.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.mini-player__volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 140px;
+}
+
+.mini-player__volume input[type='range'] {
+  flex: 1;
+}
+
+.mini-player__collapse {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 6px 10px;
+  flex: 0 0 auto;
+}
+
+.music-add-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.music-add-row > button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.music-add-row__youtube {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 280px;
+}
+
+.music-add-row__youtube input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.music-add-row__youtube button {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.music-playlist-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.music-playlist-controls button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.music-playlist-controls button.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.music-playlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.music-playlist__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-bg);
+  padding: 8px 10px;
+}
+
+.music-playlist__row--active {
+  border-color: var(--accent);
+}
+
+.music-playlist__handle {
+  cursor: grab;
+  opacity: 0.6;
+}
+
+.music-playlist__play {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+
+.music-playlist__name {
+  flex: 1;
+  font-size: 14px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-playlist__name-input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  padding: 4px 8px;
+  min-width: 0;
+}
+
+.music-playlist__rename,
+.music-playlist__delete {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-h);
+  padding: 4px 8px;
+  flex-shrink: 0;
+}

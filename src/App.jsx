@@ -4,6 +4,8 @@ import { LocalTwoPlayer } from './modes/LocalTwoPlayer'
 import { VsBot } from './modes/VsBot'
 import { LearnSection } from './learn/LearnSection'
 import { ThemeProvider } from './theme/ThemeContext'
+import { MusicProvider, useMusic } from './music/MusicContext'
+import { MiniPlayer } from './music/MiniPlayer'
 import './App.css'
 
 const MODES = {
@@ -13,32 +15,42 @@ const MODES = {
   learn: { label: 'Learn', Component: LearnSection },
 }
 
-function App() {
+function AppShell() {
   const [mode, setMode] = useState('home')
   const { Component } = MODES[mode]
+  const { playlist } = useMusic()
 
   return (
+    <div className={`app${playlist.length > 0 ? ' app--with-player' : ''}`}>
+      <header className="app__header">
+        <h1>Free Chess</h1>
+        <nav className="mode-select">
+          {Object.entries(MODES).map(([key, { label }]) => (
+            <button
+              key={key}
+              type="button"
+              className={key === mode ? 'active' : ''}
+              onClick={() => setMode(key)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+      </header>
+      <main>
+        <Component key={mode} />
+      </main>
+      <MiniPlayer />
+    </div>
+  )
+}
+
+function App() {
+  return (
     <ThemeProvider>
-      <div className="app">
-        <header className="app__header">
-          <h1>Free Chess</h1>
-          <nav className="mode-select">
-            {Object.entries(MODES).map(([key, { label }]) => (
-              <button
-                key={key}
-                type="button"
-                className={key === mode ? 'active' : ''}
-                onClick={() => setMode(key)}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
-        </header>
-        <main>
-          <Component key={mode} />
-        </main>
-      </div>
+      <MusicProvider>
+        <AppShell />
+      </MusicProvider>
     </ThemeProvider>
   )
 }
