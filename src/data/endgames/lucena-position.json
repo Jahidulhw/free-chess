@@ -320,6 +320,145 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "3K4/3P4/8/3k4/8/8/7r/5R2 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — the setup is mirrored on the e-file — use the same bridge-building technique to shepherd the pawn home.",
+      "line": [
+        {
+          "move": "Ke8",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Rh8+"
+        },
+        {
+          "move": "Rf8"
+        },
+        {
+          "move": "Rxf8+"
+        },
+        {
+          "move": "Kxf8"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "d8=Q"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Qa5#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "2K1k3/2P5/8/8/8/8/1r6/3R4 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "Same idea, shifted — build the bridge: bring your rook to the fourth rank so it can block checks from the side once the king steps aside.",
+      "line": [
+        {
+          "move": "Ra1",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Ra7"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Rb7"
+        },
+        {
+          "move": "Rc3"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Rb6+"
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Rb7"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Ra7"
+        },
+        {
+          "move": "Rb3+"
+        },
+        {
+          "move": "Rb7",
+          "why": "Promote — the point of the whole maneuver."
+        },
+        {
+          "move": "Rc3"
+        }
+      ]
     }
   ]
 }

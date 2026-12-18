@@ -192,6 +192,330 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "k7/8/1K6/2P5/8/8/8/2N5 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — bring your king around to support the pawn's advance, using the knight to cut off escape squares.",
+      "line": [
+        {
+          "move": "Kc7",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "c6"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "c7"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Nd3"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Nb4+"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Nd3"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Nc1"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Ne2"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Ng3"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "c8=Q"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Qc1#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "1k6/8/2K5/2P5/8/8/8/2N5 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — coordinate king, knight, and pawn carefully — watch for any stalemate tricks as the black king runs out of squares.",
+      "line": [
+        {
+          "move": "Kd6",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "c6"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Na2"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "c7"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Nc1+"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Ne2"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Ng3"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "c8=Q"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Qc1#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "5k2/8/4K3/3P4/8/8/8/3N4 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "Same idea, shifted — bring your king around to support the pawn's advance, using the knight to cut off escape squares.",
+      "line": [
+        {
+          "move": "d6",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Nb2"
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Nd1"
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Nb2"
+        },
+        {
+          "move": "Kb7"
+        },
+        {
+          "move": "Nd3"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Nc1"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Ne2"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Nd4"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Nc2"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Ne3"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "d8=Q"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Qd1#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

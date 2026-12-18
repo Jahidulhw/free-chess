@@ -532,6 +532,381 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/8/8/1k6/1p6/1K6/1R6 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 25,
+      "hint": "Same idea, shifted — your rook is already behind the pawn's path on the d-file — use it to stop Black's pawn while your king deals with it.",
+      "line": [
+        {
+          "move": "Rc1",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Rc4+"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "b2"
+        },
+        {
+          "move": "Rd1"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "b1=Q+"
+        },
+        {
+          "move": "Kxb1"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Rc3+"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Rc8#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/8/6k1/6p1/6K1/6R1 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 25,
+      "hint": "Same idea, shifted — your rook is already behind the pawn's path on the d-file — use it to stop Black's pawn while your king deals with it.",
+      "line": [
+        {
+          "move": "Rf1",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "Rf4+"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Kh3"
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Rf1"
+        },
+        {
+          "move": "g2"
+        },
+        {
+          "move": "Re1"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kh2"
+        },
+        {
+          "move": "g1=Q+"
+        },
+        {
+          "move": "Kxg1"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Rf1"
+        },
+        {
+          "move": "Kh3"
+        },
+        {
+          "move": "Rf3+"
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "Kg8"
+        },
+        {
+          "move": "Rh3"
+        },
+        {
+          "move": "Kf8"
+        },
+        {
+          "move": "Rh8#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/8/k7/p7/K7/R7 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 25,
+      "hint": "Same idea, shifted — your rook is already behind the pawn's path on the d-file — use it to stop Black's pawn while your king deals with it.",
+      "line": [
+        {
+          "move": "Rb1",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Rb7"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Ra7+"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Ra8"
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Ra5+"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Ra8"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Ra4"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Rf4"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Rf3"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Rc3+"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Rg3"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Rd3"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Re3"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Rb3",
+          "why": "Promote — the point of the whole maneuver."
+        },
+        {
+          "move": "Kc1"
+        }
+      ]
     }
   ]
 }

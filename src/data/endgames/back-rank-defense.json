@@ -341,6 +341,268 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "3k3r/8/8/3K4/3P4/8/8/R7 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — keep your rook ready on the back rank — the moment the white king advances, start checking it from behind.",
+      "line": [
+        {
+          "move": "Rh2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rh2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rh3"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra3"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc3",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Rb1"
+        }
+      ]
+    },
+    {
+      "fen": "3k3r/8/8/4K3/4P3/8/8/R7 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, one file over — keep your rook shuffling along ranks 1 and 2, ready to start checking the instant the white king steps forward.",
+      "line": [
+        {
+          "move": "Rh2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rh2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rh3"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra3"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc3",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Rb1"
+        }
+      ]
     }
   ]
 }

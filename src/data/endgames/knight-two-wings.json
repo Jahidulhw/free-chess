@@ -301,6 +301,294 @@
           "why": "Promote on a8 — the point of the whole maneuver."
         }
       ]
+    },
+    {
+      "fen": "8/8/4k3/4p3/P6P/4K3/8/2N5 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Same idea, mirrored — push on both wings — the knight can hop over to whichever side needs it.",
+      "line": [
+        {
+          "move": "a5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "h5"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "a6"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "h6"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "a7"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "a8=Q"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Qa5"
+        },
+        {
+          "move": "e4"
+        },
+        {
+          "move": "Nb3"
+        },
+        {
+          "move": "Kxb3"
+        },
+        {
+          "move": "h7"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "h8=Q+"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "e3+"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "e2+"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "e1=Q+"
+        },
+        {
+          "move": "Kxe1"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Qa2+"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Qab2#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/3k4/3p4/P6P/3K4/8/2N5 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Same idea, mirrored — same two-weakness idea — advance the far pawn while the black king is tied to the center.",
+      "line": [
+        {
+          "move": "a5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "h5"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "a6"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "h6"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "a7"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "a8=Q+"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "h7"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "h8=Q+"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Qhg8"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Qaf8"
+        },
+        {
+          "move": "d4"
+        },
+        {
+          "move": "Qf4+"
+        },
+        {
+          "move": "Kxf4"
+        },
+        {
+          "move": "Qd5"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Ne2"
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kh3"
+        },
+        {
+          "move": "Qg5"
+        },
+        {
+          "move": "Kh2"
+        },
+        {
+          "move": "Kxd4"
+        },
+        {
+          "move": "Kh1"
+        },
+        {
+          "move": "Qg1#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/4k3/4p3/P6P/4K3/8/5N2 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 30,
+      "hint": "Same idea, mirrored — same two-weakness idea, mirrored — advance the far pawn while the black king is tied to the center.",
+      "line": [
+        {
+          "move": "h5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "a5"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "a6"
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "h6"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "h7"
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "h8=Q+"
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "a7"
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "a8=Q+"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Qa3"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Qf6"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Qc6#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

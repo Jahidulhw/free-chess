@@ -492,6 +492,198 @@
           "why": "Checkmate: the king has no flight squares, since your own king covers g7 and h7 and the rook covers the back rank."
         }
       ]
+    },
+    {
+      "fen": "3k4/8/8/8/8/8/8/3K3R w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — cut the king off with the rook first, then bring your king closer before trying to check.",
+      "line": [
+        {
+          "move": "Rh7",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Ra7"
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rc7"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Rc8#",
+          "why": "Deliver mate — the technique completes the same way."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/4k3/8/8/8/3RK3 w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 16,
+      "hint": "Same idea, mirrored — cut the king off along a file or rank, then march your own king up to support the mate.",
+      "line": [
+        {
+          "move": "Rd2",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Re4+"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Rf4"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Rg4"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Rg1"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "Kh8"
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "Rh1#",
+          "why": "Deliver mate — the technique completes the same way."
+        }
+      ]
+    },
+    {
+      "fen": "1k6/8/1K6/8/8/8/8/2R5 w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 10,
+      "hint": "Same idea, mirrored — the king is already pushed to the edge — use the rook to restrict it further and deliver mate quickly.",
+      "line": [
+        {
+          "move": "Rc2",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Rc8#",
+          "why": "Deliver mate — the technique completes the same way."
+        }
+      ]
     }
   ]
 }

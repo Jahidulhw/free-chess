@@ -419,6 +419,354 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "2k5/8/2K5/2P5/8/8/4r3/1R6 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, shifted — keep checking from the long side — the white king can never find full shelter.",
+      "line": [
+        {
+          "move": "Ra2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1+"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1+"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1+"
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "Ra1+"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Rb1+"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Ra1+"
+        },
+        {
+          "move": "Kb8",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "4k3/8/4K3/4P3/8/8/2r5/5R2 w - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — your king is on the short side, but your rook has plenty of room to check from the long side of the board.",
+      "line": [
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc6+",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "e6"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "e7"
+        },
+        {
+          "move": "Kxe7"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rd2+"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2+"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rh2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rh3+"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Rh2+",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "5k2/8/5K2/5P2/8/8/3r4/6R1 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, shifted — keep checking from the long side — the white king can never find full shelter.",
+      "line": [
+        {
+          "move": "Ra2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra6+"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "f6"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "f7"
+        },
+        {
+          "move": "Kxf7"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Re2+"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2+"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rf2",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Rb1"
+        }
+      ]
     }
   ]
 }

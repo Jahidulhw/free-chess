@@ -178,6 +178,270 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "1k6/8/2K5/2P5/8/8/8/2B5 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — push the pawn forward carefully, keeping the king in front to clear the way.",
+      "line": [
+        {
+          "move": "Kd6",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "c6"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Bb2"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "c7"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Bc1"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Bf4"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Be3"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Bd4"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Be5"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Bh2"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Bf4"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "c8=Q"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Qc1#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "5k2/8/4K3/3P4/8/8/8/3B4 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "Same idea, shifted — advance the pawn with your king's support — there's no defense against a well-escorted pawn here.",
+      "line": [
+        {
+          "move": "Bh5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Bg6"
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "d6"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "d8=Q"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Qf8#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "6k1/8/5K2/4P3/8/8/8/4B3 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 15,
+      "hint": "Same idea, shifted — advance the pawn with your king's support — there's no defense against a well-escorted pawn here.",
+      "line": [
+        {
+          "move": "Bb4",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "e6"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "e7"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "Bc5"
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "Bd4"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Bc3"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "e8=Q"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Qa8#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

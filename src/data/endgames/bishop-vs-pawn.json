@@ -141,6 +141,78 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/8/4k3/8/4p3/8/4KB2 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — the defending king is well-placed — your bishop alone can't make progress here.",
+      "line": [
+        {
+          "move": "Be2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Bd1"
+        },
+        {
+          "move": "e2"
+        },
+        {
+          "move": "Bxe2",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/8/4k3/4p3/8/4KB2 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — keep the bishop watching the promotion square and accept the draw — there's no win here.",
+      "line": [
+        {
+          "move": "Be2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Bd1"
+        },
+        {
+          "move": "e2"
+        },
+        {
+          "move": "Bxe2",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/5k2/8/5p2/8/4BK2 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, shifted — the defending king is well-placed — your bishop alone can't make progress here.",
+      "line": [
+        {
+          "move": "Bd2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "f2"
+        },
+        {
+          "move": "Kxf2",
+          "why": "That secures the draw."
+        }
+      ]
     }
   ]
 }

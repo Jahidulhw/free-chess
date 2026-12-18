@@ -357,6 +357,131 @@
           "why": "Deliver mate on d8 with the queen."
         }
       ]
+    },
+    {
+      "fen": "3k4/8/8/8/8/8/8/4Q2K w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — shrink the box with the queen a knight's-move away from the enemy king, then walk your king closer.",
+      "line": [
+        {
+          "move": "Qa5+",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Qb6"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Qa7+"
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Qc7#",
+          "why": "Deliver mate — the technique completes the same way."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/3k4/8/4QK2/8/8 w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — your king is already close — avoid checks that let the king slip away, and watch out for stalemate as the box shrinks.",
+      "line": [
+        {
+          "move": "Qc1",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Qc6"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Qd7"
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Qe7"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Qg5#",
+          "why": "Deliver mate — the technique completes the same way."
+        }
+      ]
+    },
+    {
+      "fen": "k7/8/1K6/1Q6/8/8/8/8 w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 8,
+      "hint": "Same idea, mirrored — the king is already cornered — find the precise mate without allowing a stalemate escape.",
+      "line": [
+        {
+          "move": "Qe8#",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        }
+      ]
     }
   ]
 }

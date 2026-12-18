@@ -117,6 +117,99 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "1k6/1p6/1K6/8/8/8/2B5/8 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — keep your king and pawn together — the bishop alone can't break through a well-built fortress.",
+      "line": [
+        {
+          "move": "Ka8",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Bb1"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Ba2"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Bb1"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Ba2"
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Bb1"
+        },
+        {
+          "move": "Kd7",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Kxb7"
+        }
+      ]
+    },
+    {
+      "fen": "2k5/2p5/2K5/8/8/8/3B4/8 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — same fortress idea on the f-file — there's no way in for White no matter how patient they are.",
+      "line": [
+        {
+          "move": "Kb8",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Bc1"
+        },
+        {
+          "move": "Ka7",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Kxc7"
+        }
+      ]
+    },
+    {
+      "fen": "4k3/4p3/4K3/8/8/8/3B4/8 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, shifted — keep your king and pawn together — the bishop alone can't break through a well-built fortress.",
+      "line": [
+        {
+          "move": "Kd8",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Bc1"
+        },
+        {
+          "move": "Kc7",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Kxe7"
+        }
+      ]
     }
   ]
 }
