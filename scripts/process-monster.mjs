@@ -49,6 +49,26 @@ function has(name) {
   return byName.has(name)
 }
 
+// The source asset's Head_skull mesh is off-centre relative to every other
+// head part: its bbox spans local x [0.02, 0.70] (centred ~0.36), while
+// Brow/Nose/Eyeball/Cheek/Jaw are all properly centred about x=0. Visually
+// this means the skull "shell" doesn't line up with the face features it's
+// supposed to house — the left side of the face sits where the skull has
+// no geometry at all, so from most angles/distances the small, fragmented
+// face parts are invisible next to the one big, blank skull dome, and the
+// head reads as a featureless sphere. Recentre just this mesh's geometry
+// in x (not y/z, which already line up) so its own bbox is centred on the
+// same x=0 the face parts use — an approximation (we don't know the
+// "correct" offset), but far closer than leaving it as-is.
+{
+  const skull = mesh('Head_skull')
+  skull.geometry.computeBoundingBox()
+  const b = skull.geometry.boundingBox
+  const dx = -(b.min.x + b.max.x) / 2
+  skull.geometry.translate(dx, 0, 0)
+  console.log('recentred Head_skull by dx =', dx.toFixed(4))
+}
+
 // --- Build a pivot hierarchy on top of the flat, pre-baked mesh list ---
 // Every mesh currently sits directly under `world` with an identity local
 // transform (its geometry already encodes its world-space position). To
@@ -239,7 +259,15 @@ abdomenPivot.rotation.x = 26 * DEG // hunch forward at the waist
 chestPivot.rotation.x = 16 * DEG // hunch more through the upper back
 neckPivot.rotation.x = 10 * DEG // head leans forward with the hunch
 neckPivot.rotation.z = 0 // no lateral tilt here — that's on the head pivot
-headPivot.rotation.x = 6 * DEG
+// The spine chain above (abdomen+chest+neck) already tips forward by
+// ~52° combined — left alone, the head would be pitched ~58° total,
+// aiming the face almost straight down at the board from every angle,
+// which would also defeat the runtime head-tracking (BotAvatar.jsx only
+// yaws the head to follow the player; it can't fix a pitch this steep).
+// Counter-rotate here so the face ends up tipped forward/down only
+// moderately — still reads as "hunched, looking down at the board,"
+// but actually visible and trackable from a seated/standing player view.
+headPivot.rotation.x = -24 * DEG
 headPivot.rotation.z = 16 * DEG // "head tilted to one side" — base resting tilt
 
 // Limb segments hang DOWN from their pivot in the raw standing pose (the
