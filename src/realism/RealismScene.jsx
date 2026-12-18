@@ -6,7 +6,9 @@ import { ACESFilmicToneMapping } from 'three'
 import { RealismRoom } from './RealismRoom'
 import { RealismBoardMesh } from './RealismBoardMesh'
 import { RealismWalkController } from './RealismWalkController'
+import { RealismSeatController } from './RealismSeatController'
 import { RealismInteraction } from './RealismInteraction'
+import { useFlickerMultiplier } from './useFlickerMultiplier'
 import { parseFenBoard } from './boardGeometry'
 import { BOARD_GROUP_POSITION, WALK_SPAWN_POSITION, WALK_SPAWN_PITCH } from './sceneConstants'
 
@@ -25,6 +27,14 @@ function RealismExposureController({ roomLightOn }) {
     const target = roomLightOn ? LIT_EXPOSURE : BASE_EXPOSURE
     gl.toneMappingExposure += (target - gl.toneMappingExposure) * Math.min(1, delta * 3)
   })
+  return null
+}
+
+// Runs the shared flicker schedule (must be inside <Canvas> for useFrame)
+// and writes into a ref created by RealismScene, so RealismRoom and
+// BotAvatar — both plain children, not nested in here — can read it too.
+function RealismFlickerDriver({ flicker, onFlickerSound, multiplierRef }) {
+  useFlickerMultiplier(flicker, onFlickerSound, multiplierRef)
   return null
 }
 
@@ -48,12 +58,19 @@ export function RealismScene({
   onLockStateChange,
   onLockKeepsFailing,
   onHoverChange,
+  sitRequestRef,
+  onNearSeatChange,
+  onSeatModeChange,
+  scaresEnabled,
+  lastBotMove,
+  isBlunder,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
   const dpr = quality === 'low' ? 1 : quality === 'high' ? Math.min(2, window.devicePixelRatio) : 1.3
   const dragStateRef = useRef({ dragging: false, didDrag: false })
   const [hoveredSquare, setHoveredSquare] = useState(null)
+  const [seated, setSeated] = useState(false)
 
   const board = useMemo(() => parseFenBoard(fen), [fen])
   const { handleSquareClick, selectedSquare, legalMoves } = selection
@@ -68,6 +85,14 @@ export function RealismScene({
     },
     [onHoverChange],
   )
+  const handleSeatModeChange = useCallback(
+    (mode) => {
+      setSeated(mode !== 'walk')
+      onSeatModeChange?.(mode)
+    },
+    [onSeatModeChange],
+  )
+  const flickerMultiplierRef = useRef(1)
 
   return (
     <Canvas
@@ -87,6 +112,7 @@ export function RealismScene({
       <fog attach="fog" args={['#01100f', 1.6, 6]} />
       <ambientLight intensity={0.04} color="#9fc2c6" />
       <RealismExposureController roomLightOn={roomLightOn} />
+      <RealismFlickerDriver flicker={flicker} onFlickerSound={onFlickerSound} multiplierRef={flickerMultiplierRef} />
       <RealismWalkController
         onLockChange={onLockChange}
         lockRequestRef={lockRequestRef}
@@ -94,6 +120,12 @@ export function RealismScene({
         dragStateRef={dragStateRef}
         onLockStateChange={onLockStateChange}
         onLockKeepsFailing={onLockKeepsFailing}
+        seated={seated}
+      />
+      <RealismSeatController
+        sitRequestRef={sitRequestRef}
+        onNearSeatChange={onNearSeatChange}
+        onModeChange={handleSeatModeChange}
       />
       <RealismInteraction
         boardOrientation={boardOrientation}
@@ -111,9 +143,13 @@ export function RealismScene({
       <RealismRoom
         quality={quality}
         flicker={flicker}
-        onFlickerSound={onFlickerSound}
+        flickerMultiplierRef={flickerMultiplierRef}
         roomLightOn={roomLightOn}
         onLightSwitchSound={onLightSwitchSound}
+        scaresEnabled={scaresEnabled}
+        lastBotMove={lastBotMove}
+        boardOrientation={boardOrientation}
+        isBlunder={isBlunder}
       />
       <group position={BOARD_GROUP_POSITION}>
         <RealismBoardMesh

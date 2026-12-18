@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useChessGame } from '../game/useChessGame'
 import { useStockfish } from '../game/useStockfish'
 import { Board } from '../components/Board'
@@ -11,6 +11,10 @@ import { RealismGameShell } from '../realism/RealismGameShell'
 
 const MIN_MOVE_TIME_MS = 150
 const MAX_MOVE_TIME_MS = 1200
+const EVAL_MOVE_TIME_MS = 150
+// Centipawns the position has to swing against the player, across their own
+// move, before the realism-mode bot avatar reacts with a "blunder" head-tilt.
+const BLUNDER_THRESHOLD_CP = 150
 
 function moveTimeForSkill(skill) {
   return Math.round(MIN_MOVE_TIME_MS + (skill / 20) * (MAX_MOVE_TIME_MS - MIN_MOVE_TIME_MS))
@@ -30,11 +34,22 @@ export function VsBot() {
     reset,
     resign,
   } = useChessGame()
-  const { isReady, setSkillLevel, getBestMove, stop, newGame } = useStockfish()
+  const { isReady, setSkillLevel, getBestMove, evaluate, stop, newGame } = useStockfish()
   const { enabled: realismEnabled } = useRealism()
   const [skill, setSkill] = useState(10)
   const [playerColor, setPlayerColor] = useState('w')
   const botColor = playerColor === 'w' ? 'b' : 'w'
+  const [lastBotMove, setLastBotMove] = useState(null)
+  const [isBlunder, setIsBlunder] = useState(null)
+  // The fen as it stood the last time it was the player's turn — kept in
+  // sync via a layout effect (runs after every render, before the bot-turn
+  // effect below) so it always holds "the position right before the
+  // player's move" by the time that effect reads it, with no race against
+  // when exactly the player clicks.
+  const preMoveFenRef = useRef(fen)
+  useLayoutEffect(() => {
+    if (turn === playerColor) preMoveFenRef.current = fen
+  })
 
   const isBotTurn = isReady && !isGameOver && turn === botColor
 
@@ -45,18 +60,44 @@ export function VsBot() {
   useEffect(() => {
     if (!isBotTurn) return
     let cancelled = false
-    getBestMove(fen, { moveTime: moveTimeForSkill(skill) }).then((uciMove) => {
+    ;(async () => {
+      // The player just moved (fen now has the bot to move). Check whether
+      // that move was a blunder before the bot replies — the two short
+      // evals and the real search are awaited in strict sequence since the
+      // engine can only run one search at a time.
+      if (realismEnabled) {
+        try {
+          const beforeEval = await evaluate(preMoveFenRef.current, { moveTime: EVAL_MOVE_TIME_MS })
+          if (cancelled) return
+          const afterEval = await evaluate(fen, { moveTime: EVAL_MOVE_TIME_MS })
+          if (cancelled) return
+          // beforeEval is from the player's own perspective (they were to
+          // move); afterEval is from the bot's perspective (now to move),
+          // so -afterEval is the position's value for the player again.
+          const dropForPlayer = beforeEval - -afterEval
+          if (dropForPlayer > BLUNDER_THRESHOLD_CP) {
+            setIsBlunder({ id: Date.now() })
+          }
+        } catch {
+          // Evaluation is a cosmetic extra for the bot avatar — never let a
+          // failed/aborted eval block the bot's actual move below.
+        }
+      }
+      if (cancelled) return
+      const uciMove = await getBestMove(fen, { moveTime: moveTimeForSkill(skill) })
       if (cancelled || !uciMove || uciMove === '(none)') return
-      move({
+      const botMove = {
         from: uciMove.slice(0, 2),
         to: uciMove.slice(2, 4),
         promotion: uciMove.length > 4 ? uciMove[4] : undefined,
-      })
-    })
+      }
+      setLastBotMove({ ...botMove, id: Date.now() })
+      move(botMove)
+    })()
     return () => {
       cancelled = true
     }
-  }, [isBotTurn, fen, skill, getBestMove, move])
+  }, [isBotTurn, fen, skill, getBestMove, evaluate, move, realismEnabled])
 
   function handleNewGame() {
     newGame()
@@ -115,6 +156,8 @@ export function VsBot() {
             result={statusText}
             onRematch={handleNewGame}
             sidebar={sidebarContent}
+            lastBotMove={lastBotMove}
+            isBlunder={isBlunder}
           />
         ) : (
           <div className="board-wrapper">

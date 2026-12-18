@@ -13,6 +13,7 @@ export function RealismProvider({ children }) {
   const [mouseLook, setMouseLook] = useState(initial.mouseLook)
   const [board2dVisible, setBoard2dVisible] = useState(initial.board2dVisible)
   const [board2dSize, setBoard2dSize] = useState(initial.board2dSize)
+  const [scaresEnabled, setScaresEnabled] = useState(initial.scaresEnabled)
 
   useEffect(() => {
     saveRealismState({
@@ -24,8 +25,9 @@ export function RealismProvider({ children }) {
       mouseLook,
       board2dVisible,
       board2dSize,
+      scaresEnabled,
     })
-  }, [enabled, quality, flicker, ambientVolume, roomLightOn, mouseLook, board2dVisible, board2dSize])
+  }, [enabled, quality, flicker, ambientVolume, roomLightOn, mouseLook, board2dVisible, board2dSize, scaresEnabled])
 
   const value = {
     enabled,
@@ -44,6 +46,8 @@ export function RealismProvider({ children }) {
     setBoard2dVisible,
     board2dSize,
     setBoard2dSize,
+    scaresEnabled,
+    setScaresEnabled,
   }
 
   return <RealismContext.Provider value={value}>{children}</RealismContext.Provider>

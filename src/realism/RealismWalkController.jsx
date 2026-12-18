@@ -25,6 +25,7 @@ export function RealismWalkController({
   dragStateRef,
   onLockStateChange,
   onLockKeepsFailing,
+  seated = false,
 }) {
   const { camera, gl } = useThree()
   const controlsRef = useRef(null)
@@ -196,6 +197,11 @@ export function RealismWalkController({
   }, [])
 
   useFrame((_, delta) => {
+    // Seated: RealismSeatController owns camera position/rotation entirely
+    // (including during the sit/stand transitions), so walking must not
+    // fight it for the camera's position each frame.
+    if (seated) return
+
     const keys = keysRef.current
     const forward = forwardRef.current
     const right = rightRef.current

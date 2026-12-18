@@ -9,6 +9,7 @@ const DEFAULT_STATE = {
   mouseLook: 'locked', // 'locked' | 'drag'
   board2dVisible: true,
   board2dSize: 'medium', // 'small' | 'medium' | 'large'
+  scaresEnabled: true,
 }
 
 export function loadRealismState() {

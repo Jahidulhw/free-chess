@@ -27,3 +27,9 @@ authors.
 - Author: ambientCG (Lennart Demes)
 - License: CC0
 - Maps: color, opacity — 1K PNG, used as a wall decal (map + alphaMap)
+
+## The seated bot opponent
+Not a texture, but noted here for completeness: the hooded figure in the
+far chair (src/realism/BotAvatar.jsx, botGeometry.js) is an original design
+built entirely from primitive geometry (lathe-profile robe, spheres, a
+cylinder arm) — no external model or asset was used.

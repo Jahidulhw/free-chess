@@ -42,10 +42,23 @@ export function useStockfish() {
         readyWaitersRef.current.shift()?.()
         return
       }
+      // Centipawn/mate score from the search in progress, from the
+      // perspective of whoever is to move in the position it was given —
+      // tracked so evaluate() can report it once the search's bestmove
+      // arrives (there is no other message that carries a "final" score).
+      const scoreMatch = line.match(/^info .*\bscore (cp|mate) (-?\d+)/)
+      if (scoreMatch && pendingRef.current) {
+        const [, kind, valueStr] = scoreMatch
+        const value = Number(valueStr)
+        pendingRef.current.lastScore =
+          kind === 'mate' ? Math.sign(value || 1) * (100000 - Math.abs(value) * 100) : value
+      }
       const match = line.match(/^bestmove (\S+)/)
       if (match && pendingRef.current) {
-        pendingRef.current.resolve(match[1])
+        const pending = pendingRef.current
         pendingRef.current = null
+        if (pending.kind === 'eval') pending.resolve(pending.lastScore)
+        else pending.resolve(match[1])
       }
       // Otherwise this bestmove is the engine's forced reply to a stop() from
       // an aborted search — there's no pending request to resolve, so it's dropped.
@@ -107,11 +120,30 @@ export function useStockfish() {
     }
     const id = ++nextRequestIdRef.current
     return new Promise((resolve, reject) => {
-      pendingRef.current = { id, resolve, reject }
+      pendingRef.current = { id, resolve, reject, kind: 'move' }
       worker.postMessage(`position fen ${fen}`)
       worker.postMessage(`go movetime ${moveTime}`)
     })
   }, [])
 
-  return { isReady, setSkillLevel, getBestMove, stop, newGame }
+  // A short, non-blocking search that resolves with a centipawn score
+  // (from the perspective of whoever is to move in `fen`) instead of a
+  // move — used for the realism-mode "blunder" detector. Like getBestMove,
+  // only one search can be in flight at a time; call sequentially, not
+  // concurrently with another getBestMove/evaluate.
+  const evaluate = useCallback(async (fen, { moveTime = 150 } = {}) => {
+    const worker = workerRef.current
+    if (!worker) throw new Error('Engine not ready')
+    if (readyFlushRef.current) {
+      await readyFlushRef.current
+    }
+    const id = ++nextRequestIdRef.current
+    return new Promise((resolve, reject) => {
+      pendingRef.current = { id, resolve, reject, kind: 'eval', lastScore: 0 }
+      worker.postMessage(`position fen ${fen}`)
+      worker.postMessage(`go movetime ${moveTime}`)
+    })
+  }, [])
+
+  return { isReady, setSkillLevel, getBestMove, evaluate, stop, newGame }
 }

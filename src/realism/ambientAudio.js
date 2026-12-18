@@ -9,6 +9,8 @@ export function createAmbientAudio() {
   let oscillators = null
   let started = false
   let targetVolume = 0.5
+  let droneGain = null
+  let droneOscillators = null
 
   function ensureContext() {
     if (!ctx) {
@@ -66,6 +68,52 @@ export function createAmbientAudio() {
     })
     oscillators = null
     started = false
+    stopDrone()
+  }
+
+  // A very low, barely-there drone — the bot's "Scares" toggle. Separate
+  // from the fluorescent hum above so it can be switched independently.
+  function startDrone() {
+    ensureContext()
+    if (ctx.state === 'suspended') ctx.resume()
+    if (droneOscillators) return
+    droneGain = ctx.createGain()
+    droneGain.gain.value = 0
+    droneGain.gain.linearRampToValueAtTime(0.1, ctx.currentTime + 2)
+    droneGain.connect(masterGain)
+
+    const osc1 = ctx.createOscillator()
+    osc1.type = 'sine'
+    osc1.frequency.value = 38
+    const osc2 = ctx.createOscillator()
+    osc2.type = 'sine'
+    osc2.frequency.value = 41
+    osc1.connect(droneGain)
+    osc2.connect(droneGain)
+    osc1.start()
+    osc2.start()
+    droneOscillators = [osc1, osc2]
+  }
+
+  function stopDrone() {
+    if (!droneOscillators) return
+    const g = droneGain
+    const now = ctx.currentTime
+    g.gain.cancelScheduledValues(now)
+    g.gain.setValueAtTime(g.gain.value, now)
+    g.gain.linearRampToValueAtTime(0, now + 0.4)
+    const toStop = droneOscillators
+    setTimeout(() => {
+      toStop.forEach((o) => {
+        try {
+          o.stop()
+        } catch {
+          /* already stopped */
+        }
+      })
+    }, 450)
+    droneOscillators = null
+    droneGain = null
   }
 
   function setVolume(v) {
@@ -149,5 +197,5 @@ export function createAmbientAudio() {
     src.start(now)
   }
 
-  return { start, stop, setVolume, flicker, clack, switchToggle }
+  return { start, stop, setVolume, flicker, clack, switchToggle, startDrone, stopDrone }
 }

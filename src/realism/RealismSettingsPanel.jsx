@@ -20,6 +20,8 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
     mouseLook,
     setMouseLook,
     setEnabled,
+    scaresEnabled,
+    setScaresEnabled,
   } = useRealism()
   const [open, setOpen] = useState(false)
 
@@ -72,6 +74,15 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
                 Drag
               </button>
             </div>
+          </div>
+          <div className="realism-settings__row">
+            <label htmlFor="realism-scares">Scares</label>
+            <input
+              id="realism-scares"
+              type="checkbox"
+              checked={scaresEnabled}
+              onChange={(e) => setScaresEnabled(e.target.checked)}
+            />
           </div>
           <div className="realism-settings__row">
             <label htmlFor="realism-room-light">Room light</label>

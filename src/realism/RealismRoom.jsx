@@ -4,6 +4,7 @@ import { CanvasTexture, DoubleSide } from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import { woodTexture, noiseBumpTexture } from './textures'
 import { loadPbrSet, loadWetRoughnessMap, loadLeakDecal } from './pbrTextures'
+import { BotAvatar } from './BotAvatar'
 import {
   ROOM_WIDTH,
   ROOM_DEPTH,
@@ -16,6 +17,10 @@ import {
   LIGHT_SWITCH_X,
   LIGHT_SWITCH_Y,
   LIGHT_SWITCH_Z,
+  CHAIR_NEAR_POSITION,
+  CHAIR_NEAR_FACING,
+  CHAIR_FAR_POSITION,
+  CHAIR_FAR_FACING,
 } from './sceneConstants'
 
 RectAreaLightUniformsLib.init()
@@ -30,7 +35,17 @@ const FIXTURE_X = 0
 const FIXTURE_Y = ROOM_HEIGHT - 0.4
 const FIXTURE_Z = -ROOM_DEPTH / 2 + 0.08
 
-export function RealismRoom({ quality, flicker, onFlickerSound, roomLightOn, onLightSwitchSound }) {
+export function RealismRoom({
+  quality,
+  flicker,
+  flickerMultiplierRef,
+  roomLightOn,
+  onLightSwitchSound,
+  scaresEnabled,
+  lastBotMove,
+  boardOrientation,
+  isBlunder,
+}) {
   const wallTex = useMemo(() => loadPbrSet('wall', quality, [2.6, 1.5]), [quality])
   const sideWallTex = useMemo(() => loadPbrSet('wall', quality, [2.9, 1.5]), [quality])
   const ceilingTex = useMemo(() => loadPbrSet('wall', quality, [2.3, 2.6]), [quality])
@@ -46,9 +61,6 @@ export function RealismRoom({ quality, flicker, onFlickerSound, roomLightOn, onL
   const areaLightRef = useRef(null)
   const fillLightRef = useRef(null)
   const tubeMatRef = useRef(null)
-  const flickerMultiplier = useRef(1)
-  const flickeringRef = useRef(false)
-  const nextFlickerAt = useRef(2 + Math.random() * 4)
   const castShadows = quality !== 'low'
   const highQuality = quality === 'high'
   const shadowMapSize = quality === 'high' ? 1024 : 512
@@ -93,8 +105,8 @@ export function RealismRoom({ quality, flicker, onFlickerSound, roomLightOn, onL
     tick()
   }
 
-  useFrame((state) => {
-    const m = flickerMultiplier.current
+  useFrame(() => {
+    const m = flickerMultiplierRef?.current ?? 1
     if (areaLightRef.current) areaLightRef.current.intensity = AREA_BASE_INTENSITY * m
     if (fillLightRef.current) fillLightRef.current.intensity = FILL_BASE_INTENSITY * m
     if (tubeMatRef.current) tubeMatRef.current.emissiveIntensity = TUBE_BASE_EMISSIVE * Math.max(m, 0.03)
@@ -105,34 +117,7 @@ export function RealismRoom({ quality, flicker, onFlickerSound, roomLightOn, onL
     if (ceilingPanelMatA.current) ceilingPanelMatA.current.emissiveIntensity = 2.5 * cm
     if (ceilingPanelMatB.current) ceilingPanelMatB.current.emissiveIntensity = 2.5 * cm
     if (hemiRef.current) hemiRef.current.intensity = HEMI_BASE_INTENSITY * cm
-
-    if (!flicker) {
-      flickerMultiplier.current = 1
-      return
-    }
-    const t = state.clock.elapsedTime
-    if (!flickeringRef.current && t > nextFlickerAt.current) {
-      flickeringRef.current = true
-      nextFlickerAt.current = t + 4 + Math.random() * 7
-      onFlickerSound?.()
-      runFlickerSequence()
-    }
   })
-
-  function runFlickerSequence() {
-    const steps = [0.02, 1, 0.3, 1, 0.01, 1]
-    let i = 0
-    const tick = () => {
-      if (i >= steps.length) {
-        flickeringRef.current = false
-        return
-      }
-      flickerMultiplier.current = steps[i]
-      i += 1
-      setTimeout(tick, 55 + Math.random() * 70)
-    }
-    tick()
-  }
 
   const halfW = ROOM_WIDTH / 2
   const halfD = ROOM_DEPTH / 2
@@ -415,9 +400,17 @@ export function RealismRoom({ quality, flicker, onFlickerSound, roomLightOn, onL
         </mesh>
       </group>
 
-      {/* Two empty chairs, one on each side of the table */}
-      <Chair position={[0, 0, -2.4]} facing={0} metalTex={metalSmallTex} castShadows={castShadows} />
-      <Chair position={[0, 0, 1.55]} facing={Math.PI} metalTex={metalSmallTex} castShadows={castShadows} />
+      {/* The player's chair (near, spawn side) and the bot's chair (far side) */}
+      <Chair position={CHAIR_FAR_POSITION} facing={CHAIR_FAR_FACING} metalTex={metalSmallTex} castShadows={castShadows} />
+      <Chair position={CHAIR_NEAR_POSITION} facing={CHAIR_NEAR_FACING} metalTex={metalSmallTex} castShadows={castShadows} />
+      <BotAvatar
+        quality={quality}
+        flickerMultiplierRef={flickerMultiplierRef}
+        scaresEnabled={scaresEnabled}
+        lastBotMove={lastBotMove}
+        boardOrientation={boardOrientation}
+        isBlunder={isBlunder}
+      />
 
       {/* Light switch, mounted on the right-hand wall near spawn */}
       <LightSwitch on={roomLightOn} />

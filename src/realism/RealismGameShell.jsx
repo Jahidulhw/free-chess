@@ -32,6 +32,8 @@ export function RealismGameShell({
   result,
   onRematch,
   sidebar,
+  lastBotMove,
+  isBlunder,
 }) {
   const { selectedTheme } = useTheme()
   const {
@@ -47,6 +49,7 @@ export function RealismGameShell({
     setBoard2dVisible,
     board2dSize,
     setBoard2dSize,
+    scaresEnabled,
   } = useRealism()
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
@@ -56,6 +59,10 @@ export function RealismGameShell({
   // 'none' | 'piece' | 'target' — drives the 3D crosshair's ring style
   const [hoverStatus, setHoverStatus] = useState('none')
   const lockRequestRef = useRef(null)
+  const sitRequestRef = useRef(null)
+  const [nearSeat, setNearSeat] = useState(false)
+  // 'walk' | 'sitting-in' | 'seated' | 'standing-up'
+  const [seatMode, setSeatMode] = useState('walk')
   const shellRef = useRef(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [overlayHidden, setOverlayHidden] = useState(false)
@@ -122,6 +129,9 @@ export function RealismGameShell({
       } else if (e.code === 'KeyB') {
         e.preventDefault()
         setBoard2dVisible((v) => !v)
+      } else if (e.code === 'KeyE' || (e.code === 'Space' && seatMode === 'seated')) {
+        e.preventDefault()
+        sitRequestRef.current?.()
       } else if (e.code === 'Tab' && isFullscreen) {
         e.preventDefault()
         setOverlayHidden((v) => !v)
@@ -130,7 +140,7 @@ export function RealismGameShell({
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- toggleFullscreen reads shellRef, stable enough
-  }, [isFullscreen, setRoomLightOn, setBoard2dVisible])
+  }, [isFullscreen, setRoomLightOn, setBoard2dVisible, seatMode])
 
   function handleLightSwitchSound(kind) {
     audioRef.current.switchToggle(kind)
@@ -152,6 +162,11 @@ export function RealismGameShell({
   useEffect(() => {
     audioRef.current.setVolume(ambientVolume)
   }, [ambientVolume])
+
+  useEffect(() => {
+    if (scaresEnabled) audioRef.current.startDrone()
+    else audioRef.current.stopDrone()
+  }, [scaresEnabled])
 
   const prevFenRef = useRef(fen)
   useEffect(() => {
@@ -195,10 +210,22 @@ export function RealismGameShell({
           onLockStateChange={setLockHintState}
           onLockKeepsFailing={handleLockKeepsFailing}
           onHoverChange={setHoverStatus}
+          sitRequestRef={sitRequestRef}
+          onNearSeatChange={setNearSeat}
+          onSeatModeChange={setSeatMode}
+          scaresEnabled={scaresEnabled}
+          lastBotMove={lastBotMove}
+          isBlunder={isBlunder}
         />
       </Suspense>
       {mouseLook === 'locked' && locked && (
         <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
+      )}
+      {(mouseLook === 'drag' || locked) && !pendingPromotion && !isGameOver && (
+        <>
+          {seatMode === 'walk' && nearSeat && <div className="realism-seat-hint">E to sit</div>}
+          {seatMode === 'seated' && <div className="realism-seat-hint">E to stand</div>}
+        </>
       )}
       {mouseLook === 'locked' && !locked && !pendingPromotion && !isGameOver && (
         <div className="realism-enter-hint" onClick={() => lockRequestRef.current?.()}>
@@ -206,14 +233,15 @@ export function RealismGameShell({
             {lockHintState === 'cooldown' ? '…' : lockHintState === 'error' ? 'Click again' : 'Click to walk in'}
           </p>
           <p className="realism-enter-hint__sub">
-            WASD to move · mouse to look · click to move a piece · L for lights · F for full screen · B for 2D board
-            · Esc to let go
+            WASD to move · mouse to look · E to sit · click to move a piece · L for lights · F for full screen · B
+            for 2D board · Esc to let go
           </p>
         </div>
       )}
       {mouseLook === 'drag' && !pendingPromotion && !isGameOver && (
         <div className="realism-drag-caption">
-          WASD to move · drag to look · click to move a piece · L for lights · F for full screen · B for 2D board
+          WASD to move · drag to look · E to sit · click to move a piece · L for lights · F for full screen · B for
+          2D board
         </div>
       )}
       {pendingPromotion && (
