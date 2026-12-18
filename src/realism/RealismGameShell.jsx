@@ -66,6 +66,11 @@ export function RealismGameShell({
   lastBotMove,
   isBlunder,
   lastMove,
+  // Online mode: the other player's avatar instead of the bot, a ref the
+  // scene writes this player's camera pose into, and what "Back" does
+  remotePlayer,
+  poseOutRef,
+  onBack,
 }) {
   const { selectedTheme } = useTheme()
   const {
@@ -296,6 +301,8 @@ export function RealismGameShell({
           scaresEnabled={scaresEnabled}
           lastBotMove={lastBotMove}
           isBlunder={isBlunder}
+          remotePlayer={remotePlayer}
+          poseOutRef={poseOutRef}
         />
       </Suspense>
       {lookMode === 'locked' && locked && (
@@ -337,7 +344,7 @@ export function RealismGameShell({
               <button type="button" onClick={onRematch}>
                 Rematch
               </button>
-              <button type="button" onClick={() => setEnabled(false)}>
+              <button type="button" onClick={onBack ?? (() => setEnabled(false))}>
                 Back
               </button>
             </div>

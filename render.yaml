@@ -1,0 +1,24 @@
+# Render Blueprint for Mahi Chess.
+# One static site is all that's needed: online play connects the two
+# browsers through PeerJS's free public broker, so there is no server of
+# our own to run.
+services:
+  - type: web
+    name: mahi-chess
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      # Vite 8 needs Node 20.19+ / 22.12+
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      # Single-page app: any path that isn't a real file serves index.html
+      # (join links are /?join=code, so this also covers deep links)
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*.wasm
+        name: Content-Type
+        value: application/wasm

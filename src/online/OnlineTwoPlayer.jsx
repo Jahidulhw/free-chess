@@ -1,0 +1,403 @@
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { useChessGame } from '../game/useChessGame'
+import { MoveList } from '../components/MoveList'
+import { ColorChoice } from '../components/ColorChoice'
+import { RealismGameShell } from '../realism/RealismGameShell'
+import { TABLE_CENTER_X, TABLE_CENTER_Z } from '../realism/sceneConstants'
+import { CHARACTERS, DEFAULT_CHARACTER_ID, getCharacter } from './characters'
+import { usePeerGame, joinLinkFor } from './usePeerGame'
+import './online.css'
+
+const CharacterPreview = lazy(() => import('./CharacterPreview').then((m) => ({ default: m.CharacterPreview })))
+
+const PROFILE_KEY = 'mahi-chess-online-profile'
+const POSE_SEND_MS = 100
+
+function loadProfile() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROFILE_KEY))
+    if (saved && typeof saved.name === 'string') {
+      return { name: saved.name, characterId: getCharacter(saved.characterId).id }
+    }
+  } catch {
+    // fall through to defaults
+  }
+  return { name: '', characterId: DEFAULT_CHARACTER_ID }
+}
+
+function readJoinCode() {
+  const code = new URLSearchParams(window.location.search).get('join')
+  return code && /^[a-z0-9]{4,12}$/i.test(code) ? code.toLowerCase() : null
+}
+
+// The code box takes either a bare game code or a whole join link
+function parseJoinInput(text) {
+  const raw = text.trim()
+  let code = raw
+  try {
+    const fromLink = new URL(raw).searchParams.get('join')
+    if (fromLink) code = fromLink
+  } catch {
+    // not a link; treat as a code
+  }
+  code = code.toLowerCase()
+  return /^[a-z0-9]{4,12}$/.test(code) ? code : null
+}
+
+function clearJoinParam() {
+  const url = new URL(window.location.href)
+  if (!url.searchParams.has('join')) return
+  url.searchParams.delete('join')
+  window.history.replaceState(null, '', url.toString())
+}
+
+// Each player sees themselves on the near side of the table, so the other
+// player's pose is turned half way round the table's center. A camera with
+// yaw θ looks along -Z rotated by θ; after the half turn that becomes the
+// facing of a model built to face +Z, so `facing` is just the sent yaw.
+function mirrorPose(p) {
+  return {
+    x: 2 * TABLE_CENTER_X - p.x,
+    z: 2 * TABLE_CENTER_Z - p.z,
+    facing: p.yaw,
+    pitch: p.pitch,
+    seated: Boolean(p.seated),
+  }
+}
+
+export function OnlineTwoPlayer({ onPlayLocal }) {
+  const game = useChessGame()
+  const { fen, turn, checkedKingSquare, history, isGameOver, result, legalMovesFrom } = game
+  const [profile, setProfile] = useState(loadProfile)
+  const [hostColor, setHostColor] = useState('w')
+  const [resignedBy, setResignedBy] = useState(null)
+  const [opponent, setOpponent] = useState(null)
+  const [notice, setNotice] = useState(null)
+  const [codeInput, setCodeInput] = useState('')
+  const [copied, setCopied] = useState(false)
+  const [joinCode] = useState(readJoinCode)
+  const remotePoseRef = useRef(null)
+  const poseOutRef = useRef(null)
+
+  const net = usePeerGame({ onMessage: handleMessage, onConnected: handleConnected })
+  const myColor = net.isHost ? hostColor : hostColor === 'w' ? 'b' : 'w'
+  const connected = net.status === 'connected'
+  const inRoom = ['waiting', 'connecting', 'connected', 'disconnected'].includes(net.status)
+
+  useEffect(() => {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+  }, [profile])
+
+  // Forget the friend's avatar whenever the link drops
+  useEffect(() => {
+    if (!connected) {
+      remotePoseRef.current = null
+      setOpponent(null)
+    }
+  }, [connected])
+
+  // Send this player's position and look direction a few times a second
+  useEffect(() => {
+    if (!connected) return undefined
+    const id = setInterval(() => {
+      const p = poseOutRef.current
+      if (p) net.send({ type: 'pose', x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch, seated: p.seated })
+    }, POSE_SEND_MS)
+    return () => clearInterval(id)
+  }, [connected, net])
+
+  function sendState() {
+    net.send({ type: 'state', moves: history.map((m) => m.san), resignedBy })
+  }
+
+  function handleConnected() {
+    net.send({
+      type: 'hello',
+      name: profile.name.trim() || 'Friend',
+      characterId: profile.characterId,
+      hostColor: net.isHost ? hostColor : undefined,
+    })
+    if (net.isHost) sendState()
+  }
+
+  function handleMessage(msg) {
+    if (!msg || typeof msg !== 'object') return
+    switch (msg.type) {
+      case 'hello':
+        setOpponent({ name: String(msg.name || 'Friend').slice(0, 24), characterId: getCharacter(msg.characterId).id })
+        if (!net.isHost && (msg.hostColor === 'w' || msg.hostColor === 'b')) setHostColor(msg.hostColor)
+        break
+      case 'state':
+        if (net.isHost || !Array.isArray(msg.moves)) break
+        game.reset()
+        for (const san of msg.moves) if (!game.move(san)) break
+        setResignedBy(msg.resignedBy ?? null)
+        if (msg.resignedBy) game.resign(msg.resignedBy)
+        break
+      case 'sync':
+        if (net.isHost) sendState()
+        break
+      case 'move':
+        if (msg.ply !== history.length || !game.move({ from: msg.from, to: msg.to, promotion: msg.promotion })) {
+          // Out of step: ask the host for the full game
+          if (net.isHost) sendState()
+          else net.send({ type: 'sync' })
+        }
+        break
+      case 'newgame':
+        game.reset()
+        setResignedBy(null)
+        break
+      case 'resign':
+        if (msg.color === 'w' || msg.color === 'b') {
+          setResignedBy(msg.color)
+          game.resign(msg.color)
+        }
+        break
+      case 'pose':
+        if (Number.isFinite(msg.x) && Number.isFinite(msg.z)) remotePoseRef.current = mirrorPose(msg)
+        break
+      case 'full':
+        setNotice('That game already has two players.')
+        net.leave()
+        break
+      default:
+    }
+  }
+
+  function handleMove(m) {
+    if (!connected || turn !== myColor || isGameOver) return null
+    const ply = history.length
+    const r = game.move(m)
+    if (r) net.send({ type: 'move', from: r.from, to: r.to, promotion: r.promotion, ply })
+    return r
+  }
+
+  function handleNewGame() {
+    game.reset()
+    setResignedBy(null)
+    net.send({ type: 'newgame' })
+  }
+
+  function handleResign() {
+    setResignedBy(myColor)
+    game.resign(myColor)
+    net.send({ type: 'resign', color: myColor })
+  }
+
+  function handleLeave() {
+    net.leave()
+    game.reset()
+    setResignedBy(null)
+    clearJoinParam()
+  }
+
+  function handleCreate() {
+    setNotice(null)
+    game.reset()
+    net.host()
+  }
+
+  function handleJoin(code) {
+    setNotice(null)
+    game.reset()
+    net.join(code)
+  }
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(joinLinkFor(net.roomCode))
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  const remotePlayer = useMemo(
+    () => ({ poseRef: remotePoseRef, characterId: opponent?.characterId, name: opponent?.name }),
+    [opponent],
+  )
+
+  if (!inRoom) {
+    const me = getCharacter(profile.characterId)
+    const typedCode = parseJoinInput(codeInput)
+    return (
+      <div className="online-lobby">
+        <div className="online-lobby__main">
+          <h2>Online 2-player</h2>
+          <p className="online-lobby__sub">
+            Pick a character, then create a game and send the link to a friend. You both play in the same room.
+          </p>
+          <label className="online-field">
+            <span>Your name</span>
+            <input
+              type="text"
+              maxLength={24}
+              placeholder="Name shown above your head"
+              value={profile.name}
+              onChange={(e) => setProfile((p) => ({ ...p, name: e.target.value }))}
+            />
+          </label>
+          <div className="online-characters">
+            {CHARACTERS.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                className={`online-character${c.id === profile.characterId ? ' active' : ''}`}
+                onClick={() => setProfile((p) => ({ ...p, characterId: c.id }))}
+              >
+                <span className="online-character__swatch">
+                  <span style={{ background: c.accent }} />
+                  <span style={{ background: c.skin }} />
+                  <span style={{ background: c.shirt }} />
+                  <span style={{ background: c.pants }} />
+                </span>
+                <span className="online-character__name">{c.name}</span>
+              </button>
+            ))}
+          </div>
+
+          {joinCode ? (
+            <div className="online-actions">
+              <p>
+                You've been invited to game <code>{joinCode}</code>.
+              </p>
+              <button type="button" className="online-primary" onClick={() => handleJoin(joinCode)}>
+                Join game
+              </button>
+            </div>
+          ) : (
+            <div className="online-actions">
+              <ColorChoice value={hostColor} onChange={setHostColor} />
+              <button type="button" className="online-primary" onClick={handleCreate}>
+                Create game
+              </button>
+              <form
+                className="online-join-code"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (typedCode) handleJoin(typedCode)
+                }}
+              >
+                <input
+                  type="text"
+                  placeholder="Or paste a join link / game code"
+                  value={codeInput}
+                  onChange={(e) => setCodeInput(e.target.value)}
+                  onPaste={(e) => {
+                    // Pasting a full link joins straight away
+                    const code = parseJoinInput(e.clipboardData.getData('text'))
+                    if (code && e.clipboardData.getData('text').includes('join=')) {
+                      e.preventDefault()
+                      setCodeInput(code)
+                      handleJoin(code)
+                    }
+                  }}
+                />
+                <button type="submit" disabled={!typedCode}>
+                  Join
+                </button>
+              </form>
+            </div>
+          )}
+          {net.status === 'starting' && <p className="online-note">Opening a room…</p>}
+          {(net.error || notice) && <p className="online-error">{net.error || notice}</p>}
+          <button type="button" className="online-link-btn" onClick={onPlayLocal}>
+            Play on one screen instead
+          </button>
+        </div>
+        <div className="online-lobby__preview">
+          <Suspense fallback={<div className="online-preview-loading">Loading…</div>}>
+            <CharacterPreview characterId={profile.characterId} />
+          </Suspense>
+          <p className="online-lobby__blurb">
+            <strong>{me.name}</strong> — {me.blurb}
+          </p>
+        </div>
+      </div>
+    )
+  }
+
+  let statusText
+  if (result) statusText = result
+  else if (net.status === 'waiting') statusText = 'Waiting for your friend to join…'
+  else if (net.status === 'connecting') statusText = 'Connecting…'
+  else if (net.status === 'disconnected') statusText = 'Lost connection to your friend'
+  else if (turn === myColor) statusText = 'Your move'
+  else statusText = `${opponent?.name ?? 'Your friend'} is thinking…`
+
+  const sidebarContent = (
+    <>
+      <div className="online-panel">
+        {net.isHost && net.status === 'waiting' && (
+          <>
+            <p className="online-panel__title">Send this link to your friend</p>
+            <div className="online-link-row">
+              <input type="text" readOnly value={joinLinkFor(net.roomCode)} onFocus={(e) => e.target.select()} />
+              <button type="button" onClick={handleCopy}>
+                {copied ? 'Copied' : 'Copy'}
+              </button>
+            </div>
+            <p className="online-note">
+              Game code: <code>{net.roomCode}</code>
+            </p>
+          </>
+        )}
+        {connected && (
+          <p className="online-panel__title">
+            Playing {myColor === 'w' ? 'White' : 'Black'} vs {opponent?.name ?? 'Friend'}
+            {opponent && <span className="online-note"> ({getCharacter(opponent.characterId).name})</span>}
+          </p>
+        )}
+        {net.status === 'connecting' && <p className="online-panel__title">Connecting to game {net.roomCode}…</p>}
+        {net.status === 'disconnected' && (
+          <>
+            <p className="online-panel__title">Lost connection</p>
+            <button type="button" onClick={() => net.join(net.roomCode)}>
+              Reconnect
+            </button>
+          </>
+        )}
+      </div>
+      <div className="game-controls">
+        <button type="button" onClick={handleNewGame} disabled={!connected}>
+          New game
+        </button>
+        <button type="button" onClick={handleResign} disabled={!connected || isGameOver}>
+          Resign
+        </button>
+        <button type="button" onClick={handleLeave}>
+          Leave
+        </button>
+      </div>
+      <MoveList history={history} />
+    </>
+  )
+
+  return (
+    <div className="game-layout">
+      <div className="game-layout__board">
+        <RealismGameShell
+          fen={fen}
+          turn={turn}
+          checkedKingSquare={checkedKingSquare}
+          canMove={connected && turn === myColor && !isGameOver}
+          legalMovesFrom={legalMovesFrom}
+          onMove={handleMove}
+          boardOrientation={myColor === 'w' ? 'white' : 'black'}
+          isGameOver={isGameOver}
+          result={statusText}
+          onRematch={handleNewGame}
+          onBack={handleLeave}
+          sidebar={sidebarContent}
+          lastMove={history.length ? { from: history.at(-1).from, to: history.at(-1).to } : null}
+          remotePlayer={remotePlayer}
+          poseOutRef={poseOutRef}
+        />
+        <p className="game-status">{statusText}</p>
+      </div>
+      <div className="game-layout__sidebar">{sidebarContent}</div>
+    </div>
+  )
+}

@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Secrets: never commit env files
+.env
+.env.*
+
 # Validator caches (regenerated on demand; see scripts/validate-lessons.mjs)
 scripts/.engine-cache.json
 scripts/.tb-cache.json

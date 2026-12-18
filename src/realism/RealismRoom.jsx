@@ -6,6 +6,7 @@ import { rusticWoodTextures } from './textures'
 import { loadPbrSet, loadWetRoughnessMap, loadLeakDecal } from './pbrTextures'
 import { BotAvatar } from './BotAvatar'
 import { BotAvatarBoundary } from './BotAvatarBoundary'
+import { CharacterAvatar } from '../online/CharacterAvatar'
 import {
   ROOM_WIDTH,
   ROOM_DEPTH,
@@ -45,6 +46,7 @@ export function RealismRoom({
   scaresEnabled,
   lastBotMove,
   isBlunder,
+  remotePlayer,
 }) {
   const wallTex = useMemo(() => loadPbrSet('wall', quality, [2.6, 1.5]), [quality])
   const sideWallTex = useMemo(() => loadPbrSet('wall', quality, [2.9, 1.5]), [quality])
@@ -60,7 +62,6 @@ export function RealismRoom({
   const fillLightRef = useRef(null)
   const tubeMatRef = useRef(null)
   const castShadows = quality !== 'low'
-  const highQuality = quality === 'high'
   const shadowMapSize = quality === 'high' ? 1024 : 512
 
   // Ceiling panels, switched by the wall switch — independent of the
@@ -361,7 +362,15 @@ export function RealismRoom({
           mid-game GLB swap (e.g. on a quality change) only hides the bot
           itself, never the whole scene — the outer Suspense in
           RealismGameShell is for the initial chunk load, not this. */}
-      <BotAvatarBoundary>
+      {remotePlayer ? (
+        <CharacterAvatar
+          poseRef={remotePlayer.poseRef}
+          characterId={remotePlayer.characterId}
+          name={remotePlayer.name}
+          castShadows={castShadows}
+        />
+      ) : (
+              <BotAvatarBoundary>
         <Suspense fallback={null}>
           <BotAvatar
             quality={quality}
@@ -373,6 +382,7 @@ export function RealismRoom({
           />
         </Suspense>
       </BotAvatarBoundary>
+      )}
 
       {/* Light switch, mounted on the right-hand wall near spawn */}
       <LightSwitch on={roomLightOn} />

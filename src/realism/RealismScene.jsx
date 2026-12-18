@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { EffectComposer, Bloom, Vignette, N8AO, Noise, HueSaturation, BrightnessContrast } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
-import { ACESFilmicToneMapping } from 'three'
+import { ACESFilmicToneMapping, Euler } from 'three'
 import { RealismRoom } from './RealismRoom'
 import { RealismBoardMesh } from './RealismBoardMesh'
 import { RealismWalkController } from './RealismWalkController'
@@ -14,6 +14,25 @@ import { BOARD_GROUP_POSITION, WALK_SPAWN_POSITION, WALK_SPAWN_PITCH } from './s
 
 const BASE_EXPOSURE = 0.82
 const LIT_EXPOSURE = 1.8
+
+// Online mode: writes this player's camera pose (floor position, look yaw
+// and pitch, seated or not) into a ref every frame, for sending to the
+// other player.
+const poseEuler = new Euler(0, 0, 0, 'YXZ')
+function PoseReporter({ poseOutRef, seated }) {
+  const camera = useThree((state) => state.camera)
+  useFrame(() => {
+    poseEuler.setFromQuaternion(camera.quaternion, 'YXZ')
+    poseOutRef.current = {
+      x: camera.position.x,
+      z: camera.position.z,
+      yaw: poseEuler.y,
+      pitch: poseEuler.x,
+      seated,
+    }
+  })
+  return null
+}
 
 // Reactively lerps the renderer's exposure toward the room-light target —
 // the Canvas `gl` prop is only applied once at mount, so this is the only
@@ -109,6 +128,8 @@ export function RealismScene({
   scaresEnabled,
   lastBotMove,
   isBlunder,
+  remotePlayer,
+  poseOutRef,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
@@ -198,7 +219,9 @@ export function RealismScene({
         scaresEnabled={scaresEnabled}
         lastBotMove={lastBotMove}
         isBlunder={isBlunder}
+        remotePlayer={remotePlayer}
       />
+      {poseOutRef && <PoseReporter poseOutRef={poseOutRef} seated={seated} />}
       <group position={BOARD_GROUP_POSITION}>
         <RealismBoardMesh
           fen={fen}

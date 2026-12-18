@@ -1,0 +1,260 @@
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import { Html } from '@react-three/drei'
+import { DoubleSide } from 'three'
+import { getCharacter } from './characters'
+import { CHAIR_FAR_POSITION, CHAIR_FAR_FACING } from '../realism/sceneConstants'
+
+// A simple jointed figure built from capsules and boxes. The model faces +Z
+// with its origin on the floor between the feet. It reads a pose from
+// `poseRef.current` every frame ({ x, z, facing, pitch, seated }, already in
+// this player's room coordinates) and eases toward it: walking swings arms
+// and legs, sitting moves it into the far chair. With no poseRef it just
+// stands still (the character preview).
+
+const THIGH = 0.45
+const SHIN = 0.45
+const STAND_HIP_Y = 0.95
+const SEAT_HIP_Y = 0.545
+const PREVIEW_POSE = { x: 0, z: 0, facing: 0, pitch: 0, seated: false }
+
+function angleDiff(target, current) {
+  let d = target - current
+  while (d > Math.PI) d -= Math.PI * 2
+  while (d < -Math.PI) d += Math.PI * 2
+  return d
+}
+
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
+const lerp = (a, b, t) => a + (b - a) * t
+
+function Headwear({ c }) {
+  if (c.headwear === 'cap') {
+    return (
+      <group>
+        <mesh position={[0, 0.07, 0]} castShadow>
+          <cylinderGeometry args={[0.112, 0.118, 0.07, 18]} />
+          <meshStandardMaterial color={c.accent} roughness={0.9} />
+        </mesh>
+        <mesh position={[0, 0.045, 0.11]} rotation={[0.12, 0, 0]}>
+          <boxGeometry args={[0.2, 0.012, 0.12]} />
+          <meshStandardMaterial color={c.accent} roughness={0.9} />
+        </mesh>
+      </group>
+    )
+  }
+  if (c.headwear === 'beanie') {
+    return (
+      <group>
+        <mesh position={[0, 0.015, 0]} scale={[1, 1.1, 1]} castShadow>
+          <sphereGeometry args={[0.118, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
+          <meshStandardMaterial color={c.accent} roughness={1} />
+        </mesh>
+        <mesh position={[0, 0.02, 0]}>
+          <cylinderGeometry args={[0.122, 0.122, 0.04, 18]} />
+          <meshStandardMaterial color={c.accent} roughness={1} />
+        </mesh>
+      </group>
+    )
+  }
+  if (c.headwear === 'hood') {
+    // A shell open toward +Z (the face); phi = PI/2 points at +Z
+    const opening = 1.5
+    return (
+      <mesh position={[0, 0.01, -0.01]} scale={[1, 1.12, 1.05]} castShadow>
+        <sphereGeometry args={[0.15, 20, 14, Math.PI / 2 + opening / 2, Math.PI * 2 - opening, 0, Math.PI * 0.78]} />
+        <meshStandardMaterial color={c.accent} roughness={1} side={DoubleSide} />
+      </mesh>
+    )
+  }
+  return null
+}
+
+function Eyes({ c }) {
+  const positions = [
+    [-0.038, 0.02, 0.098],
+    [0.038, 0.02, 0.098],
+  ]
+  if (c.eyes === 'glow') {
+    return positions.map((p, i) => (
+      <mesh key={i} position={p}>
+        <sphereGeometry args={[0.014, 10, 8]} />
+        <meshStandardMaterial color={c.eyeColor} emissive={c.eyeColor} emissiveIntensity={3} toneMapped={false} />
+      </mesh>
+    ))
+  }
+  if (c.eyes === 'hollow') {
+    return (
+      <>
+        {positions.map((p, i) => (
+          <mesh key={i} position={[p[0], p[1], p[2] - 0.004]} scale={[1, 1.3, 0.5]}>
+            <sphereGeometry args={[0.022, 12, 8]} />
+            <meshStandardMaterial color="#050505" roughness={1} />
+          </mesh>
+        ))}
+        {/* Crack across the mask */}
+        <mesh position={[0.03, 0.055, 0.1]} rotation={[0, 0, 0.9]}>
+          <boxGeometry args={[0.07, 0.004, 0.004]} />
+          <meshStandardMaterial color="#2a2522" />
+        </mesh>
+      </>
+    )
+  }
+  return positions.map((p, i) => (
+    <mesh key={i} position={p}>
+      <sphereGeometry args={[0.012, 8, 6]} />
+      <meshStandardMaterial color="#15100c" roughness={0.4} />
+    </mesh>
+  ))
+}
+
+function Limb({ radius, length, color }) {
+  return (
+    <mesh position={[0, -length / 2 - radius * 0.3, 0]} castShadow>
+      <capsuleGeometry args={[radius, length, 4, 10]} />
+      <meshStandardMaterial color={color} roughness={0.85} />
+    </mesh>
+  )
+}
+
+export function CharacterAvatar({ poseRef, characterId, name }) {
+  const c = useMemo(() => getCharacter(characterId), [characterId])
+  const root = useRef(null)
+  const hips = useRef(null)
+  const torso = useRef(null)
+  const head = useRef(null)
+  const legL = useRef(null)
+  const legR = useRef(null)
+  const kneeL = useRef(null)
+  const kneeR = useRef(null)
+  const armL = useRef(null)
+  const armR = useRef(null)
+  const elbowL = useRef(null)
+  const elbowR = useRef(null)
+  const s = useRef({ init: false, x: 0, z: 0, rot: 0, sitT: 0, phase: 0, speed: 0, headYaw: 0, headPitch: 0 })
+
+  useFrame((state, rawDt) => {
+    const dt = Math.min(rawDt, 0.1)
+    const pose = poseRef ? poseRef.current : PREVIEW_POSE
+    if (!root.current) return
+    if (!pose) {
+      root.current.visible = false
+      return
+    }
+    root.current.visible = true
+    const st = s.current
+    const seated = Boolean(pose.seated)
+    const tx = seated ? CHAIR_FAR_POSITION[0] : pose.x
+    const tz = seated ? CHAIR_FAR_POSITION[2] : pose.z
+    const trot = seated ? CHAIR_FAR_FACING : pose.facing
+    if (!st.init) {
+      st.x = tx
+      st.z = tz
+      st.rot = trot
+      st.sitT = seated ? 1 : 0
+      st.init = true
+    }
+    const k = 1 - Math.exp(-dt * 10)
+    const px = st.x
+    const pz = st.z
+    st.x += (tx - st.x) * k
+    st.z += (tz - st.z) * k
+    const moved = Math.hypot(st.x - px, st.z - pz) / Math.max(dt, 1e-4)
+    st.speed += (moved - st.speed) * Math.min(1, dt * 8)
+    st.rot += angleDiff(trot, st.rot) * k
+    st.sitT += ((seated ? 1 : 0) - st.sitT) * Math.min(1, dt * 4)
+
+    const walk = Math.min(1, st.speed / 1.2) * (1 - st.sitT)
+    if (walk > 0.05) st.phase += dt * (5 + st.speed * 3)
+    const swing = Math.sin(st.phase) * 0.6 * walk
+    const breathe = Math.sin(state.clock.elapsedTime * 1.7) * 0.012
+
+    const headYawTarget = seated ? clamp(angleDiff(pose.facing ?? 0, CHAIR_FAR_FACING), -1.1, 1.1) : 0
+    const headPitchTarget = clamp(-(pose.pitch ?? 0), -0.6, 0.7)
+    st.headYaw += (headYawTarget - st.headYaw) * k
+    st.headPitch += (headPitchTarget - st.headPitch) * k
+
+    const t = st.sitT
+    root.current.position.set(st.x, 0, st.z)
+    root.current.rotation.y = st.rot
+    hips.current.position.set(0, lerp(STAND_HIP_Y + Math.abs(swing) * 0.03, SEAT_HIP_Y, t), lerp(0, -0.06, t))
+    torso.current.rotation.x = lerp(0.03 + walk * 0.06, 0.14, t) + breathe
+    head.current.rotation.set(st.headPitch - torso.current.rotation.x, st.headYaw, 0)
+
+    legL.current.rotation.x = lerp(-swing * 0.75, -Math.PI / 2 + 0.06, t)
+    legR.current.rotation.x = lerp(swing * 0.75, -Math.PI / 2 + 0.06, t)
+    kneeL.current.rotation.x = lerp(Math.max(0, swing) * 1.1, Math.PI / 2 - 0.1, t)
+    kneeR.current.rotation.x = lerp(Math.max(0, -swing) * 1.1, Math.PI / 2 - 0.1, t)
+    armL.current.rotation.x = lerp(swing * 0.8, -0.8, t)
+    armR.current.rotation.x = lerp(-swing * 0.8, -0.8, t)
+    elbowL.current.rotation.x = lerp(-0.15 - Math.max(0, swing) * 0.5, -0.85, t)
+    elbowR.current.rotation.x = lerp(-0.15 - Math.max(0, -swing) * 0.5, -0.85, t)
+  })
+
+  const legs = [
+    [legL, kneeL, -0.09],
+    [legR, kneeR, 0.09],
+  ]
+  const arms = [
+    [armL, elbowL, -0.21, -0.1],
+    [armR, elbowR, 0.21, 0.1],
+  ]
+
+  return (
+    <group ref={root} visible={!poseRef}>
+      <group ref={hips}>
+        <mesh castShadow>
+          <boxGeometry args={[0.3, 0.14, 0.19]} />
+          <meshStandardMaterial color={c.pants} roughness={0.9} />
+        </mesh>
+        {legs.map(([legRef, kneeRef, x]) => (
+          <group key={x} ref={legRef} position={[x, -0.03, 0]}>
+            <Limb radius={0.065} length={THIGH - 0.1} color={c.pants} />
+            <group ref={kneeRef} position={[0, -THIGH, 0]}>
+              <Limb radius={0.052} length={SHIN - 0.1} color={c.pants} />
+              <mesh position={[0, -SHIN + 0.02, 0.05]} castShadow>
+                <boxGeometry args={[0.095, 0.06, 0.22]} />
+                <meshStandardMaterial color={c.shoes} roughness={0.7} />
+              </mesh>
+            </group>
+          </group>
+        ))}
+        <group ref={torso} position={[0, 0.06, 0]}>
+          <mesh position={[0, 0.27, 0]} scale={[1, 1, 0.62]} castShadow>
+            <capsuleGeometry args={[0.165, 0.28, 4, 14]} />
+            <meshStandardMaterial color={c.shirt} roughness={0.9} />
+          </mesh>
+          <mesh position={[0, 0.56, 0]}>
+            <cylinderGeometry args={[0.045, 0.05, 0.09, 10]} />
+            <meshStandardMaterial color={c.skin} roughness={0.8} />
+          </mesh>
+          <group ref={head} position={[0, 0.69, 0]}>
+            <mesh scale={[0.92, 1.08, 1]} castShadow>
+              <sphereGeometry args={[0.11, 20, 16]} />
+              <meshStandardMaterial color={c.skin} roughness={c.eyes === 'hollow' ? 0.35 : 0.8} />
+            </mesh>
+            <Eyes c={c} />
+            <Headwear c={c} />
+            {name && (
+              <Html position={[0, 0.3, 0]} center distanceFactor={5} zIndexRange={[10, 0]}>
+                <div className="online-nametag">{name}</div>
+              </Html>
+            )}
+          </group>
+          {arms.map(([armRef, elbowRef, x, z]) => (
+            <group key={x} ref={armRef} position={[x, 0.47, 0]} rotation-z={z}>
+              <Limb radius={0.045} length={0.22} color={c.shirt} />
+              <group ref={elbowRef} position={[0, -0.3, 0]}>
+                <Limb radius={0.04} length={0.2} color={c.shirt} />
+                <mesh position={[0, -0.3, 0]} castShadow>
+                  <sphereGeometry args={[0.045, 10, 8]} />
+                  <meshStandardMaterial color={c.skin} roughness={0.8} />
+                </mesh>
+              </group>
+            </group>
+          ))}
+        </group>
+      </group>
+    </group>
+  )
+}
