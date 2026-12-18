@@ -13,7 +13,6 @@ import {
 } from './sceneConstants'
 
 const MOVE_SPEED = 1.7
-const START_POSITION = [0, EYE_HEIGHT, 1.9]
 
 export function RealismWalkController({ onLockChange }) {
   const { camera } = useThree()
@@ -22,11 +21,11 @@ export function RealismWalkController({ onLockChange }) {
   const forwardRef = useRef(new Vector3())
   const rightRef = useRef(new Vector3())
 
+  // Position/rotation at spawn are set declaratively via the Canvas `camera`
+  // prop (RealismScene) — doing it there, instead of here, avoids a race
+  // with PointerLockControls reading the camera's orientation on its own
+  // mount.
   useEffect(() => {
-    camera.position.set(...START_POSITION)
-    camera.rotation.set(0, 0, 0)
-    camera.lookAt(0, EYE_HEIGHT - 0.2, -1)
-
     function handleKeyDown(e) {
       keysRef.current[e.code] = true
     }

@@ -12,3 +12,10 @@ export const BOARD_GROUP_POSITION = [TABLE_CENTER_X, TABLE_TOP_Y + 0.005, TABLE_
 
 export const EYE_HEIGHT = 1.55
 export const WALK_MARGIN = 0.35
+
+export const WALK_SPAWN_POSITION = [0, EYE_HEIGHT, 1.9]
+// Aimed so the crosshair starts resting right on the board's center,
+// before the player ever touches the mouse.
+export const WALK_SPAWN_PITCH = -Math.atan(
+  (EYE_HEIGHT - TABLE_TOP_Y) / (WALK_SPAWN_POSITION[2] - TABLE_CENTER_Z),
+)

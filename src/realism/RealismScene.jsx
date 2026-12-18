@@ -7,7 +7,7 @@ import { RealismBoardMesh } from './RealismBoardMesh'
 import { RealismWalkController } from './RealismWalkController'
 import { RealismInteraction } from './RealismInteraction'
 import { parseFenBoard } from './boardGeometry'
-import { BOARD_GROUP_POSITION } from './sceneConstants'
+import { BOARD_GROUP_POSITION, WALK_SPAWN_POSITION, WALK_SPAWN_PITCH } from './sceneConstants'
 
 export function RealismScene({
   fen,
@@ -37,7 +37,13 @@ export function RealismScene({
       shadows={shadowsOn}
       dpr={dpr}
       gl={{ antialias: quality === 'high', toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.15 }}
-      camera={{ fov: 62, near: 0.05, far: 20 }}
+      camera={{
+        fov: 62,
+        near: 0.05,
+        far: 20,
+        position: WALK_SPAWN_POSITION,
+        rotation: [WALK_SPAWN_PITCH, 0, 0],
+      }}
     >
       <color attach="background" args={['#050505']} />
       <fog attach="fog" args={['#030303', 2, 6.5]} />

@@ -195,28 +195,37 @@ export function RealismRoom({ quality, flicker, onFlickerSound }) {
         </mesh>
       </group>
 
-      {/* Empty chair across the table */}
-      <group position={[0, 0, -2.4]} rotation={[0, Math.PI, 0]}>
-        <mesh position={[0, 0.45, 0]} castShadow={castShadows}>
-          <boxGeometry args={[0.45, 0.05, 0.45]} />
-          <meshStandardMaterial map={metalTex} roughness={0.7} />
+      {/* Two empty chairs, one on each side of the table */}
+      <Chair position={[0, 0, -2.4]} facing={0} metalTex={metalTex} castShadows={castShadows} />
+      <Chair position={[0, 0, 1.55]} facing={Math.PI} metalTex={metalTex} castShadows={castShadows} />
+    </group>
+  )
+}
+
+// `facing` is the direction a seated person would look (0 = toward +z); the
+// backrest is always placed on the opposite side automatically.
+function Chair({ position, facing, metalTex, castShadows }) {
+  return (
+    <group position={position} rotation={[0, facing, 0]}>
+      <mesh position={[0, 0.45, 0]} castShadow={castShadows}>
+        <boxGeometry args={[0.45, 0.05, 0.45]} />
+        <meshStandardMaterial map={metalTex} roughness={0.7} />
+      </mesh>
+      <mesh position={[0, 0.78, -0.2]} castShadow={castShadows}>
+        <boxGeometry args={[0.45, 0.6, 0.05]} />
+        <meshStandardMaterial map={metalTex} roughness={0.7} />
+      </mesh>
+      {[
+        [-0.18, -0.18],
+        [0.18, -0.18],
+        [-0.18, 0.18],
+        [0.18, 0.18],
+      ].map(([x, z]) => (
+        <mesh key={`chair-${x}-${z}`} position={[x, 0.22, z]}>
+          <cylinderGeometry args={[0.02, 0.02, 0.44, 8]} />
+          <meshStandardMaterial map={metalTex} roughness={0.6} metalness={0.5} />
         </mesh>
-        <mesh position={[0, 0.78, -0.2]} castShadow={castShadows}>
-          <boxGeometry args={[0.45, 0.6, 0.05]} />
-          <meshStandardMaterial map={metalTex} roughness={0.7} />
-        </mesh>
-        {[
-          [-0.18, -0.18],
-          [0.18, -0.18],
-          [-0.18, 0.18],
-          [0.18, 0.18],
-        ].map(([x, z]) => (
-          <mesh key={`chair-${x}-${z}`} position={[x, 0.22, z]}>
-            <cylinderGeometry args={[0.02, 0.02, 0.44, 8]} />
-            <meshStandardMaterial map={metalTex} roughness={0.6} metalness={0.5} />
-          </mesh>
-        ))}
-      </group>
+      ))}
     </group>
   )
 }
