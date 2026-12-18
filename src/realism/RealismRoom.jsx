@@ -413,6 +413,7 @@ export function RealismRoom({
             quality={quality}
             flickerMultiplierRef={flickerMultiplierRef}
             scaresEnabled={scaresEnabled}
+            roomLightOn={roomLightOn}
             lastBotMove={lastBotMove}
             isBlunder={isBlunder}
           />
