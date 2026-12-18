@@ -44,3 +44,14 @@ were made by `scripts/process-monster.mjs` from `scripts/source/monster.glb`
 - Source: Generated with ChatGPT by Mahi, owned by the project author;
   output used under OpenAI's terms.
 - License: N/A (project-owned, generated asset; no third-party artwork)
+
+## The 3D chess pieces
+Also not textures in this folder, but noted here: the realism board's
+pieces (src/realism/Piece3D.jsx) are `public/realism/models/pieces/`
+— king/queen/rook/bishop/knight/pawn `.glb` plus the shared
+`light-wood.png` and `dark-wood.png`.
+- Source: made with Codex for this project (models and both wood
+  textures, originally embedded in each .glb). `scripts/pack-piece-models.mjs`
+  moved the textures out into the two shared PNGs and indexed the geometry
+  (lossless).
+- License: N/A (project-owned, generated asset; no third-party artwork)

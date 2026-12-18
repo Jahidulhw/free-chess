@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
-import { Vector3 } from 'three'
+import { Component, Suspense, useEffect, useMemo, useRef } from 'react'
+import { useFrame, useLoader } from '@react-three/fiber'
+import { useGLTF } from '@react-three/drei'
+import { MeshPhysicalMaterial, SRGBColorSpace, TextureLoader, Vector3 } from 'three'
 import { woodTexture, noiseBumpTexture } from './textures'
 import { pieceGeometries } from './pieceGeometry'
 
@@ -23,6 +24,73 @@ function accentColor() {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
   accentCache = v || '#2f7d4f'
   return accentCache
+}
+
+// Modeled pieces (packed by scripts/pack-piece-models.mjs): meters, Y up,
+// origin at the center of the base, knights facing -Z. Geometry only; the
+// two wood textures sit next to them and are shared by all pieces.
+const PIECE_DIR = '/realism/models/pieces'
+const PIECE_FILES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }
+const PIECE_URLS = Object.values(PIECE_FILES).map((name) => `${PIECE_DIR}/${name}.glb`)
+const WOOD_URLS = [`${PIECE_DIR}/light-wood.png`, `${PIECE_DIR}/dark-wood.png`]
+
+const materialCache = new Map()
+function woodMaterial(texture, quality) {
+  const key = `${texture.uuid}:${quality}`
+  if (!materialCache.has(key)) {
+    // glTF UVs: no vertical flip. Configure the shared texture once.
+    if (texture.flipY || texture.colorSpace !== SRGBColorSpace) {
+      texture.flipY = false
+      texture.colorSpace = SRGBColorSpace
+      texture.anisotropy = 4
+      texture.needsUpdate = true
+    }
+    materialCache.set(
+      key,
+      new MeshPhysicalMaterial({
+        map: texture,
+        roughness: 0.32,
+        metalness: 0,
+        clearcoat: quality === 'high' ? 0.75 : quality === 'low' ? 0 : 0.45,
+        clearcoatRoughness: 0.25,
+      }),
+    )
+  }
+  return materialCache.get(key)
+}
+
+function PieceModel({ type, color, quality }) {
+  const gltfs = useGLTF(PIECE_URLS)
+  const [lightWood, darkWood] = useLoader(TextureLoader, WOOD_URLS)
+  const index = Object.keys(PIECE_FILES).indexOf(type)
+  const geometry = useMemo(() => {
+    let found = null
+    gltfs[index].scene.traverse((o) => {
+      if (!found && o.isMesh) found = o.geometry
+    })
+    return found
+  }, [gltfs, index])
+  const material = woodMaterial(color === 'b' ? darkWood : lightWood, quality)
+  if (!geometry) return null
+  return <mesh geometry={geometry} material={material} castShadow={quality !== 'low'} />
+}
+
+// If a model or texture fails to load, keep the built-in turned-wood shape
+// instead of losing the piece (or the scene).
+class PieceModelBoundary extends Component {
+  constructor(props) {
+    super(props)
+    this.state = { failed: false }
+  }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  componentDidCatch(error) {
+    console.error('Chess piece model failed to load, using the built-in shape:', error)
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
 }
 
 const CROWN_POINTS = 6
@@ -151,7 +219,7 @@ function PieceShape({ type, color, quality }) {
   return bodies[type]
 }
 
-export function Piece3D({ id, type, color, position, animate, quality, selected, hovered }) {
+export function Piece3D({ id, type, color, position, animate, quality, selected, hovered, facingAway }) {
   const groupRef = useRef(null)
   const targetRef = useRef(new Vector3(...position))
   const startRef = useRef(new Vector3(...position))
@@ -222,7 +290,17 @@ export function Piece3D({ id, type, color, position, animate, quality, selected,
           />
         </mesh>
       )}
-      <PieceShape type={type} color={color} quality={quality} />
+      {/* Each side's pieces face the opponent: knights are modeled facing -Z,
+          away from the player's chair, so the opponent's pieces turn 180°. */}
+      <group rotation={[0, facingAway ? 0 : Math.PI, 0]}>
+        <PieceModelBoundary fallback={<PieceShape type={type} color={color} quality={quality} />}>
+          <Suspense fallback={<PieceShape type={type} color={color} quality={quality} />}>
+            <PieceModel type={type} color={color} quality={quality} />
+          </Suspense>
+        </PieceModelBoundary>
+      </group>
     </group>
   )
 }
+
+useGLTF.preload(PIECE_URLS)

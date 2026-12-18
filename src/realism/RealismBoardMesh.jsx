@@ -189,6 +189,7 @@ export function RealismBoardMesh({
           quality={quality}
           selected={p.square === selectedSquare}
           hovered={p.square === hoveredSquare}
+          facingAway={p.color === (boardOrientation === 'black' ? 'b' : 'w')}
         />
       ))}
     </group>
