@@ -67,8 +67,6 @@ export function RealismScene({
   scaresEnabled,
   lastBotMove,
   isBlunder,
-  isBotThinking,
-  grinTrigger,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
@@ -156,10 +154,7 @@ export function RealismScene({
         onLightSwitchSound={onLightSwitchSound}
         scaresEnabled={scaresEnabled}
         lastBotMove={lastBotMove}
-        boardOrientation={boardOrientation}
         isBlunder={isBlunder}
-        isBotThinking={isBotThinking}
-        grinTrigger={grinTrigger}
       />
       <group position={BOARD_GROUP_POSITION}>
         <RealismBoardMesh

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { CanvasTexture, DoubleSide } from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
@@ -43,10 +43,7 @@ export function RealismRoom({
   onLightSwitchSound,
   scaresEnabled,
   lastBotMove,
-  boardOrientation,
   isBlunder,
-  isBotThinking,
-  grinTrigger,
 }) {
   const wallTex = useMemo(() => loadPbrSet('wall', quality, [2.6, 1.5]), [quality])
   const sideWallTex = useMemo(() => loadPbrSet('wall', quality, [2.9, 1.5]), [quality])
@@ -405,16 +402,19 @@ export function RealismRoom({
       {/* The player's chair (near, spawn side) and the bot's chair (far side) */}
       <Chair position={CHAIR_FAR_POSITION} facing={CHAIR_FAR_FACING} metalTex={metalSmallTex} castShadows={castShadows} />
       <Chair position={CHAIR_NEAR_POSITION} facing={CHAIR_NEAR_FACING} metalTex={metalSmallTex} castShadows={castShadows} />
-      <BotAvatar
-        quality={quality}
-        flickerMultiplierRef={flickerMultiplierRef}
-        scaresEnabled={scaresEnabled}
-        lastBotMove={lastBotMove}
-        boardOrientation={boardOrientation}
-        isBlunder={isBlunder}
-        isBotThinking={isBotThinking}
-        grinTrigger={grinTrigger}
-      />
+      {/* A local Suspense boundary so loading/swapping the bot's GLB (e.g.
+          on a quality change) only hides the bot itself, not the whole
+          scene — the outer Suspense in RealismGameShell is for the initial
+          chunk load, not resource swaps mid-game. */}
+      <Suspense fallback={null}>
+        <BotAvatar
+          quality={quality}
+          flickerMultiplierRef={flickerMultiplierRef}
+          scaresEnabled={scaresEnabled}
+          lastBotMove={lastBotMove}
+          isBlunder={isBlunder}
+        />
+      </Suspense>
 
       {/* Light switch, mounted on the right-hand wall near spawn */}
       <LightSwitch on={roomLightOn} />

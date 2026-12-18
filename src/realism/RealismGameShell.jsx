@@ -34,8 +34,6 @@ export function RealismGameShell({
   sidebar,
   lastBotMove,
   isBlunder,
-  grinTrigger,
-  isBotThinking,
   lastMove,
 }) {
   const { selectedTheme } = useTheme()
@@ -228,8 +226,6 @@ export function RealismGameShell({
           scaresEnabled={scaresEnabled}
           lastBotMove={lastBotMove}
           isBlunder={isBlunder}
-          grinTrigger={grinTrigger}
-          isBotThinking={isBotThinking}
         />
       </Suspense>
       {mouseLook === 'locked' && locked && (

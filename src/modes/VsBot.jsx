@@ -41,9 +41,6 @@ export function VsBot() {
   const botColor = playerColor === 'w' ? 'b' : 'w'
   const [lastBotMove, setLastBotMove] = useState(null)
   const [isBlunder, setIsBlunder] = useState(null)
-  // Pulses on either a blunder or the bot capturing a piece — the realism
-  // bot avatar's grin widens for both.
-  const [grinTrigger, setGrinTrigger] = useState(null)
   const lastMove = history.length ? { from: history[history.length - 1].from, to: history[history.length - 1].to } : null
   // The fen as it stood the last time it was the player's turn — kept in
   // sync via a layout effect (runs after every render, before the bot-turn
@@ -81,7 +78,6 @@ export function VsBot() {
           const dropForPlayer = beforeEval - -afterEval
           if (dropForPlayer > BLUNDER_THRESHOLD_CP) {
             setIsBlunder({ id: Date.now() })
-            setGrinTrigger({ id: Date.now() })
           }
         } catch {
           // Evaluation is a cosmetic extra for the bot avatar — never let a
@@ -97,8 +93,7 @@ export function VsBot() {
         promotion: uciMove.length > 4 ? uciMove[4] : undefined,
       }
       setLastBotMove({ ...botMove, id: Date.now() })
-      const moveResult = move(botMove)
-      if (moveResult?.captured) setGrinTrigger({ id: Date.now() })
+      move(botMove)
     })()
     return () => {
       cancelled = true
@@ -164,8 +159,6 @@ export function VsBot() {
             sidebar={sidebarContent}
             lastBotMove={lastBotMove}
             isBlunder={isBlunder}
-            grinTrigger={grinTrigger}
-            isBotThinking={isBotTurn}
             lastMove={lastMove}
           />
         ) : (
