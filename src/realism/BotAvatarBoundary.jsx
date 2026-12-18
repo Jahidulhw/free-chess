@@ -1,9 +1,7 @@
 import { Component } from 'react'
 
-// A model/material problem in BotAvatar (bad GLB, missing attributes, a
-// loader throw) should never blank the whole 3D room — the game is still
-// playable without the bot rendered, so this swallows the error and just
-// drops the bot instead of crashing RealismScene's whole <Canvas>.
+// Keep the room playable if loading a model fails. Online players can
+// fall back to a simple figure and the bot can be omitted.
 export class BotAvatarBoundary extends Component {
   state = { failed: false }
 
@@ -12,11 +10,11 @@ export class BotAvatarBoundary extends Component {
   }
 
   componentDidCatch(error) {
-    console.error('BotAvatar failed to render, hiding it instead of crashing the scene:', error)
+    console.error('Avatar failed to render, using the fallback:', error)
   }
 
   render() {
-    if (this.state.failed) return null
+    if (this.state.failed) return this.props.fallback ?? null
     return this.props.children
   }
 }

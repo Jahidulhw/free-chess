@@ -1,16 +1,16 @@
-import { useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Html } from '@react-three/drei'
-import { DoubleSide } from 'three'
+import { Html, useGLTF } from '@react-three/drei'
+import { AnimationClip, AnimationMixer, DoubleSide, Quaternion } from 'three'
+import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { getCharacter } from './characters'
+import { BotAvatarBoundary as AvatarBoundary } from '../realism/BotAvatarBoundary'
 import { CHAIR_FAR_POSITION, CHAIR_FAR_FACING } from '../realism/sceneConstants'
 
-// A simple jointed figure built from capsules and boxes. The model faces +Z
-// with its origin on the floor between the feet. It reads a pose from
+// All avatars face +Z with the origin between the feet. They read a pose from
 // `poseRef.current` every frame ({ x, z, facing, pitch, seated }, already in
-// this player's room coordinates) and eases toward it: walking swings arms
-// and legs, sitting moves it into the far chair. With no poseRef it just
-// stands still (the character preview).
+// this player's room coordinates) and ease toward it. Without a poseRef,
+// they idle in the character preview.
 
 const THIGH = 0.45
 const SHIN = 0.45
@@ -118,22 +118,12 @@ function Limb({ radius, length, color }) {
 }
 
 export function CharacterAvatar({ poseRef, characterId, name }) {
-  const c = useMemo(() => getCharacter(characterId), [characterId])
+  const c = getCharacter(characterId)
   const root = useRef(null)
-  const hips = useRef(null)
-  const torso = useRef(null)
-  const head = useRef(null)
-  const legL = useRef(null)
-  const legR = useRef(null)
-  const kneeL = useRef(null)
-  const kneeR = useRef(null)
-  const armL = useRef(null)
-  const armR = useRef(null)
-  const elbowL = useRef(null)
-  const elbowR = useRef(null)
-  const s = useRef({ init: false, x: 0, z: 0, rot: 0, sitT: 0, phase: 0, speed: 0, headYaw: 0, headPitch: 0 })
+  const motion = useRef({ init: false, x: 0, z: 0, rot: 0, sitT: 0, walk: 0, speed: 0, headYaw: 0, headPitch: 0 })
 
-  useFrame((state, rawDt) => {
+  // Update before either kind of avatar animates, including after a GLB loads.
+  useFrame((_, rawDt) => {
     const dt = Math.min(rawDt, 0.1)
     const pose = poseRef ? poseRef.current : PREVIEW_POSE
     if (!root.current) return
@@ -142,7 +132,7 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
       return
     }
     root.current.visible = true
-    const st = s.current
+    const st = motion.current
     const seated = Boolean(pose.seated)
     const tx = seated ? CHAIR_FAR_POSITION[0] : pose.x
     const tz = seated ? CHAIR_FAR_POSITION[2] : pose.z
@@ -164,19 +154,110 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
     st.rot += angleDiff(trot, st.rot) * k
     st.sitT += ((seated ? 1 : 0) - st.sitT) * Math.min(1, dt * 4)
 
-    const walk = Math.min(1, st.speed / 1.2) * (1 - st.sitT)
-    if (walk > 0.05) st.phase += dt * (5 + st.speed * 3)
-    const swing = Math.sin(st.phase) * 0.6 * walk
-    const breathe = Math.sin(state.clock.elapsedTime * 1.7) * 0.012
+    st.walk = Math.min(1, st.speed / 1.2) * (1 - st.sitT)
 
     const headYawTarget = seated ? clamp(angleDiff(pose.facing ?? 0, CHAIR_FAR_FACING), -1.1, 1.1) : 0
     const headPitchTarget = clamp(-(pose.pitch ?? 0), -0.6, 0.7)
     st.headYaw += (headYawTarget - st.headYaw) * k
     st.headPitch += (headPitchTarget - st.headPitch) * k
 
-    const t = st.sitT
     root.current.position.set(st.x, 0, st.z)
     root.current.rotation.y = st.rot
+  }, -1)
+
+  const simple = <SimpleAvatar c={c} motion={motion} name={name} />
+  return (
+    <group ref={root} visible={!poseRef}>
+      {c.model ? (
+        <AvatarBoundary key={c.model} fallback={simple}>
+          <Suspense fallback={null}>
+            <RiggedAvatar model={c.model} motion={motion} name={name} />
+          </Suspense>
+        </AvatarBoundary>
+      ) : simple}
+    </group>
+  )
+}
+
+function RiggedAvatar({ model, motion, name }) {
+  const { scene, animations } = useGLTF(model)
+  const tag = useRef(null)
+  const rig = useMemo(() => {
+    // useGLTF caches the source. The preview and the room need separate bones.
+    const avatar = clone(scene)
+    const head = avatar.getObjectByName('Head')
+    if (!head?.isBone) throw new Error(`Missing Head bone in ${model}`)
+    avatar.traverse((node) => {
+      if (node.isMesh) node.castShadow = true
+    })
+    const mixer = new AnimationMixer(avatar)
+    const play = (clip) => mixer.clipAction(AnimationClip.findByName(animations, clip)).play()
+    return {
+      avatar, mixer, head,
+      idle: play('Idle'), walk: play('Walk'), sit: play('Sit'),
+      parentRotation: new Quaternion(), rootRotation: new Quaternion(),
+    }
+  }, [scene, animations, model])
+
+  useEffect(() => () => {
+    rig.avatar.traverse((node) => {
+      if (node.isSkinnedMesh) node.skeleton.dispose()
+    })
+  }, [rig])
+
+  useFrame((_, dt) => {
+    const { sitT, walk, speed, headYaw, headPitch } = motion.current
+    const { avatar, head, parentRotation, rootRotation } = rig
+    rig.idle.setEffectiveWeight(1 - sitT - walk)
+    rig.walk.setEffectiveWeight(walk).setEffectiveTimeScale(clamp(speed / 1.3, 0.6, 1.8))
+    rig.sit.setEffectiveWeight(sitT)
+    rig.mixer.update(Math.min(dt, 0.1))
+
+    // Cancel the animated spine's lean so look angles stay relative to the player.
+    head.parent.getWorldQuaternion(parentRotation)
+    avatar.getWorldQuaternion(rootRotation)
+    head.rotation.set(headPitch, headYaw, 0, 'YXZ')
+    head.quaternion.premultiply(rootRotation).premultiply(parentRotation.invert())
+    if (tag.current) {
+      const pos = tag.current.position
+      avatar.worldToLocal(head.getWorldPosition(pos))
+      pos.y += 0.4
+    }
+  })
+
+  return (
+    <primitive object={rig.avatar}>
+      {name && (
+        <group ref={tag}>
+          <Html center distanceFactor={5} zIndexRange={[10, 0]}>
+            <div className="online-nametag">{name}</div>
+          </Html>
+        </group>
+      )}
+    </primitive>
+  )
+}
+
+function SimpleAvatar({ c, motion, name }) {
+  const hips = useRef(null)
+  const torso = useRef(null)
+  const head = useRef(null)
+  const legL = useRef(null)
+  const legR = useRef(null)
+  const kneeL = useRef(null)
+  const kneeR = useRef(null)
+  const armL = useRef(null)
+  const armR = useRef(null)
+  const elbowL = useRef(null)
+  const elbowR = useRef(null)
+  const phase = useRef(0)
+
+  useFrame((state, rawDt) => {
+    const st = motion.current
+    const { walk, sitT: t } = st
+    if (walk > 0.05) phase.current += Math.min(rawDt, 0.1) * (5 + st.speed * 3)
+    const swing = Math.sin(phase.current) * 0.6 * walk
+    const breathe = Math.sin(state.clock.elapsedTime * 1.7) * 0.012
     hips.current.position.set(0, lerp(STAND_HIP_Y + Math.abs(swing) * 0.03, SEAT_HIP_Y, t), lerp(0, -0.06, t))
     torso.current.rotation.x = lerp(0.03 + walk * 0.06, 0.14, t) + breathe
     head.current.rotation.set(st.headPitch - torso.current.rotation.x, st.headYaw, 0)
@@ -201,7 +282,7 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
   ]
 
   return (
-    <group ref={root} visible={!poseRef}>
+    <>
       <group ref={hips}>
         <mesh castShadow>
           <boxGeometry args={[0.3, 0.14, 0.19]} />
@@ -255,6 +336,6 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
           ))}
         </group>
       </group>
-    </group>
+    </>
   )
 }

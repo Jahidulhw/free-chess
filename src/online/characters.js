@@ -1,5 +1,4 @@
-// Original characters for online play, built from simple shapes in
-// CharacterAvatar. Each entry only sets colors and a few style switches.
+// The lobby swatches use the same palette for procedural and GLB avatars.
 export const CHARACTERS = [
   {
     id: 'watchman',
@@ -48,6 +47,19 @@ export const CHARACTERS = [
     shoes: '#1a120c',
     accent: '#c8641e',
     headwear: 'beanie',
+    eyes: 'normal',
+  },
+  {
+    id: 'name',
+    name: 'NAME',
+    blurb: 'Dark curls, a thin mustache and a plain navy tee.',
+    model: '/realism/models/players/NAME.glb',
+    skin: '#b77552',
+    shirt: '#1a2b53',
+    pants: '#384458',
+    shoes: '#dfdbca',
+    accent: '#21191a',
+    headwear: 'none',
     eyes: 'normal',
   },
 ]
