@@ -6,6 +6,8 @@ import { PromotionPicker } from '../components/PromotionPicker'
 import { createAmbientAudio } from './ambientAudio'
 import { RealismSettingsPanel } from './RealismSettingsPanel'
 import { Realism2DBoardOverlay } from './Realism2DBoardOverlay'
+import { RadioPanel } from './RadioPanel'
+import { useMusic } from '../music/MusicContext'
 import './realism.css'
 
 const RealismScene = lazy(() =>
@@ -71,8 +73,18 @@ export function RealismGameShell({
   remotePlayer,
   poseOutRef,
   onBack,
+  radioNote,
 }) {
   const { selectedTheme } = useTheme()
+  const { isPlaying: radioPlaying, setSpatialGain } = useMusic()
+  const [radioOpen, setRadioOpen] = useState(false)
+  // Music goes back to full volume outside the room
+  useEffect(() => () => setSpatialGain(1), [setSpatialGain])
+
+  function openRadio() {
+    if (document.pointerLockElement) document.exitPointerLock()
+    setRadioOpen(true)
+  }
   const {
     quality,
     flicker,
@@ -209,6 +221,12 @@ export function RealismGameShell({
       } else if (e.code === 'KeyB') {
         e.preventDefault()
         setBoard2dVisible((v) => !v)
+      } else if (e.code === 'KeyR') {
+        e.preventDefault()
+        setRadioOpen((open) => {
+          if (!open && document.pointerLockElement) document.exitPointerLock()
+          return !open
+        })
       } else if (e.code === 'KeyE' || (e.code === 'Space' && seatMode === 'seated')) {
         e.preventDefault()
         sitRequestRef.current?.()
@@ -303,8 +321,12 @@ export function RealismGameShell({
           isBlunder={isBlunder}
           remotePlayer={remotePlayer}
           poseOutRef={poseOutRef}
+          radioPlaying={radioPlaying}
+          onRadioClick={openRadio}
+          onRadioGain={setSpatialGain}
         />
       </Suspense>
+      {radioOpen && <RadioPanel onClose={() => setRadioOpen(false)} sharedNote={radioNote} />}
       {lookMode === 'locked' && locked && (
         <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
       )}
@@ -323,14 +345,14 @@ export function RealismGameShell({
           </p>
           <p className="realism-enter-hint__sub">
             WASD to move · mouse to look · E to sit · click to move a piece · Q to release the mouse · L for
-            lights · F for full screen · B for mini board
+            lights · R for radio · F for full screen · B for mini board
           </p>
         </div>
       )}
       {lookMode === 'drag' && !pendingPromotion && !isGameOver && (
         <div className="realism-drag-caption">
-          WASD to move · drag to look · E to sit · click to move a piece · L for lights · F for full screen · B for
-          mini board
+          WASD to move · drag to look · E to sit · click to move a piece · L for lights · R for radio · F for full
+          screen · B for mini board
         </div>
       )}
       {pendingPromotion && (
@@ -381,6 +403,7 @@ export function RealismGameShell({
             disabled={!fullscreenAvailable}
             title={fullscreenAvailable ? undefined : 'Full screen is not available here'}
           />
+          <ControlButton label="Radio" hotkey="R" pressed={radioOpen} onClick={() => (radioOpen ? setRadioOpen(false) : openRadio())} />
           <ControlButton
             label="Mini board"
             hotkey="B"

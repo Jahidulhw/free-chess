@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { Plane, Raycaster, Vector2, Vector3 } from 'three'
+import { Box3, Plane, Raycaster, Vector2, Vector3 } from 'three'
 import { SQUARE_SIZE, BOARD_SIZE, squareFromRowCol } from './boardGeometry'
 import {
   TABLE_CENTER_X,
@@ -11,9 +11,16 @@ import {
   LIGHT_SWITCH_Z,
   LIGHT_SWITCH_HALF_HEIGHT,
   LIGHT_SWITCH_HALF_DEPTH,
+  RADIO_POSITION,
+  RADIO_CRATE_HEIGHT,
 } from './sceneConstants'
 
 const CENTER = new Vector2(0, 0)
+// Clickable area around the radio and its crate (it faces +X from the left wall)
+const RADIO_BOX = new Box3(
+  new Vector3(RADIO_POSITION[0] - 0.22, 0, RADIO_POSITION[2] - 0.27),
+  new Vector3(RADIO_POSITION[0] + 0.22, RADIO_CRATE_HEIGHT + 0.5, RADIO_POSITION[2] + 0.27),
+)
 // Matches the board's actual resting height (sceneConstants.BOARD_GROUP_POSITION),
 // not the bare table slab, so the hit-test plane lines up with what's drawn.
 const TABLE_CENTER = new Vector3(TABLE_CENTER_X, TABLE_PLAY_SURFACE_Y, TABLE_CENTER_Z)
@@ -39,6 +46,7 @@ export function RealismInteraction({
   canMove,
   onSquareClick,
   onToggleLight,
+  onRadioClick,
   mouseLook = 'locked',
   dragStateRef,
   board,
@@ -149,7 +157,13 @@ export function RealismInteraction({
       }
       raycaster.setFromCamera(ndc, camera)
 
-      // Light switch: checked first, independent of whose turn it is.
+      // Radio: checked first, independent of whose turn it is.
+      if (onRadioClick && raycaster.ray.intersectsBox(RADIO_BOX)) {
+        onRadioClick()
+        return
+      }
+
+      // Light switch: also independent of whose turn it is.
       const switchHit = new Vector3()
       if (raycaster.ray.intersectPlane(switchPlaneRef.current, switchHit)) {
         const dy = switchHit.y - LIGHT_SWITCH_Y
@@ -173,7 +187,7 @@ export function RealismInteraction({
     }
     gl.domElement.addEventListener('click', handleClick)
     return () => gl.domElement.removeEventListener('click', handleClick)
-  }, [camera, gl, boardOrientation, canMove, onSquareClick, onToggleLight, mouseLook, dragStateRef])
+  }, [camera, gl, boardOrientation, canMove, onSquareClick, onToggleLight, onRadioClick, mouseLook, dragStateRef])
 
   return null
 }

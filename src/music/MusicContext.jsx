@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getAudioFile, saveAudioFile, deleteAudioFile } from './audioDb'
 import { loadMusicState, saveMusicState } from './musicStorage'
 import { parseYoutubeUrl, loadYoutubeIframeApi } from './youtube'
@@ -44,6 +44,11 @@ export function MusicProvider({ children }) {
   const [repeat, setRepeat] = useState(initial.repeat)
   const [shuffledIds, setShuffledIds] = useState(() => shuffleArray(initial.playlist.map((t) => t.id)))
   const [playbackError, setPlaybackError] = useState(null)
+  // 0..1 multiplier on top of the saved volume (not saved): the realism
+  // room's radio lowers it a little as you walk away from the radio.
+  const [spatialGain, setSpatialGainState] = useState(1)
+  const effectiveVolumeRef = useRef(initial.musicVolume)
+  effectiveVolumeRef.current = Math.round(musicVolume * spatialGain)
 
   const audioRef = useRef(null)
   if (!audioRef.current && typeof Audio !== 'undefined') {
@@ -89,11 +94,12 @@ export function MusicProvider({ children }) {
 
   // Apply volume changes to whichever backend is active.
   useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = musicVolume / 100
+    const vol = effectiveVolumeRef.current
+    if (audioRef.current) audioRef.current.volume = vol / 100
     if (ytPlayerRef.current && typeof ytPlayerRef.current.setVolume === 'function') {
-      ytPlayerRef.current.setVolume(musicVolume)
+      ytPlayerRef.current.setVolume(vol)
     }
-  }, [musicVolume])
+  }, [musicVolume, spatialGain])
 
   function ensureYoutubePlayer() {
     if (!ytReadyPromiseRef.current) {
@@ -107,7 +113,7 @@ export function MusicProvider({ children }) {
               events: {
                 onReady: () => {
                   ytPlayerRef.current = player
-                  player.setVolume(musicVolume)
+                  player.setVolume(effectiveVolumeRef.current)
                   resolve(player)
                 },
                 onStateChange: (event) => {
@@ -129,7 +135,7 @@ export function MusicProvider({ children }) {
     }
   }
 
-  async function activateTrack(track, { restart = false } = {}) {
+  async function activateTrack(track, { restart = false, startSeconds = null } = {}) {
     setPlaybackError(null)
     const alreadyLoaded = loadedTrackIdRef.current === track.id && !restart
 
@@ -146,15 +152,16 @@ export function MusicProvider({ children }) {
         const url = URL.createObjectURL(blob)
         currentObjectUrlRef.current = url
         audioRef.current.src = url
-        audioRef.current.volume = musicVolume / 100
+        audioRef.current.volume = effectiveVolumeRef.current / 100
       } else {
         const player = await ensureYoutubePlayer()
+        const start = startSeconds ?? 0
         if (track.youtubePlaylistId) {
-          player.loadPlaylist({ listType: 'playlist', list: track.youtubePlaylistId })
+          player.loadPlaylist({ listType: 'playlist', list: track.youtubePlaylistId, startSeconds: start })
         } else if (track.youtubeId) {
-          player.loadVideoById(track.youtubeId)
+          player.loadVideoById({ videoId: track.youtubeId, startSeconds: start })
         }
-        player.setVolume(musicVolume)
+        player.setVolume(effectiveVolumeRef.current)
       }
       loadedTrackIdRef.current = track.id
     }
@@ -173,6 +180,7 @@ export function MusicProvider({ children }) {
     } else {
       const player = await ensureYoutubePlayer()
       if (restart) player.seekTo(0, true)
+      else if (alreadyLoaded && startSeconds != null) player.seekTo(startSeconds, true)
       player.playVideo()
     }
     setIsPlaying(true)
@@ -276,17 +284,50 @@ export function MusicProvider({ children }) {
       const title = await fetchYoutubeTitle(parsed.videoId)
       if (title) name = title
     }
-    const track = {
-      id: makeId(),
+    return ensureYoutubeTrack({
       name,
-      kind: 'youtube',
       youtubeId: parsed.playlistId ? null : parsed.videoId,
       youtubePlaylistId: parsed.playlistId || null,
+    })
+  }
+
+  // Returns the saved track for this video/playlist, adding it to the saved
+  // list first if it isn't there yet (the same link is never saved twice).
+  function ensureYoutubeTrack({ name, youtubeId, youtubePlaylistId }) {
+    const existing = stateRef.current.playlist.find(
+      (t) => t.kind === 'youtube' && t.youtubeId === (youtubeId || null) && t.youtubePlaylistId === (youtubePlaylistId || null),
+    )
+    if (existing) return existing
+    const track = {
+      id: makeId(),
+      name: name || (youtubePlaylistId ? 'YouTube playlist' : 'YouTube video'),
+      kind: 'youtube',
+      youtubeId: youtubeId || null,
+      youtubePlaylistId: youtubePlaylistId || null,
     }
+    stateRef.current.playlist = [...stateRef.current.playlist, track]
     setPlaylist((prev) => [...prev, track])
     setCurrentTrackId((prev) => prev ?? track.id)
     return track
   }
+
+  // Saves (if new) and plays a YouTube track from a given second — used by
+  // the room radio, including tracks a friend plays in an online game.
+  function playYoutube(info, { startSeconds = 0 } = {}) {
+    const track = ensureYoutubeTrack(info)
+    activateTrack(track, { startSeconds })
+    return track
+  }
+
+  // Seconds into the current track, for syncing a friend's radio
+  function getPlaybackPosition() {
+    if (currentTrack?.kind === 'file') return audioRef.current?.currentTime ?? 0
+    const t = ytPlayerRef.current?.getCurrentTime?.()
+    return Number.isFinite(t) ? t : 0
+  }
+
+  // Stable, so effects can depend on it
+  const setSpatialGain = useCallback((g) => setSpatialGainState(Math.max(0, Math.min(1, g))), [])
 
   function removeTrack(id) {
     const track = playlist.find((t) => t.id === id)
@@ -340,6 +381,9 @@ export function MusicProvider({ children }) {
     playbackError,
     addFiles,
     addYoutubeUrl,
+    playYoutube,
+    getPlaybackPosition,
+    setSpatialGain,
     removeTrack,
     renameTrack,
     reorderTrack,

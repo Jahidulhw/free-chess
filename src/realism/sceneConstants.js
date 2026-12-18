@@ -93,3 +93,10 @@ export function seatPoseForZoom(t) {
 }
 
 export const SIT_TRANSITION_SECONDS = 0.4
+
+// Old radio on a crate against the left wall, beside the table, facing
+// into the room. Close enough that the music stays full volume at both
+// chairs.
+export const RADIO_POSITION = [-ROOM_WIDTH / 2 + 0.3, 0, -0.4]
+export const RADIO_CRATE_HEIGHT = 0.5
+export const RADIO_COLLISION_HALF = 0.32

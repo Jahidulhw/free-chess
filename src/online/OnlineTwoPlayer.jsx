@@ -7,6 +7,7 @@ import { TABLE_CENTER_X, TABLE_CENTER_Z } from '../realism/sceneConstants'
 import { resolvePosition } from '../realism/collision'
 import { CHARACTERS, DEFAULT_CHARACTER_ID, getCharacter } from './characters'
 import { usePeerGame, joinLinkFor } from './usePeerGame'
+import { useMusic } from '../music/MusicContext'
 import './online.css'
 
 const CharacterPreview = lazy(() => import('./CharacterPreview').then((m) => ({ default: m.CharacterPreview })))
@@ -30,6 +31,14 @@ function loadProfile() {
   }
   return { name: '', characterId: DEFAULT_CHARACTER_ID }
 }
+
+// What the radio is doing, as a short string, to notice local changes
+function radioSignature(track, playing) {
+  if (!track || track.kind !== 'youtube') return null
+  return `${track.youtubeId ?? ''}|${track.youtubePlaylistId ?? ''}|${playing ? 1 : 0}`
+}
+
+const YT_ID = /^[\w-]{6,64}$/
 
 function readJoinCode() {
   const code = new URLSearchParams(window.location.search).get('join')
@@ -92,6 +101,13 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
   const [joinCode] = useState(readJoinCode)
   const remotePoseRef = useRef(null)
   const poseOutRef = useRef(null)
+  const music = useMusic()
+  // Radio sync: last state seen, the state a friend's message is expected to
+  // produce (so it isn't echoed back), and a short quiet window after one
+  const radioSigRef = useRef(null)
+  const radioPrimedRef = useRef(false)
+  const radioRemoteSigRef = useRef(null)
+  const radioQuietUntilRef = useRef(0)
 
   // Dev-only handle for checking poses from the browser console
   useEffect(() => {
@@ -126,6 +142,57 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
     return () => clearInterval(id)
   }, [connected, net])
 
+  function radioMessage() {
+    const t = music.currentTrack
+    return {
+      type: 'radio',
+      track: { youtubeId: t.youtubeId, youtubePlaylistId: t.youtubePlaylistId, name: t.name },
+      playing: music.isPlaying,
+      at: music.getPlaybackPosition(),
+    }
+  }
+
+  // Share radio changes made here (a link played, play/pause, skip). Songs
+  // uploaded as files stay on this computer and aren't shared.
+  const radioSig = radioSignature(music.currentTrack, music.isPlaying)
+  useEffect(() => {
+    if (!connected) {
+      radioPrimedRef.current = false
+      return
+    }
+    const prev = radioSigRef.current
+    radioSigRef.current = radioSig
+    if (!radioPrimedRef.current) {
+      // Just connected: the host sends its radio in handleConnected
+      radioPrimedRef.current = true
+      return
+    }
+    if (radioSig === prev || radioSig === null) return
+    if (radioSig === radioRemoteSigRef.current || Date.now() < radioQuietUntilRef.current) return
+    net.send(radioMessage())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [connected, radioSig])
+
+  function applyRadio(msg) {
+    const tr = msg.track
+    if (!tr || !(YT_ID.test(tr.youtubeId ?? '') || YT_ID.test(tr.youtubePlaylistId ?? ''))) return
+    const info = {
+      youtubeId: YT_ID.test(tr.youtubeId ?? '') ? tr.youtubeId : null,
+      youtubePlaylistId: YT_ID.test(tr.youtubePlaylistId ?? '') ? tr.youtubePlaylistId : null,
+      name: String(tr.name || '').slice(0, 120),
+    }
+    const playing = Boolean(msg.playing)
+    radioRemoteSigRef.current = radioSignature({ kind: 'youtube', ...info }, playing)
+    radioQuietUntilRef.current = Date.now() + 1500
+    if (playing) {
+      // A little ahead to make up for the time the message took
+      const at = Number.isFinite(msg.at) ? Math.max(0, msg.at + 0.3) : 0
+      music.playYoutube(info, { startSeconds: at })
+    } else {
+      music.pause()
+    }
+  }
+
   function sendState() {
     net.send({ type: 'state', moves: history.map((m) => m.san), resignedBy })
   }
@@ -139,7 +206,10 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
       build: BUILD_ID,
       buildTime: BUILD_TIME,
     })
-    if (net.isHost) sendState()
+    if (net.isHost) {
+      sendState()
+      if (music.currentTrack?.kind === 'youtube' && music.isPlaying) net.send(radioMessage())
+    }
   }
 
   function handleMessage(msg) {
@@ -181,6 +251,9 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
         break
       case 'pose':
         if (Number.isFinite(msg.x) && Number.isFinite(msg.z)) remotePoseRef.current = mirrorPose(msg)
+        break
+      case 'radio':
+        applyRadio(msg)
         break
       case 'full':
         setNotice('That game already has two players.')
@@ -426,6 +499,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
           lastMove={history.length ? { from: history.at(-1).from, to: history.at(-1).to } : null}
           remotePlayer={remotePlayer}
           poseOutRef={poseOutRef}
+          radioNote="Links you play are shared with your friend and saved for them too."
         />
         <p className="game-status">{statusText}</p>
       </div>

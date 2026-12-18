@@ -430,3 +430,164 @@
   border-radius: 8px;
   padding: 4px 8px;
 }
+
+/* Room radio panel */
+.realism-radio {
+  position: absolute;
+  top: 48px;
+  right: 10px;
+  z-index: 25;
+  width: min(320px, calc(100% - 20px));
+  max-height: calc(100% - 60px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(14, 11, 8, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 179, 71, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  color: #eee;
+  font-size: 13px;
+  cursor: default;
+}
+
+.realism-radio__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.realism-radio__title {
+  font-weight: 700;
+  color: #ffcf8a;
+}
+
+.realism-radio button {
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #eee;
+  cursor: pointer;
+  font: inherit;
+}
+
+.realism-radio button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.realism-radio__close {
+  padding: 2px 8px !important;
+}
+
+.realism-radio__now {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #f4e3c6;
+}
+
+.realism-radio__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+}
+
+.realism-radio__dot.on {
+  background: #ffb347;
+  box-shadow: 0 0 8px #ffb347;
+}
+
+.realism-radio__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.realism-radio__play {
+  min-width: 78px;
+  background: rgba(255, 179, 71, 0.2) !important;
+  border-color: rgba(255, 179, 71, 0.6) !important;
+}
+
+.realism-radio__controls input[type='range'] {
+  flex: 1;
+  min-width: 0;
+  accent-color: #ffb347;
+}
+
+.realism-radio__add {
+  display: flex;
+  gap: 6px;
+}
+
+.realism-radio__add input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  font: inherit;
+}
+
+.realism-radio__error {
+  margin: 0;
+  color: #ff8a7a;
+}
+
+.realism-radio__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  max-height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.realism-radio__list li {
+  display: flex;
+  gap: 4px;
+}
+
+.realism-radio__list li.active .realism-radio__track {
+  border-color: rgba(255, 179, 71, 0.7);
+  color: #ffcf8a;
+}
+
+.realism-radio__track {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.realism-radio__remove {
+  padding: 2px 7px !important;
+  opacity: 0.6;
+}
+
+.realism-radio__empty {
+  opacity: 0.6;
+  padding: 4px 0;
+}
+
+.realism-radio__note {
+  margin: 0;
+  font-size: 11px;
+  opacity: 0.65;
+}

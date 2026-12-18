@@ -10,7 +10,7 @@ import { RealismSeatController } from './RealismSeatController'
 import { RealismInteraction } from './RealismInteraction'
 import { useFlickerMultiplier } from './useFlickerMultiplier'
 import { parseFenBoard } from './boardGeometry'
-import { BOARD_GROUP_POSITION, WALK_SPAWN_POSITION, WALK_SPAWN_PITCH } from './sceneConstants'
+import { BOARD_GROUP_POSITION, WALK_SPAWN_POSITION, WALK_SPAWN_PITCH, RADIO_POSITION } from './sceneConstants'
 
 const BASE_EXPOSURE = 0.82
 const LIT_EXPOSURE = 1.8
@@ -29,6 +29,29 @@ function PoseReporter({ poseOutRef, seated }) {
       yaw: poseEuler.y,
       pitch: poseEuler.x,
       seated,
+    }
+  })
+  return null
+}
+
+// Music volume by distance from the radio: full volume anywhere around the
+// table (both chairs included), easing down to 60% at the far corners.
+const RADIO_FULL_DISTANCE = 3.6
+const RADIO_FAR_DISTANCE = 6
+const RADIO_FAR_GAIN = 0.6
+function RadioGainReporter({ onRadioGain }) {
+  const camera = useThree((state) => state.camera)
+  const last = useRef({ t: 0, gain: -1 })
+  useFrame((state) => {
+    const now = state.clock.elapsedTime
+    if (now - last.current.t < 0.25) return
+    last.current.t = now
+    const d = Math.hypot(camera.position.x - RADIO_POSITION[0], camera.position.z - RADIO_POSITION[2])
+    const k = Math.min(1, Math.max(0, (d - RADIO_FULL_DISTANCE) / (RADIO_FAR_DISTANCE - RADIO_FULL_DISTANCE)))
+    const gain = 1 - k * (1 - RADIO_FAR_GAIN)
+    if (Math.abs(gain - last.current.gain) > 0.02) {
+      last.current.gain = gain
+      onRadioGain(gain)
     }
   })
   return null
@@ -130,6 +153,9 @@ export function RealismScene({
   isBlunder,
   remotePlayer,
   poseOutRef,
+  radioPlaying,
+  onRadioClick,
+  onRadioGain,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
@@ -202,6 +228,7 @@ export function RealismScene({
         canMove={canMove}
         onSquareClick={handleBoardSquareClick}
         onToggleLight={onToggleLight}
+        onRadioClick={onRadioClick}
         mouseLook={mouseLook}
         dragStateRef={dragStateRef}
         board={board}
@@ -220,7 +247,9 @@ export function RealismScene({
         lastBotMove={lastBotMove}
         isBlunder={isBlunder}
         remotePlayer={remotePlayer}
+        radioPlaying={radioPlaying}
       />
+      {onRadioGain && <RadioGainReporter onRadioGain={onRadioGain} />}
       {poseOutRef && <PoseReporter poseOutRef={poseOutRef} seated={seated} />}
       <group position={BOARD_GROUP_POSITION}>
         <RealismBoardMesh

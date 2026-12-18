@@ -7,6 +7,7 @@ import { loadPbrSet, loadWetRoughnessMap, loadLeakDecal } from './pbrTextures'
 import { BotAvatar } from './BotAvatar'
 import { BotAvatarBoundary } from './BotAvatarBoundary'
 import { CharacterAvatar } from '../online/CharacterAvatar'
+import { RadioMesh } from './RadioMesh'
 import {
   ROOM_WIDTH,
   ROOM_DEPTH,
@@ -47,6 +48,7 @@ export function RealismRoom({
   lastBotMove,
   isBlunder,
   remotePlayer,
+  radioPlaying,
 }) {
   const wallTex = useMemo(() => loadPbrSet('wall', quality, [2.6, 1.5]), [quality])
   const sideWallTex = useMemo(() => loadPbrSet('wall', quality, [2.9, 1.5]), [quality])
@@ -383,6 +385,8 @@ export function RealismRoom({
         </Suspense>
       </BotAvatarBoundary>
       )}
+
+      <RadioMesh isPlaying={radioPlaying} castShadows={castShadows} />
 
       {/* Light switch, mounted on the right-hand wall near spawn */}
       <LightSwitch on={roomLightOn} />

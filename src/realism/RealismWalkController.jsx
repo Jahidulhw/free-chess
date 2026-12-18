@@ -195,6 +195,8 @@ export function RealismWalkController({
   // mount.
   useEffect(() => {
     function handleKeyDown(e) {
+      // Typing in a text box (e.g. the radio's link field) never walks
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
       keysRef.current[e.code] = true
     }
     function handleKeyUp(e) {

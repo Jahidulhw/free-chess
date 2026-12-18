@@ -8,6 +8,8 @@ import {
   CHAIR_FAR_POSITION,
   CHAIR_COLLISION_HALF,
   WALK_MARGIN,
+  RADIO_POSITION,
+  RADIO_COLLISION_HALF,
 } from './sceneConstants'
 
 // The one set of walking rules for the room, shared by every way a body
@@ -22,6 +24,7 @@ export const COLLIDERS = [
   [TABLE_CENTER_X, TABLE_CENTER_Z, TABLE_COLLISION_HALF],
   [CHAIR_NEAR_POSITION[0], CHAIR_NEAR_POSITION[2], CHAIR_COLLISION_HALF],
   [CHAIR_FAR_POSITION[0], CHAIR_FAR_POSITION[2], CHAIR_COLLISION_HALF],
+  [RADIO_POSITION[0], RADIO_POSITION[2], RADIO_COLLISION_HALF],
 ]
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
