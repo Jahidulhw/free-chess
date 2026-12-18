@@ -209,9 +209,13 @@ function RiggedAvatar({ model, motion, name }) {
     const { sitT, walk, speed, headYaw, headPitch } = motion.current
     const { avatar, head, parentRotation, rootRotation } = rig
     rig.idle.setEffectiveWeight(1 - sitT - walk)
-    rig.walk.setEffectiveWeight(walk).setEffectiveTimeScale(clamp(speed / 1.3, 0.6, 1.8))
+    // Each one-second cycle plants two 0.58 m steps.
+    rig.walk.setEffectiveWeight(walk).setEffectiveTimeScale(clamp(speed / 1.16, 0.6, 1.8))
     rig.sit.setEffectiveWeight(sitT)
     rig.mixer.update(Math.min(dt, 0.1))
+    // The thighs rotate in an arc while glTF blends hip height linearly.
+    // Lift the root during the transition to keep the soles above the floor.
+    avatar.position.setY((0.30 - 0.15 * sitT) * sitT * (1 - sitT))
 
     // Cancel the animated spine's lean so look angles stay relative to the player.
     head.parent.getWorldQuaternion(parentRotation)
