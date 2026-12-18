@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { EffectComposer, Bloom, Vignette, N8AO, Noise, HueSaturation, BrightnessContrast } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
@@ -43,10 +43,14 @@ export function RealismScene({
   onLightSwitchSound,
   onLockChange,
   lockRequestRef,
+  mouseLook,
+  onLockStateChange,
+  onLockKeepsFailing,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
   const dpr = quality === 'low' ? 1 : quality === 'high' ? Math.min(2, window.devicePixelRatio) : 1.3
+  const dragStateRef = useRef({ dragging: false, didDrag: false })
 
   const board = useMemo(() => parseFenBoard(fen), [fen])
   const { handleSquareClick } = selection
@@ -73,12 +77,21 @@ export function RealismScene({
       <fog attach="fog" args={['#01100f', 1.6, 6]} />
       <ambientLight intensity={0.04} color="#9fc2c6" />
       <RealismExposureController roomLightOn={roomLightOn} />
-      <RealismWalkController onLockChange={onLockChange} lockRequestRef={lockRequestRef} />
+      <RealismWalkController
+        onLockChange={onLockChange}
+        lockRequestRef={lockRequestRef}
+        mouseLook={mouseLook}
+        dragStateRef={dragStateRef}
+        onLockStateChange={onLockStateChange}
+        onLockKeepsFailing={onLockKeepsFailing}
+      />
       <RealismInteraction
         boardOrientation={boardOrientation}
         canMove={canMove}
         onSquareClick={handleBoardSquareClick}
         onToggleLight={onToggleLight}
+        mouseLook={mouseLook}
+        dragStateRef={dragStateRef}
       />
       <RealismRoom
         quality={quality}

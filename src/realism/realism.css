@@ -95,6 +95,21 @@
   color: #d8d8d8;
 }
 
+.realism-drag-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.45);
+  color: #e8e8e8;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 6;
+}
+
 .realism-overlay {
   position: absolute;
   inset: 0;

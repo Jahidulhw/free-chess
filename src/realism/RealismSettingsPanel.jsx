@@ -17,6 +17,8 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
     setAmbientVolume,
     roomLightOn,
     setRoomLightOn,
+    mouseLook,
+    setMouseLook,
     setEnabled,
   } = useRealism()
   const [open, setOpen] = useState(false)
@@ -51,6 +53,25 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
               checked={flicker}
               onChange={(e) => setFlicker(e.target.checked)}
             />
+          </div>
+          <div className="realism-settings__row">
+            <span>Mouse look</span>
+            <div className="realism-settings__quality">
+              <button
+                type="button"
+                className={mouseLook === 'locked' ? 'active' : ''}
+                onClick={() => setMouseLook('locked')}
+              >
+                Locked
+              </button>
+              <button
+                type="button"
+                className={mouseLook === 'drag' ? 'active' : ''}
+                onClick={() => setMouseLook('drag')}
+              >
+                Drag
+              </button>
+            </div>
           </div>
           <div className="realism-settings__row">
             <label htmlFor="realism-room-light">Room light</label>

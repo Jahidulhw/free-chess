@@ -6,6 +6,7 @@ const DEFAULT_STATE = {
   flicker: true,
   ambientVolume: 50,
   roomLightOn: false,
+  mouseLook: 'locked', // 'locked' | 'drag'
 }
 
 export function loadRealismState() {

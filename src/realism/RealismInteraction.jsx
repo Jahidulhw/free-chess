@@ -21,17 +21,45 @@ const TABLE_CENTER = new Vector3(TABLE_CENTER_X, TABLE_PLAY_SURFACE_Y, TABLE_CEN
 // With the pointer locked for look-around, there's no cursor position to
 // raycast from — clicks are resolved from screen center (the crosshair)
 // against a plane, then mapped back to either a board square or the switch.
-export function RealismInteraction({ boardOrientation, canMove, onSquareClick, onToggleLight }) {
+// In 'drag' mode (the pointer-lock fallback) the real cursor is visible, so
+// clicks raycast from wherever it actually is instead.
+export function RealismInteraction({
+  boardOrientation,
+  canMove,
+  onSquareClick,
+  onToggleLight,
+  mouseLook = 'locked',
+  dragStateRef,
+}) {
   const { camera, gl } = useThree()
   const raycasterRef = useRef(new Raycaster())
+  const ndcRef = useRef(new Vector2())
   const planeRef = useRef(new Plane(new Vector3(0, 1, 0), -TABLE_PLAY_SURFACE_Y))
   const switchPlaneRef = useRef(new Plane(new Vector3(1, 0, 0), -LIGHT_SWITCH_X))
 
   useEffect(() => {
-    function handleClick() {
-      if (document.pointerLockElement !== gl.domElement) return
+    function handleClick(e) {
+      if (mouseLook === 'drag') {
+        // A drag-released click shouldn't also select whatever's under the
+        // cursor — it was a look, not a click.
+        if (dragStateRef?.current.didDrag) {
+          dragStateRef.current.didDrag = false
+          return
+        }
+      } else if (document.pointerLockElement !== gl.domElement) {
+        return
+      }
+
       const raycaster = raycasterRef.current
-      raycaster.setFromCamera(CENTER, camera)
+      let ndc = CENTER
+      if (mouseLook === 'drag') {
+        const rect = gl.domElement.getBoundingClientRect()
+        ndc = ndcRef.current.set(
+          ((e.clientX - rect.left) / rect.width) * 2 - 1,
+          -((e.clientY - rect.top) / rect.height) * 2 + 1,
+        )
+      }
+      raycaster.setFromCamera(ndc, camera)
 
       // Light switch: checked first, independent of whose turn it is.
       const switchHit = new Vector3()
@@ -57,7 +85,7 @@ export function RealismInteraction({ boardOrientation, canMove, onSquareClick, o
     }
     gl.domElement.addEventListener('click', handleClick)
     return () => gl.domElement.removeEventListener('click', handleClick)
-  }, [camera, gl, boardOrientation, canMove, onSquareClick, onToggleLight])
+  }, [camera, gl, boardOrientation, canMove, onSquareClick, onToggleLight, mouseLook, dragStateRef])
 
   return null
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PointerLockControls } from '@react-three/drei'
-import { Vector3 } from 'three'
+import { Euler, Vector3 } from 'three'
 import {
   ROOM_WIDTH,
   ROOM_DEPTH,
@@ -13,24 +13,168 @@ import {
 } from './sceneConstants'
 
 const MOVE_SPEED = 1.7
+const LOOK_SPEED = 0.0025
+const DRAG_THRESHOLD = 4 // px of movement before a mousedown+up counts as a drag, not a click
+const RETRY_DELAY_MS = 1200
+const COOLDOWN_MS = 1000
 
-export function RealismWalkController({ onLockChange, lockRequestRef }) {
-  const { camera } = useThree()
+export function RealismWalkController({
+  onLockChange,
+  lockRequestRef,
+  mouseLook = 'locked',
+  dragStateRef,
+  onLockStateChange,
+  onLockKeepsFailing,
+}) {
+  const { camera, gl } = useThree()
   const controlsRef = useRef(null)
   const keysRef = useRef({})
   const forwardRef = useRef(new Vector3())
   const rightRef = useRef(new Vector3())
 
+  // Mirrored into a ref so callbacks that are only ever (re)bound once can
+  // still see the current mode without going stale.
+  const mouseLookRef = useRef(mouseLook)
+  mouseLookRef.current = mouseLook
+
+  // 'idle' | 'pending' | 'locked' | 'cooldown' | 'error'
+  const lockStateRef = useRef('idle')
+  const failCountRef = useRef(0)
+  const retryTimeoutRef = useRef(null)
+  const cooldownTimeoutRef = useRef(null)
+
   // Locking is triggered only through lockRequestRef (wired to the "click to
-  // walk in" overlay in RealismGameShell), never by the library's own
-  // document-wide click listener — otherwise clicking the settings gear or
-  // any other UI button would also re-request pointer lock.
+  // walk in" overlay and the F-key fullscreen shortcut), never by the
+  // library's own document-wide click listener — otherwise clicking the
+  // settings gear or any other UI button would also re-request pointer lock.
   useEffect(() => {
-    if (lockRequestRef) lockRequestRef.current = () => controlsRef.current?.lock()
+    function attemptLock() {
+      if (mouseLookRef.current !== 'locked') return
+      if (lockStateRef.current === 'cooldown' || lockStateRef.current === 'pending') return
+      lockStateRef.current = 'pending'
+      controlsRef.current?.lock()
+    }
+    if (lockRequestRef) lockRequestRef.current = attemptLock
     return () => {
       if (lockRequestRef) lockRequestRef.current = null
     }
   }, [lockRequestRef])
+
+  useEffect(() => {
+    if (mouseLook === 'locked') failCountRef.current = 0
+  }, [mouseLook])
+
+  // Pointer Lock can fail silently — Safari rejects requestPointerLock for a
+  // beat right after Esc unlocks it. three-stdlib's controls only
+  // console.error the 'pointerlockerror' event, they never surface it, so
+  // listen for the real DOM event ourselves: retry once automatically, then
+  // fall back to drag-to-look if it keeps happening.
+  useEffect(() => {
+    function handlePointerLockError() {
+      if (mouseLookRef.current !== 'locked') return
+      failCountRef.current += 1
+      lockStateRef.current = 'error'
+      onLockStateChange?.('error')
+      if (failCountRef.current === 1) {
+        clearTimeout(retryTimeoutRef.current)
+        retryTimeoutRef.current = setTimeout(() => {
+          if (lockStateRef.current === 'error' && mouseLookRef.current === 'locked') {
+            lockStateRef.current = 'pending'
+            controlsRef.current?.lock()
+          }
+        }, RETRY_DELAY_MS)
+      } else if (failCountRef.current >= 2) {
+        onLockKeepsFailing?.()
+      }
+    }
+    document.addEventListener('pointerlockerror', handlePointerLockError)
+    return () => document.removeEventListener('pointerlockerror', handlePointerLockError)
+  }, [onLockStateChange, onLockKeepsFailing])
+
+  useEffect(
+    () => () => {
+      clearTimeout(retryTimeoutRef.current)
+      clearTimeout(cooldownTimeoutRef.current)
+    },
+    [],
+  )
+
+  // Switching away from locked mode (e.g. in settings) drops any active lock
+  // immediately instead of leaving it dangling.
+  useEffect(() => {
+    if (mouseLook !== 'locked' && document.pointerLockElement === gl.domElement) {
+      document.exitPointerLock()
+    }
+  }, [mouseLook, gl])
+
+  function handleLock() {
+    failCountRef.current = 0
+    lockStateRef.current = 'locked'
+    clearTimeout(retryTimeoutRef.current)
+    onLockChange?.(true)
+    onLockStateChange?.('idle')
+  }
+
+  function handleUnlock() {
+    onLockChange?.(false)
+    // A short cooldown — Safari rejects a relock attempted too soon after
+    // this, so the hint shows "…" and ignores clicks for a beat.
+    lockStateRef.current = 'cooldown'
+    onLockStateChange?.('cooldown')
+    clearTimeout(cooldownTimeoutRef.current)
+    cooldownTimeoutRef.current = setTimeout(() => {
+      if (lockStateRef.current === 'cooldown') {
+        lockStateRef.current = 'idle'
+        onLockStateChange?.('idle')
+      }
+    }, COOLDOWN_MS)
+  }
+
+  // --- Drag-to-look fallback: no Pointer Lock API involved at all. Hold the
+  // mouse button and drag to rotate the camera; WASD keeps working exactly
+  // the same either way since it just reads the camera's current facing. ---
+  const dragEulerRef = useRef(new Euler(0, 0, 0, 'YXZ'))
+  const dragLastRef = useRef({ x: 0, y: 0 })
+
+  useEffect(() => {
+    if (mouseLook !== 'drag' || !dragStateRef) return undefined
+    const dom = gl.domElement
+    function handlePointerDown(e) {
+      if (e.button !== 0) return
+      dragStateRef.current.dragging = true
+      dragStateRef.current.didDrag = false
+      dragLastRef.current = { x: e.clientX, y: e.clientY }
+      dom.setPointerCapture?.(e.pointerId)
+    }
+    function handlePointerMove(e) {
+      if (!dragStateRef.current.dragging) return
+      const dx = e.clientX - dragLastRef.current.x
+      const dy = e.clientY - dragLastRef.current.y
+      dragLastRef.current = { x: e.clientX, y: e.clientY }
+      if (!dragStateRef.current.didDrag && Math.abs(dx) + Math.abs(dy) > DRAG_THRESHOLD) {
+        dragStateRef.current.didDrag = true
+      }
+      if (!dragStateRef.current.didDrag) return
+      const euler = dragEulerRef.current
+      euler.setFromQuaternion(camera.quaternion, 'YXZ')
+      euler.y -= dx * LOOK_SPEED
+      euler.x -= dy * LOOK_SPEED
+      euler.x = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, euler.x))
+      camera.quaternion.setFromEuler(euler)
+    }
+    function handlePointerUp(e) {
+      dragStateRef.current.dragging = false
+      dom.releasePointerCapture?.(e.pointerId)
+    }
+    dom.addEventListener('pointerdown', handlePointerDown)
+    window.addEventListener('pointermove', handlePointerMove)
+    window.addEventListener('pointerup', handlePointerUp)
+    return () => {
+      dom.removeEventListener('pointerdown', handlePointerDown)
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointerup', handlePointerUp)
+    }
+  }, [mouseLook, camera, gl, dragStateRef])
 
   // Position/rotation at spawn are set declaratively via the Canvas `camera`
   // prop (RealismScene) — doing it there, instead of here, avoids a race
@@ -49,7 +193,6 @@ export function RealismWalkController({ onLockChange, lockRequestRef }) {
       window.removeEventListener('keydown', handleKeyDown)
       window.removeEventListener('keyup', handleKeyUp)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- set the start pose once on mount
   }, [])
 
   useFrame((_, delta) => {
@@ -106,12 +249,14 @@ export function RealismWalkController({ onLockChange, lockRequestRef }) {
     camera.position.y = EYE_HEIGHT
   })
 
+  if (mouseLook !== 'locked') return null
+
   return (
     <PointerLockControls
       ref={controlsRef}
       selector=".realism-no-such-element"
-      onLock={() => onLockChange?.(true)}
-      onUnlock={() => onLockChange?.(false)}
+      onLock={handleLock}
+      onUnlock={handleUnlock}
     />
   )
 }

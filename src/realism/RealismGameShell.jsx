@@ -33,10 +33,13 @@ export function RealismGameShell({
   sidebar,
 }) {
   const { selectedTheme } = useTheme()
-  const { quality, flicker, ambientVolume, roomLightOn, setRoomLightOn, setEnabled } = useRealism()
+  const { quality, flicker, ambientVolume, roomLightOn, setRoomLightOn, mouseLook, setMouseLook, setEnabled } =
+    useRealism()
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
   const [locked, setLocked] = useState(false)
+  // 'idle' | 'cooldown' | 'error' — drives the enter-hint's text when not locked
+  const [lockHintState, setLockHintState] = useState('idle')
   const lockRequestRef = useRef(null)
   const shellRef = useRef(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -52,10 +55,31 @@ export function RealismGameShell({
     if (!current) {
       const request = el.requestFullscreen || el.webkitRequestFullscreen
       request?.call(el)
+      // Try to pick up pointer lock the moment fullscreen actually engages,
+      // while still reasonably close to the gesture that triggered it —
+      // Safari in particular is strict about this, so it may still require
+      // one more click, but this gives it the best shot.
+      if (mouseLook === 'locked' && !locked) {
+        const onceFullscreen = () => {
+          document.removeEventListener('fullscreenchange', onceFullscreen)
+          document.removeEventListener('webkitfullscreenchange', onceFullscreen)
+          if (document.fullscreenElement || document.webkitFullscreenElement) {
+            lockRequestRef.current?.()
+          }
+        }
+        document.addEventListener('fullscreenchange', onceFullscreen)
+        document.addEventListener('webkitfullscreenchange', onceFullscreen)
+      }
     } else {
       const exit = document.exitFullscreen || document.webkitExitFullscreen
       exit?.call(document)
     }
+  }
+
+  // If Pointer Lock keeps failing (not just a one-off Safari hiccup), fall
+  // back to drag-to-look instead of leaving the player stuck.
+  function handleLockKeepsFailing() {
+    setMouseLook('drag')
   }
 
   useEffect(() => {
@@ -147,15 +171,25 @@ export function RealismGameShell({
           onLightSwitchSound={handleLightSwitchSound}
           onLockChange={setLocked}
           lockRequestRef={lockRequestRef}
+          mouseLook={mouseLook}
+          onLockStateChange={setLockHintState}
+          onLockKeepsFailing={handleLockKeepsFailing}
         />
       </Suspense>
-      {locked && <div className="realism-crosshair" />}
-      {!locked && !pendingPromotion && !isGameOver && (
+      {mouseLook === 'locked' && locked && <div className="realism-crosshair" />}
+      {mouseLook === 'locked' && !locked && !pendingPromotion && !isGameOver && (
         <div className="realism-enter-hint" onClick={() => lockRequestRef.current?.()}>
-          <p>Click to walk in</p>
+          <p>
+            {lockHintState === 'cooldown' ? '…' : lockHintState === 'error' ? 'Click again' : 'Click to walk in'}
+          </p>
           <p className="realism-enter-hint__sub">
             WASD to move · mouse to look · click to move a piece · L for lights · F for full screen · Esc to let go
           </p>
+        </div>
+      )}
+      {mouseLook === 'drag' && !pendingPromotion && !isGameOver && (
+        <div className="realism-drag-caption">
+          WASD to move · drag to look · click to move a piece · L for lights · F for full screen
         </div>
       )}
       {pendingPromotion && (

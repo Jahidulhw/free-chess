@@ -10,10 +10,11 @@ export function RealismProvider({ children }) {
   const [flicker, setFlicker] = useState(initial.flicker)
   const [ambientVolume, setAmbientVolume] = useState(initial.ambientVolume)
   const [roomLightOn, setRoomLightOn] = useState(initial.roomLightOn)
+  const [mouseLook, setMouseLook] = useState(initial.mouseLook)
 
   useEffect(() => {
-    saveRealismState({ enabled, quality, flicker, ambientVolume, roomLightOn })
-  }, [enabled, quality, flicker, ambientVolume, roomLightOn])
+    saveRealismState({ enabled, quality, flicker, ambientVolume, roomLightOn, mouseLook })
+  }, [enabled, quality, flicker, ambientVolume, roomLightOn, mouseLook])
 
   const value = {
     enabled,
@@ -26,6 +27,8 @@ export function RealismProvider({ children }) {
     setAmbientVolume: (v) => setAmbientVolume(Math.max(0, Math.min(100, v))),
     roomLightOn,
     setRoomLightOn,
+    mouseLook,
+    setMouseLook,
   }
 
   return <RealismContext.Provider value={value}>{children}</RealismContext.Provider>
