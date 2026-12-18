@@ -204,3 +204,14 @@
   pointer-events: none;
   user-select: none;
 }
+
+.online-version-warning {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(255, 170, 60, 0.15);
+  border: 1px solid rgba(255, 170, 60, 0.5);
+  color: #ffd08a;
+  font-size: 13px;
+  font-weight: 600;
+}

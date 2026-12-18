@@ -4,6 +4,7 @@ import { MoveList } from '../components/MoveList'
 import { ColorChoice } from '../components/ColorChoice'
 import { RealismGameShell } from '../realism/RealismGameShell'
 import { TABLE_CENTER_X, TABLE_CENTER_Z } from '../realism/sceneConstants'
+import { resolvePosition } from '../realism/collision'
 import { CHARACTERS, DEFAULT_CHARACTER_ID, getCharacter } from './characters'
 import { usePeerGame, joinLinkFor } from './usePeerGame'
 import './online.css'
@@ -11,6 +12,11 @@ import './online.css'
 const CharacterPreview = lazy(() => import('./CharacterPreview').then((m) => ({ default: m.CharacterPreview })))
 
 const PROFILE_KEY = 'mahi-chess-online-profile'
+// Set by vite.config.js at build time
+// eslint-disable-next-line no-undef
+const BUILD_ID = typeof __APP_BUILD_ID__ === 'string' ? __APP_BUILD_ID__ : 'dev'
+// eslint-disable-next-line no-undef
+const BUILD_TIME = typeof __APP_BUILD_TIME__ === 'number' ? __APP_BUILD_TIME__ : 0
 const POSE_SEND_MS = 100
 
 function loadProfile() {
@@ -55,12 +61,18 @@ function clearJoinParam() {
 // player's pose is turned half way round the table's center. A camera with
 // yaw θ looks along -Z rotated by θ; after the half turn that becomes the
 // facing of a model built to face +Z, so `facing` is just the sent yaw.
+//
+// The table isn't in the middle of the room, so a spot near the friend's
+// back wall can land past this player's wall after the turn. The result
+// is always put back inside the walls and outside the table and chairs,
+// whatever an older or broken client sends.
 function mirrorPose(p) {
+  const spot = resolvePosition(2 * TABLE_CENTER_X - p.x, 2 * TABLE_CENTER_Z - p.z)
   return {
-    x: 2 * TABLE_CENTER_X - p.x,
-    z: 2 * TABLE_CENTER_Z - p.z,
-    facing: p.yaw,
-    pitch: p.pitch,
+    x: spot.x,
+    z: spot.z,
+    facing: Number.isFinite(p.yaw) ? p.yaw : 0,
+    pitch: Number.isFinite(p.pitch) ? p.pitch : 0,
     seated: Boolean(p.seated),
   }
 }
@@ -75,9 +87,16 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
   const [notice, setNotice] = useState(null)
   const [codeInput, setCodeInput] = useState('')
   const [copied, setCopied] = useState(false)
+  // 'friend-old' | 'me-old' | null: the two players run different builds
+  const [versionMismatch, setVersionMismatch] = useState(null)
   const [joinCode] = useState(readJoinCode)
   const remotePoseRef = useRef(null)
   const poseOutRef = useRef(null)
+
+  // Dev-only handle for checking poses from the browser console
+  useEffect(() => {
+    if (import.meta.env.DEV) window.__mahiOnline = { remotePoseRef, poseOutRef }
+  }, [])
 
   const net = usePeerGame({ onMessage: handleMessage, onConnected: handleConnected })
   const myColor = net.isHost ? hostColor : hostColor === 'w' ? 'b' : 'w'
@@ -93,6 +112,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
     if (!connected) {
       remotePoseRef.current = null
       setOpponent(null)
+      setVersionMismatch(null)
     }
   }, [connected])
 
@@ -116,6 +136,8 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
       name: profile.name.trim() || 'Friend',
       characterId: profile.characterId,
       hostColor: net.isHost ? hostColor : undefined,
+      build: BUILD_ID,
+      buildTime: BUILD_TIME,
     })
     if (net.isHost) sendState()
   }
@@ -126,6 +148,9 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
       case 'hello':
         setOpponent({ name: String(msg.name || 'Friend').slice(0, 24), characterId: getCharacter(msg.characterId).id })
         if (!net.isHost && (msg.hostColor === 'w' || msg.hostColor === 'b')) setHostColor(msg.hostColor)
+        // Builds from before the version check send no build id: they're older
+        if (msg.build === BUILD_ID) setVersionMismatch(null)
+        else setVersionMismatch((Number(msg.buildTime) || 0) < BUILD_TIME ? 'friend-old' : 'me-old')
         break
       case 'state':
         if (net.isHost || !Array.isArray(msg.moves)) break
@@ -343,6 +368,13 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
               Game code: <code>{net.roomCode}</code>
             </p>
           </>
+        )}
+        {connected && versionMismatch && (
+          <p className="online-version-warning">
+            {versionMismatch === 'friend-old'
+              ? 'Your friend needs to refresh — they are on an older version of Mahi Chess.'
+              : 'You need to refresh — your friend is on a newer version of Mahi Chess.'}
+          </p>
         )}
         {connected && (
           <p className="online-panel__title">

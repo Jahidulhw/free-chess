@@ -7,6 +7,10 @@ import Peer from 'peerjs'
 // the guest connects to it. One guest per room.
 
 const ID_PREFIX = 'mahichess-room-'
+// A connection that has sent nothing for this long counts as gone when
+// someone new knocks (e.g. the friend refreshed and the old link hasn't
+// reported closing yet). Positions normally arrive 10 times a second.
+const STALE_MS = 5000
 const CODE_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'
 
 function makeRoomCode() {
@@ -32,6 +36,7 @@ export function usePeerGame({ onMessage, onConnected }) {
   const peerRef = useRef(null)
   const retryHostRef = useRef(null)
   const connRef = useRef(null)
+  const lastSeenRef = useRef(0)
   const handlersRef = useRef({ onMessage, onConnected })
   handlersRef.current = { onMessage, onConnected }
 
@@ -48,12 +53,15 @@ export function usePeerGame({ onMessage, onConnected }) {
   const attach = useCallback((conn, hosting) => {
     connRef.current = conn
     conn.on('open', () => {
+      lastSeenRef.current = Date.now()
       setStatus('connected')
       setError(null)
       handlersRef.current.onConnected?.()
     })
     conn.on('data', (data) => {
-      if (connRef.current === conn) handlersRef.current.onMessage?.(data)
+      if (connRef.current !== conn) return
+      lastSeenRef.current = Date.now()
+      handlersRef.current.onMessage?.(data)
     })
     const lost = () => {
       if (connRef.current !== conn) return
@@ -79,7 +87,12 @@ export function usePeerGame({ onMessage, onConnected }) {
         setStatus('waiting')
       })
       peer.on('connection', (conn) => {
-        if (connRef.current?.open) {
+        const current = connRef.current
+        if (current?.open && Date.now() - lastSeenRef.current > STALE_MS) {
+          // The old link went quiet: drop it and let the newcomer in
+          connRef.current = null
+          current.close()
+        } else if (current?.open) {
           // Room is full: tell the newcomer, then hang up
           conn.on('open', () => {
             conn.send({ type: 'full' })

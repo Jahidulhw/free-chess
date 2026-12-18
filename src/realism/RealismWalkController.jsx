@@ -2,25 +2,8 @@ import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PointerLockControls } from '@react-three/drei'
 import { Euler, Vector3 } from 'three'
-import {
-  ROOM_WIDTH,
-  ROOM_DEPTH,
-  TABLE_CENTER_X,
-  TABLE_CENTER_Z,
-  TABLE_COLLISION_HALF,
-  CHAIR_NEAR_POSITION,
-  CHAIR_FAR_POSITION,
-  CHAIR_COLLISION_HALF,
-  EYE_HEIGHT,
-  WALK_MARGIN,
-} from './sceneConstants'
-
-// Solid things you can't walk through: [centerX, centerZ, halfSize].
-const COLLIDERS = [
-  [TABLE_CENTER_X, TABLE_CENTER_Z, TABLE_COLLISION_HALF],
-  [CHAIR_NEAR_POSITION[0], CHAIR_NEAR_POSITION[2], CHAIR_COLLISION_HALF],
-  [CHAIR_FAR_POSITION[0], CHAIR_FAR_POSITION[2], CHAIR_COLLISION_HALF],
-]
+import { EYE_HEIGHT } from './sceneConstants'
+import { stepWithCollision } from './collision'
 
 const MOVE_SPEED = 1.7
 const LOOK_SPEED = 0.0025
@@ -261,30 +244,16 @@ export function RealismWalkController({
     const len = Math.hypot(moveX, moveZ)
     if (len > 0.0001) {
       const step = MOVE_SPEED * delta
-      let nextX = camera.position.x + (moveX / len) * step
-      let nextZ = camera.position.z + (moveZ / len) * step
-
-      const halfW = ROOM_WIDTH / 2 - WALK_MARGIN
-      const halfD = ROOM_DEPTH / 2 - WALK_MARGIN
-      nextX = Math.max(-halfW, Math.min(halfW, nextX))
-      nextZ = Math.max(-halfD, Math.min(halfD, nextZ))
-
-      // Resolve the table's bounding box one axis at a time, so you slide
-      // along it instead of just stopping dead.
-      const curX = camera.position.x
-      const curZ = camera.position.z
-      for (const [cx, cz, half] of COLLIDERS) {
-        // Already inside (e.g. spawning right next to your chair): let the
-        // player walk out instead of trapping them.
-        if (Math.abs(curX - cx) < half && Math.abs(curZ - cz) < half) continue
-        const insideX = Math.abs(nextX - cx) < half
-        const insideZ = Math.abs(nextZ - cz) < half
-        if (insideX && Math.abs(curZ - cz) < half) nextX = curX
-        if (insideZ && Math.abs(nextX - cx) < half) nextZ = curZ
-      }
-
-      camera.position.x = nextX
-      camera.position.z = nextZ
+      // Shared room rules (walls, table, chairs) — same code for both
+      // mouse-look modes, standing up, and the online avatar
+      const next = stepWithCollision(
+        camera.position.x,
+        camera.position.z,
+        camera.position.x + (moveX / len) * step,
+        camera.position.z + (moveZ / len) * step,
+      )
+      camera.position.x = next.x
+      camera.position.z = next.z
     }
     camera.position.y = EYE_HEIGHT
   })

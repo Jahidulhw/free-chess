@@ -15,6 +15,7 @@ import {
   SIT_TRANSITION_SECONDS,
   seatPoseForZoom,
 } from './sceneConstants'
+import { resolvePosition } from './collision'
 
 const ZOOM_COMMIT_DEBOUNCE_MS = 500
 
@@ -158,7 +159,8 @@ export function RealismSeatController({
         // Standing up keeps whatever look direction the player had while
         // seated — only position animates back up, from the current
         // (possibly zoomed-in) seat spot to standing height there.
-        scratchPos.set(0, EYE_HEIGHT, pose.z)
+        const spot = resolvePosition(0, pose.z)
+        scratchPos.set(spot.x, EYE_HEIGHT, spot.z)
         camera.position.lerpVectors(fromPosRef.current, scratchPos, eased)
       }
       if (p >= 1) {
