@@ -79,6 +79,14 @@ export function useAnimatedPieces(fen, orientation) {
       return
     }
 
+    // Clear stale ids first: a capture's `to` square is exactly the
+    // departed piece's old square (e.g. hxg5 departs the bishop at g5
+    // while the pawn's move also arrives at g5) — deleting removedSquares
+    // *after* applying moves would wipe out the id the move just set
+    // there, since both operations key off the same square string,
+    // leaving the capturing piece with an undefined id (and React's
+    // "missing/duplicate key" warning on the piece list).
+    for (const square of removedSquares) squareToId.delete(square)
     for (const move of moves) {
       const id = squareToId.get(move.from)
       if (id !== undefined) {
@@ -86,7 +94,6 @@ export function useAnimatedPieces(fen, orientation) {
         squareToId.set(move.to, id)
       }
     }
-    for (const square of removedSquares) squareToId.delete(square)
     for (const square of addedSquares) squareToId.set(square, nextId++)
 
     const next = []
