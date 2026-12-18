@@ -5,6 +5,7 @@ const DEFAULT_STATE = {
   quality: 'medium', // 'low' | 'medium' | 'high'
   flicker: true,
   ambientVolume: 50,
+  roomLightOn: false,
 }
 
 export function loadRealismState() {

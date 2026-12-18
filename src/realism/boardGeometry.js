@@ -1,6 +1,7 @@
 export const SQUARE_SIZE = 0.135
 export const BOARD_SIZE = SQUARE_SIZE * 8
-export const BOARD_THICKNESS = 0.02
+export const BOARD_THICKNESS = 0.012
+export const BOARD_BASE_THICKNESS = 0.01
 
 export function squareToRowCol(square) {
   const col = square.charCodeAt(0) - 97

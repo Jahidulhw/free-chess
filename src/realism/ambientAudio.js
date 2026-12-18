@@ -85,6 +85,47 @@ export function createAmbientAudio() {
     g.gain.linearRampToValueAtTime(0.15, now + 0.22)
   }
 
+  // `kind`: 'smooth' (lights on, flicker off), 'startup' (lights on, flicker
+  // on — a buzz under the visual flicker), or 'off'.
+  function switchToggle(kind) {
+    ensureContext()
+    const now = ctx.currentTime
+    // A short percussive click, every time.
+    const bufferSize = Math.floor(ctx.sampleRate * 0.02)
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
+    const data = buffer.getChannelData(0)
+    for (let i = 0; i < bufferSize; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.1))
+    }
+    const click = ctx.createBufferSource()
+    click.buffer = buffer
+    const clickFilter = ctx.createBiquadFilter()
+    clickFilter.type = 'highpass'
+    clickFilter.frequency.value = 1500
+    const clickGain = ctx.createGain()
+    clickGain.gain.value = 0.5
+    click.connect(clickFilter)
+    clickFilter.connect(clickGain)
+    clickGain.connect(masterGain)
+    click.start(now)
+
+    if (kind === 'startup') {
+      const buzz = ctx.createOscillator()
+      buzz.type = 'sawtooth'
+      buzz.frequency.value = 180
+      const buzzGain = ctx.createGain()
+      buzzGain.gain.setValueAtTime(0, now)
+      buzzGain.gain.linearRampToValueAtTime(0.18, now + 0.03)
+      buzzGain.gain.linearRampToValueAtTime(0.02, now + 0.12)
+      buzzGain.gain.linearRampToValueAtTime(0.14, now + 0.2)
+      buzzGain.gain.linearRampToValueAtTime(0, now + 0.55)
+      buzz.connect(buzzGain)
+      buzzGain.connect(masterGain)
+      buzz.start(now)
+      buzz.stop(now + 0.6)
+    }
+  }
+
   function clack() {
     ensureContext()
     const now = ctx.currentTime
@@ -108,5 +149,5 @@ export function createAmbientAudio() {
     src.start(now)
   }
 
-  return { start, stop, setVolume, flicker, clack }
+  return { start, stop, setVolume, flicker, clack, switchToggle }
 }

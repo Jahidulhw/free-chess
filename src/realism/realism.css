@@ -15,6 +15,32 @@
   touch-action: none;
 }
 
+.realism-shell--fullscreen {
+  aspect-ratio: unset;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+.realism-fullscreen-overlay {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  max-width: 280px;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  background: rgba(10, 10, 10, 0.55);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 15;
+  color: #e8e8e8;
+}
+
 .realism-loading {
   position: absolute;
   inset: 0;
@@ -165,6 +191,15 @@
   background: var(--accent);
   color: var(--accent-contrast);
   border-color: var(--accent);
+}
+
+.realism-settings__fullscreen {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e4e4e4;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 12px;
 }
 
 .realism-settings__exit {

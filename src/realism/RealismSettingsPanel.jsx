@@ -7,8 +7,18 @@ const QUALITY_OPTIONS = [
   { value: 'high', label: 'High' },
 ]
 
-export function RealismSettingsPanel() {
-  const { quality, setQuality, flicker, setFlicker, ambientVolume, setAmbientVolume, setEnabled } = useRealism()
+export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
+  const {
+    quality,
+    setQuality,
+    flicker,
+    setFlicker,
+    ambientVolume,
+    setAmbientVolume,
+    roomLightOn,
+    setRoomLightOn,
+    setEnabled,
+  } = useRealism()
   const [open, setOpen] = useState(false)
 
   return (
@@ -43,6 +53,15 @@ export function RealismSettingsPanel() {
             />
           </div>
           <div className="realism-settings__row">
+            <label htmlFor="realism-room-light">Room light</label>
+            <input
+              id="realism-room-light"
+              type="checkbox"
+              checked={roomLightOn}
+              onChange={(e) => setRoomLightOn(e.target.checked)}
+            />
+          </div>
+          <div className="realism-settings__row">
             <label htmlFor="realism-volume">Ambient sound</label>
             <input
               id="realism-volume"
@@ -53,6 +72,11 @@ export function RealismSettingsPanel() {
               onChange={(e) => setAmbientVolume(Number(e.target.value))}
             />
           </div>
+          {onToggleFullscreen && (
+            <button type="button" className="realism-settings__fullscreen" onClick={onToggleFullscreen}>
+              {isFullscreen ? 'Exit full screen' : 'Full screen'}
+            </button>
+          )}
           <button type="button" className="realism-settings__exit" onClick={() => setEnabled(false)}>
             Exit Realism Mode
           </button>

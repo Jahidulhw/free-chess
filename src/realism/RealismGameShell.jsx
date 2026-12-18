@@ -30,16 +30,68 @@ export function RealismGameShell({
   isGameOver,
   result,
   onRematch,
+  sidebar,
 }) {
   const { selectedTheme } = useTheme()
-  const { quality, flicker, ambientVolume, setEnabled } = useRealism()
+  const { quality, flicker, ambientVolume, roomLightOn, setRoomLightOn, setEnabled } = useRealism()
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
   const [locked, setLocked] = useState(false)
   const lockRequestRef = useRef(null)
+  const shellRef = useRef(null)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const [overlayHidden, setOverlayHidden] = useState(false)
 
   const audioRef = useRef(null)
   if (!audioRef.current) audioRef.current = createAmbientAudio()
+
+  function toggleFullscreen() {
+    const el = shellRef.current
+    if (!el) return
+    const current = document.fullscreenElement || document.webkitFullscreenElement
+    if (!current) {
+      const request = el.requestFullscreen || el.webkitRequestFullscreen
+      request?.call(el)
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen
+      exit?.call(document)
+    }
+  }
+
+  useEffect(() => {
+    function handleFullscreenChange() {
+      setIsFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement))
+    }
+    document.addEventListener('fullscreenchange', handleFullscreenChange)
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange)
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange)
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange)
+    }
+  }, [])
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      if (e.code === 'KeyF') {
+        e.preventDefault()
+        toggleFullscreen()
+      } else if (e.code === 'KeyL') {
+        e.preventDefault()
+        setRoomLightOn((v) => !v)
+      } else if (e.code === 'Tab' && isFullscreen) {
+        e.preventDefault()
+        setOverlayHidden((v) => !v)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- toggleFullscreen reads shellRef, stable enough
+  }, [isFullscreen, setRoomLightOn])
+
+  function handleLightSwitchSound(kind) {
+    audioRef.current.switchToggle(kind)
+  }
 
   useEffect(() => {
     const audio = audioRef.current
@@ -78,7 +130,7 @@ export function RealismGameShell({
   }
 
   return (
-    <div className="realism-shell">
+    <div ref={shellRef} className={`realism-shell${isFullscreen ? ' realism-shell--fullscreen' : ''}`}>
       <Suspense fallback={<RealismLoading />}>
         <RealismScene
           fen={fen}
@@ -89,7 +141,10 @@ export function RealismGameShell({
           flicker={flicker}
           theme={selectedTheme}
           selection={selection}
+          roomLightOn={roomLightOn}
+          onToggleLight={() => setRoomLightOn((v) => !v)}
           onFlickerSound={handleFlickerSound}
+          onLightSwitchSound={handleLightSwitchSound}
           onLockChange={setLocked}
           lockRequestRef={lockRequestRef}
         />
@@ -98,7 +153,9 @@ export function RealismGameShell({
       {!locked && !pendingPromotion && !isGameOver && (
         <div className="realism-enter-hint" onClick={() => lockRequestRef.current?.()}>
           <p>Click to walk in</p>
-          <p className="realism-enter-hint__sub">WASD to move · mouse to look · click to move a piece · Esc to let go</p>
+          <p className="realism-enter-hint__sub">
+            WASD to move · mouse to look · click to move a piece · L for lights · F for full screen · Esc to let go
+          </p>
         </div>
       )}
       {pendingPromotion && (
@@ -119,7 +176,10 @@ export function RealismGameShell({
           </div>
         </div>
       )}
-      <RealismSettingsPanel />
+      {isFullscreen && sidebar && !overlayHidden && (
+        <div className="realism-fullscreen-overlay">{sidebar}</div>
+      )}
+      <RealismSettingsPanel isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />
     </div>
   )
 }

@@ -84,6 +84,21 @@ export function VsBot() {
   else if (!isReady) statusText = 'Loading engine…'
   else if (isBotTurn) statusText = 'Bot is thinking…'
 
+  const sidebarContent = (
+    <>
+      <ColorChoice value={playerColor} onChange={handleColorChange} />
+      <StrengthSlider value={skill} onChange={setSkill} disabled={isBotTurn} />
+      <GameControls
+        onNewGame={handleNewGame}
+        onUndo={handleUndo}
+        onResign={() => resign(playerColor)}
+        canUndo={history.length >= 2 && !isBotTurn}
+        canResign={!isGameOver}
+      />
+      <MoveList history={history} />
+    </>
+  )
+
   return (
     <div className="game-layout">
       <div className="game-layout__board">
@@ -99,6 +114,7 @@ export function VsBot() {
             isGameOver={isGameOver}
             result={statusText}
             onRematch={handleNewGame}
+            sidebar={sidebarContent}
           />
         ) : (
           <div className="board-wrapper">
@@ -115,18 +131,7 @@ export function VsBot() {
         )}
         <p className="game-status">{statusText}</p>
       </div>
-      <div className="game-layout__sidebar">
-        <ColorChoice value={playerColor} onChange={handleColorChange} />
-        <StrengthSlider value={skill} onChange={setSkill} disabled={isBotTurn} />
-        <GameControls
-          onNewGame={handleNewGame}
-          onUndo={handleUndo}
-          onResign={() => resign(playerColor)}
-          canUndo={history.length >= 2 && !isBotTurn}
-          canResign={!isGameOver}
-        />
-        <MoveList history={history} />
-      </div>
+      <div className="game-layout__sidebar">{sidebarContent}</div>
     </div>
   )
 }

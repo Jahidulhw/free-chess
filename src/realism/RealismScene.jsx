@@ -1,5 +1,5 @@
-import { useCallback, useMemo } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { useCallback, useEffect, useMemo } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { EffectComposer, Bloom, Vignette, N8AO, Noise, HueSaturation, BrightnessContrast } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import { ACESFilmicToneMapping } from 'three'
@@ -10,6 +10,24 @@ import { RealismInteraction } from './RealismInteraction'
 import { parseFenBoard } from './boardGeometry'
 import { BOARD_GROUP_POSITION, WALK_SPAWN_POSITION, WALK_SPAWN_PITCH } from './sceneConstants'
 
+const BASE_EXPOSURE = 0.82
+const LIT_EXPOSURE = 1.25
+
+// Reactively lerps the renderer's exposure toward the room-light target —
+// the Canvas `gl` prop is only applied once at mount, so this is the only
+// way to change it smoothly after the fact.
+function RealismExposureController({ roomLightOn }) {
+  const gl = useThree((state) => state.gl)
+  useEffect(() => {
+    gl.toneMappingExposure = BASE_EXPOSURE
+  }, [gl])
+  useFrame((_, delta) => {
+    const target = roomLightOn ? LIT_EXPOSURE : BASE_EXPOSURE
+    gl.toneMappingExposure += (target - gl.toneMappingExposure) * Math.min(1, delta * 3)
+  })
+  return null
+}
+
 export function RealismScene({
   fen,
   checkedKingSquare,
@@ -19,7 +37,10 @@ export function RealismScene({
   flicker,
   theme,
   selection,
+  roomLightOn,
+  onToggleLight,
   onFlickerSound,
+  onLightSwitchSound,
   onLockChange,
   lockRequestRef,
 }) {
@@ -51,9 +72,21 @@ export function RealismScene({
       <color attach="background" args={['#020403']} />
       <fog attach="fog" args={['#01100f', 1.6, 6]} />
       <ambientLight intensity={0.04} color="#9fc2c6" />
+      <RealismExposureController roomLightOn={roomLightOn} />
       <RealismWalkController onLockChange={onLockChange} lockRequestRef={lockRequestRef} />
-      <RealismInteraction boardOrientation={boardOrientation} canMove={canMove} onSquareClick={handleBoardSquareClick} />
-      <RealismRoom quality={quality} flicker={flicker} onFlickerSound={onFlickerSound} />
+      <RealismInteraction
+        boardOrientation={boardOrientation}
+        canMove={canMove}
+        onSquareClick={handleBoardSquareClick}
+        onToggleLight={onToggleLight}
+      />
+      <RealismRoom
+        quality={quality}
+        flicker={flicker}
+        onFlickerSound={onFlickerSound}
+        roomLightOn={roomLightOn}
+        onLightSwitchSound={onLightSwitchSound}
+      />
       <group position={BOARD_GROUP_POSITION}>
         <RealismBoardMesh
           fen={fen}

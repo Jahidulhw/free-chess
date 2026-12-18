@@ -2,25 +2,49 @@ import { useEffect, useRef } from 'react'
 import { useThree } from '@react-three/fiber'
 import { Plane, Raycaster, Vector2, Vector3 } from 'three'
 import { SQUARE_SIZE, BOARD_SIZE, squareFromRowCol } from './boardGeometry'
-import { TABLE_CENTER_X, TABLE_CENTER_Z, TABLE_TOP_Y } from './sceneConstants'
+import {
+  TABLE_CENTER_X,
+  TABLE_CENTER_Z,
+  TABLE_PLAY_SURFACE_Y,
+  LIGHT_SWITCH_X,
+  LIGHT_SWITCH_Y,
+  LIGHT_SWITCH_Z,
+  LIGHT_SWITCH_HALF_HEIGHT,
+  LIGHT_SWITCH_HALF_DEPTH,
+} from './sceneConstants'
 
 const CENTER = new Vector2(0, 0)
-const TABLE_CENTER = new Vector3(TABLE_CENTER_X, TABLE_TOP_Y, TABLE_CENTER_Z)
+// Matches the board's actual resting height (sceneConstants.BOARD_GROUP_POSITION),
+// not the bare table slab, so the hit-test plane lines up with what's drawn.
+const TABLE_CENTER = new Vector3(TABLE_CENTER_X, TABLE_PLAY_SURFACE_Y, TABLE_CENTER_Z)
 
 // With the pointer locked for look-around, there's no cursor position to
 // raycast from — clicks are resolved from screen center (the crosshair)
-// against the board's plane, then mapped back to a square.
-export function RealismInteraction({ boardOrientation, canMove, onSquareClick }) {
+// against a plane, then mapped back to either a board square or the switch.
+export function RealismInteraction({ boardOrientation, canMove, onSquareClick, onToggleLight }) {
   const { camera, gl } = useThree()
   const raycasterRef = useRef(new Raycaster())
-  const planeRef = useRef(new Plane(new Vector3(0, 1, 0), -TABLE_TOP_Y))
+  const planeRef = useRef(new Plane(new Vector3(0, 1, 0), -TABLE_PLAY_SURFACE_Y))
+  const switchPlaneRef = useRef(new Plane(new Vector3(1, 0, 0), -LIGHT_SWITCH_X))
 
   useEffect(() => {
     function handleClick() {
-      if (!canMove) return
       if (document.pointerLockElement !== gl.domElement) return
       const raycaster = raycasterRef.current
       raycaster.setFromCamera(CENTER, camera)
+
+      // Light switch: checked first, independent of whose turn it is.
+      const switchHit = new Vector3()
+      if (raycaster.ray.intersectPlane(switchPlaneRef.current, switchHit)) {
+        const dy = switchHit.y - LIGHT_SWITCH_Y
+        const dz = switchHit.z - LIGHT_SWITCH_Z
+        if (Math.abs(dy) < LIGHT_SWITCH_HALF_HEIGHT && Math.abs(dz) < LIGHT_SWITCH_HALF_DEPTH) {
+          onToggleLight?.()
+          return
+        }
+      }
+
+      if (!canMove) return
       const hit = new Vector3()
       if (!raycaster.ray.intersectPlane(planeRef.current, hit)) return
       const local = hit.sub(TABLE_CENTER)
@@ -33,7 +57,7 @@ export function RealismInteraction({ boardOrientation, canMove, onSquareClick })
     }
     gl.domElement.addEventListener('click', handleClick)
     return () => gl.domElement.removeEventListener('click', handleClick)
-  }, [camera, gl, boardOrientation, canMove, onSquareClick])
+  }, [camera, gl, boardOrientation, canMove, onSquareClick, onToggleLight])
 
   return null
 }

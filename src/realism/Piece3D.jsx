@@ -184,9 +184,17 @@ export function Piece3D({ id, type, color, position, animate, quality, selected 
   return (
     <group ref={groupRef} userData={{ pieceId: id }}>
       {selected && (
-        <mesh position={[0, 0.002, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh position={[0, 0.0012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[0.04, 0.05, 20]} />
-          <meshBasicMaterial color="#ffd700" transparent opacity={0.8} toneMapped={false} />
+          <meshBasicMaterial
+            color="#ffd700"
+            transparent
+            opacity={0.8}
+            toneMapped={false}
+            polygonOffset
+            polygonOffsetFactor={-1}
+            polygonOffsetUnits={-1}
+          />
         </mesh>
       )}
       <PieceShape type={type} color={color} quality={quality} />
