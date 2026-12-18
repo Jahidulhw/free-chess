@@ -11,10 +11,21 @@ export function RealismProvider({ children }) {
   const [ambientVolume, setAmbientVolume] = useState(initial.ambientVolume)
   const [roomLightOn, setRoomLightOn] = useState(initial.roomLightOn)
   const [mouseLook, setMouseLook] = useState(initial.mouseLook)
+  const [board2dVisible, setBoard2dVisible] = useState(initial.board2dVisible)
+  const [board2dSize, setBoard2dSize] = useState(initial.board2dSize)
 
   useEffect(() => {
-    saveRealismState({ enabled, quality, flicker, ambientVolume, roomLightOn, mouseLook })
-  }, [enabled, quality, flicker, ambientVolume, roomLightOn, mouseLook])
+    saveRealismState({
+      enabled,
+      quality,
+      flicker,
+      ambientVolume,
+      roomLightOn,
+      mouseLook,
+      board2dVisible,
+      board2dSize,
+    })
+  }, [enabled, quality, flicker, ambientVolume, roomLightOn, mouseLook, board2dVisible, board2dSize])
 
   const value = {
     enabled,
@@ -29,6 +40,10 @@ export function RealismProvider({ children }) {
     setRoomLightOn,
     mouseLook,
     setMouseLook,
+    board2dVisible,
+    setBoard2dVisible,
+    board2dSize,
+    setBoard2dSize,
   }
 
   return <RealismContext.Provider value={value}>{children}</RealismContext.Provider>

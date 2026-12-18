@@ -16,6 +16,15 @@ function pieceBump() {
   return bumpCache
 }
 
+let accentCache = null
+function accentColor() {
+  if (accentCache) return accentCache
+  if (typeof document === 'undefined') return '#2f7d4f'
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+  accentCache = v || '#2f7d4f'
+  return accentCache
+}
+
 const CROWN_POINTS = 6
 const CROWN_RADIUS = 0.032
 
@@ -142,7 +151,7 @@ function PieceShape({ type, color, quality }) {
   return bodies[type]
 }
 
-export function Piece3D({ id, type, color, position, animate, quality, selected }) {
+export function Piece3D({ id, type, color, position, animate, quality, selected, hovered }) {
   const groupRef = useRef(null)
   const targetRef = useRef(new Vector3(...position))
   const startRef = useRef(new Vector3(...position))
@@ -184,13 +193,29 @@ export function Piece3D({ id, type, color, position, animate, quality, selected 
   return (
     <group ref={groupRef} userData={{ pieceId: id }}>
       {selected && (
-        <mesh position={[0, 0.0012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh position={[0, 0.0012, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={4}>
           <ringGeometry args={[0.04, 0.05, 20]} />
           <meshBasicMaterial
             color="#ffd700"
             transparent
             opacity={0.8}
             toneMapped={false}
+            depthWrite={false}
+            polygonOffset
+            polygonOffsetFactor={-1}
+            polygonOffsetUnits={-1}
+          />
+        </mesh>
+      )}
+      {hovered && !selected && (
+        <mesh position={[0, 0.0012, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={4}>
+          <ringGeometry args={[0.038, 0.046, 20]} />
+          <meshBasicMaterial
+            color={accentColor()}
+            transparent
+            opacity={0.75}
+            toneMapped={false}
+            depthWrite={false}
             polygonOffset
             polygonOffsetFactor={-1}
             polygonOffsetUnits={-1}

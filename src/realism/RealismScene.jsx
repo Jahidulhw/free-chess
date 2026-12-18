@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { EffectComposer, Bloom, Vignette, N8AO, Noise, HueSaturation, BrightnessContrast } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
@@ -30,6 +30,7 @@ function RealismExposureController({ roomLightOn }) {
 
 export function RealismScene({
   fen,
+  turn,
   checkedKingSquare,
   canMove,
   boardOrientation,
@@ -46,17 +47,26 @@ export function RealismScene({
   mouseLook,
   onLockStateChange,
   onLockKeepsFailing,
+  onHoverChange,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
   const dpr = quality === 'low' ? 1 : quality === 'high' ? Math.min(2, window.devicePixelRatio) : 1.3
   const dragStateRef = useRef({ dragging: false, didDrag: false })
+  const [hoveredSquare, setHoveredSquare] = useState(null)
 
   const board = useMemo(() => parseFenBoard(fen), [fen])
-  const { handleSquareClick } = selection
+  const { handleSquareClick, selectedSquare, legalMoves } = selection
   const handleBoardSquareClick = useCallback(
     (square) => handleSquareClick(square, board[square] ?? null, canMove),
     [board, canMove, handleSquareClick],
+  )
+  const handleHoverChange = useCallback(
+    (status, square) => {
+      setHoveredSquare(square)
+      onHoverChange?.(status)
+    },
+    [onHoverChange],
   )
 
   return (
@@ -92,6 +102,11 @@ export function RealismScene({
         onToggleLight={onToggleLight}
         mouseLook={mouseLook}
         dragStateRef={dragStateRef}
+        board={board}
+        turn={turn}
+        selectedSquare={selectedSquare}
+        legalMoves={legalMoves}
+        onHoverChange={handleHoverChange}
       />
       <RealismRoom
         quality={quality}
@@ -108,6 +123,7 @@ export function RealismScene({
           quality={quality}
           theme={theme}
           selection={selection}
+          hoveredSquare={hoveredSquare}
         />
       </group>
       {quality !== 'low' && (

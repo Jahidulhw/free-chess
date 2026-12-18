@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { useThree } from '@react-three/fiber'
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
 import { Plane, Raycaster, Vector2, Vector3 } from 'three'
 import { SQUARE_SIZE, BOARD_SIZE, squareFromRowCol } from './boardGeometry'
 import {
@@ -23,6 +23,17 @@ const TABLE_CENTER = new Vector3(TABLE_CENTER_X, TABLE_PLAY_SURFACE_Y, TABLE_CEN
 // against a plane, then mapped back to either a board square or the switch.
 // In 'drag' mode (the pointer-lock fallback) the real cursor is visible, so
 // clicks raycast from wherever it actually is instead.
+function resolveBoardSquare(raycaster, planeRef, scratch, boardOrientation) {
+  if (!raycaster.ray.intersectPlane(planeRef.current, scratch)) return null
+  const local = scratch.sub(TABLE_CENTER)
+  if (Math.abs(local.x) > BOARD_SIZE / 2 || Math.abs(local.z) > BOARD_SIZE / 2) return null
+  const sign = boardOrientation === 'white' ? 1 : -1
+  const col = Math.floor(local.x / sign / SQUARE_SIZE + 4)
+  const row = Math.floor(local.z / sign / SQUARE_SIZE + 4)
+  if (col < 0 || col > 7 || row < 0 || row > 7) return null
+  return squareFromRowCol(row, col)
+}
+
 export function RealismInteraction({
   boardOrientation,
   canMove,
@@ -30,12 +41,89 @@ export function RealismInteraction({
   onToggleLight,
   mouseLook = 'locked',
   dragStateRef,
+  board,
+  turn,
+  selectedSquare,
+  legalMoves,
+  onHoverChange,
 }) {
   const { camera, gl } = useThree()
   const raycasterRef = useRef(new Raycaster())
   const ndcRef = useRef(new Vector2())
   const planeRef = useRef(new Plane(new Vector3(0, 1, 0), -TABLE_PLAY_SURFACE_Y))
   const switchPlaneRef = useRef(new Plane(new Vector3(1, 0, 0), -LIGHT_SWITCH_X))
+  const pointerNdcRef = useRef(null)
+  const hoverScratchRef = useRef(new Vector3())
+  const lastHoverRef = useRef({ status: 'none', square: null })
+
+  const legalTargets = useMemo(() => new Set((legalMoves ?? []).map((m) => m.to)), [legalMoves])
+
+  // Tracks the real cursor in drag mode so the hover raycast (and the
+  // click handler) know where to look without needing a click event.
+  useEffect(() => {
+    if (mouseLook !== 'drag') {
+      pointerNdcRef.current = null
+      return undefined
+    }
+    function handleMove(e) {
+      const rect = gl.domElement.getBoundingClientRect()
+      pointerNdcRef.current = new Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        -((e.clientY - rect.top) / rect.height) * 2 + 1,
+      )
+    }
+    function handleLeave() {
+      pointerNdcRef.current = null
+    }
+    gl.domElement.addEventListener('pointermove', handleMove)
+    gl.domElement.addEventListener('pointerleave', handleLeave)
+    return () => {
+      gl.domElement.removeEventListener('pointermove', handleMove)
+      gl.domElement.removeEventListener('pointerleave', handleLeave)
+    }
+  }, [mouseLook, gl])
+
+  useFrame(() => {
+    if (!onHoverChange) return
+    const report = (status, square) => {
+      const last = lastHoverRef.current
+      if (last.status === status && last.square === square) return
+      lastHoverRef.current = { status, square }
+      onHoverChange(status, square)
+    }
+    if (!canMove) {
+      report('none', null)
+      return
+    }
+    let ndc = null
+    if (mouseLook === 'drag') {
+      ndc = pointerNdcRef.current
+    } else if (document.pointerLockElement === gl.domElement) {
+      ndc = CENTER
+    }
+    if (!ndc) {
+      report('none', null)
+      return
+    }
+    const raycaster = raycasterRef.current
+    raycaster.setFromCamera(ndc, camera)
+    hoverScratchRef.current.set(0, 0, 0)
+    const square = resolveBoardSquare(raycaster, planeRef, hoverScratchRef.current, boardOrientation)
+    if (!square) {
+      report('none', null)
+      return
+    }
+    if (selectedSquare && legalTargets.has(square)) {
+      report('target', square)
+      return
+    }
+    const piece = board?.[square]
+    if (piece && turn && piece.color === turn) {
+      report('piece', square)
+      return
+    }
+    report('none', null)
+  })
 
   useEffect(() => {
     function handleClick(e) {

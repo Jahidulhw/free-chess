@@ -5,6 +5,7 @@ import { usePieceSelection } from './usePieceSelection'
 import { PromotionPicker } from '../components/PromotionPicker'
 import { createAmbientAudio } from './ambientAudio'
 import { RealismSettingsPanel } from './RealismSettingsPanel'
+import { Realism2DBoardOverlay } from './Realism2DBoardOverlay'
 import './realism.css'
 
 const RealismScene = lazy(() =>
@@ -33,17 +34,32 @@ export function RealismGameShell({
   sidebar,
 }) {
   const { selectedTheme } = useTheme()
-  const { quality, flicker, ambientVolume, roomLightOn, setRoomLightOn, mouseLook, setMouseLook, setEnabled } =
-    useRealism()
+  const {
+    quality,
+    flicker,
+    ambientVolume,
+    roomLightOn,
+    setRoomLightOn,
+    mouseLook,
+    setMouseLook,
+    setEnabled,
+    board2dVisible,
+    setBoard2dVisible,
+    board2dSize,
+    setBoard2dSize,
+  } = useRealism()
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
   const [locked, setLocked] = useState(false)
   // 'idle' | 'cooldown' | 'error' — drives the enter-hint's text when not locked
   const [lockHintState, setLockHintState] = useState('idle')
+  // 'none' | 'piece' | 'target' — drives the 3D crosshair's ring style
+  const [hoverStatus, setHoverStatus] = useState('none')
   const lockRequestRef = useRef(null)
   const shellRef = useRef(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [overlayHidden, setOverlayHidden] = useState(false)
+  const effectiveCanMove = canMove && !pendingPromotion && !isGameOver
 
   const audioRef = useRef(null)
   if (!audioRef.current) audioRef.current = createAmbientAudio()
@@ -103,6 +119,9 @@ export function RealismGameShell({
       } else if (e.code === 'KeyL') {
         e.preventDefault()
         setRoomLightOn((v) => !v)
+      } else if (e.code === 'KeyB') {
+        e.preventDefault()
+        setBoard2dVisible((v) => !v)
       } else if (e.code === 'Tab' && isFullscreen) {
         e.preventDefault()
         setOverlayHidden((v) => !v)
@@ -111,7 +130,7 @@ export function RealismGameShell({
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- toggleFullscreen reads shellRef, stable enough
-  }, [isFullscreen, setRoomLightOn])
+  }, [isFullscreen, setRoomLightOn, setBoard2dVisible])
 
   function handleLightSwitchSound(kind) {
     audioRef.current.switchToggle(kind)
@@ -158,8 +177,9 @@ export function RealismGameShell({
       <Suspense fallback={<RealismLoading />}>
         <RealismScene
           fen={fen}
+          turn={turn}
           checkedKingSquare={checkedKingSquare}
-          canMove={canMove && !pendingPromotion && !isGameOver}
+          canMove={effectiveCanMove}
           boardOrientation={boardOrientation}
           quality={quality}
           flicker={flicker}
@@ -174,22 +194,26 @@ export function RealismGameShell({
           mouseLook={mouseLook}
           onLockStateChange={setLockHintState}
           onLockKeepsFailing={handleLockKeepsFailing}
+          onHoverChange={setHoverStatus}
         />
       </Suspense>
-      {mouseLook === 'locked' && locked && <div className="realism-crosshair" />}
+      {mouseLook === 'locked' && locked && (
+        <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
+      )}
       {mouseLook === 'locked' && !locked && !pendingPromotion && !isGameOver && (
         <div className="realism-enter-hint" onClick={() => lockRequestRef.current?.()}>
           <p>
             {lockHintState === 'cooldown' ? '…' : lockHintState === 'error' ? 'Click again' : 'Click to walk in'}
           </p>
           <p className="realism-enter-hint__sub">
-            WASD to move · mouse to look · click to move a piece · L for lights · F for full screen · Esc to let go
+            WASD to move · mouse to look · click to move a piece · L for lights · F for full screen · B for 2D board
+            · Esc to let go
           </p>
         </div>
       )}
       {mouseLook === 'drag' && !pendingPromotion && !isGameOver && (
         <div className="realism-drag-caption">
-          WASD to move · drag to look · click to move a piece · L for lights · F for full screen
+          WASD to move · drag to look · click to move a piece · L for lights · F for full screen · B for 2D board
         </div>
       )}
       {pendingPromotion && (
@@ -212,6 +236,19 @@ export function RealismGameShell({
       )}
       {isFullscreen && sidebar && !overlayHidden && (
         <div className="realism-fullscreen-overlay">{sidebar}</div>
+      )}
+      {board2dVisible && (
+        <Realism2DBoardOverlay
+          size={board2dSize}
+          onSizeChange={setBoard2dSize}
+          fen={fen}
+          turn={turn}
+          checkedKingSquare={checkedKingSquare}
+          canMove={effectiveCanMove}
+          legalMovesFrom={legalMovesFrom}
+          onMove={onMove}
+          boardOrientation={boardOrientation}
+        />
       )}
       <RealismSettingsPanel isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />
     </div>

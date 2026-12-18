@@ -28,6 +28,7 @@ export function RealismBoardMesh({
   quality,
   theme,
   selection,
+  hoveredSquare,
 }) {
   const { selectedSquare, legalMoves } = selection
   const pieces = useAnimatedPieces(fen, boardOrientation)
@@ -49,7 +50,10 @@ export function RealismBoardMesh({
   // the table's play surface (no coincident faces with the table itself).
   const squaresCenterY = BOARD_BASE_THICKNESS + BOARD_THICKNESS / 2
   const surfaceY = BOARD_BASE_THICKNESS + BOARD_THICKNESS
-  const decalY = surfaceY + 0.0012
+  // The theme-image overlay sits BELOW the legal-move/capture markers, so a
+  // bright custom photo can never cover them — markers always render on top.
+  const imageY = surfaceY + 0.0006
+  const decalY = surfaceY + 0.0015
 
   const squares = []
   for (let row = 0; row < 8; row += 1) {
@@ -85,32 +89,65 @@ export function RealismBoardMesh({
             />
           </mesh>
           {isLegal && !isCapture && (
-            <mesh position={[x, decalY, z]} rotation={[-Math.PI / 2, 0, 0]}>
-              <circleGeometry args={[SQUARE_SIZE * 0.16, 16]} />
-              <meshBasicMaterial
-                color="#ffffff"
-                transparent
-                opacity={0.55}
-                toneMapped={false}
-                polygonOffset
-                polygonOffsetFactor={-1}
-                polygonOffsetUnits={-1}
-              />
-            </mesh>
+            <group position={[x, decalY, z]} rotation={[-Math.PI / 2, 0, 0]}>
+              {/* Dark outline ring first so the dot reads on light squares and bright photo themes */}
+              <mesh renderOrder={2}>
+                <ringGeometry args={[SQUARE_SIZE * 0.155, SQUARE_SIZE * 0.215, 16]} />
+                <meshBasicMaterial
+                  color="#000000"
+                  transparent
+                  opacity={0.55}
+                  toneMapped={false}
+                  depthWrite={false}
+                  polygonOffset
+                  polygonOffsetFactor={-1}
+                  polygonOffsetUnits={-1}
+                />
+              </mesh>
+              <mesh renderOrder={2}>
+                <circleGeometry args={[SQUARE_SIZE * 0.155, 16]} />
+                <meshBasicMaterial
+                  color="#ffffff"
+                  transparent
+                  opacity={0.85}
+                  toneMapped={false}
+                  depthWrite={false}
+                  polygonOffset
+                  polygonOffsetFactor={-1}
+                  polygonOffsetUnits={-1}
+                />
+              </mesh>
+            </group>
           )}
           {isCapture && (
-            <mesh position={[x, decalY, z]} rotation={[-Math.PI / 2, 0, 0]}>
-              <ringGeometry args={[SQUARE_SIZE * 0.38, SQUARE_SIZE * 0.46, 20]} />
-              <meshBasicMaterial
-                color="#ffffff"
-                transparent
-                opacity={0.7}
-                toneMapped={false}
-                polygonOffset
-                polygonOffsetFactor={-1}
-                polygonOffsetUnits={-1}
-              />
-            </mesh>
+            <group position={[x, decalY, z]} rotation={[-Math.PI / 2, 0, 0]}>
+              <mesh renderOrder={2}>
+                <ringGeometry args={[SQUARE_SIZE * 0.3, SQUARE_SIZE * 0.52, 20]} />
+                <meshBasicMaterial
+                  color="#000000"
+                  transparent
+                  opacity={0.5}
+                  toneMapped={false}
+                  depthWrite={false}
+                  polygonOffset
+                  polygonOffsetFactor={-1}
+                  polygonOffsetUnits={-1}
+                />
+              </mesh>
+              <mesh renderOrder={3}>
+                <ringGeometry args={[SQUARE_SIZE * 0.38, SQUARE_SIZE * 0.46, 20]} />
+                <meshBasicMaterial
+                  color="#ffffff"
+                  transparent
+                  opacity={0.9}
+                  toneMapped={false}
+                  depthWrite={false}
+                  polygonOffset
+                  polygonOffsetFactor={-1}
+                  polygonOffsetUnits={-1}
+                />
+              </mesh>
+            </group>
           )}
         </group>,
       )
@@ -126,13 +163,14 @@ export function RealismBoardMesh({
       </mesh>
       {squares}
       {imageTexture && (
-        <mesh position={[0, decalY + 0.0003, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh position={[0, imageY, 0]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={1}>
           <planeGeometry args={[BOARD_SIZE, BOARD_SIZE]} />
           <meshBasicMaterial
             map={imageTexture}
             transparent
             opacity={Math.max(0, Math.min(100, theme.opacity ?? 60)) / 100}
             toneMapped={false}
+            depthWrite={false}
             side={DoubleSide}
             polygonOffset
             polygonOffsetFactor={-1}
@@ -150,6 +188,7 @@ export function RealismBoardMesh({
           animate={p.animate}
           quality={quality}
           selected={p.square === selectedSquare}
+          hovered={p.square === hoveredSquare}
         />
       ))}
     </group>

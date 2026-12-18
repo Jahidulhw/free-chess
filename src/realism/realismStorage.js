@@ -7,6 +7,8 @@ const DEFAULT_STATE = {
   ambientVolume: 50,
   roomLightOn: false,
   mouseLook: 'locked', // 'locked' | 'drag'
+  board2dVisible: true,
+  board2dSize: 'medium', // 'small' | 'medium' | 'large'
 }
 
 export function loadRealismState() {
