@@ -20,6 +20,7 @@ export function RealismScene({
   selection,
   onFlickerSound,
   onLockChange,
+  lockRequestRef,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
@@ -34,6 +35,7 @@ export function RealismScene({
 
   return (
     <Canvas
+      className="realism-canvas-wrapper"
       shadows={shadowsOn}
       dpr={dpr}
       gl={{ antialias: quality === 'high', toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.15 }}
@@ -48,7 +50,7 @@ export function RealismScene({
       <color attach="background" args={['#050505']} />
       <fog attach="fog" args={['#030303', 2, 6.5]} />
       <ambientLight intensity={0.07} />
-      <RealismWalkController onLockChange={onLockChange} />
+      <RealismWalkController onLockChange={onLockChange} lockRequestRef={lockRequestRef} />
       <RealismInteraction boardOrientation={boardOrientation} canMove={canMove} onSquareClick={handleBoardSquareClick} />
       <RealismRoom quality={quality} flicker={flicker} onFlickerSound={onFlickerSound} />
       <group position={BOARD_GROUP_POSITION}>

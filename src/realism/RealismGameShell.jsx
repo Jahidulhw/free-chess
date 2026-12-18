@@ -36,6 +36,7 @@ export function RealismGameShell({
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
   const [locked, setLocked] = useState(false)
+  const lockRequestRef = useRef(null)
 
   const audioRef = useRef(null)
   if (!audioRef.current) audioRef.current = createAmbientAudio()
@@ -90,11 +91,12 @@ export function RealismGameShell({
           selection={selection}
           onFlickerSound={handleFlickerSound}
           onLockChange={setLocked}
+          lockRequestRef={lockRequestRef}
         />
       </Suspense>
       {locked && <div className="realism-crosshair" />}
       {!locked && !pendingPromotion && !isGameOver && (
-        <div className="realism-enter-hint">
+        <div className="realism-enter-hint" onClick={() => lockRequestRef.current?.()}>
           <p>Click to walk in</p>
           <p className="realism-enter-hint__sub">WASD to move · mouse to look · click to move a piece · Esc to let go</p>
         </div>

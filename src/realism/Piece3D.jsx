@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Vector3 } from 'three'
-import { woodTexture } from './textures'
+import { woodTexture, noiseBumpTexture } from './textures'
+import { pieceGeometries } from './pieceGeometry'
 
 const textureCache = {}
 function pieceTexture(dark) {
@@ -9,125 +10,136 @@ function pieceTexture(dark) {
   if (!textureCache[key]) textureCache[key] = woodTexture(256, dark)
   return textureCache[key]
 }
+let bumpCache = null
+function pieceBump() {
+  if (!bumpCache) bumpCache = noiseBumpTexture(128, 11, 1)
+  return bumpCache
+}
+
+const CROWN_POINTS = 6
+const CROWN_RADIUS = 0.032
 
 function PieceShape({ type, color, quality }) {
   const map = useMemo(() => pieceTexture(color === 'b'), [color])
+  const bump = useMemo(() => pieceBump(), [])
+  const geo = useMemo(() => pieceGeometries(), [])
   const castShadow = quality !== 'low'
   const material = (
     <meshPhysicalMaterial
       map={map}
-      roughness={0.32}
+      bumpMap={bump}
+      bumpScale={0.0025}
+      roughness={0.3}
       metalness={0.04}
-      clearcoat={quality === 'high' ? 0.7 : 0.4}
-      clearcoatRoughness={0.3}
+      clearcoat={quality === 'high' ? 0.75 : 0.45}
+      clearcoatRoughness={0.25}
     />
   )
-  const baseHeight = 0.018
 
   const bodies = {
     p: (
-      <>
-        <mesh position={[0, baseHeight + 0.015, 0]} castShadow={castShadow}>
-          <cylinderGeometry args={[0.028, 0.034, 0.03, 16]} />
-          {material}
-        </mesh>
-        <mesh position={[0, baseHeight + 0.045, 0]} castShadow={castShadow}>
-          <sphereGeometry args={[0.022, 14, 12]} />
-          {material}
-        </mesh>
-      </>
+      <mesh geometry={geo.p} castShadow={castShadow}>
+        {material}
+      </mesh>
     ),
     r: (
       <>
-        <mesh position={[0, baseHeight + 0.02, 0]} castShadow={castShadow}>
-          <cylinderGeometry args={[0.032, 0.038, 0.04, 16]} />
+        <mesh geometry={geo.rBody} castShadow={castShadow}>
           {material}
         </mesh>
-        <mesh position={[0, baseHeight + 0.05, 0]} castShadow={castShadow}>
-          <boxGeometry args={[0.052, 0.02, 0.052]} />
-          {material}
-        </mesh>
+        {[
+          [0.028, 0],
+          [0, 0.028],
+          [-0.028, 0],
+          [0, -0.028],
+        ].map(([x, z], i) => (
+          <mesh key={i} position={[x, 0.07, z]} castShadow={castShadow}>
+            <boxGeometry args={[0.016, 0.012, 0.016]} />
+            {material}
+          </mesh>
+        ))}
       </>
     ),
     n: (
       <>
-        <mesh position={[0, baseHeight + 0.02, 0]} castShadow={castShadow}>
-          <cylinderGeometry args={[0.03, 0.036, 0.04, 16]} />
+        <mesh geometry={geo.nBase} castShadow={castShadow}>
           {material}
         </mesh>
-        <mesh position={[0, baseHeight + 0.055, 0.005]} rotation={[0.3, 0, 0]} castShadow={castShadow}>
-          <boxGeometry args={[0.03, 0.05, 0.022]} />
+        <mesh position={[0, 0.07, 0.004]} rotation={[0.25, 0, 0]} castShadow={castShadow}>
+          <boxGeometry args={[0.028, 0.045, 0.024]} />
           {material}
         </mesh>
-        <mesh position={[0, baseHeight + 0.075, -0.012]} rotation={[-0.4, 0, 0]} castShadow={castShadow}>
-          <boxGeometry args={[0.026, 0.028, 0.02]} />
+        <mesh position={[0, 0.095, -0.016]} rotation={[-0.45, 0, 0]} castShadow={castShadow}>
+          <boxGeometry args={[0.024, 0.032, 0.022]} />
+          {material}
+        </mesh>
+        <mesh position={[0, 0.098, -0.034]} rotation={[-0.9, 0, 0]} castShadow={castShadow}>
+          <boxGeometry args={[0.018, 0.022, 0.014]} />
+          {material}
+        </mesh>
+        <mesh position={[0.012, 0.085, -0.006]} rotation={[0, 0, 0.3]} castShadow={castShadow}>
+          <coneGeometry args={[0.006, 0.02, 8]} />
           {material}
         </mesh>
       </>
     ),
     b: (
       <>
-        <mesh position={[0, baseHeight + 0.02, 0]} castShadow={castShadow}>
-          <cylinderGeometry args={[0.028, 0.034, 0.04, 16]} />
+        <mesh geometry={geo.bBody} castShadow={castShadow}>
           {material}
         </mesh>
-        <mesh position={[0, baseHeight + 0.07, 0]} castShadow={castShadow}>
-          <coneGeometry args={[0.026, 0.07, 16]} />
+        <mesh position={[0, 0.128, 0]} rotation={[0, 0, Math.PI / 4]} castShadow={castShadow}>
+          <boxGeometry args={[0.038, 0.004, 0.012]} />
           {material}
         </mesh>
-        <mesh position={[0, baseHeight + 0.11, 0]} castShadow={castShadow}>
-          <sphereGeometry args={[0.012, 10, 8]} />
+        <mesh position={[0, 0.133, 0]} castShadow={castShadow}>
+          <sphereGeometry args={[0.009, 12, 10]} />
           {material}
         </mesh>
       </>
     ),
     q: (
       <>
-        <mesh position={[0, baseHeight + 0.025, 0]} castShadow={castShadow}>
-          <cylinderGeometry args={[0.03, 0.038, 0.05, 16]} />
+        <mesh geometry={geo.qBody} castShadow={castShadow}>
           {material}
         </mesh>
-        <mesh position={[0, baseHeight + 0.09, 0]} castShadow={castShadow}>
-          <coneGeometry args={[0.03, 0.09, 16]} />
-          {material}
-        </mesh>
-        <mesh position={[0, baseHeight + 0.14, 0]} castShadow={castShadow}>
-          <sphereGeometry args={[0.016, 10, 8]} />
+        {Array.from({ length: CROWN_POINTS }).map((_, i) => {
+          const a = (i / CROWN_POINTS) * Math.PI * 2
+          return (
+            <mesh
+              key={i}
+              position={[Math.cos(a) * CROWN_RADIUS, 0.122, Math.sin(a) * CROWN_RADIUS]}
+              castShadow={castShadow}
+            >
+              <coneGeometry args={[0.008, 0.018, 8]} />
+              {material}
+            </mesh>
+          )
+        })}
+        <mesh position={[0, 0.126, 0]} castShadow={castShadow}>
+          <sphereGeometry args={[0.013, 12, 10]} />
           {material}
         </mesh>
       </>
     ),
     k: (
       <>
-        <mesh position={[0, baseHeight + 0.025, 0]} castShadow={castShadow}>
-          <cylinderGeometry args={[0.03, 0.038, 0.05, 16]} />
+        <mesh geometry={geo.kBody} castShadow={castShadow}>
           {material}
         </mesh>
-        <mesh position={[0, baseHeight + 0.1, 0]} castShadow={castShadow}>
-          <coneGeometry args={[0.03, 0.1, 16]} />
+        <mesh position={[0, 0.157, 0]} castShadow={castShadow}>
+          <boxGeometry args={[0.032, 0.013, 0.013]} />
           {material}
         </mesh>
-        <mesh position={[0, baseHeight + 0.16, 0]} castShadow={castShadow}>
-          <boxGeometry args={[0.03, 0.012, 0.012]} />
-          {material}
-        </mesh>
-        <mesh position={[0, baseHeight + 0.164, 0]} castShadow={castShadow}>
-          <boxGeometry args={[0.012, 0.03, 0.012]} />
+        <mesh position={[0, 0.162, 0]} castShadow={castShadow}>
+          <boxGeometry args={[0.013, 0.032, 0.013]} />
           {material}
         </mesh>
       </>
     ),
   }
 
-  return (
-    <>
-      <mesh position={[0, baseHeight / 2, 0]} castShadow={castShadow}>
-        <cylinderGeometry args={[0.04, 0.044, baseHeight, 16]} />
-        {material}
-      </mesh>
-      {bodies[type]}
-    </>
-  )
+  return bodies[type]
 }
 
 export function Piece3D({ id, type, color, position, animate, quality, selected }) {

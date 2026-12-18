@@ -14,12 +14,23 @@ import {
 
 const MOVE_SPEED = 1.7
 
-export function RealismWalkController({ onLockChange }) {
+export function RealismWalkController({ onLockChange, lockRequestRef }) {
   const { camera } = useThree()
   const controlsRef = useRef(null)
   const keysRef = useRef({})
   const forwardRef = useRef(new Vector3())
   const rightRef = useRef(new Vector3())
+
+  // Locking is triggered only through lockRequestRef (wired to the "click to
+  // walk in" overlay in RealismGameShell), never by the library's own
+  // document-wide click listener — otherwise clicking the settings gear or
+  // any other UI button would also re-request pointer lock.
+  useEffect(() => {
+    if (lockRequestRef) lockRequestRef.current = () => controlsRef.current?.lock()
+    return () => {
+      if (lockRequestRef) lockRequestRef.current = null
+    }
+  }, [lockRequestRef])
 
   // Position/rotation at spawn are set declaratively via the Canvas `camera`
   // prop (RealismScene) — doing it there, instead of here, avoids a race
@@ -98,6 +109,7 @@ export function RealismWalkController({ onLockChange }) {
   return (
     <PointerLockControls
       ref={controlsRef}
+      selector=".realism-no-such-element"
       onLock={() => onLockChange?.(true)}
       onUnlock={() => onLockChange?.(false)}
     />
