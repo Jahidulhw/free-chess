@@ -18,6 +18,17 @@ const DRAG_THRESHOLD = 4 // px of movement before a mousedown+up counts as a dra
 const RETRY_DELAY_MS = 1200
 const COOLDOWN_MS = 1000
 
+// Same as controls.lock(), but Chromium's requestPointerLock returns a
+// promise that rejects when the browser refuses (e.g. no user gesture). The
+// refusal is already handled through the 'pointerlockerror' event below, so
+// swallow the rejection instead of leaving it uncaught.
+function requestLock(controls) {
+  const el = controls?.domElement
+  if (!el?.requestPointerLock) return
+  const result = el.requestPointerLock()
+  result?.catch?.(() => {})
+}
+
 export function RealismWalkController({
   onLockChange,
   lockRequestRef,
@@ -53,7 +64,7 @@ export function RealismWalkController({
       if (mouseLookRef.current !== 'locked') return
       if (lockStateRef.current === 'cooldown' || lockStateRef.current === 'pending') return
       lockStateRef.current = 'pending'
-      controlsRef.current?.lock()
+      requestLock(controlsRef.current)
     }
     if (lockRequestRef) lockRequestRef.current = attemptLock
     return () => {
@@ -81,7 +92,7 @@ export function RealismWalkController({
         retryTimeoutRef.current = setTimeout(() => {
           if (lockStateRef.current === 'error' && mouseLookRef.current === 'locked') {
             lockStateRef.current = 'pending'
-            controlsRef.current?.lock()
+            requestLock(controlsRef.current)
           }
         }, RETRY_DELAY_MS)
       } else if (failCountRef.current >= 2) {

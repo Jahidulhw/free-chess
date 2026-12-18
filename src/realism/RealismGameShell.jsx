@@ -161,9 +161,9 @@ export function RealismGameShell({
       const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement)
       setIsFullscreen(active)
       // In full screen, ask (Chromium only) to receive Esc ourselves, so a
-      // single Esc can't release the mouse and leave full screen at once.
-      // The Esc handler below then does one step per press. Holding Esc
-      // still exits full screen.
+      // tap of Esc doesn't throw the player out of full screen. Holding Esc
+      // still exits (the browser says so on entering full screen), as does
+      // F or the Full screen button.
       if (active) navigator.keyboard?.lock?.(['Escape']).catch(() => {})
       else navigator.keyboard?.unlock?.()
     }
@@ -176,33 +176,20 @@ export function RealismGameShell({
     }
   }, [])
 
-  // Esc order: the first press releases the mouse (pointer lock), the next
-  // one leaves full screen. Some browsers release pointer lock themselves on
-  // Esc before the keydown reaches the page; that same press must not also
-  // exit full screen, hence the short grace period after an unlock.
+  // Q releases the mouse (pointer lock). Esc does too where the browser
+  // passes it on, but nothing needs Esc, and it never exits full screen
+  // from here.
   useEffect(() => {
-    let unlockedAt = 0
-    function handlePointerLockChange() {
-      if (!document.pointerLockElement) unlockedAt = performance.now()
-    }
-    function handleEscape(e) {
-      if (e.code !== 'Escape' && e.key !== 'Escape') return
-      if (document.pointerLockElement) {
+    function handleReleaseKey(e) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+      const isRelease = e.code === 'KeyQ' || e.code === 'Escape' || e.key === 'Escape'
+      if (isRelease && document.pointerLockElement) {
+        e.preventDefault()
         document.exitPointerLock()
-        return
-      }
-      if (performance.now() - unlockedAt < 250) return
-      if (document.fullscreenElement || document.webkitFullscreenElement) {
-        const exit = document.exitFullscreen || document.webkitExitFullscreen
-        exit?.call(document)?.catch?.(() => {})
       }
     }
-    document.addEventListener('pointerlockchange', handlePointerLockChange)
-    window.addEventListener('keydown', handleEscape)
-    return () => {
-      document.removeEventListener('pointerlockchange', handlePointerLockChange)
-      window.removeEventListener('keydown', handleEscape)
-    }
+    window.addEventListener('keydown', handleReleaseKey)
+    return () => window.removeEventListener('keydown', handleReleaseKey)
   }, [])
 
   useEffect(() => {
@@ -328,15 +315,15 @@ export function RealismGameShell({
             {lockHintState === 'cooldown' ? '…' : lockHintState === 'error' ? 'Click again' : 'Click to walk in'}
           </p>
           <p className="realism-enter-hint__sub">
-            WASD to move · mouse to look · E to sit · click to move a piece · L for lights · F for full screen · B
-            for 2D board · Esc to let go
+            WASD to move · mouse to look · E to sit · click to move a piece · Q to release the mouse · L for
+            lights · F for full screen · B for mini board
           </p>
         </div>
       )}
       {lookMode === 'drag' && !pendingPromotion && !isGameOver && (
         <div className="realism-drag-caption">
           WASD to move · drag to look · E to sit · click to move a piece · L for lights · F for full screen · B for
-          2D board
+          mini board
         </div>
       )}
       {pendingPromotion && (
@@ -372,7 +359,6 @@ export function RealismGameShell({
           onMove={onMove}
           boardOrientation={boardOrientation}
           lastMove={lastMove}
-          interactive={!locked}
         />
       )}
       {!isGameOver && (
@@ -401,7 +387,7 @@ export function RealismGameShell({
           />
           {lookMode === 'locked' &&
             (locked ? (
-              <ControlButton label="Release mouse" hotkey="Esc" onClick={() => document.exitPointerLock()} />
+              <ControlButton label="Release mouse" hotkey="Q" onClick={() => document.exitPointerLock()} />
             ) : (
               <ControlButton
                 label="Walk in"

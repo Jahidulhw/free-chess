@@ -326,25 +326,6 @@
   border-radius: 4px;
 }
 
-.realism-2d-board--locked .realism-2d-board__inner {
-  opacity: 0.35;
-  filter: grayscale(0.4);
-}
-
-.realism-2d-board__lock-hint {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #fff;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-  pointer-events: none;
-}
 
 .realism-2d-board__resize {
   position: absolute;

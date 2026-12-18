@@ -4,7 +4,13 @@ const SIZES = { small: 200, medium: 260, large: 340 }
 const MIN_PX = 180
 const MAX_PX = 380
 
-export function Realism2DBoardOverlay({ size, onSizeChange, interactive = true, ...boardProps }) {
+// Always usable, even while the mouse is captured for walking: touching it
+// releases the pointer lock first, so it never needs Esc.
+function releasePointerLock() {
+  if (document.pointerLockElement) document.exitPointerLock()
+}
+
+export function Realism2DBoardOverlay({ size, onSizeChange, ...boardProps }) {
   const px = SIZES[size] ?? SIZES.medium
 
   function handleResizeStart(e) {
@@ -39,17 +45,15 @@ export function Realism2DBoardOverlay({ size, onSizeChange, interactive = true, 
 
   return (
     <div
-      className={`realism-2d-board${interactive ? '' : ' realism-2d-board--locked'}`}
+      className="realism-2d-board"
       style={{ width: px, height: px }}
+      onPointerDownCapture={releasePointerLock}
       onPointerDown={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
     >
       <div className="realism-2d-board__inner">
-        <Board {...boardProps} interactive={interactive} />
+        <Board {...boardProps} />
       </div>
-      {!interactive && (
-        <div className="realism-2d-board__lock-hint">Press Esc to use the mini board</div>
-      )}
       <div
         className="realism-2d-board__resize"
         onPointerDown={handleResizeStart}
