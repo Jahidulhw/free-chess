@@ -8,9 +8,19 @@ import {
   TABLE_CENTER_X,
   TABLE_CENTER_Z,
   TABLE_COLLISION_HALF,
+  CHAIR_NEAR_POSITION,
+  CHAIR_FAR_POSITION,
+  CHAIR_COLLISION_HALF,
   EYE_HEIGHT,
   WALK_MARGIN,
 } from './sceneConstants'
+
+// Solid things you can't walk through: [centerX, centerZ, halfSize].
+const COLLIDERS = [
+  [TABLE_CENTER_X, TABLE_CENTER_Z, TABLE_COLLISION_HALF],
+  [CHAIR_NEAR_POSITION[0], CHAIR_NEAR_POSITION[2], CHAIR_COLLISION_HALF],
+  [CHAIR_FAR_POSITION[0], CHAIR_FAR_POSITION[2], CHAIR_COLLISION_HALF],
+]
 
 const MOVE_SPEED = 1.7
 const LOOK_SPEED = 0.0025
@@ -39,6 +49,14 @@ export function RealismWalkController({
   seated = false,
 }) {
   const { camera, gl } = useThree()
+  // Dev-only handle for automated tests (camera position checks).
+  useEffect(() => {
+    if (!import.meta.env.DEV) return undefined
+    window.__realismCamera = camera
+    return () => {
+      if (window.__realismCamera === camera) delete window.__realismCamera
+    }
+  }, [camera])
   const controlsRef = useRef(null)
   const keysRef = useRef({})
   const forwardRef = useRef(new Vector3())
@@ -255,10 +273,15 @@ export function RealismWalkController({
       // along it instead of just stopping dead.
       const curX = camera.position.x
       const curZ = camera.position.z
-      const insideX = Math.abs(nextX - TABLE_CENTER_X) < TABLE_COLLISION_HALF
-      const insideZ = Math.abs(nextZ - TABLE_CENTER_Z) < TABLE_COLLISION_HALF
-      if (insideX && Math.abs(curZ - TABLE_CENTER_Z) < TABLE_COLLISION_HALF) nextX = curX
-      if (insideZ && Math.abs(nextX - TABLE_CENTER_X) < TABLE_COLLISION_HALF) nextZ = curZ
+      for (const [cx, cz, half] of COLLIDERS) {
+        // Already inside (e.g. spawning right next to your chair): let the
+        // player walk out instead of trapping them.
+        if (Math.abs(curX - cx) < half && Math.abs(curZ - cz) < half) continue
+        const insideX = Math.abs(nextX - cx) < half
+        const insideZ = Math.abs(nextZ - cz) < half
+        if (insideX && Math.abs(curZ - cz) < half) nextX = curX
+        if (insideZ && Math.abs(nextX - cx) < half) nextZ = curZ
+      }
 
       camera.position.x = nextX
       camera.position.z = nextZ

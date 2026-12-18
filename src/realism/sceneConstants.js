@@ -45,6 +45,9 @@ export const CHAIR_NEAR_FACING = Math.PI
 export const CHAIR_FAR_POSITION = [0, 0, -2.4]
 export const CHAIR_FAR_FACING = 0
 export const CHAIR_SEAT_HEIGHT = 0.475
+// Walk collision around each chair: half the 0.45 m seat plus a little body.
+// Keep it under 0.35 so the spawn point (0.35 m behind your chair) is outside.
+export const CHAIR_COLLISION_HALF = 0.3
 
 export const BOT_POSITION = CHAIR_FAR_POSITION
 
