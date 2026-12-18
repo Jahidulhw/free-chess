@@ -1,0 +1,99 @@
+import { TextureLoader, CanvasTexture, RepeatWrapping, ClampToEdgeWrapping, SRGBColorSpace } from 'three'
+
+function mulberry32(seed) {
+  let a = seed
+  return function random() {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// Real, photo-scanned CC0 PBR texture sets (Poly Haven / ambientCG) shipped
+// under public/realism/textures. See LICENSES.md there for sources.
+// Loaded once and cached so remounting the scene never re-fetches.
+const loader = new TextureLoader()
+const cache = new Map()
+
+function load(url, { srgb = false, wrap = RepeatWrapping } = {}) {
+  const key = `${url}|${srgb}|${wrap}`
+  if (cache.has(key)) return cache.get(key)
+  const tex = loader.load(url)
+  tex.wrapS = tex.wrapT = wrap
+  if (srgb) tex.colorSpace = SRGBColorSpace
+  cache.set(key, tex)
+  return tex
+}
+
+const RES_FOR_QUALITY = { low: '1k', medium: '1k', high: '2k' }
+
+// `category` is a folder under public/realism/textures (wall | floor | metal).
+// `repeat` is independent per surface since each mesh instance needs its own
+// tiling, so each call returns a fresh texture-object set (same underlying
+// cached Image, cheap) rather than sharing one repeat value across uses.
+export function loadPbrSet(category, quality, repeat = [1, 1]) {
+  const res = RES_FOR_QUALITY[quality] ?? '1k'
+  const base = `/realism/textures/${category}`
+  const map = load(`${base}/diff_${res}.jpg`, { srgb: true }).clone()
+  const normalMap = load(`${base}/nor_${res}.jpg`).clone()
+  const roughnessMap = load(`${base}/rough_${res}.jpg`).clone()
+  const aoMap = load(`${base}/ao_${res}.jpg`).clone()
+  for (const tex of [map, normalMap, roughnessMap, aoMap]) {
+    tex.wrapS = tex.wrapT = RepeatWrapping
+    tex.repeat.set(repeat[0], repeat[1])
+    tex.needsUpdate = true
+  }
+  return { map, normalMap, roughnessMap, aoMap }
+}
+
+// Starts from the real scanned roughness map, then multiply-blends a few
+// soft irregular blotches onto it so reflections read as patchy wetness
+// (lower roughness = more reflective) instead of an evenly dry floor.
+export function loadWetRoughnessMap(category, quality, repeat = [1, 1], seed = 11) {
+  const res = RES_FOR_QUALITY[quality] ?? '1k'
+  const url = `/realism/textures/${category}/rough_${res}.jpg`
+  const size = 1024
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(0, 0, size, size)
+
+  const tex = new CanvasTexture(canvas)
+  tex.wrapS = tex.wrapT = RepeatWrapping
+  tex.repeat.set(repeat[0], repeat[1])
+
+  const img = new Image()
+  img.onload = () => {
+    ctx.clearRect(0, 0, size, size)
+    ctx.drawImage(img, 0, 0, size, size)
+    ctx.globalCompositeOperation = 'multiply'
+    const rand = mulberry32(seed)
+    for (let i = 0; i < 9; i += 1) {
+      const x = rand() * size
+      const y = rand() * size
+      const r = size * (0.08 + rand() * 0.16)
+      const grd = ctx.createRadialGradient(x, y, 0, x, y, r)
+      grd.addColorStop(0, 'rgba(55,55,55,0.9)')
+      grd.addColorStop(0.7, 'rgba(130,130,130,0.45)')
+      grd.addColorStop(1, 'rgba(255,255,255,0)')
+      ctx.fillStyle = grd
+      ctx.beginPath()
+      ctx.arc(x, y, r, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.globalCompositeOperation = 'source-over'
+    tex.needsUpdate = true
+  }
+  img.src = url
+  return tex
+}
+
+export function loadLeakDecal() {
+  const map = load('/realism/textures/decals/leak/color.png', { srgb: true, wrap: ClampToEdgeWrapping })
+  const alphaMap = load('/realism/textures/decals/leak/opacity.png', { wrap: ClampToEdgeWrapping })
+  return { map, alphaMap }
+}
