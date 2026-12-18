@@ -188,3 +188,180 @@ export function noiseBumpTexture(size = 256, seed = 9, repeat = 1) {
   speckle(ctx, size, rand, { base: 128, variance: 70, count: 3500, alpha: 0.25, minR: 0.5, maxR: 2 })
   return makeTexture(canvas, repeat, false)
 }
+
+// Old, scorched plank wood (dark brown with amber streaks, burn patches,
+// scratches), drawn into a color map and a matching bump map from the same
+// random strokes. Grain runs along the texture's width. `paint` adds chipped
+// off-white paint, as on an old kitchen chair.
+export function rusticWoodTextures({ width = 1024, height = 256, seed = 21, paint = false } = {}) {
+  const rand = mulberry32(seed)
+  const color = document.createElement('canvas')
+  const bump = document.createElement('canvas')
+  color.width = bump.width = width
+  color.height = bump.height = height
+  const c = color.getContext('2d')
+  const b = bump.getContext('2d')
+
+  const base = c.createLinearGradient(0, 0, width, 0)
+  base.addColorStop(0, '#2e1c10')
+  base.addColorStop(0.35, '#4a2c16')
+  base.addColorStop(0.7, '#3a2312')
+  base.addColorStop(1, '#2a190d')
+  c.fillStyle = base
+  c.fillRect(0, 0, width, height)
+  b.fillStyle = '#808080'
+  b.fillRect(0, 0, width, height)
+
+  // Warm amber glow where the wood is lighter
+  for (let i = 0; i < 5; i += 1) {
+    const x = rand() * width
+    const y = rand() * height
+    const r = height * (0.4 + rand() * 0.9)
+    const g = c.createRadialGradient(x, y, 0, x, y, r)
+    g.addColorStop(0, 'rgba(170, 98, 38, 0.38)')
+    g.addColorStop(1, 'rgba(170, 98, 38, 0)')
+    c.fillStyle = g
+    c.fillRect(0, 0, width, height)
+  }
+
+  // Long wavy grain lines; dark ones are grooves in the bump map
+  for (let y = -6; y < height + 6; y += 1.5 + rand() * 3) {
+    const light = rand() < 0.4
+    const a = 0.25 + rand() * 0.45
+    c.strokeStyle = light ? `rgba(196, 122, 58, ${a})` : `rgba(18, 10, 5, ${a})`
+    b.strokeStyle = light ? `rgba(170, 170, 170, ${a})` : `rgba(40, 40, 40, ${a})`
+    const lw = 0.5 + rand() * 1.6
+    c.lineWidth = b.lineWidth = lw
+    const wobble = 1 + rand() * 4
+    const freq = 0.004 + rand() * 0.01
+    const phase = rand() * Math.PI * 2
+    c.beginPath()
+    b.beginPath()
+    for (let x = 0; x <= width; x += 16) {
+      const yy = y + Math.sin(x * freq + phase) * wobble
+      if (x === 0) {
+        c.moveTo(x, yy)
+        b.moveTo(x, yy)
+      } else {
+        c.lineTo(x, yy)
+        b.lineTo(x, yy)
+      }
+    }
+    c.stroke()
+    b.stroke()
+  }
+
+  // "Cathedral" flame figures: nested long arcs, like flat-sawn planks
+  const flames = 2 + Math.floor(rand() * 3)
+  for (let f = 0; f < flames; f += 1) {
+    const cx = rand() * width
+    const cy = rand() * height
+    const rings = 5 + Math.floor(rand() * 6)
+    for (let r = 0; r < rings; r += 1) {
+      const rx = 30 + r * (14 + rand() * 10)
+      const ry = 6 + r * (4 + rand() * 3)
+      const light = r % 2 === 0
+      const a = 0.25 + rand() * 0.3
+      c.strokeStyle = light ? `rgba(205, 135, 62, ${a})` : `rgba(15, 8, 4, ${a})`
+      b.strokeStyle = light ? `rgba(160, 160, 160, ${a})` : `rgba(50, 50, 50, ${a})`
+      c.lineWidth = b.lineWidth = 1 + rand() * 1.5
+      for (const ctx of [c, b]) {
+        ctx.beginPath()
+        ctx.ellipse(cx, cy, rx, ry, 0, Math.PI * 0.55, Math.PI * 1.45)
+        ctx.stroke()
+      }
+    }
+  }
+
+  // Scorch / burn patches
+  for (let i = 0; i < 7; i += 1) {
+    const x = rand() * width
+    const y = rand() * height
+    const r = height * (0.15 + rand() * 0.5)
+    const g = c.createRadialGradient(x, y, 0, x, y, r)
+    g.addColorStop(0, 'rgba(8, 5, 3, 0.6)')
+    g.addColorStop(1, 'rgba(8, 5, 3, 0)')
+    c.fillStyle = g
+    c.fillRect(0, 0, width, height)
+  }
+
+  // Knots
+  const knots = 1 + Math.floor(rand() * 2)
+  for (let i = 0; i < knots; i += 1) {
+    const x = rand() * width
+    const y = height * (0.2 + rand() * 0.6)
+    const r = height * (0.04 + rand() * 0.05)
+    for (let k = 4; k >= 0; k -= 1) {
+      c.fillStyle = k % 2 ? 'rgba(25, 14, 7, 0.8)' : 'rgba(110, 60, 25, 0.8)'
+      b.fillStyle = k % 2 ? 'rgba(50, 50, 50, 0.8)' : 'rgba(110, 110, 110, 0.8)'
+      for (const ctx of [c, b]) {
+        ctx.beginPath()
+        ctx.ellipse(x, y, r * (1 + k * 0.6) * 1.8, r * (1 + k * 0.6), 0, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+  }
+
+  // Scratches and small cracks
+  for (let i = 0; i < 40; i += 1) {
+    const x = rand() * width
+    const y = rand() * height
+    const len = 8 + rand() * 60
+    const ang = (rand() - 0.5) * 0.5
+    c.strokeStyle = `rgba(10, 6, 3, ${0.3 + rand() * 0.4})`
+    b.strokeStyle = 'rgba(20, 20, 20, 0.7)'
+    c.lineWidth = b.lineWidth = 0.6 + rand()
+    for (const ctx of [c, b]) {
+      ctx.beginPath()
+      ctx.moveTo(x, y)
+      ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len)
+      ctx.stroke()
+    }
+  }
+
+  if (paint) {
+    // Chipped off-white paint: irregular blobs, raised in the bump map
+    const blobs = 3 + Math.floor(rand() * 3)
+    for (let i = 0; i < blobs; i += 1) {
+      const x = rand() * width
+      const y = rand() * height
+      const r = height * (0.05 + rand() * 0.13)
+      const points = 14
+      c.fillStyle = `rgba(${196 + rand() * 20}, ${186 + rand() * 15}, ${160 + rand() * 15}, ${0.6 + rand() * 0.25})`
+      b.fillStyle = 'rgba(175, 175, 175, 1)'
+      const pts = []
+      for (let p = 0; p < points; p += 1) {
+        const ang = (p / points) * Math.PI * 2
+        const rr = r * (0.45 + rand() * 0.75)
+        pts.push([x + Math.cos(ang) * rr * 1.8, y + Math.sin(ang) * rr])
+      }
+      for (const ctx of [c, b]) {
+        ctx.beginPath()
+        pts.forEach(([px, py], idx) => (idx ? ctx.lineTo(px, py) : ctx.moveTo(px, py)))
+        ctx.closePath()
+        ctx.fill()
+      }
+    }
+    // Grime over the paint so it doesn't read as clean white
+    speckle(c, Math.max(width, height), rand, { base: 70, variance: 50, count: 900, alpha: 0.18, minR: 0.6, maxR: 3 })
+  }
+
+  // Darkened, worn plank edges along the length
+  const edge = c.createLinearGradient(0, 0, 0, height)
+  edge.addColorStop(0, 'rgba(5, 3, 2, 0.7)')
+  edge.addColorStop(0.07, 'rgba(5, 3, 2, 0)')
+  edge.addColorStop(0.93, 'rgba(5, 3, 2, 0)')
+  edge.addColorStop(1, 'rgba(5, 3, 2, 0.7)')
+  c.fillStyle = edge
+  c.fillRect(0, 0, width, height)
+
+  // Dust, to sit in the grimy room
+  speckle(c, Math.max(width, height), rand, { base: 120, variance: 40, count: 1400, alpha: 0.06, minR: 0.5, maxR: 1.8 })
+
+  const map = new CanvasTexture(color)
+  map.colorSpace = SRGBColorSpace
+  map.wrapS = map.wrapT = RepeatWrapping
+  const bumpMap = new CanvasTexture(bump)
+  bumpMap.wrapS = bumpMap.wrapT = RepeatWrapping
+  return { map, bumpMap }
+}

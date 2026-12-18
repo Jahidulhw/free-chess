@@ -351,6 +351,8 @@ export function RealismGameShell({
         <Realism2DBoardOverlay
           size={board2dSize}
           onSizeChange={setBoard2dSize}
+          minimized={lookMode === 'locked' && !locked}
+          fullscreen={isFullscreen}
           fen={fen}
           turn={turn}
           checkedKingSquare={checkedKingSquare}

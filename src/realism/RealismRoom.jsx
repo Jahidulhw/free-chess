@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { CanvasTexture, DoubleSide } from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
-import { woodTexture, noiseBumpTexture } from './textures'
+import { rusticWoodTextures } from './textures'
 import { loadPbrSet, loadWetRoughnessMap, loadLeakDecal } from './pbrTextures'
 import { BotAvatar } from './BotAvatar'
 import { BotAvatarBoundary } from './BotAvatarBoundary'
@@ -29,8 +29,8 @@ RectAreaLightUniformsLib.init()
 const AREA_BASE_INTENSITY = 14
 const FILL_BASE_INTENSITY = 1.8
 const TUBE_BASE_EMISSIVE = 2.2
-const CEILING_BASE_INTENSITY = 9
-const HEMI_BASE_INTENSITY = 1.1
+const CEILING_BASE_INTENSITY = 30
+const HEMI_BASE_INTENSITY = 4
 
 const FIXTURE_X = 0
 const FIXTURE_Y = ROOM_HEIGHT - 0.4
@@ -54,8 +54,6 @@ export function RealismRoom({
   const metalPipeTex = useMemo(() => loadPbrSet('metal', quality, [1, 8]), [quality])
   const metalSmallTex = useMemo(() => loadPbrSet('metal', quality, [1, 1]), [quality])
   const leakDecal = useMemo(() => loadLeakDecal(), [])
-  const woodLight = useMemo(() => woodTexture(quality === 'low' ? 256 : 512, false), [quality])
-  const woodBump = useMemo(() => noiseBumpTexture(256, 8, 1), [])
   const aoDecal = useMemo(() => makeAoDecal(), [])
 
   const areaLightRef = useRef(null)
@@ -353,56 +351,12 @@ export function RealismRoom({
         />
       </group>
 
-      {/* Table */}
-      <group position={[TABLE_CENTER_X, 0, TABLE_CENTER_Z]}>
-        <mesh position={[0, 0.75, 0]} castShadow={castShadows} receiveShadow={castShadows}>
-          <boxGeometry args={[TABLE_SIZE, 0.06, TABLE_SIZE]} />
-          <meshPhysicalMaterial
-            map={woodLight}
-            bumpMap={woodBump}
-            bumpScale={0.006}
-            roughness={0.38}
-            metalness={0.02}
-            clearcoat={highQuality ? 0.6 : 0.3}
-            clearcoatRoughness={0.25}
-          />
-        </mesh>
-        {/* Darker trim lip around the top edge — its own layer sitting flush
-            on top of the table slab, not sharing a face with it */}
-        <mesh position={[0, TABLE_TOP_Y + TABLE_RIM_HEIGHT / 2, 0]} castShadow={castShadows}>
-          <boxGeometry args={[TABLE_SIZE + 0.03, TABLE_RIM_HEIGHT, TABLE_SIZE + 0.03]} />
-          <meshStandardMaterial map={woodLight} color="#2a1710" roughness={0.5} />
-        </mesh>
-        {[
-          [-0.65, -0.65],
-          [0.65, -0.65],
-          [-0.65, 0.65],
-          [0.65, 0.65],
-        ].map(([x, z]) => (
-          <mesh key={`${x}-${z}`} position={[x, 0.37, z]} castShadow={castShadows}>
-            <cylinderGeometry args={[0.035, 0.045, 0.74, 12]} />
-            <meshStandardMaterial
-              map={metalSmallTex.map}
-              normalMap={metalSmallTex.normalMap}
-              roughnessMap={metalSmallTex.roughnessMap}
-              metalness={0.6}
-            />
-          </mesh>
-        ))}
-        {/* Cross braces between legs for a sturdier look */}
-        <mesh position={[0, 0.08, -0.65]} rotation={[0, 0, Math.PI / 2]} castShadow={castShadows}>
-          <cylinderGeometry args={[0.018, 0.018, 1.3, 8]} />
-          <meshStandardMaterial map={metalSmallTex.map} normalMap={metalSmallTex.normalMap} metalness={0.6} />
-        </mesh>
-        <mesh position={[0, 0.08, 0.65]} rotation={[0, 0, Math.PI / 2]} castShadow={castShadows}>
-          <cylinderGeometry args={[0.018, 0.018, 1.3, 8]} />
-          <meshStandardMaterial map={metalSmallTex.map} normalMap={metalSmallTex.normalMap} metalness={0.6} />
-        </mesh>
-      </group>
+      {/* Table: old scorched plank top on a square wooden frame */}
+      <RusticTable quality={quality} castShadows={castShadows} />
 
       {/* The player's chair (near, spawn side) and the bot's chair (far side) */}
-      <Chair position={CHAIR_FAR_POSITION} facing={CHAIR_FAR_FACING} metalTex={metalSmallTex} castShadows={castShadows} />
-      <Chair position={CHAIR_NEAR_POSITION} facing={CHAIR_NEAR_FACING} metalTex={metalSmallTex} castShadows={castShadows} />
+      <Chair position={CHAIR_FAR_POSITION} facing={CHAIR_FAR_FACING} seed={71} quality={quality} castShadows={castShadows} />
+      <Chair position={CHAIR_NEAR_POSITION} facing={CHAIR_NEAR_FACING} seed={53} quality={quality} castShadows={castShadows} />
       {/* A local error boundary + Suspense so a bad model/material or a
           mid-game GLB swap (e.g. on a quality change) only hides the bot
           itself, never the whole scene — the outer Suspense in
@@ -449,30 +403,221 @@ function LightSwitch({ on }) {
   )
 }
 
-// `facing` is the direction a seated person would look (0 = toward +z); the
-// backrest is always placed on the opposite side automatically.
-function Chair({ position, facing, metalTex, castShadows }) {
+// Plank layout for the table top: 5 planks running away from the player,
+// with thin dark gaps and a tiny height/tilt wobble so it reads as old wood.
+const PLANK_COUNT = 5
+const PLANK_GAP = 0.007
+const TOP_SPAN = TABLE_SIZE + 0.03
+const TOP_THICKNESS = 0.06
+const TOP_SURFACE_Y = TABLE_TOP_Y + TABLE_RIM_HEIGHT // the board sits here
+const LEG_INSET = 0.64
+const LEG_SIZE = 0.095
+const APRON_HEIGHT = 0.1
+
+function RusticTable({ quality, castShadows }) {
+  const texWidth = quality === 'low' ? 512 : 1024
+  const planks = useMemo(() => {
+    const w = (TOP_SPAN - PLANK_GAP * (PLANK_COUNT - 1)) / PLANK_COUNT
+    return Array.from({ length: PLANK_COUNT }, (_, i) => {
+      const tex = rusticWoodTextures({ width: texWidth, height: texWidth / 4, seed: 101 + i * 17 })
+      // Planks dip a hair below the play surface, never above it
+      const dip = [0, 0.0015, 0.0005, 0.002, 0.001][i]
+      return {
+        tex,
+        x: -TOP_SPAN / 2 + w / 2 + i * (w + PLANK_GAP),
+        w,
+        dip,
+        tilt: [0.004, -0.003, 0.002, -0.004, 0.003][i],
+      }
+    })
+  }, [texWidth])
+  const frameTex = useMemo(() => rusticWoodTextures({ width: 512, height: 128, seed: 211 }), [])
+
+  useEffect(
+    () => () => {
+      planks.forEach((p) => {
+        p.tex.map.dispose()
+        p.tex.bumpMap.dispose()
+      })
+    },
+    [planks]
+  )
+
+  const frameMat = (
+    <meshStandardMaterial map={frameTex.map} bumpMap={frameTex.bumpMap} bumpScale={0.004} roughness={0.85} color="#b8a090" />
+  )
+  const legTop = TOP_SURFACE_Y - TOP_THICKNESS
+  const apronY = legTop - APRON_HEIGHT / 2
+
   return (
-    <group position={position} rotation={[0, facing, 0]}>
-      <mesh position={[0, 0.45, 0]} castShadow={castShadows}>
-        <boxGeometry args={[0.45, 0.05, 0.45]} />
-        <meshStandardMaterial map={metalTex.map} normalMap={metalTex.normalMap} roughnessMap={metalTex.roughnessMap} />
+    <group position={[TABLE_CENTER_X, 0, TABLE_CENTER_Z]}>
+      {/* Dark backing just under the planks so the gaps read as shadow, not see-through */}
+      <mesh position={[0, legTop + 0.01, 0]}>
+        <boxGeometry args={[TOP_SPAN - 0.04, 0.02, TOP_SPAN - 0.04]} />
+        <meshStandardMaterial color="#0b0705" roughness={1} />
       </mesh>
-      <mesh position={[0, 0.78, -0.2]} castShadow={castShadows}>
-        <boxGeometry args={[0.45, 0.6, 0.05]} />
-        <meshStandardMaterial map={metalTex.map} normalMap={metalTex.normalMap} roughnessMap={metalTex.roughnessMap} />
-      </mesh>
+      {/* Planks: built along x, then the group turns them to run along z */}
+      <group rotation={[0, Math.PI / 2, 0]}>
+        {planks.map((p, i) => (
+          <mesh
+            key={i}
+            position={[0, TOP_SURFACE_Y - TOP_THICKNESS / 2 - p.dip - Math.abs(p.tilt) * p.w * 0.5, p.x]}
+            rotation={[p.tilt, 0, 0]}
+            castShadow={castShadows}
+            receiveShadow={castShadows}
+          >
+            <boxGeometry args={[TOP_SPAN, TOP_THICKNESS, p.w]} />
+            <meshStandardMaterial map={p.tex.map} bumpMap={p.tex.bumpMap} bumpScale={0.006} roughness={0.72} />
+          </mesh>
+        ))}
+      </group>
+      {/* Apron boards under the top */}
       {[
-        [-0.18, -0.18],
-        [0.18, -0.18],
-        [-0.18, 0.18],
-        [0.18, 0.18],
-      ].map(([x, z]) => (
-        <mesh key={`chair-${x}-${z}`} position={[x, 0.22, z]}>
-          <cylinderGeometry args={[0.02, 0.02, 0.44, 8]} />
-          <meshStandardMaterial map={metalTex.map} normalMap={metalTex.normalMap} metalness={0.5} />
+        [0, -LEG_INSET, 2 * LEG_INSET, 0.035],
+        [0, LEG_INSET, 2 * LEG_INSET, 0.035],
+      ].map(([x, z, len, thick]) => (
+        <mesh key={`apron-z${z}`} position={[x, apronY, z]} castShadow={castShadows}>
+          <boxGeometry args={[len, APRON_HEIGHT, thick]} />
+          {frameMat}
         </mesh>
       ))}
+      {[-LEG_INSET, LEG_INSET].map((x) => (
+        <mesh key={`apron-x${x}`} position={[x, apronY, 0]} rotation={[0, Math.PI / 2, 0]} castShadow={castShadows}>
+          <boxGeometry args={[2 * LEG_INSET, APRON_HEIGHT, 0.035]} />
+          {frameMat}
+        </mesh>
+      ))}
+      {/* Thick square legs */}
+      {[
+        [-LEG_INSET, -LEG_INSET],
+        [LEG_INSET, -LEG_INSET],
+        [-LEG_INSET, LEG_INSET],
+        [LEG_INSET, LEG_INSET],
+      ].map(([x, z]) => (
+        <mesh key={`leg-${x}-${z}`} position={[x, legTop / 2, z]} castShadow={castShadows} receiveShadow={castShadows}>
+          <boxGeometry args={[LEG_SIZE, legTop, LEG_SIZE]} />
+          {frameMat}
+        </mesh>
+      ))}
+      {/* Low side stretchers */}
+      {[-LEG_INSET, LEG_INSET].map((x) => (
+        <mesh key={`str-${x}`} position={[x, 0.14, 0]} rotation={[0, Math.PI / 2, 0]} castShadow={castShadows}>
+          <boxGeometry args={[2 * LEG_INSET, 0.055, 0.045]} />
+          {frameMat}
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+// Old wooden kitchen chair with chipped paint. `facing` is the direction a
+// seated person would look (0 = toward +z); the backrest is always placed on
+// the opposite side automatically.
+const SEAT_W = 0.44
+const SEAT_D = 0.42
+const SEAT_T = 0.035
+const SEAT_TOP = 0.475
+const CHAIR_LEG = 0.036
+
+function Chair({ position, facing, seed, quality, castShadows }) {
+  const texWidth = quality === 'low' ? 256 : 512
+  const tex = useMemo(() => rusticWoodTextures({ width: texWidth, height: texWidth / 2, seed, paint: true }), [texWidth, seed])
+  const legTex = useMemo(
+    () => rusticWoodTextures({ width: texWidth, height: texWidth / 4, seed: seed + 5, paint: true }),
+    [texWidth, seed]
+  )
+  useEffect(
+    () => () => {
+      tex.map.dispose()
+      tex.bumpMap.dispose()
+      legTex.map.dispose()
+      legTex.bumpMap.dispose()
+    },
+    [tex, legTex]
+  )
+
+  const mat = <meshStandardMaterial map={tex.map} bumpMap={tex.bumpMap} bumpScale={0.004} roughness={0.8} color="#d6c2ae" />
+  const legMat = (
+    <meshStandardMaterial map={legTex.map} bumpMap={legTex.bumpMap} bumpScale={0.004} roughness={0.8} color="#d6c2ae" />
+  )
+  const legX = SEAT_W / 2 - 0.035
+  const frontZ = SEAT_D / 2 - 0.035
+  const backZ = -SEAT_D / 2 + 0.035
+  const seatUnder = SEAT_TOP - SEAT_T
+  const backTop = 0.9
+  const backLen = backTop
+  const railY = seatUnder - 0.03
+
+  return (
+    <group position={position} rotation={[0, facing, 0]}>
+      {/* Seat, slightly overhanging the frame */}
+      <mesh position={[0, SEAT_TOP - SEAT_T / 2, 0.01]} castShadow={castShadows} receiveShadow={castShadows}>
+        <boxGeometry args={[SEAT_W, SEAT_T, SEAT_D]} />
+        {mat}
+      </mesh>
+      {/* Seat rails */}
+      <mesh position={[0, railY, frontZ]} castShadow={castShadows}>
+        <boxGeometry args={[2 * legX, 0.05, 0.022]} />
+        {legMat}
+      </mesh>
+      <mesh position={[0, railY, backZ]} castShadow={castShadows}>
+        <boxGeometry args={[2 * legX, 0.05, 0.022]} />
+        {legMat}
+      </mesh>
+      {[-legX, legX].map((x) => (
+        <mesh key={`rail-${x}`} position={[x, railY, 0]} rotation={[0, Math.PI / 2, 0]} castShadow={castShadows}>
+          <boxGeometry args={[frontZ - backZ, 0.05, 0.022]} />
+          {legMat}
+        </mesh>
+      ))}
+      {/* Front legs: square, tapering toward the floor */}
+      {[-legX, legX].map((x) => (
+        <mesh key={`fl-${x}`} position={[x, seatUnder / 2, frontZ]} rotation={[0, Math.PI / 4, 0]} castShadow={castShadows}>
+          <cylinderGeometry args={[CHAIR_LEG * 0.72, CHAIR_LEG * 0.55, seatUnder, 4]} />
+          {legMat}
+        </mesh>
+      ))}
+      {/* Back legs run up into the backrest posts, leaning back a little */}
+      {[-legX, legX].map((x) => (
+        <mesh
+          key={`bl-${x}`}
+          position={[x, backLen / 2, backZ - 0.015]}
+          rotation={[-0.06, Math.PI / 4, 0]}
+          castShadow={castShadows}
+        >
+          <cylinderGeometry args={[CHAIR_LEG * 0.62, CHAIR_LEG * 0.55, backLen, 4]} />
+          {legMat}
+        </mesh>
+      ))}
+      {/* Curved top rail of the backrest (three angled boards) */}
+      <group position={[0, backTop - 0.06, backZ - 0.045]} rotation={[-0.06, 0, 0]}>
+        <mesh castShadow={castShadows}>
+          <boxGeometry args={[0.24, 0.11, 0.025]} />
+          {mat}
+        </mesh>
+        {[-1, 1].map((side) => (
+          <mesh
+            key={`tr-${side}`}
+            position={[side * 0.17, 0, 0.012]}
+            rotation={[0, -side * 0.22, 0]}
+            castShadow={castShadows}
+          >
+            <boxGeometry args={[0.12, 0.11, 0.025]} />
+            {mat}
+          </mesh>
+        ))}
+      </group>
+      {/* Low stretchers between the legs */}
+      {[-legX, legX].map((x) => (
+        <mesh key={`st-${x}`} position={[x, 0.17, 0]} rotation={[0, Math.PI / 2, 0]} castShadow={castShadows}>
+          <boxGeometry args={[frontZ - backZ, 0.022, 0.022]} />
+          {legMat}
+        </mesh>
+      ))}
+      <mesh position={[0, 0.12, frontZ - 0.01]} castShadow={castShadows}>
+        <boxGeometry args={[2 * legX, 0.022, 0.022]} />
+        {legMat}
+      </mesh>
     </group>
   )
 }

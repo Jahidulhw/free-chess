@@ -318,6 +318,25 @@
   cursor: default;
 }
 
+.realism-2d-board-chip {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 15;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #eee;
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.realism-2d-board-chip:hover {
+  background: rgba(40, 40, 40, 0.75);
+}
+
 .realism-2d-board__inner {
   position: relative;
   width: 100%;

@@ -13,7 +13,7 @@ import { parseFenBoard } from './boardGeometry'
 import { BOARD_GROUP_POSITION, WALK_SPAWN_POSITION, WALK_SPAWN_PITCH } from './sceneConstants'
 
 const BASE_EXPOSURE = 0.82
-const LIT_EXPOSURE = 1.25
+const LIT_EXPOSURE = 1.8
 
 // Reactively lerps the renderer's exposure toward the room-light target —
 // the Canvas `gl` prop is only applied once at mount, so this is the only
