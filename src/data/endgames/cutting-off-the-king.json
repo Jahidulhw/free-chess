@@ -481,6 +481,294 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/8/4k3/8/4P3/4K3/5R2 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — use the rook to cut the black king off from the d-file, then walk your own king up to support the pawn's advance.",
+      "line": [
+        {
+          "move": "Kd3",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Re1"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "e4"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Rf1"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "e5"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "e6"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "e7"
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Rf8"
+        },
+        {
+          "move": "Kxe7"
+        },
+        {
+          "move": "Rf4"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Re4"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "Re1"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Re6+"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Rd6"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Rb6+"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Rb8"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Ra8#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/4k3/8/4P3/8/4K3/5R2 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 25,
+      "hint": "Same idea — keep the king cut off while your own king and pawn make progress together.",
+      "line": [
+        {
+          "move": "Rf5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Rf1"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Re1"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "e5"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "e6"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "e7"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Ra5"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Rg5"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "e8=Q+"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Rg1#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/4k3/8/8/4P3/8/4K3/4R3 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — the rook is directly behind the pawn here — use it to control the file while escorting the pawn forward.",
+      "line": [
+        {
+          "move": "Kd3",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "e5"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "e6"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "e7"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Re3"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Rb7"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "e8=Q"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Qa8#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

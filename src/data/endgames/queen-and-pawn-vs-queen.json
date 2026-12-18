@@ -178,6 +178,204 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "1k6/1P6/8/8/8/8/1q6/KQ6 w - - 0 1",
+      "side": "w",
+      "goal": "win-material",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — your pawn is one step from promoting and your king shelters it — look for the winning check or trade into a won king and pawn ending.",
+      "line": [
+        {
+          "move": "Qxb2",
+          "why": "Same idea, from a new setup."
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Qh8"
+        },
+        {
+          "move": "Kxb7"
+        },
+        {
+          "move": "Qd8"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Qd6"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Qd5"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Qb3#",
+          "why": "That completes the idea."
+        }
+      ]
+    },
+    {
+      "fen": "4k3/4P3/8/8/8/8/4q3/4QK2 w - - 0 1",
+      "side": "w",
+      "goal": "win-material",
+      "moveLimit": 15,
+      "hint": "Same idea, shifted — your pawn is one step from promoting and your king shelters it — look for the winning check or trade into a won king and pawn ending.",
+      "line": [
+        {
+          "move": "Qxe2",
+          "why": "Same idea, from a new setup."
+        },
+        {
+          "move": "Kd7"
+        },
+        {
+          "move": "Qb5+"
+        },
+        {
+          "move": "Kxe7"
+        },
+        {
+          "move": "Qc6"
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Ke2"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Qb7+"
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "Kd8"
+        },
+        {
+          "move": "Qd7#",
+          "why": "That completes the idea."
+        }
+      ]
+    },
+    {
+      "fen": "5k2/5P2/8/8/8/8/5q2/5QK1 w - - 0 1",
+      "side": "w",
+      "goal": "win-material",
+      "moveLimit": 15,
+      "hint": "Same idea, shifted — your pawn is one step from promoting and your king shelters it — look for the winning check or trade into a won king and pawn ending.",
+      "line": [
+        {
+          "move": "Qxf2",
+          "why": "Same idea, from a new setup."
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Qc5+"
+        },
+        {
+          "move": "Kxf7"
+        },
+        {
+          "move": "Qe3"
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Qe7"
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Ke2"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Qg5#",
+          "why": "That completes the idea."
+        }
+      ]
     }
   ]
 }

@@ -367,6 +367,267 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "3k4/8/8/3K4/3P4/8/8/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — white has the opposition here and can win — but any careless pawn push can throw it away. Keep the kings in front and let the opposition do the work.",
+      "line": [
+        {
+          "move": "Kd6",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kb7"
+        },
+        {
+          "move": "d5"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "d6"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Ke6"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "d8=Q"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Qa5#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "3k4/8/8/3K4/3P4/8/8/8 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — the exact same position, but it's your move this time — you have the opposition and can hold the draw. Your opponent will defend correctly, so just don't let the position slip into a loss.",
+      "line": [
+        {
+          "move": "Kd7",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "d5+"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "d6"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kxd7",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "8/3k4/8/3K4/3P4/8/8/8 b - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 24,
+      "hint": "Same idea, mirrored — black must move first here and has no good square to go to — use this zugzwang to advance your king and win.",
+      "line": [
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "Kc6",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Ke8"
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Ke7"
+        },
+        {
+          "move": "d5"
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "d6"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kc5"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Ke2"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "d8=Q"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Qa5#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

@@ -218,6 +218,282 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/8/6pp/6PP/8/1k1K4/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 18,
+      "hint": "Same idea on the a- and b-files — find the breakthrough that creates an unstoppable passed pawn.",
+      "line": [
+        {
+          "move": "gxh5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "g4"
+        },
+        {
+          "move": "h6"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "h7"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "h8=Q"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "h5"
+        },
+        {
+          "move": "g3"
+        },
+        {
+          "move": "h6"
+        },
+        {
+          "move": "g2"
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "h7"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Qg1"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "h8=Q"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "Qf8"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Qb1+"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Qbb4#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/2pp4/2PP4/8/5K1k/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 18,
+      "hint": "Same idea, shifted — the pawns look locked, but one of them can sacrifice itself to clear the path for the other to queen.",
+      "line": [
+        {
+          "move": "cxd5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "c4"
+        },
+        {
+          "move": "d6"
+        },
+        {
+          "move": "Kh3"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "d8=Q"
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "Qd6+"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kg1"
+        },
+        {
+          "move": "Qg3+"
+        },
+        {
+          "move": "Kh1"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "c3"
+        },
+        {
+          "move": "Qg1#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/1pp5/1PP5/8/5K1k/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 18,
+      "hint": "Same idea on the a- and b-files — find the breakthrough that creates an unstoppable passed pawn.",
+      "line": [
+        {
+          "move": "bxc5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "b4"
+        },
+        {
+          "move": "c6"
+        },
+        {
+          "move": "Kh3"
+        },
+        {
+          "move": "c5"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "c7"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "c8=Q"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "c6"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Qh3+"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "c7"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Qb3+"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Qc2"
+        },
+        {
+          "move": "b3"
+        },
+        {
+          "move": "c8=Q"
+        },
+        {
+          "move": "bxc2"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "c1=Q+"
+        },
+        {
+          "move": "Qxc1+"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "Qd1"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Qa4"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Qa1#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
     }
   ]
 }

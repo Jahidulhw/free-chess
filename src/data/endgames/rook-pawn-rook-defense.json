@@ -408,6 +408,309 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "3k3r/8/8/6K1/8/6P1/8/R7 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — keep checking from a safe distance — the white king can't escape the checks without abandoning its pawn.",
+      "line": [
+        {
+          "move": "Rg8+",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Rf8+"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Rf5"
+        },
+        {
+          "move": "g4"
+        },
+        {
+          "move": "Rb5"
+        },
+        {
+          "move": "g5"
+        },
+        {
+          "move": "Rxg5"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rh2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rh3+"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Rh2+"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Rh1+"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Rxa1",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Kxa1"
+        }
+      ]
+    },
+    {
+      "fen": "3k3r/8/8/6K1/8/6P1/8/R7 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — keep checking from a safe distance — the white king can't escape the checks without abandoning its pawn.",
+      "line": [
+        {
+          "move": "Rg8+",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Rf8+"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Rf5"
+        },
+        {
+          "move": "g4"
+        },
+        {
+          "move": "Rb5"
+        },
+        {
+          "move": "g5"
+        },
+        {
+          "move": "Rxg5"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rh2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rh3+"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Rh2+"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Rh1+"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Rxa1",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Kxa1"
+        }
+      ]
+    },
+    {
+      "fen": "r3k3/8/8/1K6/8/1P6/8/7R b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — keep checking from a safe distance — the white king can't escape the checks without abandoning its pawn.",
+      "line": [
+        {
+          "move": "Rb8+",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Ra8+"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Rb8+"
+        },
+        {
+          "move": "Ka3"
+        },
+        {
+          "move": "Rb7"
+        },
+        {
+          "move": "b4"
+        },
+        {
+          "move": "Ra7+"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Rb7"
+        },
+        {
+          "move": "b5"
+        },
+        {
+          "move": "Rxb5+"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rxb1+",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Kxb1"
+        }
+      ]
     }
   ]
 }

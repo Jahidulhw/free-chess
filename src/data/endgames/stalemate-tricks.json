@@ -33,6 +33,45 @@
           "why": "Scoop up the pawn with the king on h7 — once it's gone, the position simplifies."
         }
       ]
+    },
+    {
+      "fen": "8/7P/5K1k/8/8/8/8/8 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — the white king is well-placed to support its pawn, but you still have the resources to hold the draw.",
+      "line": [
+        {
+          "move": "Kxh7",
+          "why": "Same idea, from a new setup — hold the position."
+        }
+      ]
+    },
+    {
+      "fen": "8/P7/k1K5/8/8/8/8/8 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored into the other corner — the white king is well-placed, but you still have the resources to hold the draw.",
+      "line": [
+        {
+          "move": "Kxa7",
+          "why": "Same idea, from a new setup — hold the position."
+        }
+      ]
+    },
+    {
+      "fen": "8/2P5/2k1K3/8/8/8/8/8 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, shifted — the white king is well-placed to support its pawn, but you still have the resources to hold the draw.",
+      "line": [
+        {
+          "move": "Kxc7",
+          "why": "Same idea, from a new setup — hold the position."
+        }
+      ]
     }
   ]
 }

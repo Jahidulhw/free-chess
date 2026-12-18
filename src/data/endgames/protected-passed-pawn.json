@@ -141,6 +141,360 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/8/4P3/3PK3/8/4k3/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "Same idea, shifted — the c-pawn is protected by the b-pawn, so the black king can never safely take it — use your own king freely to help it through.",
+      "line": [
+        {
+          "move": "e6",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "e7"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "e8=Q"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Qb5+"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Qb4"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Qd2+"
+        },
+        {
+          "move": "Kxd2"
+        },
+        {
+          "move": "d5"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "d6"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "d7"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ka2"
+        },
+        {
+          "move": "d8=Q"
+        },
+        {
+          "move": "Ka1"
+        },
+        {
+          "move": "Qa5#",
+          "why": "Promote — the point of the whole maneuver."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/1P6/PK6/8/1k6/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "Same idea, shifted — the c-pawn is protected by the b-pawn, so the black king can never safely take it — use your own king freely to help it through.",
+      "line": [
+        {
+          "move": "a5",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kb1"
+        },
+        {
+          "move": "a6"
+        },
+        {
+          "move": "Kc1"
+        },
+        {
+          "move": "b6"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "a7"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "a8=Q"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "b7"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Qa2"
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "Qd2+"
+        },
+        {
+          "move": "Kxd2"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Ke2"
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kd3",
+          "why": "Promote — the point of the whole maneuver."
+        },
+        {
+          "move": "Kf4"
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/2P5/1PK5/8/2k5/8 w - - 0 1",
+      "side": "w",
+      "goal": "promote",
+      "moveLimit": 20,
+      "hint": "Same idea, two files over — the e-pawn is protected by the d-pawn, so the black king can never safely take it. Use your own king freely to help it through.",
+      "line": [
+        {
+          "move": "c6",
+          "why": "Same technique, from a new setup — march the pawn home."
+        },
+        {
+          "move": "Kd1"
+        },
+        {
+          "move": "c7"
+        },
+        {
+          "move": "Ke2"
+        },
+        {
+          "move": "c8=Q"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Qf5+"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kg1"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Qg4+"
+        },
+        {
+          "move": "Kf1"
+        },
+        {
+          "move": "Qg1+"
+        },
+        {
+          "move": "Kxg1"
+        },
+        {
+          "move": "b5"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "b6"
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "b7"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Ke3"
+        },
+        {
+          "move": "Kc3"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kd3",
+          "why": "Promote — the point of the whole maneuver."
+        },
+        {
+          "move": "Kf4"
+        }
+      ]
     }
   ]
 }

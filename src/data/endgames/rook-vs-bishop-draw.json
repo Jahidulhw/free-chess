@@ -33,6 +33,45 @@
           "why": "Scoop up the pawn with the king on d1 — once it's gone, the position simplifies."
         }
       ]
+    },
+    {
+      "fen": "8/8/8/4k3/8/4B3/4K3/4r3 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — keep your king and bishop coordinated — avoid getting pushed into a corner that doesn't match your bishop's color.",
+      "line": [
+        {
+          "move": "Kxe1",
+          "why": "Same idea, from a new setup — hold the position."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/4k3/8/4B3/8/4K3/4r3 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — stay calm and keep the king and bishop working together — there's no way for the rook alone to force a win here.",
+      "line": [
+        {
+          "move": "Kxe1",
+          "why": "Same idea, from a new setup — hold the position."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/5k2/8/5B2/5K2/5r2 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, shifted — keep your king and bishop coordinated — avoid getting pushed into a corner that doesn't match your bishop's color.",
+      "line": [
+        {
+          "move": "Kxf1",
+          "why": "Same idea, from a new setup — hold the position."
+        }
+      ]
     }
   ]
 }

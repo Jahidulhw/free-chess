@@ -522,6 +522,399 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "3k4/8/7r/3K4/3P4/8/8/R7 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — keep the rook on the 6th rank until the pawn pushes to the 6th rank itself — then drop the rook behind it to check from afar.",
+      "line": [
+        {
+          "move": "Rh2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rh2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rh3"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra3"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc3",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Rb1"
+        }
+      ]
+    },
+    {
+      "fen": "3k4/8/7r/3K4/3P4/8/8/3R4 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — same defensive idea — don't let the king cross the 6th rank while the pawn is still behind it.",
+      "line": [
+        {
+          "move": "Rh2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rh2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rh3"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra3"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc3",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Ra1"
+        }
+      ]
+    },
+    {
+      "fen": "3k4/8/7r/3K4/8/3P4/8/R7 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — the pawn hasn't even reached the critical rank yet — just hold your rook's post and wait.",
+      "line": [
+        {
+          "move": "Rh2",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "d4"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rg2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rh2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rh3"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb3"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra3"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc3",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Ra1"
+        }
+      ]
     }
   ]
 }

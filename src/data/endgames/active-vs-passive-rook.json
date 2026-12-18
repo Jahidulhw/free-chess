@@ -465,6 +465,252 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/8/2k5/2p5/8/2K4r/2R5 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — your rook is tied to defending the pawn, but with precise play you can still hold — keep the king nearby and don't let the enemy rook infiltrate.",
+      "line": [
+        {
+          "move": "Kb1",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "c3"
+        },
+        {
+          "move": "Rxc3+"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Re1"
+        },
+        {
+          "move": "Rf2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rd2"
+        },
+        {
+          "move": "Rf1"
+        },
+        {
+          "move": "Re2"
+        },
+        {
+          "move": "Rc1",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Rd2"
+        }
+      ]
+    },
+    {
+      "fen": "2r5/2k5/2p5/8/8/8/2K5/2R5 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, mirrored — both rooks are watching the same pawn — stay active and look for chances to trade into a drawn king and pawn ending.",
+      "line": [
+        {
+          "move": "Ra1",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "c5"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "c4"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "c3"
+        },
+        {
+          "move": "Kxc3"
+        },
+        {
+          "move": "Rb8"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb5"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc5+"
+        },
+        {
+          "move": "Kb2"
+        },
+        {
+          "move": "Rc4"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra4"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rxa1"
+        },
+        {
+          "move": "Kxa1",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/7k/7p/8/2r4K/7R w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 20,
+      "hint": "Same idea, shifted — your rook is tied to defending the pawn, but with precise play you can still hold — keep the king nearby and don't let the enemy rook infiltrate.",
+      "line": [
+        {
+          "move": "Kh3",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rd1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rb1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rc1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rd1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Re1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rf1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rg1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Re1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rf1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Rg1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rh1"
+        },
+        {
+          "move": "Rb2"
+        },
+        {
+          "move": "Ra1"
+        },
+        {
+          "move": "Rc2"
+        },
+        {
+          "move": "Rd1"
+        },
+        {
+          "move": "Ra2"
+        },
+        {
+          "move": "Rd2",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Rxd2"
+        }
+      ]
     }
   ]
 }

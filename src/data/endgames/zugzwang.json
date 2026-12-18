@@ -294,6 +294,111 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "8/8/8/3k4/8/3K4/3P4/8 w - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — with White to move, you can mirror the king and hold the draw — if it were your move instead, you'd be in zugzwang and lose.",
+      "line": [
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Kc4",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "d3+"
+        },
+        {
+          "move": "Kb4"
+        },
+        {
+          "move": "d4"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "d5"
+        },
+        {
+          "move": "Kxd5",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/6k1/8/6K1/6P1/8/8 w - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — keep the opposition — White has to commit to a plan first, which lets you hold.",
+      "line": [
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kf5",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "g4+"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "g5"
+        },
+        {
+          "move": "Kf5"
+        },
+        {
+          "move": "g6"
+        },
+        {
+          "move": "Kxg6",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "8/8/8/4k3/8/4K3/4P3/8 w - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — same zugzwang idea — the side that has to move first here is at a disadvantage, and it's not you.",
+      "line": [
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Kd4",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "e3+"
+        },
+        {
+          "move": "Kc4"
+        },
+        {
+          "move": "e4"
+        },
+        {
+          "move": "Kd4"
+        },
+        {
+          "move": "e5"
+        },
+        {
+          "move": "Kxe5",
+          "why": "That secures the draw."
+        }
+      ]
     }
   ]
 }

@@ -528,6 +528,300 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "3k4/8/8/8/8/8/8/2BB3K w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 30,
+      "hint": "Same idea, mirrored — keep the bishops a knight's-move apart on adjacent diagonals to build a wall, then herd the king toward a corner.",
+      "line": [
+        {
+          "move": "Ba3",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Bb3"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Kg2"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Kf3"
+        },
+        {
+          "move": "Kb5"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Bc5"
+        },
+        {
+          "move": "Kb7"
+        },
+        {
+          "move": "Ba4"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Bc6"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Kd5"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Bb4"
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "Bg2"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Bf1+"
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "Bc5+"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Bg2#",
+          "why": "Deliver mate — the technique completes the same way."
+        }
+      ]
+    },
+    {
+      "fen": "k7/8/8/8/2B2B2/8/8/3K4 w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — the king is already near a corner — bring your own king up while the bishops keep it boxed in.",
+      "line": [
+        {
+          "move": "Bb5",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        },
+        {
+          "move": "Ka7"
+        },
+        {
+          "move": "Be3+"
+        },
+        {
+          "move": "Kb7"
+        },
+        {
+          "move": "Bc5"
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Kb7"
+        },
+        {
+          "move": "Kb3"
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Ka4"
+        },
+        {
+          "move": "Kb7"
+        },
+        {
+          "move": "Ka5"
+        },
+        {
+          "move": "Kc7"
+        },
+        {
+          "move": "Ka6"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Kb6"
+        },
+        {
+          "move": "Kc8"
+        },
+        {
+          "move": "Be7"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Ba6"
+        },
+        {
+          "move": "Ka8"
+        },
+        {
+          "move": "Bb7+"
+        },
+        {
+          "move": "Kb8"
+        },
+        {
+          "move": "Bd6#",
+          "why": "Deliver mate — the technique completes the same way."
+        }
+      ]
+    },
+    {
+      "fen": "6k1/8/8/8/8/8/8/2K3BB w - - 0 1",
+      "side": "w",
+      "goal": "mate",
+      "moveLimit": 30,
+      "hint": "Same idea, shifted — keep the bishops a knight's-move apart on adjacent diagonals to build a wall, then herd the king toward a corner.",
+      "line": [
+        {
+          "move": "Bd5+",
+          "why": "Same technique, from a new setup — work the king and piece(s) toward the corner."
+        },
+        {
+          "move": "Kg7"
+        },
+        {
+          "move": "Bd4+"
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Be6"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Kc2"
+        },
+        {
+          "move": "Kf4"
+        },
+        {
+          "move": "Kd3"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Ke4"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Be3"
+        },
+        {
+          "move": "Kg6"
+        },
+        {
+          "move": "Ke5"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Kf6"
+        },
+        {
+          "move": "Kh4"
+        },
+        {
+          "move": "Bf2+"
+        },
+        {
+          "move": "Kh5"
+        },
+        {
+          "move": "Be1"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Bg4"
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "Kf7"
+        },
+        {
+          "move": "Kh6"
+        },
+        {
+          "move": "Bd2+"
+        },
+        {
+          "move": "Kh7"
+        },
+        {
+          "move": "Bf5+"
+        },
+        {
+          "move": "Kh8"
+        },
+        {
+          "move": "Bc3#",
+          "why": "Deliver mate — the technique completes the same way."
+        }
+      ]
     }
   ]
 }

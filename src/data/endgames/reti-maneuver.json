@@ -455,6 +455,256 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "K7/8/5P1k/p7/8/8/8/8 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — your king looks too far away to catch the h-pawn — but a diagonal path lets it threaten both the black pawn and support your own c-pawn at once.",
+      "line": [
+        {
+          "move": "Kb7",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "a4"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "a3"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "a2"
+        },
+        {
+          "move": "f7"
+        },
+        {
+          "move": "a1=Q"
+        },
+        {
+          "move": "f8=Q+"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Qf2"
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "Qd2+"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Qe2+"
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "Qd2"
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2"
+        },
+        {
+          "move": "Qe1"
+        },
+        {
+          "move": "Qa2"
+        },
+        {
+          "move": "Qc1"
+        },
+        {
+          "move": "Qe2"
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qd2"
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "Qe2"
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qd3+"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Qc2+"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Qg2"
+        },
+        {
+          "move": "Qc1"
+        },
+        {
+          "move": "Qg1+"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Qxc1+",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Kxc1"
+        }
+      ]
+    },
+    {
+      "fen": "K7/8/5P1k/p7/8/8/8/8 w - - 0 1",
+      "side": "w",
+      "goal": "draw",
+      "moveLimit": 15,
+      "hint": "Same idea, mirrored — your king looks too far away to catch the h-pawn — but a diagonal path lets it threaten both the black pawn and support your own c-pawn at once.",
+      "line": [
+        {
+          "move": "Kb7",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "a4"
+        },
+        {
+          "move": "Kc6"
+        },
+        {
+          "move": "a3"
+        },
+        {
+          "move": "Kd6"
+        },
+        {
+          "move": "a2"
+        },
+        {
+          "move": "f7"
+        },
+        {
+          "move": "a1=Q"
+        },
+        {
+          "move": "f8=Q+"
+        },
+        {
+          "move": "Kg5"
+        },
+        {
+          "move": "Qf2"
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "Qd2+"
+        },
+        {
+          "move": "Kg4"
+        },
+        {
+          "move": "Qe2+"
+        },
+        {
+          "move": "Kg3"
+        },
+        {
+          "move": "Qd2"
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qc2"
+        },
+        {
+          "move": "Qe1"
+        },
+        {
+          "move": "Qa2"
+        },
+        {
+          "move": "Qc1"
+        },
+        {
+          "move": "Qe2"
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qd2"
+        },
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "Qe2"
+        },
+        {
+          "move": "Qa1"
+        },
+        {
+          "move": "Qd3+"
+        },
+        {
+          "move": "Kf2"
+        },
+        {
+          "move": "Qc2+"
+        },
+        {
+          "move": "Ke1"
+        },
+        {
+          "move": "Qg2"
+        },
+        {
+          "move": "Qc1"
+        },
+        {
+          "move": "Qg1+"
+        },
+        {
+          "move": "Kd2"
+        },
+        {
+          "move": "Qxc1+",
+          "why": "That secures the draw."
+        },
+        {
+          "move": "Kxc1"
+        }
+      ]
     }
   ]
 }

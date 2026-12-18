@@ -158,6 +158,135 @@
           ]
         }
       ]
+    },
+    {
+      "fen": "K7/8/8/8/8/8/6pk/Q7 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — stay in the corner — any attempt by White to approach risks stalemate, and the white king is too far to help.",
+      "line": [
+        {
+          "move": "g1=Q",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Qxg1+"
+        },
+        {
+          "move": "Kxg1",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/8/8/5pk1/Q7 w - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — same drawing idea with a bishop pawn — hold your ground near the pawn and don't let the queen force you out.",
+      "line": [
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "f1=Q",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Qxf1+"
+        },
+        {
+          "move": "Kxf1",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/8/8/6pk/Q7 b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — stay in the corner — any attempt by White to approach risks stalemate, and the white king is too far to help.",
+      "line": [
+        {
+          "move": "g1=Q",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Qxg1+"
+        },
+        {
+          "move": "Kxg1",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "K7/8/8/8/8/8/5pk1/Q7 w - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — same drawing idea with a bishop pawn — hold your ground near the pawn and don't let the queen force you out.",
+      "line": [
+        {
+          "move": "Qb1"
+        },
+        {
+          "move": "f1=Q",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Qxf1+"
+        },
+        {
+          "move": "Kxf1",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "7K/8/8/8/8/8/kp6/7Q b - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — stay in the corner — any attempt by White to approach risks stalemate, and the white king is too far to help.",
+      "line": [
+        {
+          "move": "b1=Q",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Qxb1+"
+        },
+        {
+          "move": "Kxb1",
+          "why": "That secures the draw."
+        }
+      ]
+    },
+    {
+      "fen": "7K/8/8/8/8/8/1kp5/7Q w - - 0 1",
+      "side": "b",
+      "goal": "draw",
+      "moveLimit": 25,
+      "hint": "Same idea, mirrored — same drawing idea with a bishop pawn — hold your ground near the pawn and don't let the queen force you out.",
+      "line": [
+        {
+          "move": "Qe1"
+        },
+        {
+          "move": "c1=Q",
+          "why": "Same idea, from a new setup — hold the position."
+        },
+        {
+          "move": "Qxc1+"
+        },
+        {
+          "move": "Kxc1",
+          "why": "That secures the draw."
+        }
+      ]
     }
   ]
 }
