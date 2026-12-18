@@ -12,6 +12,37 @@ const RealismScene = lazy(() =>
   import('./RealismScene').then((m) => ({ default: m.RealismScene })),
 )
 
+// Pointer lock can't work without the API, or inside a framed preview such
+// as VS Code's Simple Browser, whose sandboxed iframe doesn't allow it.
+function detectPointerLockUnavailable() {
+  if (typeof document === 'undefined') return false
+  if (!('requestPointerLock' in Element.prototype)) return true
+  try {
+    return window.self !== window.top
+  } catch {
+    return true
+  }
+}
+
+function ControlButton({ label, hotkey, onClick, pressed, disabled, title }) {
+  return (
+    <button
+      type="button"
+      className={`realism-controls__btn${pressed ? ' active' : ''}`}
+      // Don't take focus on click, so Space/Enter keep going to the game
+      // instead of re-pressing the last button.
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={onClick}
+      aria-pressed={pressed === undefined ? undefined : pressed}
+      disabled={disabled}
+      title={title}
+    >
+      {label}
+      {hotkey && <kbd>{hotkey}</kbd>}
+    </button>
+  )
+}
+
 function RealismLoading() {
   return (
     <div className="realism-loading">
@@ -44,7 +75,6 @@ export function RealismGameShell({
     roomLightOn,
     setRoomLightOn,
     mouseLook,
-    setMouseLook,
     setEnabled,
     board2dVisible,
     setBoard2dVisible,
@@ -56,7 +86,16 @@ export function RealismGameShell({
   } = useRealism()
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
-  const [locked, setLocked] = useState(false)
+  // Whether the pointer is locked right now, read from the browser itself.
+  // The lock/unlock callbacks of the 3D controls can be missed (the controls
+  // unmount when the look mode changes), which left this stuck at true.
+  const [locked, setLocked] = useState(() => typeof document !== 'undefined' && Boolean(document.pointerLockElement))
+  // Session-only fallback: never written to saved settings, so opening the
+  // game in a full browser later still gets pointer lock.
+  const [lockUnavailable, setLockUnavailable] = useState(detectPointerLockUnavailable)
+  const lookMode = lockUnavailable ? 'drag' : mouseLook
+  const fullscreenAvailable =
+    typeof document !== 'undefined' && Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled)
   // 'idle' | 'cooldown' | 'error' — drives the enter-hint's text when not locked
   const [lockHintState, setLockHintState] = useState('idle')
   // 'none' | 'piece' | 'target' — drives the 3D crosshair's ring style
@@ -86,7 +125,7 @@ export function RealismGameShell({
       // while still reasonably close to the gesture that triggered it —
       // Safari in particular is strict about this, so it may still require
       // one more click, but this gives it the best shot.
-      if (mouseLook === 'locked' && !locked) {
+      if (lookMode === 'locked' && !locked) {
         const onceFullscreen = () => {
           document.removeEventListener('fullscreenchange', onceFullscreen)
           document.removeEventListener('webkitfullscreenchange', onceFullscreen)
@@ -106,8 +145,16 @@ export function RealismGameShell({
   // If Pointer Lock keeps failing (not just a one-off Safari hiccup), fall
   // back to drag-to-look instead of leaving the player stuck.
   function handleLockKeepsFailing() {
-    setMouseLook('drag')
+    setLockUnavailable(true)
   }
+
+  useEffect(() => {
+    function handlePointerLockChange() {
+      setLocked(Boolean(document.pointerLockElement))
+    }
+    document.addEventListener('pointerlockchange', handlePointerLockChange)
+    return () => document.removeEventListener('pointerlockchange', handlePointerLockChange)
+  }, [])
 
   useEffect(() => {
     function handleFullscreenChange() {
@@ -248,9 +295,8 @@ export function RealismGameShell({
           onToggleLight={() => setRoomLightOn((v) => !v)}
           onFlickerSound={handleFlickerSound}
           onLightSwitchSound={handleLightSwitchSound}
-          onLockChange={setLocked}
           lockRequestRef={lockRequestRef}
-          mouseLook={mouseLook}
+          mouseLook={lookMode}
           onLockStateChange={setLockHintState}
           onLockKeepsFailing={handleLockKeepsFailing}
           onHoverChange={setHoverStatus}
@@ -265,10 +311,10 @@ export function RealismGameShell({
           isBlunder={isBlunder}
         />
       </Suspense>
-      {mouseLook === 'locked' && locked && (
+      {lookMode === 'locked' && locked && (
         <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
       )}
-      {(mouseLook === 'drag' || locked) && !pendingPromotion && !isGameOver && (
+      {(lookMode === 'drag' || locked) && !pendingPromotion && !isGameOver && (
         <>
           {seatMode === 'walk' && nearSeat && <div className="realism-seat-hint">E to sit</div>}
           {seatMode === 'seated' && (
@@ -276,7 +322,7 @@ export function RealismGameShell({
           )}
         </>
       )}
-      {mouseLook === 'locked' && !locked && !pendingPromotion && !isGameOver && (
+      {lookMode === 'locked' && !locked && !pendingPromotion && !isGameOver && (
         <div className="realism-enter-hint" onClick={() => lockRequestRef.current?.()}>
           <p>
             {lockHintState === 'cooldown' ? '…' : lockHintState === 'error' ? 'Click again' : 'Click to walk in'}
@@ -287,7 +333,7 @@ export function RealismGameShell({
           </p>
         </div>
       )}
-      {mouseLook === 'drag' && !pendingPromotion && !isGameOver && (
+      {lookMode === 'drag' && !pendingPromotion && !isGameOver && (
         <div className="realism-drag-caption">
           WASD to move · drag to look · E to sit · click to move a piece · L for lights · F for full screen · B for
           2D board
@@ -326,8 +372,47 @@ export function RealismGameShell({
           onMove={onMove}
           boardOrientation={boardOrientation}
           lastMove={lastMove}
-          interactive={!(mouseLook === 'locked' && locked)}
+          interactive={!locked}
         />
+      )}
+      {!isGameOver && (
+        <div className="realism-controls" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
+          <ControlButton label="Lights" hotkey="L" pressed={roomLightOn} onClick={() => setRoomLightOn((v) => !v)} />
+          <ControlButton
+            label={isFullscreen ? 'Exit full screen' : 'Full screen'}
+            hotkey="F"
+            pressed={isFullscreen}
+            onClick={toggleFullscreen}
+            disabled={!fullscreenAvailable}
+            title={fullscreenAvailable ? undefined : 'Full screen is not available here'}
+          />
+          <ControlButton
+            label="Mini board"
+            hotkey="B"
+            pressed={board2dVisible}
+            onClick={() => setBoard2dVisible((v) => !v)}
+          />
+          <ControlButton
+            label={seatMode === 'walk' || seatMode === 'standing-up' ? 'Sit' : 'Stand'}
+            hotkey="E"
+            onClick={() => sitRequestRef.current?.()}
+            disabled={(seatMode === 'walk' && !nearSeat) || seatMode === 'sitting-in' || seatMode === 'standing-up'}
+            title={seatMode === 'walk' && !nearSeat ? 'Walk up to your chair to sit' : undefined}
+          />
+          {lookMode === 'locked' &&
+            (locked ? (
+              <ControlButton label="Release mouse" hotkey="Esc" onClick={() => document.exitPointerLock()} />
+            ) : (
+              <ControlButton
+                label="Walk in"
+                onClick={() => lockRequestRef.current?.()}
+                disabled={lockHintState === 'cooldown'}
+              />
+            ))}
+          {lockUnavailable && (
+            <span className="realism-controls__note">Open in Chrome/Edge for full controls</span>
+          )}
+        </div>
       )}
       <RealismSettingsPanel isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />
     </div>
