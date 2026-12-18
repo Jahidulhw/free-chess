@@ -14,7 +14,13 @@ function PieceShape({ type, color, quality }) {
   const map = useMemo(() => pieceTexture(color === 'b'), [color])
   const castShadow = quality !== 'low'
   const material = (
-    <meshStandardMaterial map={map} roughness={0.55} metalness={0.08} />
+    <meshPhysicalMaterial
+      map={map}
+      roughness={0.32}
+      metalness={0.04}
+      clearcoat={quality === 'high' ? 0.7 : 0.4}
+      clearcoatRoughness={0.3}
+    />
   )
   const baseHeight = 0.018
 

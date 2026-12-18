@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import { CanvasTexture, DoubleSide } from 'three'
 import { Piece3D } from './Piece3D'
 import { useAnimatedPieces } from './useAnimatedPieces'
-import { parseFenBoard } from './boardGeometry'
 import { SQUARE_SIZE, BOARD_SIZE, BOARD_THICKNESS, squareLocalPosition, squareFromRowCol } from './boardGeometry'
 
 function imageTextureFromDataUrl(dataUrl) {
@@ -18,14 +17,12 @@ function imageTextureFromDataUrl(dataUrl) {
 export function RealismBoardMesh({
   fen,
   checkedKingSquare,
-  canMove,
   boardOrientation,
   quality,
   theme,
   selection,
 }) {
-  const { selectedSquare, legalMoves, handleSquareClick } = selection
-  const board = useMemo(() => parseFenBoard(fen), [fen])
+  const { selectedSquare, legalMoves } = selection
   const pieces = useAnimatedPieces(fen, boardOrientation)
 
   const imageTexture = useMemo(() => {
@@ -52,7 +49,6 @@ export function RealismBoardMesh({
       const isCheck = square === checkedKingSquare
       const isLegal = legalTargets.has(square)
       const isCapture = legalCaptures.has(square)
-      const piece = board[square] ?? null
 
       let color = isLight ? theme?.light ?? '#eeeed2' : theme?.dark ?? '#769656'
       let emissive = '#000000'
@@ -67,14 +63,7 @@ export function RealismBoardMesh({
 
       squares.push(
         <group key={square}>
-          <mesh
-            position={[x, 0, z]}
-            receiveShadow={castShadows}
-            onClick={(e) => {
-              e.stopPropagation()
-              handleSquareClick(square, piece, canMove)
-            }}
-          >
+          <mesh position={[x, 0, z]} receiveShadow={castShadows}>
             <boxGeometry args={[SQUARE_SIZE * 0.98, BOARD_THICKNESS, SQUARE_SIZE * 0.98]} />
             <meshStandardMaterial
               color={color}

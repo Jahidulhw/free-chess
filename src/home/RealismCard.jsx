@@ -9,8 +9,8 @@ export function RealismCard() {
       <div className="realism-card">
         <h3>Realism Mode</h3>
         <p>
-          Play sitting at a table in a dark concrete room — a flickering fluorescent light, an empty
-          chair across from you, and quiet ambient sound. Available in Vs Bot and Local 2-player.
+          Walk around a dark concrete room and play at the table — a flickering fluorescent light, an
+          empty chair across from you, and quiet ambient sound. Available in Vs Bot.
         </p>
         <button
           type="button"

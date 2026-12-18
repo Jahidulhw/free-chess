@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useTheme } from '../theme/ThemeContext'
 import { useRealism } from './RealismContext'
 import { usePieceSelection } from './usePieceSelection'
@@ -35,6 +35,7 @@ export function RealismGameShell({
   const { quality, flicker, ambientVolume, setEnabled } = useRealism()
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
+  const [locked, setLocked] = useState(false)
 
   const audioRef = useRef(null)
   if (!audioRef.current) audioRef.current = createAmbientAudio()
@@ -64,6 +65,13 @@ export function RealismGameShell({
     return () => clearTimeout(timer)
   }, [fen])
 
+  // Release the mouse for any DOM overlay that needs a visible, clickable cursor.
+  useEffect(() => {
+    if ((pendingPromotion || isGameOver) && document.pointerLockElement) {
+      document.exitPointerLock()
+    }
+  }, [pendingPromotion, isGameOver])
+
   function handleFlickerSound() {
     audioRef.current.flicker()
   }
@@ -74,15 +82,23 @@ export function RealismGameShell({
         <RealismScene
           fen={fen}
           checkedKingSquare={checkedKingSquare}
-          canMove={canMove && !pendingPromotion}
+          canMove={canMove && !pendingPromotion && !isGameOver}
           boardOrientation={boardOrientation}
           quality={quality}
           flicker={flicker}
           theme={selectedTheme}
           selection={selection}
           onFlickerSound={handleFlickerSound}
+          onLockChange={setLocked}
         />
       </Suspense>
+      {locked && <div className="realism-crosshair" />}
+      {!locked && !pendingPromotion && !isGameOver && (
+        <div className="realism-enter-hint">
+          <p>Click to walk in</p>
+          <p className="realism-enter-hint__sub">WASD to move · mouse to look · click to move a piece · Esc to let go</p>
+        </div>
+      )}
       {pendingPromotion && (
         <PromotionPicker turn={turn} onResolve={resolvePromotion} onCancel={cancelPromotion} />
       )}
