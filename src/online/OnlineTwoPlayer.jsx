@@ -454,11 +454,19 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
           </>
         )}
         {connected && versionMismatch && (
-          <p className="online-version-warning">
-            {versionMismatch === 'friend-old'
-              ? 'Your friend needs to refresh — they are on an older version of Mahi Chess.'
-              : 'You need to refresh — your friend is on a newer version of Mahi Chess.'}
-          </p>
+          <div className="online-version-warning">
+            {versionMismatch === 'friend-old' ? (
+              'Your friend needs to refresh — they are on an older version of Mahi Chess.'
+            ) : (
+              <>
+                <span>You need to refresh — your friend is on a newer version of Mahi Chess.</span>
+                {/* Reload to get the new version. A guest lands back on the invite (the URL keeps ?join=); a host opens a new room. */}
+                <button type="button" onClick={() => window.location.reload()}>
+                  Refresh
+                </button>
+              </>
+            )}
+          </div>
         )}
         {connected && (
           <p className="online-panel__title">
