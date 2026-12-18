@@ -28,7 +28,7 @@ authors.
 - License: CC0
 - Maps: color, opacity — 1K PNG, used as a wall decal (map + alphaMap)
 
-## The seated bot opponent
+## The seated bot opponent — "grinning_sleeper"
 Not a texture, but noted here for completeness: the seated creature in the
 far chair (src/realism/BotAvatar.jsx) is loaded from a real model,
 `scripts/source/monster.glb` — 284 meshes / 8 materials, no skeleton or
@@ -36,7 +36,6 @@ textures. `scripts/process-monster.mjs` poses it into a seated, hunched
 stance and merges it by material into the two files actually shipped,
 `public/realism/models/monster-optimized.glb` (Medium/High) and
 `monster-optimized-low.glb` (Low, simplified to ~40k triangles).
-- Source: TODO — ask the project owner for the model's source/license.
-- License: TODO
-- Skin materials also reuse this folder's own `floor/` normal map (see
-  above) as a subtle grime texture — no separate asset for that.
+- Source: Generated with ChatGPT by Mahi, owned by the project author;
+  output used under OpenAI's terms.
+- License: N/A (project-owned, generated asset — no third-party artwork)
