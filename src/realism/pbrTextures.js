@@ -1,4 +1,4 @@
-import { TextureLoader, CanvasTexture, RepeatWrapping, ClampToEdgeWrapping, SRGBColorSpace } from 'three'
+import { Texture, TextureLoader, CanvasTexture, RepeatWrapping, ClampToEdgeWrapping, SRGBColorSpace } from 'three'
 
 function mulberry32(seed) {
   let a = seed
@@ -16,18 +16,53 @@ function mulberry32(seed) {
 // Loaded once and cached so remounting the scene never re-fetches.
 const loader = new TextureLoader()
 const cache = new Map()
+// TextureLoader leaves `texture.image` undefined until its own onLoad
+// fires (it's not a pending placeholder) — so a clone can't tell "still
+// loading" from "never loading" by checking `.image`. Track load
+// completion per base texture instead, so clones can ask for it directly.
+const readyState = new WeakMap()
 
 function load(url, { srgb = false, wrap = RepeatWrapping } = {}) {
   const key = `${url}|${srgb}|${wrap}`
   if (cache.has(key)) return cache.get(key)
-  const tex = loader.load(url)
+  const state = { ready: false, waiters: [] }
+  const tex = loader.load(url, () => {
+    state.ready = true
+    for (const notify of state.waiters) notify()
+    state.waiters = []
+  })
   tex.wrapS = tex.wrapT = wrap
   if (srgb) tex.colorSpace = SRGBColorSpace
+  readyState.set(tex, state)
   cache.set(key, tex)
   return tex
 }
 
 const RES_FOR_QUALITY = { low: '1k', medium: '1k', high: '2k' }
+
+// Texture.clone()'s copy() unconditionally sets `needsUpdate = true` the
+// instant it runs — even though clone() itself shares the base's `source`
+// (the loaded-image holder) by reference, so the clone stays in sync once
+// loading finishes regardless. Cloning before the base has actually
+// loaded just makes that `needsUpdate = true` fire immediately, against
+// an empty source, which is exactly what logs "Texture marked for update
+// but no image data found" on the next render. So: return a plain,
+// never-touched placeholder texture synchronously (an untouched Texture's
+// version stays 0 — nothing to upload, nothing to warn about), and only
+// perform the real `copy()` — which links the shared source and legitimately
+// flips needsUpdate — once the base texture's load has actually finished.
+function cloneWhenReady(base, wrap, repeat) {
+  const tex = new Texture()
+  const finish = () => {
+    tex.copy(base)
+    tex.wrapS = tex.wrapT = wrap
+    tex.repeat.set(repeat[0], repeat[1])
+  }
+  const state = readyState.get(base)
+  if (!state || state.ready) finish()
+  else state.waiters.push(finish)
+  return tex
+}
 
 // `category` is a folder under public/realism/textures (wall | floor | metal).
 // `repeat` is independent per surface since each mesh instance needs its own
@@ -36,15 +71,10 @@ const RES_FOR_QUALITY = { low: '1k', medium: '1k', high: '2k' }
 export function loadPbrSet(category, quality, repeat = [1, 1]) {
   const res = RES_FOR_QUALITY[quality] ?? '1k'
   const base = `/realism/textures/${category}`
-  const map = load(`${base}/diff_${res}.jpg`, { srgb: true }).clone()
-  const normalMap = load(`${base}/nor_${res}.jpg`).clone()
-  const roughnessMap = load(`${base}/rough_${res}.jpg`).clone()
-  const aoMap = load(`${base}/ao_${res}.jpg`).clone()
-  for (const tex of [map, normalMap, roughnessMap, aoMap]) {
-    tex.wrapS = tex.wrapT = RepeatWrapping
-    tex.repeat.set(repeat[0], repeat[1])
-    tex.needsUpdate = true
-  }
+  const map = cloneWhenReady(load(`${base}/diff_${res}.jpg`, { srgb: true }), RepeatWrapping, repeat)
+  const normalMap = cloneWhenReady(load(`${base}/nor_${res}.jpg`), RepeatWrapping, repeat)
+  const roughnessMap = cloneWhenReady(load(`${base}/rough_${res}.jpg`), RepeatWrapping, repeat)
+  const aoMap = cloneWhenReady(load(`${base}/ao_${res}.jpg`), RepeatWrapping, repeat)
   return { map, normalMap, roughnessMap, aoMap }
 }
 

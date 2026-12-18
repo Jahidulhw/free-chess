@@ -5,6 +5,7 @@ import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLigh
 import { woodTexture, noiseBumpTexture } from './textures'
 import { loadPbrSet, loadWetRoughnessMap, loadLeakDecal } from './pbrTextures'
 import { BotAvatar } from './BotAvatar'
+import { BotAvatarBoundary } from './BotAvatarBoundary'
 import {
   ROOM_WIDTH,
   ROOM_DEPTH,
@@ -402,19 +403,21 @@ export function RealismRoom({
       {/* The player's chair (near, spawn side) and the bot's chair (far side) */}
       <Chair position={CHAIR_FAR_POSITION} facing={CHAIR_FAR_FACING} metalTex={metalSmallTex} castShadows={castShadows} />
       <Chair position={CHAIR_NEAR_POSITION} facing={CHAIR_NEAR_FACING} metalTex={metalSmallTex} castShadows={castShadows} />
-      {/* A local Suspense boundary so loading/swapping the bot's GLB (e.g.
-          on a quality change) only hides the bot itself, not the whole
-          scene — the outer Suspense in RealismGameShell is for the initial
-          chunk load, not resource swaps mid-game. */}
-      <Suspense fallback={null}>
-        <BotAvatar
-          quality={quality}
-          flickerMultiplierRef={flickerMultiplierRef}
-          scaresEnabled={scaresEnabled}
-          lastBotMove={lastBotMove}
-          isBlunder={isBlunder}
-        />
-      </Suspense>
+      {/* A local error boundary + Suspense so a bad model/material or a
+          mid-game GLB swap (e.g. on a quality change) only hides the bot
+          itself, never the whole scene — the outer Suspense in
+          RealismGameShell is for the initial chunk load, not this. */}
+      <BotAvatarBoundary>
+        <Suspense fallback={null}>
+          <BotAvatar
+            quality={quality}
+            flickerMultiplierRef={flickerMultiplierRef}
+            scaresEnabled={scaresEnabled}
+            lastBotMove={lastBotMove}
+            isBlunder={isBlunder}
+          />
+        </Suspense>
+      </BotAvatarBoundary>
 
       {/* Light switch, mounted on the right-hand wall near spawn */}
       <LightSwitch on={roomLightOn} />

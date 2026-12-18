@@ -273,6 +273,11 @@ function bakeAndGroup(predicateIsHead) {
     const isHead = HEAD_NAMES.has(o.name)
     if (isHead !== predicateIsHead) return
     const geo = o.geometry.clone()
+    // The source asset ships with no normal attribute on any of its 284
+    // meshes at all — compute them here, before applyMatrix4, so the
+    // normal gets carried through the same world-space bake (and rotated
+    // correctly by applyMatrix4's normal matrix) as the position data.
+    if (!geo.attributes.normal) geo.computeVertexNormals()
     geo.applyMatrix4(o.matrixWorld)
     // Strip attributes GLTFLoader may add that mergeGeometries won't need
     // uniformly (uv2, etc.) — keep position/normal/uv only.
@@ -389,6 +394,10 @@ async function buildExportScene(byMaterial, label, { simplify = false } = {}) {
       for (const g of geometries) geosToMerge.push(await simplifyGeometry(g, keepRatio))
     }
     const merged = mergeGeometries(geosToMerge, false)
+    // Recompute once more across the merged, possibly-simplified result —
+    // belt and suspenders against any seams between originally-separate
+    // parts, and against SimplifyModifier output.
+    merged.computeVertexNormals()
     const mat = new THREE.MeshStandardMaterial({
       name,
       color: color ?? 0xcdbfae,

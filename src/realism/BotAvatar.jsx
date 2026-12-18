@@ -3,7 +3,6 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { BOT_POSITION } from './sceneConstants'
-import { loadPbrSet } from './pbrTextures'
 
 // Posed, merged GLB produced by scripts/process-monster.mjs from the raw
 // source model (public/realism/models/monster.glb — 284 meshes / 8
@@ -80,16 +79,15 @@ export function BotAvatar({ quality, flickerMultiplierRef, scaresEnabled, lastBo
   const bodyGroup = useMemo(() => scene.getObjectByName('monster_body_wrapper'), [scene])
   const headGroup = useMemo(() => scene.getObjectByName('monster_head_wrapper'), [scene])
   const pupilMaterialRef = useRef(null)
-  // Reusing the room's own CC0 concrete normal map (see
-  // public/realism/textures/LICENSES.md), tiled small, as a subtle
-  // grime/pore texture for the skin — "rough/scratchy... dark grime
-  // texture" without needing a dedicated creature texture.
-  const grime = useMemo(() => loadPbrSet('floor', quality, [6, 6]).normalMap, [quality])
 
   useEffect(() => {
     const castShadow = quality !== 'low'
     scene.traverse((o) => {
       if (!o.isMesh) return
+      // scripts/process-monster.mjs always computes normals before export,
+      // but recompute defensively if a mesh is ever missing them anyway —
+      // MeshStandardMaterial lighting goes undefined/NaN without normals.
+      if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals()
       o.castShadow = castShadow
       o.receiveShadow = castShadow
       const isWet = WET_MATERIALS.has(o.name)
@@ -99,8 +97,6 @@ export function BotAvatar({ quality, flickerMultiplierRef, scaresEnabled, lastBo
         color: MATERIAL_COLORS[o.name] ?? 0x8a7a68,
         roughness: isWet ? 0.15 : isSkin ? 0.92 : 0.85,
         metalness: 0,
-        normalMap: isSkin ? grime : null,
-        normalScale: isSkin ? new THREE.Vector2(0.35, 0.35) : undefined,
       })
       if (o.name === 'Black_pupils') {
         mat.emissive = new THREE.Color('#7fe8c8')
@@ -111,7 +107,7 @@ export function BotAvatar({ quality, flickerMultiplierRef, scaresEnabled, lastBo
       o.material = mat
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps -- rebuilding materials only when the scene/quality actually change
-  }, [scene, quality, grime])
+  }, [scene, quality])
 
   // Head yaw tracking + the occasional "it's already staring at you" scare.
   const headYawRef = useRef(0)
