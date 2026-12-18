@@ -7,6 +7,7 @@ import { createAmbientAudio } from './ambientAudio'
 import { RealismSettingsPanel } from './RealismSettingsPanel'
 import { Realism2DBoardOverlay } from './Realism2DBoardOverlay'
 import { RadioPanel } from './RadioPanel'
+import { InventoryBar } from '../online/Inventory'
 import { useMusic } from '../music/MusicContext'
 import './realism.css'
 
@@ -72,6 +73,7 @@ export function RealismGameShell({
   // scene writes this player's camera pose into, and what "Back" does
   remotePlayer,
   poseOutRef,
+  inventory,
   onBack,
   radioNote,
 }) {
@@ -321,12 +323,16 @@ export function RealismGameShell({
           isBlunder={isBlunder}
           remotePlayer={remotePlayer}
           poseOutRef={poseOutRef}
+          inventory={inventory}
           radioPlaying={radioPlaying}
           onRadioClick={openRadio}
           onRadioGain={setSpatialGain}
         />
       </Suspense>
       {radioOpen && <RadioPanel onClose={() => setRadioOpen(false)} sharedNote={radioNote} />}
+      {inventory && !radioOpen && !pendingPromotion && !isGameOver && (
+        <InventoryBar inventory={inventory} />
+      )}
       {lookMode === 'locked' && locked && (
         <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
       )}
@@ -349,7 +355,7 @@ export function RealismGameShell({
           </p>
         </div>
       )}
-      {lookMode === 'drag' && !pendingPromotion && !isGameOver && (
+      {lookMode === 'drag' && !inventory?.item && !pendingPromotion && !isGameOver && (
         <div className="realism-drag-caption">
           WASD to move · drag to look · E to sit · click to move a piece · L for lights · R for radio · F for full
           screen · B for mini board

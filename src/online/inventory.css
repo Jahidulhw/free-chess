@@ -1,0 +1,119 @@
+.realism-shell:has(.online-inventory) {
+  container-type: inline-size;
+}
+
+.online-inventory {
+  position: absolute;
+  z-index: 16;
+  display: flex;
+  gap: 6px;
+  right: 10px;
+  bottom: 10px;
+}
+
+.online-inventory button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  width: 88px;
+  padding: 4px 6px 6px;
+  gap: 1px;
+  border-radius: 9px;
+  border: 1px solid #ffffff40;
+  background: linear-gradient(#292e31e8, #111619ed);
+  box-shadow: 0 3px 12px #0005;
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: 600 12px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 140ms, background-color 140ms;
+}
+
+.online-inventory img {
+  height: 45px;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px #0009);
+  pointer-events: none;
+}
+
+.online-inventory kbd {
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  left: 4px;
+  padding: 1px 4px;
+  color: #fff;
+  border: 1px solid #ffffff44;
+  background: #121519e6;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 11px;
+}
+
+.online-inventory button:hover:enabled,
+.online-inventory button:focus-visible {
+  border-color: white;
+}
+
+.online-inventory button[aria-pressed=true] {
+  border-color: #ffbd61;
+  box-shadow: inset 0 0 0 1px #ffbd61, 0 2px 10px #0006;
+  background: linear-gradient(#613e20ec, #281e15f5);
+}
+
+.online-inventory button[aria-pressed=true] kbd {
+  background: #ffbd61;
+  color: #29180a;
+}
+
+.online-inventory button:disabled {
+  cursor: default;
+}
+
+.online-inventory button:disabled[aria-pressed=false] img {
+  filter: grayscale(1);
+  opacity: .28;
+}
+
+.realism-shell--fullscreen:has(.realism-fullscreen-overlay) .online-inventory {
+  right: 50%;
+  transform: translateX(50%);
+}
+
+.realism-shell:has(.online-inventory) .realism-seat-hint {
+  bottom: 90px;
+  white-space: nowrap;
+}
+
+.realism-shell:has(.online-inventory) .realism-drag-caption {
+  bottom: 125px;
+  width: min(78%, 500px);
+  text-align: center;
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+
+@container (max-width: 520px) {
+  .online-inventory {
+    gap: 4px;
+    right: 5px;
+    bottom: 5px;
+  }
+  .online-inventory button {
+    width: 65px;
+    font-size: 11px;
+    padding: 3px 4px;
+  }
+  .online-inventory img {
+    height: 33px;
+  }
+  .realism-shell:has(.online-inventory) .realism-drag-caption {
+    display: none;
+  }
+  .realism-shell:has(.online-inventory) .realism-seat-hint {
+    bottom: 64px;
+    font-size: 11px;
+  }
+}

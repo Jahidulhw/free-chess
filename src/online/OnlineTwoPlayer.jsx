@@ -6,6 +6,7 @@ import { RealismGameShell } from '../realism/RealismGameShell'
 import { TABLE_CENTER_X, TABLE_CENTER_Z } from '../realism/sceneConstants'
 import { resolvePosition } from '../realism/collision'
 import { CHARACTERS, DEFAULT_CHARACTER_ID, getCharacter } from './characters'
+import { useInventory } from './useInventory'
 import { usePeerGame, joinLinkFor } from './usePeerGame'
 import { useMusic } from '../music/MusicContext'
 import './online.css'
@@ -83,6 +84,8 @@ function mirrorPose(p) {
     facing: Number.isFinite(p.yaw) ? p.yaw : 0,
     pitch: Number.isFinite(p.pitch) ? p.pitch : 0,
     seated: Boolean(p.seated),
+    item: p.item === 'controller' || p.item === 'sandwich' ? p.item : null,
+    eating: p.item === 'sandwich' && p.eating === true,
   }
 }
 
@@ -90,6 +93,8 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
   const game = useChessGame()
   const { fen, turn, checkedKingSquare, history, isGameOver, result, legalMovesFrom } = game
   const [profile, setProfile] = useState(loadProfile)
+  const inventory = useInventory()
+  const hasInventory = profile.characterId === 'name'
   const [hostColor, setHostColor] = useState('w')
   const [resignedBy, setResignedBy] = useState(null)
   const [opponent, setOpponent] = useState(null)
@@ -137,10 +142,13 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
     if (!connected) return undefined
     const id = setInterval(() => {
       const p = poseOutRef.current
-      if (p) net.send({ type: 'pose', x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch, seated: p.seated })
+      if (p) net.send({
+        type: 'pose', x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch, seated: p.seated,
+        ...(hasInventory && { item: inventory.item, eating: inventory.eating }),
+      })
     }, POSE_SEND_MS)
     return () => clearInterval(id)
-  }, [connected, net])
+  }, [connected, net, hasInventory, inventory.item, inventory.eating])
 
   function radioMessage() {
     const t = music.currentTrack
@@ -240,6 +248,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
         }
         break
       case 'newgame':
+        inventory.dispatch('reset')
         game.reset()
         setResignedBy(null)
         break
@@ -272,6 +281,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
   }
 
   function handleNewGame() {
+    inventory.dispatch('reset')
     game.reset()
     setResignedBy(null)
     net.send({ type: 'newgame' })
@@ -284,6 +294,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
   }
 
   function handleLeave() {
+    inventory.dispatch('reset')
     net.leave()
     game.reset()
     setResignedBy(null)
@@ -499,6 +510,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
           lastMove={history.length ? { from: history.at(-1).from, to: history.at(-1).to } : null}
           remotePlayer={remotePlayer}
           poseOutRef={poseOutRef}
+          inventory={hasInventory ? inventory : null}
           radioNote="Links you play are shared with your friend and saved for them too."
         />
         <p className="game-status">{statusText}</p>

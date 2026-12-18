@@ -4,6 +4,7 @@ import { EffectComposer, Bloom, Vignette, N8AO, Noise, HueSaturation, Brightness
 import { BlendFunction } from 'postprocessing'
 import { ACESFilmicToneMapping, Euler } from 'three'
 import { RealismRoom } from './RealismRoom'
+import { FirstPersonItem } from '../online/HeldItems'
 import { RealismBoardMesh } from './RealismBoardMesh'
 import { RealismWalkController } from './RealismWalkController'
 import { RealismSeatController } from './RealismSeatController'
@@ -153,6 +154,7 @@ export function RealismScene({
   isBlunder,
   remotePlayer,
   poseOutRef,
+  inventory,
   radioPlaying,
   onRadioClick,
   onRadioGain,
@@ -251,6 +253,7 @@ export function RealismScene({
       />
       {onRadioGain && <RadioGainReporter onRadioGain={onRadioGain} />}
       {poseOutRef && <PoseReporter poseOutRef={poseOutRef} seated={seated} />}
+      {inventory && <FirstPersonItem inventory={inventory} />}
       <group position={BOARD_GROUP_POSITION}>
         <RealismBoardMesh
           fen={fen}

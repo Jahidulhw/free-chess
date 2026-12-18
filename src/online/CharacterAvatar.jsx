@@ -1,9 +1,11 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html, useGLTF } from '@react-three/drei'
 import { AnimationClip, AnimationMixer, DoubleSide, Quaternion } from 'three'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { getCharacter } from './characters'
+import { HeldItem } from './HeldItems'
+import { createHoldPose } from './holdPose'
 import { BotAvatarBoundary as AvatarBoundary } from '../realism/BotAvatarBoundary'
 import { CHAIR_FAR_POSITION, CHAIR_FAR_FACING } from '../realism/sceneConstants'
 
@@ -171,7 +173,7 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
       {c.model ? (
         <AvatarBoundary key={c.model} fallback={simple}>
           <Suspense fallback={null}>
-            <RiggedAvatar model={c.model} motion={motion} name={name} />
+            <RiggedAvatar model={c.model} motion={motion} name={name} itemPose={c.id === 'name' ? poseRef : null} />
           </Suspense>
         </AvatarBoundary>
       ) : simple}
@@ -179,9 +181,11 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
   )
 }
 
-function RiggedAvatar({ model, motion, name }) {
+function RiggedAvatar({ model, motion, name, itemPose }) {
   const { scene, animations } = useGLTF(model)
   const tag = useRef(null)
+  const prop = useRef(null)
+  const [item, setItem] = useState(null)
   const rig = useMemo(() => {
     // useGLTF caches the source. The preview and the room need separate bones.
     const avatar = clone(scene)
@@ -198,6 +202,7 @@ function RiggedAvatar({ model, motion, name }) {
       parentRotation: new Quaternion(), rootRotation: new Quaternion(),
     }
   }, [scene, animations, model])
+  const grip = useMemo(() => itemPose && createHoldPose(rig.avatar), [itemPose, rig])
 
   useEffect(() => () => {
     rig.avatar.traverse((node) => {
@@ -208,6 +213,9 @@ function RiggedAvatar({ model, motion, name }) {
   useFrame((_, dt) => {
     const { sitT, walk, speed, headYaw, headPitch } = motion.current
     const { avatar, head, parentRotation, rootRotation } = rig
+    const held = itemPose?.current?.item ?? null
+    if (held !== item) setItem(held)
+    const lift = grip?.beforeMix(itemPose.current, dt) ?? 0
     rig.idle.setEffectiveWeight(1 - sitT - walk)
     // Each one-second cycle plants two 0.58 m steps.
     rig.walk.setEffectiveWeight(walk).setEffectiveTimeScale(clamp(speed / 1.16, 0.6, 1.8))
@@ -220,8 +228,9 @@ function RiggedAvatar({ model, motion, name }) {
     // Cancel the animated spine's lean so look angles stay relative to the player.
     head.parent.getWorldQuaternion(parentRotation)
     avatar.getWorldQuaternion(rootRotation)
-    head.rotation.set(headPitch, headYaw, 0, 'YXZ')
+    head.rotation.set(lerp(headPitch, .15, lift), headYaw * (1 - lift), 0, 'YXZ')
     head.quaternion.premultiply(rootRotation).premultiply(parentRotation.invert())
+    grip?.apply(prop.current, head, rootRotation)
     if (tag.current) {
       const pos = tag.current.position
       avatar.worldToLocal(head.getWorldPosition(pos))
@@ -231,6 +240,11 @@ function RiggedAvatar({ model, motion, name }) {
 
   return (
     <primitive object={rig.avatar}>
+      {item && (
+        <group ref={prop} name="RemoteHeldItem">
+          <HeldItem item={item} />
+        </group>
+      )}
       {name && (
         <group ref={tag}>
           <Html center distanceFactor={5} zIndexRange={[10, 0]}>
