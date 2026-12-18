@@ -1,0 +1,17 @@
+# CLAUDE.md
+
+## How to work with me
+
+Voice filter:
+- I talk by voice. Ignore filler words, swearing, repeats, restarts and speech-to-text typos.
+- Start every reply with one line: "Got it: <what you'll do>".
+- If I'm unclear or it could mean two things, ask ONE short question instead of guessing.
+- If I'm just thinking out loud, don't change files.
+
+Save usage:
+- Keep replies short: what you changed, what I should test, nothing else. No long recaps.
+- Don't re-read whole files or the whole repo when you only need one part; search first.
+- Only take Playwright screenshots for visual changes, and only 1–2 views unless I ask.
+- Do related fixes in one go instead of many small steps.
+- Before anything big (new feature, many files, long test runs), tell me the plan in 3 lines and wait for "go".
+- Start a new session for unrelated tasks instead of continuing a long one.
