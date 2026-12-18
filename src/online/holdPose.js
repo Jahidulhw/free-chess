@@ -12,7 +12,8 @@ export function createBite() {
       const t = eating ? (now - start) / BITE_MS : 0
       const step = (a, b) => MathUtils.smootherstep(t, a, b)
       this.lift = step(0, .26) - .66 * step(.33, .53) + .66 * step(.53, .75) - step(.86, 1)
-      this.size = 1 - .32 * step(.26, .36) - .68 * step(.76, .86)
+      // Two chomps, then it grows back whole on the way down: it never runs out
+      this.size = 1 - .32 * step(.26, .36) - .36 * step(.76, .86) + .68 * step(.88, 1)
     },
   }
 }

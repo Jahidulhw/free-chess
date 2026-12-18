@@ -8,7 +8,7 @@ const keys = {
 }
 
 export function InventoryBar({ inventory }) {
-  const { item, eating, eaten, dispatch } = inventory
+  const { item, eating, dispatch } = inventory
   useEffect(() => {
     function handleKey(event) {
       if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return
@@ -24,12 +24,12 @@ export function InventoryBar({ inventory }) {
 
   const food = item === 'sandwich'
   const pad = item === 'controller'
-  const foodAction = eaten ? 'Empty' : eating ? 'Eating…' : food ? 'Eat · G' : 'Popeyes'
+  const foodAction = eating ? 'Nom nom…' : food ? 'Eat · G' : 'Popeyes'
   return (
     <div className="online-inventory" data-online-inventory="" role="group" aria-label="Inventory">
-      <button type="button" data-slot="1" aria-pressed={food} disabled={eating || eaten}
-        aria-label={`Popeyes chicken sandwich, ${food ? foodAction : eaten ? 'empty' : 'equip'}`}
-        title={eaten ? 'Refills next game' : food ? 'Eat (G) or stow (1)' : 'Equip Popeyes chicken sandwich (1)'}
+      <button type="button" data-slot="1" aria-pressed={food} disabled={eating}
+        aria-label={`Popeyes chicken sandwich, ${food ? foodAction : 'equip'}`}
+        title={food ? 'Eat (G) — it never runs out — or stow (1)' : 'Equip Popeyes chicken sandwich (1)'}
         onClick={() => dispatch(food ? 'eat' : 'sandwich')}>
         <kbd>1</kbd>
         <img src="/realism/models/items/chicken-sandwich.webp" alt="" draggable="false" />

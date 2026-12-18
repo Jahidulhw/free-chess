@@ -430,7 +430,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
 
   let statusText
   if (result) statusText = result
-  else if (net.status === 'waiting') statusText = 'Waiting for your friend to join…'
+  else if (net.status === 'waiting') statusText = 'Waiting for your friend to join — you can move pieces once they’re in'
   else if (net.status === 'connecting') statusText = 'Connecting…'
   else if (net.status === 'disconnected') statusText = 'Lost connection to your friend'
   else if (turn === myColor) statusText = 'Your move'

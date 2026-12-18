@@ -1,0 +1,64 @@
+// "Nom nom nom" made with Web Audio, no sound files: each nom is a short
+// voiced "mm" (a low buzz through a mouth-like filter that closes) plus a
+// little crunch of noise for the bite.
+
+let ctx = null
+
+function audioContext() {
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (!AC) return null
+    ctx = new AC()
+  }
+  if (ctx.state === 'suspended') ctx.resume()
+  return ctx
+}
+
+function nom(ac, at, pitch) {
+  const out = ac.createGain()
+  out.gain.setValueAtTime(0, at)
+  out.gain.linearRampToValueAtTime(0.35, at + 0.02)
+  out.gain.exponentialRampToValueAtTime(0.001, at + 0.17)
+  out.connect(ac.destination)
+
+  // Voiced "nom": pitch falls a little, the filter closes like a mouth
+  const osc = ac.createOscillator()
+  osc.type = 'sawtooth'
+  osc.frequency.setValueAtTime(pitch, at)
+  osc.frequency.exponentialRampToValueAtTime(pitch * 0.75, at + 0.16)
+  const mouth = ac.createBiquadFilter()
+  mouth.type = 'lowpass'
+  mouth.Q.value = 6
+  mouth.frequency.setValueAtTime(1100, at)
+  mouth.frequency.exponentialRampToValueAtTime(320, at + 0.15)
+  osc.connect(mouth).connect(out)
+  osc.start(at)
+  osc.stop(at + 0.18)
+
+  // Crunch: a brief burst of filtered noise at the start of the bite
+  const len = Math.floor(ac.sampleRate * 0.06)
+  const buf = ac.createBuffer(1, len, ac.sampleRate)
+  const data = buf.getChannelData(0)
+  for (let i = 0; i < len; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / len)
+  const noise = ac.createBufferSource()
+  noise.buffer = buf
+  const crunch = ac.createBiquadFilter()
+  crunch.type = 'bandpass'
+  crunch.frequency.value = 2400
+  crunch.Q.value = 0.8
+  const crunchGain = ac.createGain()
+  crunchGain.gain.value = 0.25
+  noise.connect(crunch).connect(crunchGain).connect(ac.destination)
+  noise.start(at)
+}
+
+// Three quick noms, `delay` seconds from now
+export function playNomNomNom(delay = 0) {
+  const ac = audioContext()
+  if (!ac) return
+  const t = ac.currentTime + delay
+  const base = 150 + Math.random() * 30
+  nom(ac, t, base)
+  nom(ac, t + 0.2, base * 1.06)
+  nom(ac, t + 0.4, base * 0.95)
+}
