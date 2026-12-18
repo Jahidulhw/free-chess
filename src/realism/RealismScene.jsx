@@ -59,11 +59,16 @@ export function RealismScene({
   onLockKeepsFailing,
   onHoverChange,
   sitRequestRef,
+  zoomSnapRequestRef,
   onNearSeatChange,
   onSeatModeChange,
+  initialZoomT,
+  onZoomCommit,
   scaresEnabled,
   lastBotMove,
   isBlunder,
+  isBotThinking,
+  grinTrigger,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
@@ -124,8 +129,11 @@ export function RealismScene({
       />
       <RealismSeatController
         sitRequestRef={sitRequestRef}
+        zoomSnapRequestRef={zoomSnapRequestRef}
         onNearSeatChange={onNearSeatChange}
         onModeChange={handleSeatModeChange}
+        initialZoomT={initialZoomT}
+        onZoomCommit={onZoomCommit}
       />
       <RealismInteraction
         boardOrientation={boardOrientation}
@@ -150,6 +158,8 @@ export function RealismScene({
         lastBotMove={lastBotMove}
         boardOrientation={boardOrientation}
         isBlunder={isBlunder}
+        isBotThinking={isBotThinking}
+        grinTrigger={grinTrigger}
       />
       <group position={BOARD_GROUP_POSITION}>
         <RealismBoardMesh

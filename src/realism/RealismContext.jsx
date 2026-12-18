@@ -14,6 +14,9 @@ export function RealismProvider({ children }) {
   const [board2dVisible, setBoard2dVisible] = useState(initial.board2dVisible)
   const [board2dSize, setBoard2dSize] = useState(initial.board2dSize)
   const [scaresEnabled, setScaresEnabled] = useState(initial.scaresEnabled)
+  // 0 = natural seated view, 1 = near top-down — the seated scroll-zoom's
+  // last-committed position, remembered across sessions.
+  const [seatZoomT, setSeatZoomT] = useState(initial.seatZoomT)
 
   useEffect(() => {
     saveRealismState({
@@ -26,8 +29,20 @@ export function RealismProvider({ children }) {
       board2dVisible,
       board2dSize,
       scaresEnabled,
+      seatZoomT,
     })
-  }, [enabled, quality, flicker, ambientVolume, roomLightOn, mouseLook, board2dVisible, board2dSize, scaresEnabled])
+  }, [
+    enabled,
+    quality,
+    flicker,
+    ambientVolume,
+    roomLightOn,
+    mouseLook,
+    board2dVisible,
+    board2dSize,
+    scaresEnabled,
+    seatZoomT,
+  ])
 
   const value = {
     enabled,
@@ -48,6 +63,8 @@ export function RealismProvider({ children }) {
     setBoard2dSize,
     scaresEnabled,
     setScaresEnabled,
+    seatZoomT,
+    setSeatZoomT,
   }
 
   return <RealismContext.Provider value={value}>{children}</RealismContext.Provider>

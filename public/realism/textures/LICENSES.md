@@ -29,7 +29,9 @@ authors.
 - Maps: color, opacity — 1K PNG, used as a wall decal (map + alphaMap)
 
 ## The seated bot opponent
-Not a texture, but noted here for completeness: the hooded figure in the
-far chair (src/realism/BotAvatar.jsx, botGeometry.js) is an original design
-built entirely from primitive geometry (lathe-profile robe, spheres, a
-cylinder arm) — no external model or asset was used.
+Not a texture, but noted here for completeness: the gaunt, too-tall figure
+in the far chair (src/realism/BotAvatar.jsx, botGeometry.js) — crooked top
+hat, scraggly hair, a too-wide jagged grin, wide staring eyes, long bony
+fingers, a tattered coat — is an original design built entirely from
+primitive geometry (lathe-profile robe, spheres, cones, cylinders, boxes).
+No external model, image, or other asset was used or referenced.

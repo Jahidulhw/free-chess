@@ -3,27 +3,35 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { Euler, Quaternion, Vector3 } from 'three'
 import {
   CHAIR_NEAR_POSITION,
-  SEAT_POSITION,
   SEAT_PROXIMITY,
   SEAT_YAW,
-  SEAT_PITCH,
   SEAT_YAW_RANGE,
-  SEAT_PITCH_MIN,
-  SEAT_PITCH_MAX,
+  SEAT_PITCH_DOWN_RANGE,
+  SEAT_PITCH_UP_RANGE,
+  SEAT_ZOOM_DEFAULT,
+  SEAT_ZOOM_SENSITIVITY,
+  SEAT_ZOOM_SNAP_SECONDS,
   EYE_HEIGHT,
   SIT_TRANSITION_SECONDS,
+  seatPoseForZoom,
 } from './sceneConstants'
 
-const SEAT_POS_VEC = new Vector3(...SEAT_POSITION)
-const STAND_POS_VEC = new Vector3(SEAT_POSITION[0], EYE_HEIGHT, SEAT_POSITION[2])
-const SEAT_QUAT = new Quaternion().setFromEuler(new Euler(SEAT_PITCH, SEAT_YAW, 0, 'YXZ'))
+const ZOOM_COMMIT_DEBOUNCE_MS = 500
 
 // Owns the sit/stand state machine and, while not in free-walk mode, drives
 // the camera directly — mutually exclusive with RealismWalkController
 // (which is told to stand down via the `seated` prop it's given whenever
-// mode !== 'walk').
-export function RealismSeatController({ sitRequestRef, onNearSeatChange, onModeChange }) {
-  const { camera } = useThree()
+// mode !== 'walk'). Also owns the seated scroll-to-zoom (natural <-> near
+// top-down) and its V-key snap.
+export function RealismSeatController({
+  sitRequestRef,
+  zoomSnapRequestRef,
+  onNearSeatChange,
+  onModeChange,
+  initialZoomT = SEAT_ZOOM_DEFAULT,
+  onZoomCommit,
+}) {
+  const { camera, gl } = useThree()
   const modeRef = useRef('walk') // 'walk' | 'sitting-in' | 'seated' | 'standing-up'
   const nearSeatRef = useRef(false)
   const timerRef = useRef(0)
@@ -31,6 +39,21 @@ export function RealismSeatController({ sitRequestRef, onNearSeatChange, onModeC
   const fromQuatRef = useRef(new Quaternion())
   const scratchQuat = useRef(new Quaternion()).current
   const scratchEuler = useRef(new Euler(0, 0, 0, 'YXZ')).current
+  const scratchPos = useRef(new Vector3()).current
+
+  // Zoom: a live value driven by wheel/V, independent of React state so
+  // scrolling doesn't trigger a render on every tick; committed to the
+  // parent (for persistence) on a trailing debounce.
+  const zoomTRef = useRef(initialZoomT)
+  const zoomAnimRef = useRef(null) // { from, to, timer } while V-snapping, else null
+  const zoomCommitTimeoutRef = useRef(null)
+
+  function commitZoomSoon() {
+    clearTimeout(zoomCommitTimeoutRef.current)
+    zoomCommitTimeoutRef.current = setTimeout(() => {
+      onZoomCommit?.(zoomTRef.current)
+    }, ZOOM_COMMIT_DEBOUNCE_MS)
+  }
 
   function setMode(next) {
     if (modeRef.current === next) return
@@ -60,8 +83,53 @@ export function RealismSeatController({ sitRequestRef, onNearSeatChange, onModeC
     // eslint-disable-next-line react-hooks/exhaustive-deps -- camera is stable from useThree
   }, [sitRequestRef])
 
+  useEffect(() => {
+    function snap() {
+      if (modeRef.current !== 'seated') return
+      const to = zoomTRef.current > 0.5 ? 0 : 1
+      zoomAnimRef.current = { from: zoomTRef.current, to, timer: 0 }
+    }
+    if (zoomSnapRequestRef) zoomSnapRequestRef.current = snap
+    return () => {
+      if (zoomSnapRequestRef) zoomSnapRequestRef.current = null
+    }
+  }, [zoomSnapRequestRef])
+
+  useEffect(() => {
+    function handleWheel(e) {
+      if (modeRef.current !== 'seated') return
+      e.preventDefault()
+      zoomAnimRef.current = null
+      zoomTRef.current = Math.max(0, Math.min(1, zoomTRef.current + e.deltaY * SEAT_ZOOM_SENSITIVITY))
+      commitZoomSoon()
+    }
+    const dom = gl.domElement
+    dom.addEventListener('wheel', handleWheel, { passive: false })
+    return () => dom.removeEventListener('wheel', handleWheel)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- onZoomCommit is read via commitZoomSoon's closure, stable enough for a debounce
+  }, [gl])
+
+  useEffect(
+    () => () => {
+      clearTimeout(zoomCommitTimeoutRef.current)
+    },
+    [],
+  )
+
   useFrame((_, delta) => {
     const mode = modeRef.current
+
+    if (zoomAnimRef.current) {
+      const anim = zoomAnimRef.current
+      anim.timer += delta
+      const p = Math.min(1, anim.timer / SEAT_ZOOM_SNAP_SECONDS)
+      const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
+      zoomTRef.current = anim.from + (anim.to - anim.from) * eased
+      if (p >= 1) {
+        zoomAnimRef.current = null
+        commitZoomSoon()
+      }
+    }
 
     if (mode === 'walk') {
       const dx = camera.position.x - CHAIR_NEAR_POSITION[0]
@@ -74,40 +142,45 @@ export function RealismSeatController({ sitRequestRef, onNearSeatChange, onModeC
       return
     }
 
+    const pose = seatPoseForZoom(zoomTRef.current)
+
     if (mode === 'sitting-in' || mode === 'standing-up') {
       timerRef.current += delta
       const p = Math.min(1, timerRef.current / SIT_TRANSITION_SECONDS)
       const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
-      const targetPos = mode === 'sitting-in' ? SEAT_POS_VEC : STAND_POS_VEC
-      const targetQuat = mode === 'sitting-in' ? SEAT_QUAT : fromQuatRef.current
-      camera.position.lerpVectors(fromPosRef.current, targetPos, eased)
       if (mode === 'sitting-in') {
-        scratchQuat.slerpQuaternions(fromQuatRef.current, targetQuat, eased)
-        camera.quaternion.copy(scratchQuat)
+        scratchPos.set(0, pose.height, pose.z)
+        camera.position.lerpVectors(fromPosRef.current, scratchPos, eased)
+        scratchEuler.set(pose.pitch, SEAT_YAW, 0)
+        scratchQuat.setFromEuler(scratchEuler)
+        camera.quaternion.copy(fromQuatRef.current).slerp(scratchQuat, eased)
+      } else {
+        // Standing up keeps whatever look direction the player had while
+        // seated — only position animates back up, from the current
+        // (possibly zoomed-in) seat spot to standing height there.
+        scratchPos.set(0, EYE_HEIGHT, pose.z)
+        camera.position.lerpVectors(fromPosRef.current, scratchPos, eased)
       }
-      // Standing up keeps whatever look direction the player had while
-      // seated — only position animates back up.
       if (p >= 1) {
-        if (mode === 'sitting-in') {
-          nearSeatRef.current = true
-          setMode('seated')
-        } else {
-          nearSeatRef.current = true
-          setMode('walk')
-        }
+        nearSeatRef.current = true
+        setMode(mode === 'sitting-in' ? 'seated' : 'walk')
       }
       return
     }
 
     if (mode === 'seated') {
       // Limited look range instead of a free spin — clamp yaw/pitch around
-      // the seat's forward direction every frame, after any pointer-lock or
-      // drag-look update has already been applied this frame.
+      // the current zoom's forward direction every frame, after any
+      // pointer-lock or drag-look update has already been applied this
+      // frame.
       scratchEuler.setFromQuaternion(camera.quaternion, 'YXZ')
       scratchEuler.y = Math.max(SEAT_YAW - SEAT_YAW_RANGE, Math.min(SEAT_YAW + SEAT_YAW_RANGE, scratchEuler.y))
-      scratchEuler.x = Math.max(SEAT_PITCH_MIN, Math.min(SEAT_PITCH_MAX, scratchEuler.x))
+      scratchEuler.x = Math.max(
+        pose.pitch - SEAT_PITCH_DOWN_RANGE,
+        Math.min(pose.pitch + SEAT_PITCH_UP_RANGE, scratchEuler.x),
+      )
       camera.quaternion.setFromEuler(scratchEuler)
-      camera.position.copy(SEAT_POS_VEC)
+      camera.position.set(0, pose.height, pose.z)
     }
   })
 

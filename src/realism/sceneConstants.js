@@ -63,7 +63,30 @@ export const SEAT_PITCH = -Math.atan(
 // How far the seated look can stray from SEAT_YAW/SEAT_PITCH — "mouse looks
 // around within a limited range" instead of a free spin while seated.
 export const SEAT_YAW_RANGE = Math.PI / 3
-export const SEAT_PITCH_MIN = SEAT_PITCH - 0.55
-export const SEAT_PITCH_MAX = SEAT_PITCH + 0.5
+// The pitch clamp is relative to whatever the current zoom's base pitch is
+// (see seatPoseForZoom below), not a fixed value — the top-down end of the
+// zoom range is already looking steeply down, so the clamp needs much more
+// room to tilt back up (to see the board's far side, or the bot) than to
+// tilt further down.
+export const SEAT_PITCH_DOWN_RANGE = 0.3
+export const SEAT_PITCH_UP_RANGE = 1.05
+
+// Scroll-to-zoom between the "natural seated" view (t=0, the above
+// SEAT_POSITION/SEAT_PITCH) and a near top-down view leaning over the table
+// (t=1) — raised and pulled in closer, with a correspondingly steeper pitch.
+export const SEAT_TOPDOWN_EYE_HEIGHT = 2.05
+export const SEAT_TOPDOWN_Z = CHAIR_NEAR_POSITION[2] - 0.95
+export const SEAT_ZOOM_DEFAULT = 0
+export const SEAT_ZOOM_SENSITIVITY = 0.0014
+export const SEAT_ZOOM_SNAP_SECONDS = 0.35
+
+// The camera pose (eye height, forward/back position, and the pitch that
+// keeps it aimed at the board) for a given zoom blend t in [0, 1].
+export function seatPoseForZoom(t) {
+  const height = SEAT_EYE_HEIGHT + (SEAT_TOPDOWN_EYE_HEIGHT - SEAT_EYE_HEIGHT) * t
+  const z = SEAT_POSITION[2] + (SEAT_TOPDOWN_Z - SEAT_POSITION[2]) * t
+  const pitch = -Math.atan((height - TABLE_PLAY_SURFACE_Y) / (z - TABLE_CENTER_Z))
+  return { height, z, pitch }
+}
 
 export const SIT_TRANSITION_SECONDS = 0.4

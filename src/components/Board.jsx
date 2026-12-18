@@ -21,6 +21,9 @@ const LEGAL_MOVE_STYLE = {
 const LEGAL_CAPTURE_STYLE = {
   boxShadow: 'inset 0 0 0 3px rgba(255,255,255,0.8), inset 0 0 0 6px rgba(20,20,20,0.45)',
 }
+const LAST_MOVE_STYLE = {
+  backgroundColor: 'rgba(255, 215, 0, 0.25)',
+}
 
 export function Board({
   fen,
@@ -31,6 +34,8 @@ export function Board({
   onMove,
   boardOrientation = 'white',
   arrows = [],
+  lastMove,
+  interactive = true,
 }) {
   const { styles: themeStyles } = useTheme()
   const {
@@ -46,6 +51,10 @@ export function Board({
 
   const squareStyles = useMemo(() => {
     const styles = {}
+    if (lastMove) {
+      styles[lastMove.from] = { ...styles[lastMove.from], ...LAST_MOVE_STYLE }
+      styles[lastMove.to] = { ...styles[lastMove.to], ...LAST_MOVE_STYLE }
+    }
     if (checkedKingSquare) {
       styles[checkedKingSquare] = { ...styles[checkedKingSquare], ...CHECK_STYLE }
     }
@@ -59,9 +68,9 @@ export function Board({
       }
     }
     return styles
-  }, [checkedKingSquare, selectedSquare, legalMoves])
+  }, [checkedKingSquare, selectedSquare, legalMoves, lastMove])
 
-  const canInteract = canMove && !pendingPromotion
+  const canInteract = canMove && interactive && !pendingPromotion
 
   const options = {
     position: fen,

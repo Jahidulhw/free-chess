@@ -34,6 +34,9 @@ export function RealismGameShell({
   sidebar,
   lastBotMove,
   isBlunder,
+  grinTrigger,
+  isBotThinking,
+  lastMove,
 }) {
   const { selectedTheme } = useTheme()
   const {
@@ -50,6 +53,8 @@ export function RealismGameShell({
     board2dSize,
     setBoard2dSize,
     scaresEnabled,
+    seatZoomT,
+    setSeatZoomT,
   } = useRealism()
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
@@ -60,6 +65,7 @@ export function RealismGameShell({
   const [hoverStatus, setHoverStatus] = useState('none')
   const lockRequestRef = useRef(null)
   const sitRequestRef = useRef(null)
+  const zoomSnapRequestRef = useRef(null)
   const [nearSeat, setNearSeat] = useState(false)
   // 'walk' | 'sitting-in' | 'seated' | 'standing-up'
   const [seatMode, setSeatMode] = useState('walk')
@@ -132,6 +138,9 @@ export function RealismGameShell({
       } else if (e.code === 'KeyE' || (e.code === 'Space' && seatMode === 'seated')) {
         e.preventDefault()
         sitRequestRef.current?.()
+      } else if (e.code === 'KeyV' && seatMode === 'seated') {
+        e.preventDefault()
+        zoomSnapRequestRef.current?.()
       } else if (e.code === 'Tab' && isFullscreen) {
         e.preventDefault()
         setOverlayHidden((v) => !v)
@@ -213,9 +222,14 @@ export function RealismGameShell({
           sitRequestRef={sitRequestRef}
           onNearSeatChange={setNearSeat}
           onSeatModeChange={setSeatMode}
+          zoomSnapRequestRef={zoomSnapRequestRef}
+          initialZoomT={seatZoomT}
+          onZoomCommit={setSeatZoomT}
           scaresEnabled={scaresEnabled}
           lastBotMove={lastBotMove}
           isBlunder={isBlunder}
+          grinTrigger={grinTrigger}
+          isBotThinking={isBotThinking}
         />
       </Suspense>
       {mouseLook === 'locked' && locked && (
@@ -224,7 +238,9 @@ export function RealismGameShell({
       {(mouseLook === 'drag' || locked) && !pendingPromotion && !isGameOver && (
         <>
           {seatMode === 'walk' && nearSeat && <div className="realism-seat-hint">E to sit</div>}
-          {seatMode === 'seated' && <div className="realism-seat-hint">E to stand</div>}
+          {seatMode === 'seated' && (
+            <div className="realism-seat-hint">E to stand · scroll or V to zoom</div>
+          )}
         </>
       )}
       {mouseLook === 'locked' && !locked && !pendingPromotion && !isGameOver && (
@@ -276,6 +292,8 @@ export function RealismGameShell({
           legalMovesFrom={legalMovesFrom}
           onMove={onMove}
           boardOrientation={boardOrientation}
+          lastMove={lastMove}
+          interactive={!(mouseLook === 'locked' && locked)}
         />
       )}
       <RealismSettingsPanel isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />

@@ -45,6 +45,8 @@ export function RealismRoom({
   lastBotMove,
   boardOrientation,
   isBlunder,
+  isBotThinking,
+  grinTrigger,
 }) {
   const wallTex = useMemo(() => loadPbrSet('wall', quality, [2.6, 1.5]), [quality])
   const sideWallTex = useMemo(() => loadPbrSet('wall', quality, [2.9, 1.5]), [quality])
@@ -410,6 +412,8 @@ export function RealismRoom({
         lastBotMove={lastBotMove}
         boardOrientation={boardOrientation}
         isBlunder={isBlunder}
+        isBotThinking={isBotThinking}
+        grinTrigger={grinTrigger}
       />
 
       {/* Light switch, mounted on the right-hand wall near spawn */}

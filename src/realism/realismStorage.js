@@ -10,6 +10,7 @@ const DEFAULT_STATE = {
   board2dVisible: true,
   board2dSize: 'medium', // 'small' | 'medium' | 'large'
   scaresEnabled: true,
+  seatZoomT: 0, // 0 = natural seated view, 1 = near top-down
 }
 
 export function loadRealismState() {
