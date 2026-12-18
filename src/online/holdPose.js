@@ -17,7 +17,7 @@ export function createBite() {
   }
 }
 
-// Place NAME's wrists against the prop while keeping the animated shoulders,
+// Place Rohan's wrists against the prop while keeping the animated shoulders,
 // torso and legs. Solve the elbow on a circle around the shoulder-to-wrist line.
 function makeArm(avatar, side) {
   const prefix = side > 0 ? 'Left' : 'Right'

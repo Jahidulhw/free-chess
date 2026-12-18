@@ -173,7 +173,7 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
       {c.model ? (
         <AvatarBoundary key={c.model} fallback={simple}>
           <Suspense fallback={null}>
-            <RiggedAvatar model={c.model} motion={motion} name={name} itemPose={c.id === 'name' ? poseRef : null} />
+            <RiggedAvatar model={c.model} motion={motion} name={name} itemPose={c.hasInventory ? poseRef : null} />
           </Suspense>
         </AvatarBoundary>
       ) : simple}

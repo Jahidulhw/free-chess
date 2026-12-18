@@ -94,7 +94,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
   const { fen, turn, checkedKingSquare, history, isGameOver, result, legalMovesFrom } = game
   const [profile, setProfile] = useState(loadProfile)
   const inventory = useInventory()
-  const hasInventory = profile.characterId === 'name'
+  const { hasInventory } = getCharacter(profile.characterId)
   const [hostColor, setHostColor] = useState('w')
   const [resignedBy, setResignedBy] = useState(null)
   const [opponent, setOpponent] = useState(null)

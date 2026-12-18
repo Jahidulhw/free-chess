@@ -50,10 +50,11 @@ export const CHARACTERS = [
     eyes: 'normal',
   },
   {
-    id: 'name',
-    name: 'NAME',
+    id: 'rohan',
+    name: 'Rohan',
     blurb: 'Dark curls, a thin mustache and a plain navy tee.',
-    model: '/realism/models/players/NAME.glb',
+    model: '/realism/models/players/Rohan.glb',
+    hasInventory: true,
     skin: '#b77552',
     shirt: '#1a2b53',
     pants: '#384458',
@@ -67,5 +68,7 @@ export const CHARACTERS = [
 export const DEFAULT_CHARACTER_ID = CHARACTERS[0].id
 
 export function getCharacter(id) {
-  return CHARACTERS.find((c) => c.id === id) ?? CHARACTERS[0]
+  // Saved profiles and older peers may still use Rohan's original ID.
+  const characterId = id === 'name' ? 'rohan' : id
+  return CHARACTERS.find((c) => c.id === characterId) ?? CHARACTERS[0]
 }
