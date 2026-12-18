@@ -58,6 +58,30 @@ const LEAN_AMOUNT = 0.16
 
 const SEAT_ORIGIN = [BOT_POSITION[0], CHAIR_SEAT_HEIGHT, BOT_POSITION[2]]
 
+// The build script wrote COLOR_0 as sRGB values (its gray-brown skin is
+// 0.50/0.43/0.35 in sRGB), but glTF loaders read vertex colors as linear,
+// which made the skin look pale. Convert once per geometry to linear floats,
+// so dark crease tones keep their precision. The geometry is shared by
+// cached clones, so mark it as converted.
+function srgbToLinear(c) {
+  return c < 0.04045 ? c * 0.0773993808 : Math.pow(c * 0.9478672986 + 0.0521327014, 2.4)
+}
+
+function convertVertexColorsToLinear(geometry) {
+  const src = geometry.attributes.color
+  if (!src || geometry.userData.vertexColorsLinear) return
+  const out = new Float32Array(src.count * src.itemSize)
+  for (let i = 0; i < src.count; i++) {
+    for (let c = 0; c < src.itemSize; c++) {
+      const v = src.getComponent(i, c)
+      // Alpha stays as is; RGB goes sRGB -> linear.
+      out[i * src.itemSize + c] = c < 3 ? srgbToLinear(v) : v
+    }
+  }
+  geometry.setAttribute('color', new THREE.BufferAttribute(out, src.itemSize))
+  geometry.userData.vertexColorsLinear = true
+}
+
 const scratchHeadWorld = new THREE.Vector3()
 const scratchToCamera = new THREE.Vector3()
 const scratchCamForward = new THREE.Vector3()
@@ -127,6 +151,7 @@ export function BotAvatar({ quality, flickerMultiplierRef, scaresEnabled, roomLi
     scene.traverse((o) => {
       if (!o.isMesh) return
       if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals()
+      convertVertexColorsToLinear(o.geometry)
       o.castShadow = castShadow
       o.receiveShadow = castShadow
       // The vertex shader moves the head, so the static bounds can't be

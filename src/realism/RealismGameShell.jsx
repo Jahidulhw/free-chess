@@ -111,13 +111,50 @@ export function RealismGameShell({
 
   useEffect(() => {
     function handleFullscreenChange() {
-      setIsFullscreen(Boolean(document.fullscreenElement || document.webkitFullscreenElement))
+      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement)
+      setIsFullscreen(active)
+      // In full screen, ask (Chromium only) to receive Esc ourselves, so a
+      // single Esc can't release the mouse and leave full screen at once.
+      // The Esc handler below then does one step per press. Holding Esc
+      // still exits full screen.
+      if (active) navigator.keyboard?.lock?.(['Escape']).catch(() => {})
+      else navigator.keyboard?.unlock?.()
     }
     document.addEventListener('fullscreenchange', handleFullscreenChange)
     document.addEventListener('webkitfullscreenchange', handleFullscreenChange)
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange)
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange)
+      navigator.keyboard?.unlock?.()
+    }
+  }, [])
+
+  // Esc order: the first press releases the mouse (pointer lock), the next
+  // one leaves full screen. Some browsers release pointer lock themselves on
+  // Esc before the keydown reaches the page; that same press must not also
+  // exit full screen, hence the short grace period after an unlock.
+  useEffect(() => {
+    let unlockedAt = 0
+    function handlePointerLockChange() {
+      if (!document.pointerLockElement) unlockedAt = performance.now()
+    }
+    function handleEscape(e) {
+      if (e.code !== 'Escape' && e.key !== 'Escape') return
+      if (document.pointerLockElement) {
+        document.exitPointerLock()
+        return
+      }
+      if (performance.now() - unlockedAt < 250) return
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen
+        exit?.call(document)?.catch?.(() => {})
+      }
+    }
+    document.addEventListener('pointerlockchange', handlePointerLockChange)
+    window.addEventListener('keydown', handleEscape)
+    return () => {
+      document.removeEventListener('pointerlockchange', handlePointerLockChange)
+      window.removeEventListener('keydown', handleEscape)
     }
   }, [])
 

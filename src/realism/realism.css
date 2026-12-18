@@ -1,6 +1,8 @@
 .realism-shell {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   aspect-ratio: 4 / 3;
   border-radius: 6px;
   overflow: hidden;
@@ -8,10 +10,14 @@
   box-shadow: var(--shadow);
 }
 
+/* The renderer writes inline px sizes onto the canvas (e.g. 2560px while in
+   full screen). Always size it from its container instead, so a stale
+   inline size can never push the page wider. */
 .realism-shell canvas {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
   touch-action: none;
 }
 

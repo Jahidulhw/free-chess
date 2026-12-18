@@ -30,6 +30,48 @@ function RealismExposureController({ roomLightOn }) {
   return null
 }
 
+// Re-fits the renderer and camera to the container whenever full screen is
+// entered or left. R3F's own resize observer can lock onto a stale size on
+// the way out, because the canvas still carries the full-screen inline px
+// size at that moment. This clears those inline sizes, waits for the layout
+// to settle, then measures the container and resizes from that.
+function RealismFullscreenResizer() {
+  const gl = useThree((state) => state.gl)
+  const setSize = useThree((state) => state.setSize)
+  useEffect(() => {
+    const canvas = gl.domElement
+    let frame = 0
+    function fit() {
+      const container = canvas.parentElement
+      if (!container) return
+      const rect = container.getBoundingClientRect()
+      const width = Math.round(rect.width)
+      const height = Math.round(rect.height)
+      if (width > 0 && height > 0) setSize(width, height, rect.top, rect.left)
+    }
+    function handleChange() {
+      canvas.style.removeProperty('width')
+      canvas.style.removeProperty('height')
+      cancelAnimationFrame(frame)
+      // Two frames: the first lets the full-screen class change apply, the
+      // second measures the settled layout.
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(fit)
+      })
+    }
+    document.addEventListener('fullscreenchange', handleChange)
+    document.addEventListener('webkitfullscreenchange', handleChange)
+    window.addEventListener('resize', handleChange)
+    return () => {
+      cancelAnimationFrame(frame)
+      document.removeEventListener('fullscreenchange', handleChange)
+      document.removeEventListener('webkitfullscreenchange', handleChange)
+      window.removeEventListener('resize', handleChange)
+    }
+  }, [gl, setSize])
+  return null
+}
+
 // Runs the shared flicker schedule (must be inside <Canvas> for useFrame)
 // and writes into a ref created by RealismScene, so RealismRoom and
 // BotAvatar — both plain children, not nested in here — can read it too.
@@ -115,6 +157,7 @@ export function RealismScene({
       <fog attach="fog" args={['#01100f', 1.6, 6]} />
       <ambientLight intensity={0.04} color="#9fc2c6" />
       <RealismExposureController roomLightOn={roomLightOn} />
+      <RealismFullscreenResizer />
       <RealismFlickerDriver flicker={flicker} onFlickerSound={onFlickerSound} multiplierRef={flickerMultiplierRef} />
       <RealismWalkController
         onLockChange={onLockChange}
