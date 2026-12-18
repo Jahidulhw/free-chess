@@ -6,6 +6,8 @@ import { MoveList } from '../components/MoveList'
 import { GameControls } from '../components/GameControls'
 import { StrengthSlider } from '../components/StrengthSlider'
 import { ColorChoice } from '../components/ColorChoice'
+import { useRealism } from '../realism/RealismContext'
+import { RealismGameShell } from '../realism/RealismGameShell'
 
 const MIN_MOVE_TIME_MS = 150
 const MAX_MOVE_TIME_MS = 1200
@@ -29,6 +31,7 @@ export function VsBot() {
     resign,
   } = useChessGame()
   const { isReady, setSkillLevel, getBestMove, stop, newGame } = useStockfish()
+  const { enabled: realismEnabled } = useRealism()
   const [skill, setSkill] = useState(10)
   const [playerColor, setPlayerColor] = useState('w')
   const botColor = playerColor === 'w' ? 'b' : 'w'
@@ -84,8 +87,8 @@ export function VsBot() {
   return (
     <div className="game-layout">
       <div className="game-layout__board">
-        <div className="board-wrapper">
-          <Board
+        {realismEnabled ? (
+          <RealismGameShell
             fen={fen}
             turn={turn}
             checkedKingSquare={checkedKingSquare}
@@ -93,8 +96,23 @@ export function VsBot() {
             legalMovesFrom={legalMovesFrom}
             onMove={move}
             boardOrientation={playerColor === 'w' ? 'white' : 'black'}
+            isGameOver={isGameOver}
+            result={statusText}
+            onRematch={handleNewGame}
           />
-        </div>
+        ) : (
+          <div className="board-wrapper">
+            <Board
+              fen={fen}
+              turn={turn}
+              checkedKingSquare={checkedKingSquare}
+              canMove={canUserMove}
+              legalMovesFrom={legalMovesFrom}
+              onMove={move}
+              boardOrientation={playerColor === 'w' ? 'white' : 'black'}
+            />
+          </div>
+        )}
         <p className="game-status">{statusText}</p>
       </div>
       <div className="game-layout__sidebar">

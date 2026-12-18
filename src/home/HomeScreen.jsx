@@ -3,6 +3,7 @@ import { Board } from '../components/Board'
 import { useTheme } from '../theme/ThemeContext'
 import { ThemeCard, UploadThemeCard } from './ThemeCard'
 import { MusicSection } from './MusicSection'
+import { RealismCard } from './RealismCard'
 
 const PREVIEW_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
 
@@ -68,6 +69,8 @@ export function HomeScreen() {
       </section>
 
       <MusicSection />
+
+      <RealismCard />
 
       <section className="home-screen__section home-screen__preview">
         <h2>Preview</h2>

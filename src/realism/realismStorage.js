@@ -1,0 +1,29 @@
+const STORAGE_KEY = 'free-chess:realism:v1'
+
+const DEFAULT_STATE = {
+  enabled: false,
+  quality: 'medium', // 'low' | 'medium' | 'high'
+  flicker: true,
+  ambientVolume: 50,
+}
+
+export function loadRealismState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return { ...DEFAULT_STATE }
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object') return { ...DEFAULT_STATE }
+    return { ...DEFAULT_STATE, ...parsed }
+  } catch {
+    return { ...DEFAULT_STATE }
+  }
+}
+
+export function saveRealismState(state) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+    return true
+  } catch {
+    return false
+  }
+}

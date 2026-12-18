@@ -1,6 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Chessboard } from 'react-chessboard'
 import { useTheme } from '../theme/ThemeContext'
+import { usePieceSelection } from '../realism/usePieceSelection'
+import { PromotionPicker } from './PromotionPicker'
 
 const SELECTED_STYLE = {
   backgroundColor: 'rgba(255, 215, 0, 0.45)',
@@ -20,13 +22,6 @@ const LEGAL_CAPTURE_STYLE = {
   boxShadow: 'inset 0 0 0 3px rgba(255,255,255,0.8), inset 0 0 0 6px rgba(20,20,20,0.45)',
 }
 
-const PROMOTION_PIECES = ['q', 'r', 'b', 'n']
-const PROMOTION_GLYPHS = {
-  w: { q: '♕', r: '♖', b: '♗', n: '♘' },
-  b: { q: '♛', r: '♜', b: '♝', n: '♞' },
-}
-const PROMOTION_LABELS = { q: 'Queen', r: 'Rook', b: 'Bishop', n: 'Knight' }
-
 export function Board({
   fen,
   turn,
@@ -38,49 +33,16 @@ export function Board({
   arrows = [],
 }) {
   const { styles: themeStyles } = useTheme()
-  const [selectedSquare, setSelectedSquare] = useState(null)
-  const [legalMoves, setLegalMoves] = useState([])
-  const [pendingPromotion, setPendingPromotion] = useState(null)
-
-  function clearSelection() {
-    setSelectedSquare(null)
-    setLegalMoves([])
-  }
-
-  function selectSquare(square) {
-    const moves = legalMovesFrom(square)
-    if (moves.length === 0) {
-      clearSelection()
-      return
-    }
-    setSelectedSquare(square)
-    setLegalMoves(moves)
-  }
-
-  function isPromotionMove(from, to) {
-    return legalMovesFrom(from).some((move) => move.to === to && move.promotion)
-  }
-
-  function attemptMove(from, to) {
-    if (isPromotionMove(from, to)) {
-      setPendingPromotion({ from, to })
-      clearSelection()
-      return false
-    }
-    const result = onMove({ from, to })
-    clearSelection()
-    return result
-  }
-
-  function resolvePromotion(promotion) {
-    if (!pendingPromotion) return
-    onMove({ from: pendingPromotion.from, to: pendingPromotion.to, promotion })
-    setPendingPromotion(null)
-  }
-
-  function cancelPromotion() {
-    setPendingPromotion(null)
-  }
+  const {
+    selectedSquare,
+    legalMoves,
+    pendingPromotion,
+    clearSelection,
+    attemptMove,
+    resolvePromotion,
+    cancelPromotion,
+    handleSquareClick,
+  } = usePieceSelection({ legalMovesFrom, onMove, turn })
 
   const squareStyles = useMemo(() => {
     const styles = {}
@@ -123,26 +85,7 @@ export function Board({
       return Boolean(attemptMove(sourceSquare, targetSquare))
     },
     onSquareClick: ({ square, piece }) => {
-      if (!canInteract) return
-      if (selectedSquare) {
-        if (square === selectedSquare) {
-          clearSelection()
-          return
-        }
-        if (legalMoves.some((legalMove) => legalMove.to === square)) {
-          attemptMove(selectedSquare, square)
-          return
-        }
-        if (piece && piece.pieceType[0] === turn) {
-          selectSquare(square)
-        } else {
-          clearSelection()
-        }
-        return
-      }
-      if (piece && piece.pieceType[0] === turn) {
-        selectSquare(square)
-      }
+      handleSquareClick(square, piece ? { color: piece.pieceType[0] } : null, canInteract)
     },
   }
 
@@ -150,24 +93,7 @@ export function Board({
     <>
       <Chessboard options={options} />
       {pendingPromotion && (
-        <div className="promotion-picker">
-          <p className="promotion-picker__label">Promote to:</p>
-          <div className="promotion-picker__options">
-            {PROMOTION_PIECES.map((piece) => (
-              <button
-                key={piece}
-                type="button"
-                aria-label={PROMOTION_LABELS[piece]}
-                onClick={() => resolvePromotion(piece)}
-              >
-                {PROMOTION_GLYPHS[turn][piece]}
-              </button>
-            ))}
-          </div>
-          <button type="button" className="promotion-picker__cancel" onClick={cancelPromotion}>
-            Cancel
-          </button>
-        </div>
+        <PromotionPicker turn={turn} onResolve={resolvePromotion} onCancel={cancelPromotion} />
       )}
     </>
   )

@@ -6,6 +6,7 @@ import { LearnSection } from './learn/LearnSection'
 import { ThemeProvider } from './theme/ThemeContext'
 import { MusicProvider, useMusic } from './music/MusicContext'
 import { MiniPlayer } from './music/MiniPlayer'
+import { RealismProvider } from './realism/RealismContext'
 import './App.css'
 
 const MODES = {
@@ -49,7 +50,9 @@ function App() {
   return (
     <ThemeProvider>
       <MusicProvider>
-        <AppShell />
+        <RealismProvider>
+          <AppShell />
+        </RealismProvider>
       </MusicProvider>
     </ThemeProvider>
   )

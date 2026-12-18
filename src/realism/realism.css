@@ -1,0 +1,174 @@
+.realism-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #050505;
+  box-shadow: var(--shadow);
+}
+
+.realism-shell canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.realism-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050505;
+  color: #cfd6dc;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.realism-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+.realism-overlay__card {
+  background: var(--panel-bg);
+  color: var(--text-h);
+  padding: 20px 24px;
+  border-radius: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 220px;
+}
+
+.realism-overlay__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.realism-overlay__actions button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.realism-overlay__actions button:last-child {
+  background: transparent;
+  color: var(--text-h);
+}
+
+.realism-settings {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+}
+
+.realism-settings__toggle {
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.realism-settings__panel {
+  margin-top: 8px;
+  background: rgba(15, 15, 15, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 190px;
+}
+
+.realism-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #e4e4e4;
+  font-size: 13px;
+}
+
+.realism-settings__quality {
+  display: flex;
+  gap: 4px;
+}
+
+.realism-settings__quality button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e4e4e4;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+.realism-settings__quality button.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.realism-settings__exit {
+  margin-top: 2px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e4e4e4;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.realism-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: linear-gradient(145deg, #1b1b1d, #0c0c0d);
+  color: #e8e8e8;
+}
+
+.realism-card h3 {
+  margin: 0;
+  color: #f1f1f1;
+}
+
+.realism-card p {
+  margin: 0;
+  color: #b7b7bb;
+  font-size: 13px;
+}
+
+.realism-card__toggle {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f1f1;
+}
+
+.realism-card__toggle.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
