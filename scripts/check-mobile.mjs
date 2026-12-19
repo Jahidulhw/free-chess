@@ -34,6 +34,12 @@ try {
         if (game && (rect.top < -1 || rect.bottom > innerHeight + 1)) issues.push('cropped game')
         if (rect.left < -1 || rect.right > innerWidth + 1 || !rect.width || !rect.height) issues.push('invalid bounds')
         if (square && Math.abs(rect.width - rect.height) > 1) issues.push('distorted board')
+        if (document.querySelector('.realism-shell--immersive')) {
+          const canvas = document.querySelector('.realism-shell canvas').getBoundingClientRect()
+          if (Math.abs(canvas.width - innerWidth) > 1 || Math.abs(canvas.height - innerHeight) > 1) {
+            issues.push('3D does not fill the viewport')
+          }
+        }
         return issues
       }, { selector, square })
       assert.deepEqual(problems, [], selector + ' at ' + width + 'x' + height + ' ' + problems.join(', '))
@@ -81,6 +87,22 @@ try {
   await control('Sit')
   await page.locator('.touch-view').waitFor()
   await fit('.realism-shell canvas')
+  // iPhone Safari may have no element fullscreen API. Keep the same scene
+  // mounted while rotating, entering Immersive and restoring navigation.
+  const original = await page.locator('.realism-shell canvas').elementHandle()
+  await page.locator('.realism-shell').evaluate(el => {
+    Object.defineProperty(el, 'requestFullscreen', { value: undefined })
+    Object.defineProperty(el, 'webkitRequestFullscreen', { value: undefined })
+  })
+  await control('Immersive')
+  assert.ok(await page.locator('.mode-select').isHidden())
+  assert.ok(await page.locator('.realism-controls').isHidden())
+  await fit('.realism-restore')
+  await tap('.realism-restore')
+  await page.locator('.mode-select').waitFor()
+  await page.locator('.realism-controls').waitFor()
+  assert.ok(await original.evaluate(el => el.isConnected))
+  await original.dispose()
   await page.locator('.realism-2d-board').waitFor()
   await control('Board')
   assert.equal(await page.locator('.realism-2d-board').count(), 0)

@@ -189,8 +189,6 @@ function Room({
   // turns it off again.
   const [shiftLock, setShiftLock] = useState(false)
   const lookMode = !touch && !lockUnavailable && shiftLock ? 'locked' : 'drag'
-  const fullscreenAvailable =
-    typeof document !== 'undefined' && Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled)
   // 'idle' | 'cooldown' | 'error' — drives the enter-hint's text when not locked
   const [lockHintState, setLockHintState] = useState('idle')
   // 'none' | 'piece' | 'target' — drives the 3D crosshair's ring style
@@ -202,44 +200,45 @@ function Room({
   // 'walk' | 'sitting-in' | 'seated' | 'standing-up'
   const [seatMode, setSeatMode] = useState('walk')
   const shellRef = useRef(null)
-  const [isFullscreen, setIsFullscreen] = useState(false)
-  const [expanded, setExpanded] = useState(false)
+  const [screenMode, setScreenMode] = useState('normal')
+  const isFullscreen = screenMode !== 'normal'
+  const immersive = screenMode === 'immersive'
   const [overlayHidden, setOverlayHidden] = useState(false)
   const effectiveCanMove = canMove && !pendingPromotion && !isGameOver
   const playing = !isGameOver && !pendingPromotion
 
   const [audio] = useState(createAmbientAudio)
 
-  function toggleFullscreen() {
+  // Size the existing scene to the viewport even when Safari has no
+  // element fullscreen API or the browser declines the request.
+  async function enterFullscreen(mode) {
     const el = shellRef.current
     if (!el) return
-    if (touch && (!fullscreenAvailable || expanded)) {
-      setExpanded((value) => !value)
-      return
+    setPanel(null)
+    setScreenMode(mode)
+    if (document.fullscreenElement || document.webkitFullscreenElement) return
+    const request = el.requestFullscreen || el.webkitRequestFullscreen
+    if (!request) return
+    try {
+      await request.call(el)
+      if (lookMode === 'locked' && !locked) lockRequestRef.current?.()
+    } catch {
+      // The in-page view is already active.
     }
-    const current = document.fullscreenElement || document.webkitFullscreenElement
-    if (!current) {
-      const request = el.requestFullscreen || el.webkitRequestFullscreen
-      request?.call(el)?.catch?.(() => { if (touch) setExpanded(true) })
-      // Try to pick up pointer lock the moment fullscreen actually engages,
-      // while still reasonably close to the gesture that triggered it —
-      // Safari in particular is strict about this, so it may still require
-      // one more click, but this gives it the best shot.
-      if (lookMode === 'locked' && !locked) {
-        const onceFullscreen = () => {
-          document.removeEventListener('fullscreenchange', onceFullscreen)
-          document.removeEventListener('webkitfullscreenchange', onceFullscreen)
-          if (document.fullscreenElement || document.webkitFullscreenElement) {
-            lockRequestRef.current?.()
-          }
-        }
-        document.addEventListener('fullscreenchange', onceFullscreen)
-        document.addEventListener('webkitfullscreenchange', onceFullscreen)
-      }
-    } else {
+  }
+
+  function exitFullscreen() {
+    setPanel(null)
+    setScreenMode('normal')
+    if ((document.fullscreenElement || document.webkitFullscreenElement) === shellRef.current) {
       const exit = document.exitFullscreen || document.webkitExitFullscreen
-      exit?.call(document)
+      exit?.call(document)?.catch?.(() => {})
     }
+  }
+
+  function toggleFullscreen() {
+    if (isFullscreen) exitFullscreen()
+    else enterFullscreen('fullscreen')
   }
 
   // If Pointer Lock keeps failing (not just a one-off Safari hiccup), fall
@@ -259,8 +258,8 @@ function Room({
 
   useEffect(() => {
     function handleFullscreenChange() {
-      const active = Boolean(document.fullscreenElement || document.webkitFullscreenElement)
-      setIsFullscreen(active)
+      const active = (document.fullscreenElement || document.webkitFullscreenElement) === shellRef.current
+      if (!active) setScreenMode('normal')
       // In full screen, ask (Chromium only) to receive Esc ourselves, so a
       // tap of Esc doesn't throw the player out of full screen. Holding Esc
       // still exits (the browser says so on entering full screen), as does
@@ -319,9 +318,11 @@ function Room({
   useEffect(() => {
     function handleKeyDown(e) {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
-      if (e.code === 'KeyF') {
+      if (e.code === 'Escape' && immersive && !locked) {
+        exitFullscreen()
+      } else if (e.code === 'KeyF') {
         e.preventDefault()
-        toggleFullscreen()
+        if (!e.repeat) toggleFullscreen()
       } else if (e.code === 'KeyL') {
         e.preventDefault()
         setRoomLightOn((v) => !v)
@@ -338,7 +339,7 @@ function Room({
       } else if (e.code === 'KeyV' && seatMode === 'seated') {
         e.preventDefault()
         zoomSnapRequestRef.current?.()
-      } else if (e.code === 'Tab' && isFullscreen) {
+      } else if (e.code === 'Tab' && isFullscreen && !immersive) {
         e.preventDefault()
         setOverlayHidden((v) => !v)
       }
@@ -346,7 +347,7 @@ function Room({
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- toggleFullscreen reads shellRef, stable enough
-  }, [isFullscreen, expanded, setRoomLightOn, setBoard2dVisible, seatMode, touch, boardOpen])
+  }, [isFullscreen, immersive, lookMode, locked, setRoomLightOn, setBoard2dVisible, seatMode, touch, boardOpen])
 
   function handleLightSwitchSound(kind) {
     audio.switchToggle(kind)
@@ -393,7 +394,7 @@ function Room({
     'realism-shell',
     isFullscreen && 'realism-shell--fullscreen',
     touch && 'realism-shell--touch',
-    touch && expanded && 'realism-shell--expanded',
+    immersive && 'realism-shell--immersive',
     touch && seatMode === 'seated' && 'realism-shell--seated',
   ].filter(Boolean).join(' ')
 
@@ -442,143 +443,151 @@ function Room({
           onRadioGain={setSpatialGain}
         />
       </Suspense>
-      {touch && playing && !panel && seatMode === 'walk' && <TouchJoystick onMove={moveStick} />}
-      {touch && playing && !panel && seatMode === 'seated' && (
-        <button type="button" className="touch-view" onClick={() => zoomSnapRequestRef.current?.()}>Zoom</button>
-      )}
-      {touch && playing && panel && (
-        <button type="button" className="touch-backdrop" aria-label="Close panel" onClick={() => setPanel(null)} />
-      )}
-      {radioOpen && playing && <RadioPanel onClose={() => setPanel(null)} sharedNote={radioNote} />}
-      {inventory && <MadFeelingOverlay shellRef={shellRef} />}
-      {inventory && !panel && playing && (
-        <InventoryBar inventory={inventory} touch={touch} />
-      )}
-      {lookMode === 'locked' && locked && (
-        <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
-      )}
-      {!touch && (lookMode === 'drag' || locked) && playing && (
-        <>
-          {seatMode === 'walk' && nearSeat && <div className="realism-seat-hint">E to sit</div>}
-          {seatMode === 'seated' && (
-            <div className="realism-seat-hint">E to stand · scroll or V to zoom</div>
-          )}
-        </>
-      )}
-      {lookMode === 'locked' && !locked && !pendingPromotion && !isGameOver && (
-        <div className="realism-enter-hint" onClick={() => lockRequestRef.current?.()}>
-          <p>
-            {lockHintState === 'cooldown' ? '…' : lockHintState === 'error' ? 'Click again' : 'Click to walk in'}
-          </p>
-          <p className="realism-enter-hint__sub">
-            WASD to move · mouse to look · E to sit · click to move a piece · Q to release the mouse · L for
-            lights · R for radio · F for full screen · B for mini board
-          </p>
-        </div>
-      )}
-      {!touch && lookMode === 'drag' && !inventory?.item && playing && (
-        <div className="realism-drag-caption">
-          WASD to move · drag to look · Shift for shift lock · E to sit · click to move a piece · L for lights · R for radio · F for full
-          screen · B for mini board
-        </div>
-      )}
-      {pendingPromotion && (
-        <PromotionPicker turn={turn} onResolve={resolvePromotion} onCancel={cancelPromotion} />
-      )}
-      {isGameOver && (
-        <div className="realism-overlay">
-          <div className="realism-overlay__card">
-            <p>{result}</p>
-            <div className="realism-overlay__actions">
-              <button type="button" onClick={() => {
-                setPanel(null)
-                onRematch()
-              }}>
-                Rematch
-              </button>
-              <button type="button" onClick={onBack ?? (() => setEnabled(false))}>
-                Back
-              </button>
+      <div className="realism-ui">
+        {immersive && (
+          <button type="button" className="realism-restore" aria-label="Show controls" title="Show controls" onClick={exitFullscreen}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6" />
+            </svg>
+          </button>
+        )}
+        {touch && playing && !panel && seatMode === 'walk' && <TouchJoystick onMove={moveStick} />}
+        {touch && playing && !panel && seatMode === 'seated' && (
+          <button type="button" className="touch-view" onClick={() => zoomSnapRequestRef.current?.()}>Zoom</button>
+        )}
+        {touch && playing && panel && (
+          <button type="button" className="touch-backdrop" aria-label="Close panel" onClick={() => setPanel(null)} />
+        )}
+        {radioOpen && playing && <RadioPanel onClose={() => setPanel(null)} sharedNote={radioNote} />}
+        {inventory && <MadFeelingOverlay shellRef={shellRef} />}
+        {inventory && !panel && playing && (
+          <InventoryBar inventory={inventory} touch={touch} />
+        )}
+        {lookMode === 'locked' && locked && (
+          <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
+        )}
+        {!touch && (lookMode === 'drag' || locked) && playing && (
+          <>
+            {seatMode === 'walk' && nearSeat && <div className="realism-seat-hint">E to sit</div>}
+            {seatMode === 'seated' && (
+              <div className="realism-seat-hint">E to stand · scroll or V to zoom</div>
+            )}
+          </>
+        )}
+        {lookMode === 'locked' && !locked && !pendingPromotion && !isGameOver && (
+          <div className="realism-enter-hint" onClick={() => lockRequestRef.current?.()}>
+            <p>
+              {lockHintState === 'cooldown' ? '…' : lockHintState === 'error' ? 'Click again' : 'Click to walk in'}
+            </p>
+            <p className="realism-enter-hint__sub">
+              WASD to move · mouse to look · E to sit · click to move a piece · Q to release the mouse · L for
+              lights · R for radio · F for full screen · B for mini board
+            </p>
+          </div>
+        )}
+        {!immersive && !touch && lookMode === 'drag' && !inventory?.item && playing && (
+          <div className="realism-drag-caption">
+            WASD to move · drag to look · Shift for shift lock · E to sit · click to move a piece · L for lights · R for radio · F for full
+            screen · B for mini board
+          </div>
+        )}
+        {pendingPromotion && (
+          <PromotionPicker turn={turn} onResolve={resolvePromotion} onCancel={cancelPromotion} />
+        )}
+        {isGameOver && (
+          <div className="realism-overlay">
+            <div className="realism-overlay__card">
+              <p>{result}</p>
+              <div className="realism-overlay__actions">
+                <button type="button" onClick={() => {
+                  setPanel(null)
+                  onRematch()
+                }}>
+                  Rematch
+                </button>
+                <button type="button" onClick={onBack ?? (() => setEnabled(false))}>
+                  Back
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-      {sidebar && (touch ? panel === 'game' && playing : isFullscreen && !overlayHidden) && (
-        <div className="realism-fullscreen-overlay">{sidebar}</div>
-      )}
-      {boardOpen && playing && (
-        <Realism2DBoardOverlay
-          onExpand={touch ? () => togglePanel('board') : undefined}
-          enlarged={panel === 'board'}
-          size={board2dSize}
-          onSizeChange={setBoard2dSize}
-          minimized={lookMode === 'locked' && !locked}
-          fullscreen={isFullscreen}
-          fen={fen}
-          turn={turn}
-          checkedKingSquare={checkedKingSquare}
-          canMove={effectiveCanMove}
-          legalMovesFrom={legalMovesFrom}
-          onMove={onMove}
-          boardOrientation={boardOrientation}
-          lastMove={lastMove}
-        />
-      )}
-      {playing && (
-        <div className="realism-controls" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
-          {touch && <ControlButton label="Game" pressed={panel === 'game'} onClick={() => togglePanel('game')} />}
-          <ControlButton label="Lights" hotkey="L" pressed={roomLightOn} onClick={() => setRoomLightOn((v) => !v)} />
-          {!touch && <ControlButton
-            label={isFullscreen ? 'Exit full screen' : 'Full screen'}
-            hotkey="F"
-            pressed={isFullscreen}
-            onClick={toggleFullscreen}
-            disabled={!fullscreenAvailable}
-            title={fullscreenAvailable ? undefined : 'Full screen is not available here'}
-          />}
-          <ControlButton label="Radio" hotkey="R" pressed={radioOpen} onClick={() => (radioOpen ? setPanel(null) : openRadio())} />
-          <ControlButton
-            label={touch ? 'Board' : 'Mini board'}
-            hotkey="B"
-            pressed={boardOpen}
-            onClick={toggleBoard}
+        )}
+        {sidebar && !immersive && (touch ? panel === 'game' && playing : isFullscreen && !overlayHidden) && (
+          <div className="realism-fullscreen-overlay">{sidebar}</div>
+        )}
+        {boardOpen && playing && (
+          <Realism2DBoardOverlay
+            onExpand={touch ? () => togglePanel('board') : undefined}
+            enlarged={panel === 'board'}
+            size={board2dSize}
+            onSizeChange={setBoard2dSize}
+            minimized={lookMode === 'locked' && !locked}
+            fullscreen={isFullscreen}
+            fen={fen}
+            turn={turn}
+            checkedKingSquare={checkedKingSquare}
+            canMove={effectiveCanMove}
+            legalMovesFrom={legalMovesFrom}
+            onMove={onMove}
+            boardOrientation={boardOrientation}
+            lastMove={lastMove}
           />
-          <ControlButton
-            label={seatMode === 'walk' || seatMode === 'standing-up' ? 'Sit' : 'Stand'}
-            hotkey="E"
-            onClick={() => {
-              if (touch) setPanel(null)
-              sitRequestRef.current?.()
-            }}
-            disabled={(seatMode === 'walk' && !nearSeat) || seatMode === 'sitting-in' || seatMode === 'standing-up'}
-            title={seatMode === 'walk' && !nearSeat ? 'Walk up to your chair to sit' : undefined}
+        )}
+        {playing && !immersive && (
+          <div className="realism-controls" onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()}>
+            {touch && <ControlButton label="Game" pressed={panel === 'game'} onClick={() => togglePanel('game')} />}
+            <ControlButton label="Lights" hotkey="L" pressed={roomLightOn} onClick={() => setRoomLightOn((v) => !v)} />
+            {!touch && <ControlButton
+              label={isFullscreen ? 'Exit full screen' : 'Full screen'}
+              hotkey="F"
+              pressed={isFullscreen}
+              onClick={toggleFullscreen}
+            />}
+            <ControlButton label="Radio" hotkey="R" pressed={radioOpen} onClick={() => (radioOpen ? setPanel(null) : openRadio())} />
+            <ControlButton
+              label={touch ? 'Board' : 'Mini board'}
+              hotkey="B"
+              pressed={boardOpen}
+              onClick={toggleBoard}
+            />
+            <ControlButton
+              label={seatMode === 'walk' || seatMode === 'standing-up' ? 'Sit' : 'Stand'}
+              hotkey="E"
+              onClick={() => {
+                if (touch) setPanel(null)
+                sitRequestRef.current?.()
+              }}
+              disabled={(seatMode === 'walk' && !nearSeat) || seatMode === 'sitting-in' || seatMode === 'standing-up'}
+              title={seatMode === 'walk' && !nearSeat ? 'Walk up to your chair to sit' : undefined}
+            />
+            <ControlButton label="Immersive" onClick={() => enterFullscreen('immersive')} />
+            {lookMode === 'locked' &&
+              (locked ? (
+                <ControlButton label="Shift lock off" hotkey="⇧" onClick={() => document.exitPointerLock()} />
+              ) : (
+                <ControlButton
+                  label="Walk in"
+                  onClick={() => lockRequestRef.current?.()}
+                  disabled={lockHintState === 'cooldown'}
+                />
+              ))}
+            {!touch && lockUnavailable && (
+              <span className="realism-controls__note">Open in Chrome/Edge for full controls</span>
+            )}
+          </div>
+        )}
+        {playing && !immersive && (
+          <RealismSettingsPanel
+            onUse2D={onUse2D}
+            touch={touch}
+            open={panel === 'settings'}
+            onToggle={() => togglePanel('settings')}
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={toggleFullscreen}
+            onLeave={onBack}
           />
-          {lookMode === 'locked' &&
-            (locked ? (
-              <ControlButton label="Shift lock off" hotkey="⇧" onClick={() => document.exitPointerLock()} />
-            ) : (
-              <ControlButton
-                label="Walk in"
-                onClick={() => lockRequestRef.current?.()}
-                disabled={lockHintState === 'cooldown'}
-              />
-            ))}
-          {!touch && lockUnavailable && (
-            <span className="realism-controls__note">Open in Chrome/Edge for full controls</span>
-          )}
-        </div>
-      )}
-      {playing && (
-        <RealismSettingsPanel
-          onUse2D={onUse2D}
-          touch={touch}
-          open={panel === 'settings'}
-          onToggle={() => togglePanel('settings')}
-          isFullscreen={isFullscreen || expanded}
-          onToggleFullscreen={toggleFullscreen}
-          onLeave={onBack}
-        />
-      )}
+        )}
+      </div>
     </div>
   )
 }

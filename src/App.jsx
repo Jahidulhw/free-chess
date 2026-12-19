@@ -10,6 +10,7 @@ import { MiniPlayer } from './music/MiniPlayer'
 import { RealismProvider } from './realism/RealismContext'
 import { test3D } from './realism/sceneDiagnostics'
 import { ControlModeButton } from './realism/ControlModeButton'
+import { InstallTip } from './InstallTip'
 import './App.css'
 import './responsive.css'
 
@@ -63,6 +64,7 @@ function AppShell() {
             </button>
           ))}
         </nav>
+        {!test3D && <InstallTip key={mode} />}
       </header>
       <main>
         <Component key={mode} onPlayLocal={() => setMode('local')} />

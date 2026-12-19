@@ -22,10 +22,51 @@
 }
 
 .realism-shell--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
   aspect-ratio: unset;
-  width: 100vw;
   height: 100vh;
+  height: 100dvh;
   border-radius: 0;
+}
+
+.realism-ui {
+  display: contents;
+}
+
+/* Let the scene reach the edges. Only the controls need safe margins. */
+.realism-shell--fullscreen .realism-ui {
+  display: block;
+  position: absolute;
+  inset: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  container-type: size;
+  pointer-events: none;
+}
+
+:where(.realism-ui > *) {
+  pointer-events: auto;
+}
+
+.realism-restore {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 26;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  color: #fff;
+  background: #101714cd;
+  box-shadow: 0 2px 8px #0004;
+}
+
+.realism-restore:hover {
+  background: #245f40;
 }
 
 .realism-fullscreen-overlay {

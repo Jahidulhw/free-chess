@@ -1,0 +1,27 @@
+.install-tip {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 12px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.install-tip button {
+  flex: 0 0 44px;
+  min-height: 44px;
+  border: 0;
+  color: var(--text);
+  background: transparent;
+  font-size: 22px;
+}
+
+/* A shared link can start in the lobby and enter a game without changing tabs. */
+.app:has(.game-layout) .install-tip {
+  display: none;
+}

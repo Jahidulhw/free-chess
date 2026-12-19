@@ -296,8 +296,17 @@
 
 .app:has(.realism-shell--touch) .mini-player,
 .game-layout:has(.realism-shell--touch) .game-layout__sidebar,
-.app:has(.realism-shell--expanded) :is(.app__header, .game-status) {
+.app:has(.realism-shell--fullscreen) :is(.app__header, .game-status, .mini-player, .game-layout__sidebar) {
   display: none;
+}
+
+/* A size container can otherwise constrain a fixed-position scene. */
+.game-layout:has(.realism-shell--fullscreen) {
+  container-type: normal;
+}
+
+.app:has(.realism-shell--fullscreen) {
+  padding: 0;
 }
 
 .game-layout:has(.realism-shell--touch) .game-layout__board {
@@ -342,6 +351,11 @@
   color: #fff;
   border: 1px solid #ffffff30;
   border-radius: 8px;
+}
+
+.realism-shell--touch .realism-controls__btn {
+  font-size: clamp(11px, 3.3cqw, 15px);
+  white-space: nowrap;
 }
 
 .realism-shell--touch .realism-controls__btn.active,
@@ -473,9 +487,18 @@
 
 /* Keep the last rank clear of Zoom and inventory on near-square tablets. */
 @container (min-aspect-ratio: 3/4) and (max-aspect-ratio: 5/3) {
-  .realism-shell--seated .realism-canvas-wrapper {
+  .realism-shell--seated:not(.realism-shell--immersive) .realism-canvas-wrapper {
     height: calc(100% - var(--bar) - 68px) !important;
   }
+}
+
+.realism-shell--immersive .realism-canvas-wrapper {
+  top: 0;
+  height: 100% !important;
+}
+
+.realism-shell--immersive.realism-shell--touch .realism-2d-board:not([data-enlarged="true"]) {
+  top: 6px;
 }
 
 @container (max-width: 380px) {
@@ -485,7 +508,7 @@
 
 /* Put navigation beside the game to recover board height on short screens. */
 @media (max-height: 500px) and (min-width: 540px) {
-  .app:has(.game-layout):not(:has(.realism-shell--expanded)) {
+  .app:has(.game-layout):not(:has(.realism-shell--fullscreen)) {
     display: grid;
     grid-template-columns: 68px minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;

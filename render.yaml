@@ -19,13 +19,14 @@ services:
         source: /*
         destination: /index.html
     headers:
-      # The page itself must always be re-checked, so a new deploy (with new
-      # hashed asset names) is picked up on the next load instead of a
-      # browser keeping an old cached copy.
+      # Revalidate the page and install metadata on each request.
       - path: /
         name: Cache-Control
         value: no-cache
       - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /manifest.json
         name: Cache-Control
         value: no-cache
       # Vite's built files have a content hash in their names, so they can be
