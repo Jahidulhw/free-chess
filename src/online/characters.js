@@ -78,6 +78,20 @@ export const CHARACTERS = [
     headwear: 'none',
     eyes: 'normal',
   },
+  {
+    id: 'red-zip',
+    name: 'Red Zip',
+    blurb: 'Center-parted hair, a trimmed beard and a red quarter-zip.',
+    model: '/realism/models/players/RedZip.glb',
+    skin: '#603a27',
+    shirt: '#b81a31',
+    shortSleeves: true,
+    pants: '#1e1d22',
+    shoes: '#e8e4dc',
+    accent: '#121216',
+    headwear: 'none',
+    eyes: 'normal',
+  },
 ]
 
 export const DEFAULT_CHARACTER_ID = CHARACTERS[0].id
