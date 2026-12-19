@@ -29,7 +29,7 @@ function VapeIcon() {
   )
 }
 
-export function InventoryBar({ inventory }) {
+export function InventoryBar({ inventory, touch }) {
   const { item, eating, dispatch } = inventory
   useEffect(() => {
     function handleKey(event) {
@@ -47,8 +47,8 @@ export function InventoryBar({ inventory }) {
   const food = item === 'sandwich'
   const pad = item === 'controller'
   const vape = item === 'vape'
-  const foodAction = eating && food ? 'Nom nom…' : food ? 'Eat · G' : 'Popeyes'
-  const vapeAction = eating && vape ? 'Hhhaaah…' : vape ? 'Hit · G' : 'Mad Labs'
+  const foodAction = eating && food ? 'Nom nom…' : food ? (touch ? 'Eat' : 'Eat · G') : 'Popeyes'
+  const vapeAction = eating && vape ? 'Hhhaaah…' : vape ? (touch ? 'Hit' : 'Hit · G') : 'Mad Labs'
   return (
     <div className="online-inventory" data-online-inventory="" role="group" aria-label="Inventory">
       <button type="button" data-slot="1" aria-pressed={food} disabled={eating}
@@ -65,7 +65,7 @@ export function InventoryBar({ inventory }) {
         onClick={() => dispatch('controller')}>
         <kbd>2</kbd>
         <img src="/realism/models/items/controller.webp" alt="" draggable="false" />
-        <span>{pad ? 'Stow · 2' : 'Xbox'}</span>
+        <span>{pad ? (touch ? 'Stow' : 'Stow · 2') : 'Xbox'}</span>
       </button>
       <button type="button" data-slot="3" aria-pressed={vape} disabled={eating}
         aria-label={`Mad Labs vape, ${vape ? vapeAction : 'equip'}`}
@@ -75,6 +75,9 @@ export function InventoryBar({ inventory }) {
         <VapeIcon />
         <span aria-live="polite">{vapeAction}</span>
       </button>
+      {touch && (food || vape) && !eating && (
+        <button type="button" className="touch-stow" onClick={() => dispatch(item)}>Stow</button>
+      )}
     </div>
   )
 }

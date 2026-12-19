@@ -122,6 +122,12 @@ export function MusicSection() {
                 onDrop={() => handleDrop(index)}
               >
                 <span className="music-playlist__handle" aria-hidden="true">⠿</span>
+                {playlist.length > 1 && (
+                  <button type="button" className="music-playlist__raise" disabled={!index}
+                    aria-label="Move track up" onClick={() => reorderTrack(index, index - 1)}>
+                    ↑
+                  </button>
+                )}
                 <button
                   type="button"
                   className="music-playlist__play"

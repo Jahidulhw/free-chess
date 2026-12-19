@@ -503,6 +503,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
     <div className="game-layout">
       <div className="game-layout__board">
         <RealismGameShell
+          showInvite={net.status === 'waiting'}
           fen={fen}
           turn={turn}
           checkedKingSquare={checkedKingSquare}

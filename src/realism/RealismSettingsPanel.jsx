@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useRealism } from './RealismContext'
 
 const QUALITY_OPTIONS = [
@@ -7,7 +6,7 @@ const QUALITY_OPTIONS = [
   { value: 'high', label: 'High' },
 ]
 
-export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
+export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen, touch, open, onToggle, onLeave }) {
   const {
     quality,
     setQuality,
@@ -21,12 +20,11 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
     scaresEnabled,
     setScaresEnabled,
   } = useRealism()
-  const [open, setOpen] = useState(false)
 
   return (
     <div className={`realism-settings${open ? ' realism-settings--open' : ''}`}>
-      <button type="button" className="realism-settings__toggle" onClick={() => setOpen((v) => !v)}>
-        ⚙ Realism settings
+      <button type="button" className="realism-settings__toggle" aria-label="Realism settings" aria-expanded={open} onClick={onToggle}>
+        ⚙{!touch && ' Realism settings'}
       </button>
       {open && (
         <div className="realism-settings__panel">
@@ -55,8 +53,8 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
             />
           </div>
           <div className="realism-settings__row">
-            <span>Mouse look</span>
-            <span>Free cursor · Shift for shift lock</span>
+            <span>{touch ? 'Controls' : 'Mouse look'}</span>
+            <span>{touch ? 'Drag stick to walk · Swipe to look · Tap to play' : 'Free cursor · Shift for shift lock'}</span>
           </div>
           <div className="realism-settings__row">
             <label htmlFor="realism-scares">Scares</label>
@@ -92,8 +90,8 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
               {isFullscreen ? 'Exit full screen' : 'Full screen'}
             </button>
           )}
-          <button type="button" className="realism-settings__exit" onClick={() => setEnabled(false)}>
-            Exit Realism Mode
+          <button type="button" className="realism-settings__exit" onClick={onLeave ?? (() => setEnabled(false))}>
+            {onLeave ? 'Leave game' : 'Exit Realism Mode'}
           </button>
         </div>
       )}

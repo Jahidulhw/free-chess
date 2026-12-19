@@ -31,6 +31,7 @@ export function RealismWalkController({
   onLockStateChange,
   onLockKeepsFailing,
   seated = false,
+  movement,
 }) {
   const { camera, gl } = useThree()
   // Dev-only handle for automated tests (camera position checks).
@@ -49,7 +50,9 @@ export function RealismWalkController({
   // Mirrored into a ref so callbacks that are only ever (re)bound once can
   // still see the current mode without going stale.
   const mouseLookRef = useRef(mouseLook)
-  mouseLookRef.current = mouseLook
+  useEffect(() => {
+    mouseLookRef.current = mouseLook
+  }, [mouseLook])
 
   // 'idle' | 'pending' | 'locked' | 'cooldown' | 'error'
   const lockStateRef = useRef('idle')
@@ -155,40 +158,44 @@ export function RealismWalkController({
     const dom = gl.domElement
     function handlePointerDown(e) {
       // A press on one of your pieces drags the piece, not the camera
-      if (e.button !== 0 || dragStateRef.current.pieceDrag) return
+      if (e.button !== 0 || dragStateRef.current.pieceDrag || dragStateRef.current.dragging) return
+      dragStateRef.current.pointerId = e.pointerId
       dragStateRef.current.dragging = true
       dragStateRef.current.didDrag = false
       dragLastRef.current = { x: e.clientX, y: e.clientY }
       dom.setPointerCapture?.(e.pointerId)
     }
     function handlePointerMove(e) {
-      if (!dragStateRef.current.dragging || dragStateRef.current.pieceDrag) return
+      if (!dragStateRef.current.dragging || dragStateRef.current.pointerId !== e.pointerId) return
       const dx = e.clientX - dragLastRef.current.x
       const dy = e.clientY - dragLastRef.current.y
+      // Measure the whole swipe, including slow drags with tiny event deltas.
+      if (!dragStateRef.current.didDrag && Math.hypot(dx, dy) <= DRAG_THRESHOLD) return
+      dragStateRef.current.didDrag = true
       dragLastRef.current = { x: e.clientX, y: e.clientY }
-      if (!dragStateRef.current.didDrag && Math.abs(dx) + Math.abs(dy) > DRAG_THRESHOLD) {
-        dragStateRef.current.didDrag = true
-      }
-      if (!dragStateRef.current.didDrag) return
       const euler = dragEulerRef.current
       euler.setFromQuaternion(camera.quaternion, 'YXZ')
-      const look = LOOK_SPEED * (1 - 0.35 * madIntensity())
+      const speed = e.pointerType === 'touch' ? 2.2 / Math.min(dom.clientWidth, dom.clientHeight) : LOOK_SPEED
+      const look = speed * (1 - 0.35 * madIntensity())
       euler.y -= dx * look
       euler.x -= dy * look
       euler.x = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, euler.x))
       camera.quaternion.setFromEuler(euler)
     }
     function handlePointerUp(e) {
+      if (dragStateRef.current.pointerId !== e.pointerId) return
       dragStateRef.current.dragging = false
-      dom.releasePointerCapture?.(e.pointerId)
+      dragStateRef.current.pointerId = null
     }
     dom.addEventListener('pointerdown', handlePointerDown)
     window.addEventListener('pointermove', handlePointerMove)
     window.addEventListener('pointerup', handlePointerUp)
+    dom.addEventListener('lostpointercapture', handlePointerUp)
     return () => {
       dom.removeEventListener('pointerdown', handlePointerDown)
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerup', handlePointerUp)
+      dom.removeEventListener('lostpointercapture', handlePointerUp)
     }
   }, [mouseLook, camera, gl, dragStateRef])
 
@@ -213,7 +220,7 @@ export function RealismWalkController({
     }
   }, [])
 
-  useFrame((_, delta) => {
+  useFrame(({ camera }, delta) => {
     // Mouse-look feels a bit slower and floaty during the Mad Labs feeling
     if (controlsRef.current) controlsRef.current.pointerSpeed = 1 - 0.35 * madIntensity()
     // Seated: RealismSeatController owns camera position/rotation entirely
@@ -229,8 +236,9 @@ export function RealismWalkController({
     if (forward.lengthSq() > 0) forward.normalize()
     right.crossVectors(forward, camera.up).normalize()
 
-    let moveX = 0
-    let moveZ = 0
+    const stick = movement.current
+    let moveX = forward.x * stick.forward + right.x * stick.x
+    let moveZ = forward.z * stick.forward + right.z * stick.x
     if (keys.KeyW || keys.ArrowUp) {
       moveX += forward.x
       moveZ += forward.z
@@ -250,7 +258,7 @@ export function RealismWalkController({
 
     const len = Math.hypot(moveX, moveZ)
     if (len > 0.0001) {
-      const step = MOVE_SPEED * delta
+      const step = MOVE_SPEED * Math.min(delta, 0.1) * Math.min(1, len)
       // Shared room rules (walls, table, chairs) — same code for both
       // mouse-look modes, standing up, and the online avatar
       const next = stepWithCollision(

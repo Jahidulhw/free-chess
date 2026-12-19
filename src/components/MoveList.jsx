@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 
 export function MoveList({ history }) {
-  const endRef = useRef(null)
+  const rowsRef = useRef(null)
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: 'nearest' })
+    const rows = rowsRef.current
+    if (rows) rows.scrollTop = rows.scrollHeight
   }, [history.length])
 
   const pairs = []
@@ -22,7 +23,7 @@ export function MoveList({ history }) {
       {pairs.length === 0 ? (
         <p className="move-list__empty">No moves yet</p>
       ) : (
-        <ol className="move-list__rows">
+        <ol ref={rowsRef} className="move-list__rows">
           {pairs.map((pair) => (
             <li key={pair.number} className="move-list__row">
               <span className="move-list__number">{pair.number}.</span>
@@ -32,7 +33,6 @@ export function MoveList({ history }) {
           ))}
         </ol>
       )}
-      <div ref={endRef} />
     </div>
   )
 }

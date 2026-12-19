@@ -1,0 +1,346 @@
+.music-playlist__raise {
+  display: none;
+}
+
+/* Use the live viewport, including browser chrome and safe insets. Long
+   pages scroll normally. During play only the controls need to scroll. */
+@media (any-pointer: coarse), (max-width: 960px), (max-height: 700px) {
+  .app {
+    --gutter: clamp(6px, 2vw, 16px);
+    padding: max(8px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+    max-width: 1200px;
+    overflow-wrap: anywhere;
+  }
+
+  .app__header {
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+
+  .app__header h1 { font-size: 22px; }
+  .mode-select { gap: 2px; padding: 3px; }
+  .mode-select button { padding: 6px 10px; font-size: 14px; }
+  .app button { touch-action: manipulation; }
+  .app input:not([type='range']) { font-size: 16px; min-width: 0; }
+  .app input[type='range'] { min-width: 0; min-height: 32px; }
+  .app :is(.mode-select, .lesson-card, .lesson-panel, .learn-home__tabs, .game-controls,
+    .color-choice, .music-playlist, .theme-editor, .online-lobby) button { min-height: 40px; }
+
+  .app:has(.game-layout) {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: min(100dvh, var(--visible-height, 100dvh));
+  }
+
+  .app:has(.game-layout) main,
+  .lesson {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+  }
+
+  .game-layout {
+    container-type: size;
+    flex: 1;
+    flex-wrap: nowrap;
+    min-height: 0;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .game-layout__board {
+    gap: 4px;
+    flex: 1 1 0;
+    height: 100%;
+  }
+
+  /* Measure after navigation, lesson title and player take their space. */
+  .game-layout .board-wrapper {
+    width: min(100%, max(100px, 100cqh - 34px));
+    flex: none;
+  }
+
+  .game-status {
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.35;
+    min-height: 0;
+    overflow-y: auto;
+    max-height: 3em;
+  }
+
+  .game-layout__sidebar {
+    flex: 0 1 clamp(222px, 34%, 340px);
+    min-width: 0;
+    min-height: 0;
+    max-height: 100%;
+    gap: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .game-layout__sidebar > * { flex: none; }
+  .color-choice, .strength-slider, .game-controls, .move-list, .lesson-panel { padding: 10px; }
+  .game-controls { gap: 4px; font-size: 14px; }
+  .color-choice { flex-wrap: wrap; gap: 4px; }
+  .color-choice__options button { padding: 4px 8px; }
+  .lesson__top { flex-wrap: nowrap; gap: 8px; margin-bottom: 8px; }
+  .lesson__back { flex: none; }
+  .lesson__title { font-size: 16px; line-height: 1.2; }
+  .lesson-panel__actions, .lesson-card__actions, .theme-editor__colors { flex-wrap: wrap; }
+  .lesson-card__actions { max-width: 100%; }
+  .lesson-card__actions button { padding: 5px 10px; }
+  .learn-home__search { max-width: 100%; }
+  .learn-home__tabs { max-width: 100%; flex-wrap: wrap; }
+  .theme-card__name { max-width: 100%; }
+  .board-wrapper--preview, .online-preview canvas { pointer-events: none; }
+  .music-add-row__youtube, .online-lobby__main, .online-lobby__preview { min-width: 0; }
+  .online-preview, .online-preview-loading { height: min(380px, 60dvh) !important; }
+  .promotion-picker__options { width: min(96%, 248px); gap: 4px; }
+  .promotion-picker__options button { flex: 1; min-width: 0; height: auto; aspect-ratio: 1; padding: 0; }
+  .promotion-picker { gap: 4px; }
+
+  .app--with-player:not(:has(.game-layout)) { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
+  .mini-player {
+    padding: 5px max(8px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+    max-height: 32dvh;
+    overflow-y: auto;
+  }
+
+  .app:has(.game-layout) .mini-player { position: static; padding: 4px 0 0; margin-top: 4px; }
+  .mini-player__expand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-player__row { gap: 4px 8px; }
+  .mini-player__controls { gap: 4px; }
+  .mini-player__controls button, .mini-player__collapse { min-width: 38px; padding: 4px; height: 38px; }
+  .mini-player__volume input[type='range'] { width: 80px; }
+}
+
+@media (max-width: 600px) {
+  .app__header { justify-content: center; }
+  .app:has(.game-layout) h1, .mode-select button span { display: none; }
+  .mode-select { width: 100%; }
+  .mode-select button { flex: 1 1 auto; padding-inline: 2px; font-size: clamp(12px, 3.7vw, 15px); white-space: nowrap; }
+  .lesson-card { padding: 12px; gap: 8px; }
+  .theme-grid { gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(110px, 100%), 1fr)); }
+  .theme-editor { padding: 10px; }
+  .music-playlist__row { gap: 4px; padding: 4px; }
+  .music-playlist__row button { min-width: 38px; }
+}
+
+@media (max-width: 520px) {
+  .mini-player__row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+  }
+  .mini-player__controls { grid-area: 2 / 1 / 3 / 3; }
+  .mini-player__collapse { grid-area: 2 / 3; }
+  .mini-player__volume { grid-column: 2 / 4; }
+}
+
+@media (any-pointer: coarse) {
+  .music-playlist__handle { display: none; }
+  .music-playlist__raise {
+    display: block;
+    background: transparent;
+    color: var(--text-h);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .app button, .board-wrapper { -webkit-user-select: none; user-select: none; }
+}
+
+@media (max-width: 539px), (orientation: portrait) and (max-width: 960px), (orientation: portrait) and (any-pointer: coarse) {
+  .game-layout { flex-direction: column; align-items: center; gap: 8px; }
+  .game-layout__board { width: 100%; height: auto; flex: none; }
+  .game-layout .board-wrapper { width: min(100%, 800px, max(100px, 100cqh - clamp(108px, 28cqh, 290px))); }
+  .game-layout__sidebar { width: 100%; max-width: 800px; flex: 1; }
+}
+
+@media (max-height: 500px) {
+  .app__header { margin-bottom: 4px; }
+  .app__header h1 { display: none; }
+  .mode-select { margin: auto; padding: 1px; }
+  .app .mode-select button { min-height: 36px; padding-block: 3px; }
+  .lesson__top { margin-bottom: 4px; }
+  .lesson__title { font-size: 14px; }
+  .lesson__back { padding-block: 3px; }
+  .game-layout { gap: 6px; }
+  .mini-player__track { flex-basis: 80px; }
+}
+
+/* The room has its own Game panel and radio. Keep the whole remaining
+   viewport available for the canvas, even when a playlist is loaded. */
+.app:has(.realism-shell--touch) {
+  max-width: none;
+}
+
+.app:has(.realism-shell--touch) .mini-player,
+.game-layout:has(.realism-shell--touch) .game-layout__sidebar,
+.app:has(.realism-shell--expanded) :is(.app__header, .game-status) {
+  display: none;
+}
+
+.game-layout:has(.realism-shell--touch) .game-layout__board {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+}
+
+.realism-shell.realism-shell--touch {
+  --bar: 48px;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  container-type: size;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.realism-shell--touch .realism-canvas-wrapper {
+  top: var(--bar);
+  height: calc(100% - var(--bar)) !important;
+}
+
+.realism-shell--touch .realism-controls {
+  top: 3px;
+  left: 3px;
+  right: 48px;
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+
+.realism-shell--touch .realism-controls__btn,
+.realism-shell--touch .realism-settings__toggle,
+.touch-view {
+  justify-content: center;
+  min-height: 42px;
+  padding: 2px;
+  font-size: clamp(12px, 3.5cqw, 15px);
+  flex: 1 1 0;
+  background: #232629;
+  color: #fff;
+  border: 1px solid #ffffff30;
+  border-radius: 8px;
+}
+
+.realism-shell--touch .realism-controls__btn.active,
+.realism-shell--touch .realism-settings--open .realism-settings__toggle {
+  background: #245f40;
+  border-color: #72cf99;
+  box-shadow: none;
+}
+
+.realism-shell--touch kbd, .realism-shell--touch .realism-2d-board__resize { display: none; }
+.realism-shell--touch .realism-settings { top: 3px; right: 3px; }
+.realism-shell--touch .realism-settings__toggle { width: 42px; font-size: 22px; }
+
+.touch-joystick {
+  position: absolute;
+  width: clamp(80px, min(28cqw, 38cqh), 144px);
+  aspect-ratio: 1;
+  left: 4%;
+  bottom: 5%;
+  border-radius: 50%;
+  border: 2px solid #ffffff70;
+  background: #151b22a6;
+  box-shadow: 0 2px 10px #0006, inset 0 0 0 8px #ffffff0a;
+  touch-action: none;
+}
+
+.touch-joystick::after {
+  content: '';
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: #ffffffe0;
+  box-shadow: 0 1px 6px #0009;
+  transform: translate(var(--x, 0), var(--y, 0));
+}
+
+.touch-view {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  font-weight: 600;
+  min-width: 60px;
+}
+
+.touch-backdrop {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  background: #0007;
+  border: 0;
+  z-index: 12;
+}
+
+.realism-shell--touch .realism-2d-board {
+  --board-size: min(100cqw, 100cqh - var(--bar), 800px);
+  inset: var(--bar) 0 0;
+  margin: auto;
+  width: var(--board-size) !important;
+  height: var(--board-size) !important;
+  padding: 3px;
+}
+
+.realism-shell--touch .realism-settings__panel,
+.realism-shell--touch .realism-fullscreen-overlay,
+.realism-shell--touch .realism-radio {
+  position: absolute;
+  inset: calc(var(--bar) + 2px) 4px auto auto;
+  margin: 0;
+  width: min(360px, 100cqw - 8px);
+  max-width: none;
+  max-height: calc(100cqh - var(--bar) - 6px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #141515f5;
+}
+
+.realism-shell--touch .realism-settings__panel { top: calc(var(--bar) - 1px); right: 1px; }
+.realism-shell--touch .realism-fullscreen-overlay { right: auto; left: 4px; color: var(--text); background: var(--bg); }
+.realism-shell--touch :is(.realism-settings__panel, .realism-radio, .realism-fullscreen-overlay) > * { flex: none; }
+.realism-shell--touch :is(.realism-settings__panel, .realism-radio) button { min-height: 38px; }
+.realism-shell--touch .realism-settings input[type='checkbox'] { width: 22px; height: 22px; }
+.realism-shell--touch input { user-select: text; -webkit-user-select: text; }
+.realism-shell--touch .realism-radio__list { max-height: none; }
+.realism-shell--touch .online-inventory { bottom: 6px; right: 6px; gap: 3px; }
+.realism-shell--touch .online-inventory button { width: clamp(54px, 18cqw, 80px); padding: 3px; font-size: 11px; }
+.realism-shell--touch .online-inventory :is(img, svg) { height: clamp(24px, 6cqh, 40px); }
+.realism-shell--touch .online-inventory .touch-stow {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  min-height: 38px;
+  font-size: 13px;
+}
+
+/* Keep the last rank clear of Zoom and inventory on near-square tablets. */
+@container (min-aspect-ratio: 3/4) and (max-aspect-ratio: 5/3) {
+  .realism-shell--seated .realism-canvas-wrapper {
+    height: calc(100% - var(--bar) - 68px) !important;
+  }
+}
+
+@container (max-width: 380px) {
+  .realism-settings__quality button { padding-inline: 6px; }
+  .realism-settings__row { gap: 4px; }
+}
+
+/* Put navigation beside the game to recover board height on short screens. */
+@media (max-height: 500px) and (min-width: 540px) {
+  .app:has(.game-layout):not(:has(.realism-shell--expanded)) {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 6px;
+  }
+  .app:has(.game-layout) .mode-select { width: 100%; flex-direction: column; }
+  .app:has(.game-layout) .mode-select button { font-size: 13px; padding-inline: 1px; }
+  .app:has(.game-layout) .mode-select span { display: none; }
+  .app:has(.game-layout) .mini-player { grid-column: 1 / -1; }
+  .game-layout__sidebar { max-width: 44%; }
+}

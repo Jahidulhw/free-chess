@@ -85,9 +85,9 @@ export const SEAT_ZOOM_SNAP_SECONDS = 0.35
 
 // The camera pose (eye height, forward/back position, and the pitch that
 // keeps it aimed at the board) for a given zoom blend t in [0, 1].
-export function seatPoseForZoom(t) {
+export function seatPoseForZoom(t, topDownZ = SEAT_TOPDOWN_Z) {
   const height = SEAT_EYE_HEIGHT + (SEAT_TOPDOWN_EYE_HEIGHT - SEAT_EYE_HEIGHT) * t
-  const z = SEAT_POSITION[2] + (SEAT_TOPDOWN_Z - SEAT_POSITION[2]) * t
+  const z = SEAT_POSITION[2] + (topDownZ - SEAT_POSITION[2]) * t
   const pitch = -Math.atan((height - TABLE_PLAY_SURFACE_Y) / (z - TABLE_CENTER_Z))
   return { height, z, pitch }
 }

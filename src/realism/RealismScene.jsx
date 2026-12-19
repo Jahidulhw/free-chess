@@ -158,6 +158,8 @@ export function RealismScene({
   radioPlaying,
   onRadioClick,
   onRadioGain,
+  movement,
+  touch,
 }) {
   const shadowsOn = quality !== 'low'
   const highQuality = quality === 'high'
@@ -216,8 +218,10 @@ export function RealismScene({
         onLockStateChange={onLockStateChange}
         onLockKeepsFailing={onLockKeepsFailing}
         seated={seated}
+        movement={movement}
       />
       <RealismSeatController
+        touch={touch}
         sitRequestRef={sitRequestRef}
         zoomSnapRequestRef={zoomSnapRequestRef}
         onNearSeatChange={onNearSeatChange}

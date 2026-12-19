@@ -1,8 +1,9 @@
 const STORAGE_KEY = 'free-chess:realism:v1'
+const touch = typeof window !== 'undefined' && window.matchMedia('(any-pointer: coarse)').matches
 
 const DEFAULT_STATE = {
   enabled: false,
-  quality: 'medium', // 'low' | 'medium' | 'high'
+  quality: touch ? 'low' : 'medium',
   flicker: true,
   ambientVolume: 50,
   roomLightOn: false,
@@ -10,7 +11,7 @@ const DEFAULT_STATE = {
   board2dVisible: true,
   board2dSize: 'medium', // 'small' | 'medium' | 'large'
   scaresEnabled: true,
-  seatZoomT: 0, // 0 = natural seated view, 1 = near top-down
+  seatZoomT: touch ? 1 : 0, // 0 = natural seated view, 1 = near top-down
 }
 
 export function loadRealismState() {

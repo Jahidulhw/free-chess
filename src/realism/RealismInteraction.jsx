@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Box3, Plane, Raycaster, Vector2, Vector3 } from 'three'
-import { SQUARE_SIZE, BOARD_SIZE, squareFromRowCol } from './boardGeometry'
+import { SQUARE_SIZE, BOARD_SIZE, BOARD_BASE_THICKNESS, BOARD_THICKNESS, squareFromRowCol } from './boardGeometry'
 import {
   TABLE_CENTER_X,
   TABLE_CENTER_Z,
@@ -21,8 +21,8 @@ const RADIO_BOX = new Box3(
   new Vector3(RADIO_POSITION[0] - 0.22, 0, RADIO_POSITION[2] - 0.27),
   new Vector3(RADIO_POSITION[0] + 0.22, RADIO_CRATE_HEIGHT + 0.5, RADIO_POSITION[2] + 0.27),
 )
-// Matches the board's actual resting height (sceneConstants.BOARD_GROUP_POSITION),
-// not the bare table slab, so the hit-test plane lines up with what's drawn.
+// Aim at the tops of the squares, including at a shallow seated angle.
+const SQUARE_Y = TABLE_PLAY_SURFACE_Y + BOARD_BASE_THICKNESS + BOARD_THICKNESS
 const TABLE_CENTER = new Vector3(TABLE_CENTER_X, TABLE_PLAY_SURFACE_Y, TABLE_CENTER_Z)
 
 // With the pointer locked for look-around, there's no cursor position to
@@ -60,7 +60,7 @@ export function RealismInteraction({
   const { camera, gl } = useThree()
   const raycasterRef = useRef(new Raycaster())
   const ndcRef = useRef(new Vector2())
-  const planeRef = useRef(new Plane(new Vector3(0, 1, 0), -TABLE_PLAY_SURFACE_Y))
+  const planeRef = useRef(new Plane(new Vector3(0, 1, 0), -SQUARE_Y))
   const switchPlaneRef = useRef(new Plane(new Vector3(1, 0, 0), -LIGHT_SWITCH_X))
   const pointerNdcRef = useRef(null)
   const hoverScratchRef = useRef(new Vector3())
@@ -139,7 +139,9 @@ export function RealismInteraction({
   // pieces, drag, release on the target square. The camera doesn't turn
   // during a piece drag (RealismWalkController checks pieceDrag).
   const latest = useRef({})
-  latest.current = { board, turn, canMove, selectedSquare, legalTargets, boardOrientation, onPieceGrab, onPieceDrop }
+  useLayoutEffect(() => {
+    latest.current = { board, turn, canMove, selectedSquare, legalTargets, boardOrientation, onPieceGrab, onPieceDrop }
+  })
   useEffect(() => {
     if (mouseLook !== 'drag' || !dragStateRef) return undefined
     const dom = gl.domElement
@@ -154,18 +156,21 @@ export function RealismInteraction({
     }
     function handleDown(e) {
       const l = latest.current
-      if (e.button !== 0 || !l.canMove || !l.onPieceGrab) return
+      if (e.button !== 0 || !l.canMove || !l.onPieceGrab || dragStateRef.current.dragging || dragStateRef.current.pieceDrag) return
       const square = squareAt(e)
       const piece = square && l.board?.[square]
       // Pressing the already-selected piece is left to the click (deselect)
       if (!piece || piece.color !== l.turn || square === l.selectedSquare) return
       dragStateRef.current.pieceDrag = square
+      dragStateRef.current.piecePointerId = e.pointerId
+      dom.setPointerCapture(e.pointerId)
       l.onPieceGrab(square)
     }
     function handleUp(e) {
       const from = dragStateRef.current.pieceDrag
-      if (!from) return
+      if (!from || e.pointerId !== dragStateRef.current.piecePointerId) return
       dragStateRef.current.pieceDrag = null
+      if (e.type !== 'pointerup') return
       // Swallow the click that follows so it doesn't undo the selection
       if (e.target === dom) dragStateRef.current.didDrag = true
       const to = squareAt(e)
@@ -173,9 +178,11 @@ export function RealismInteraction({
     }
     dom.addEventListener('pointerdown', handleDown, true)
     window.addEventListener('pointerup', handleUp, true)
+    dom.addEventListener('lostpointercapture', handleUp)
     return () => {
       dom.removeEventListener('pointerdown', handleDown, true)
       window.removeEventListener('pointerup', handleUp, true)
+      dom.removeEventListener('lostpointercapture', handleUp)
     }
   }, [mouseLook, dragStateRef, gl, camera])
 
@@ -221,15 +228,8 @@ export function RealismInteraction({
       }
 
       if (!canMove) return
-      const hit = new Vector3()
-      if (!raycaster.ray.intersectPlane(planeRef.current, hit)) return
-      const local = hit.sub(TABLE_CENTER)
-      if (Math.abs(local.x) > BOARD_SIZE / 2 || Math.abs(local.z) > BOARD_SIZE / 2) return
-      const sign = boardOrientation === 'white' ? 1 : -1
-      const col = Math.floor(local.x / sign / SQUARE_SIZE + 4)
-      const row = Math.floor(local.z / sign / SQUARE_SIZE + 4)
-      if (col < 0 || col > 7 || row < 0 || row > 7) return
-      onSquareClick(squareFromRowCol(row, col))
+      const square = resolveBoardSquare(raycaster, planeRef, new Vector3(), boardOrientation)
+      if (square) onSquareClick(square)
     }
     gl.domElement.addEventListener('click', handleClick)
     return () => gl.domElement.removeEventListener('click', handleClick)

@@ -12,6 +12,7 @@ import {
   SEAT_ZOOM_SENSITIVITY,
   SEAT_ZOOM_SNAP_SECONDS,
   EYE_HEIGHT,
+  TABLE_CENTER_Z,
   SIT_TRANSITION_SECONDS,
   seatPoseForZoom,
 } from './sceneConstants'
@@ -25,6 +26,7 @@ const ZOOM_COMMIT_DEBOUNCE_MS = 500
 // mode !== 'walk'). Also owns the seated scroll-to-zoom (natural <-> near
 // top-down) and its V-key snap.
 export function RealismSeatController({
+  touch,
   sitRequestRef,
   zoomSnapRequestRef,
   onNearSeatChange,
@@ -33,6 +35,8 @@ export function RealismSeatController({
   onZoomCommit,
 }) {
   const { camera, gl } = useThree()
+  const walkPos = useRef(new Vector3())
+  const walkQuat = useRef(new Quaternion())
   const modeRef = useRef('walk') // 'walk' | 'sitting-in' | 'seated' | 'standing-up'
   const nearSeatRef = useRef(false)
   const timerRef = useRef(0)
@@ -66,6 +70,8 @@ export function RealismSeatController({
     function toggle() {
       if (modeRef.current === 'walk') {
         if (!nearSeatRef.current) return
+        walkPos.current.copy(camera.position)
+        walkQuat.current.copy(camera.quaternion)
         fromPosRef.current.copy(camera.position)
         fromQuatRef.current.copy(camera.quaternion)
         timerRef.current = 0
@@ -117,8 +123,16 @@ export function RealismSeatController({
     [],
   )
 
-  useFrame((_, delta) => {
+  useFrame(({ camera }, delta) => {
     const mode = modeRef.current
+    const snapping = Boolean(zoomAnimRef.current)
+    // Fit all eight files on the shorter axis, even after mid-game rotation.
+    const halfSpan = mode === 'seated' ? 0.6 - 0.09 * zoomTRef.current : 0.6
+    const fov = touch ? 360 / Math.PI * Math.atan(halfSpan / Math.min(1, camera.aspect)) : 62
+    if (camera.fov !== fov) {
+      camera.fov = fov
+      camera.updateProjectionMatrix()
+    }
 
     if (zoomAnimRef.current) {
       const anim = zoomAnimRef.current
@@ -143,7 +157,8 @@ export function RealismSeatController({
       return
     }
 
-    const pose = seatPoseForZoom(zoomTRef.current)
+    // Lean further over the board so the far ranks are big enough to tap.
+    const pose = seatPoseForZoom(zoomTRef.current, touch ? TABLE_CENTER_Z + 0.15 : undefined)
 
     if (mode === 'sitting-in' || mode === 'standing-up') {
       timerRef.current += delta
@@ -155,6 +170,10 @@ export function RealismSeatController({
         scratchEuler.set(pose.pitch, SEAT_YAW, 0)
         scratchQuat.setFromEuler(scratchEuler)
         camera.quaternion.copy(fromQuatRef.current).slerp(scratchQuat, eased)
+      } else if (touch) {
+        // Return from the overhead view to the player's previous walking pose.
+        camera.position.lerpVectors(fromPosRef.current, walkPos.current, eased)
+        camera.quaternion.copy(fromQuatRef.current).slerp(walkQuat.current, eased)
       } else {
         // Standing up keeps whatever look direction the player had while
         // seated — only position animates back up, from the current
@@ -176,6 +195,7 @@ export function RealismSeatController({
       // pointer-lock or drag-look update has already been applied this
       // frame.
       scratchEuler.setFromQuaternion(camera.quaternion, 'YXZ')
+      if (touch && snapping) scratchEuler.set(pose.pitch, SEAT_YAW, 0)
       scratchEuler.y = Math.max(SEAT_YAW - SEAT_YAW_RANGE, Math.min(SEAT_YAW + SEAT_YAW_RANGE, scratchEuler.y))
       scratchEuler.x = Math.max(
         pose.pitch - SEAT_PITCH_DOWN_RANGE,

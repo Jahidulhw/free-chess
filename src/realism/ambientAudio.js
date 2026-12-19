@@ -15,7 +15,13 @@ export function createAmbientAudio() {
   function ensureContext() {
     if (!ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext
-      ctx = new AudioCtx()
+      if (!AudioCtx) return null
+      try {
+        ctx = new AudioCtx()
+      } catch {
+        // Some mobile browsers limit active contexts. Keep the room playable.
+        return null
+      }
       masterGain = ctx.createGain()
       masterGain.gain.value = 0
       masterGain.connect(ctx.destination)
@@ -29,7 +35,7 @@ export function createAmbientAudio() {
   }
 
   function start() {
-    ensureContext()
+    if (!ensureContext()) return
     if (ctx.state === 'suspended') ctx.resume()
     if (started) return
     started = true
@@ -58,7 +64,7 @@ export function createAmbientAudio() {
   }
 
   function stop() {
-    if (!started) return
+    if (!ctx) return
     oscillators?.forEach((o) => {
       try {
         o.stop()
@@ -69,12 +75,16 @@ export function createAmbientAudio() {
     oscillators = null
     started = false
     stopDrone()
+    ctx.close()
+    ctx = null
+    masterGain = null
+    humGain = null
   }
 
   // A very low, barely-there drone — the bot's "Scares" toggle. Separate
   // from the fluorescent hum above so it can be switched independently.
   function startDrone() {
-    ensureContext()
+    if (!ensureContext()) return
     if (ctx.state === 'suspended') ctx.resume()
     if (droneOscillators) return
     droneGain = ctx.createGain()
@@ -136,7 +146,7 @@ export function createAmbientAudio() {
   // `kind`: 'smooth' (lights on, flicker off), 'startup' (lights on, flicker
   // on — a buzz under the visual flicker), or 'off'.
   function switchToggle(kind) {
-    ensureContext()
+    if (!ensureContext()) return
     const now = ctx.currentTime
     // A short percussive click, every time.
     const bufferSize = Math.floor(ctx.sampleRate * 0.02)
@@ -175,7 +185,7 @@ export function createAmbientAudio() {
   }
 
   function clack() {
-    ensureContext()
+    if (!ensureContext()) return
     const now = ctx.currentTime
     const bufferSize = Math.floor(ctx.sampleRate * 0.08)
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate)
