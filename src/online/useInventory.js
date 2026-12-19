@@ -9,15 +9,21 @@ export const EXHALE_AT = 0.62
 const durations = { sandwich: BITE_MS, weights: 2400, spray: 2000 }
 export const usable = item => item === 'mirror' || isVape(item) || Object.hasOwn(durations, item)
 export const itemDurationMs = item => isVape(item) ? HIT_MS : durations[item]
-const initial = { item: null, using: false, styled: false }
+const initial = { item: null, using: false, styled: false, dizzy: null }
+export const RECOVERY_MS = 5000
 
 function changeSlot(state, action, items) {
   if (action === 'reset') return initial
+  if (action.type === 'dizzy') {
+    const level = (state.dizzy?.level ?? 0) + 1
+    return { ...state, dizzy: { level, since: action.now } }
+  }
+  if (action === 'recover') return { ...state, dizzy: null }
   if (action === 'style') return { ...state, styled: true }
   if (action === 'fade') return { ...state, styled: false }
   if (action === 'finish') return { ...state, using: false }
   // Mirror inspection is a toggle. It can be stowed or switched out at any time.
-  if (state.using && state.item !== 'mirror') return state
+  if (state.dizzy?.level === 3 || (state.using && state.item !== 'mirror')) return state
   if (action === 'use' && usable(state.item)) return { ...state, using: !state.using }
   if (!items?.includes(action)) return state
   return { ...state, item: state.item === action ? null : action, using: false }
@@ -26,11 +32,17 @@ function changeSlot(state, action, items) {
 export function useInventory(character) {
   const { items } = character
   const [state, dispatch] = useReducer((s, action) => changeSlot(s, action, items), initial)
-  const { item, using, styled } = state
+  const { item, using, styled, dizzy } = state
+  const down = dizzy?.level === 3
   const spraying = using && item === 'spray'
   useEffect(() => {
     if (state === initial) clearMadFeeling()
   }, [state])
+  useEffect(() => {
+    if (!dizzy) return
+    const id = setTimeout(() => dispatch('recover'), down ? RECOVERY_MS : 9000)
+    return () => clearTimeout(id)
+  }, [dizzy, down])
   useEffect(() => {
     if (!styled || spraying) return
     const id = setTimeout(() => dispatch('fade'), 20000)
@@ -42,7 +54,10 @@ export function useInventory(character) {
     let effect
     if (isVape(item)) {
       playVapeHit((ms * EXHALE_AT) / 1000)
-      effect = setTimeout(() => addMadHit(), ms * EXHALE_AT)
+      effect = setTimeout(() => {
+        if (item === 'geekbar') dispatch({ type: 'dizzy', now: performance.now() })
+        else addMadHit()
+      }, ms * EXHALE_AT)
     } else if (item === 'sandwich') {
       playNomNomNom(BITE_MS * 0.0003)
       playNomNomNom(BITE_MS * 0.00078)
@@ -53,5 +68,5 @@ export function useInventory(character) {
     const id = setTimeout(() => dispatch('finish'), ms)
     return () => { clearTimeout(id); clearTimeout(effect) }
   }, [using, item])
-  return { ...state, items, hasVape: items?.some(isVape), character, dispatch }
+  return { ...state, down, items, hasVape: items?.some(isVape), character, dispatch }
 }

@@ -128,7 +128,7 @@ function Limb({ radius, length, color }) {
 export function CharacterAvatar({ poseRef, characterId, name }) {
   const c = getCharacter(characterId)
   const root = useRef(null)
-  const motion = useRef({ init: false, x: 0, z: 0, rot: 0, sitT: 0, walk: 0, speed: 0, headYaw: 0, headPitch: 0 })
+  const motion = useRef({ init: false, x: 0, z: 0, rot: 0, lean: 0, sitT: 0, walk: 0, speed: 0, headYaw: 0, headPitch: 0 })
 
   // Update before either kind of avatar animates, including after a GLB loads.
   useFrame((_, rawDt) => {
@@ -160,7 +160,11 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
     const moved = Math.hypot(st.x - px, st.z - pz) / Math.max(dt, 1e-4)
     st.speed += (moved - st.speed) * Math.min(1, dt * 8)
     st.rot += angleDiff(trot, st.rot) * k
-    st.sitT += ((seated ? 1 : 0) - st.sitT) * Math.min(1, dt * 4)
+    st.lean += ((pose.lean ?? 0) - st.lean) * k
+    // Bend the knees on the way down, then straighten out beside the chair.
+    const fall = clamp((Math.abs(st.lean) - .18) / (Math.PI / 2 - .18), 0, 1)
+    const bend = seated ? 1 - fall : .55 * Math.sin(Math.PI * fall)
+    st.sitT += (bend - st.sitT) * Math.min(1, dt * (fall ? 9 : 4))
 
     st.walk = Math.min(1, st.speed / 1.2) * (1 - st.sitT)
 
@@ -169,8 +173,9 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
     st.headYaw += (headYawTarget - st.headYaw) * k
     st.headPitch += (headPitchTarget - st.headPitch) * k
 
-    root.current.position.set(st.x, 0, st.z)
-    root.current.rotation.y = st.rot
+    const slide = seated ? -.55 * Math.sign(st.lean) * fall : 0
+    root.current.position.set(st.x + slide, .19 * fall, st.z)
+    root.current.rotation.set(0, st.rot, st.lean, 'YXZ')
   }, -1)
 
   const simple = <SimpleAvatar c={c} motion={motion} name={name} />

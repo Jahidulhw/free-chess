@@ -482,8 +482,8 @@ function Room({
             </svg>
           </button>
         )}
-        {touch && playing && !panel && seatMode === 'walk' && <TouchJoystick onMove={moveStick} />}
-        {touch && playing && !panel && seatMode === 'seated' && (
+        {touch && playing && !panel && !inventory?.down && seatMode === 'walk' && <TouchJoystick onMove={moveStick} />}
+        {touch && playing && !panel && !inventory?.down && seatMode === 'seated' && (
           <button type="button" className="touch-view" onClick={() => zoomSnapRequestRef.current?.()}>Zoom</button>
         )}
         {touch && playing && panel && (
@@ -491,13 +491,16 @@ function Room({
         )}
         {radioOpen && playing && <RadioPanel onClose={() => setPanel(null)} sharedNote={radioNote} />}
         {inventory?.hasVape && <MadFeelingOverlay shellRef={shellRef} />}
+        {inventory?.dizzy && (
+          <div key={inventory.dizzy.since} className="dizzy-vision" data-level={inventory.dizzy.level} aria-hidden="true" />
+        )}
         {inventory && !panel && playing && (
           <InventoryBar inventory={inventory} touch={touch} />
         )}
-        {lookMode === 'locked' && locked && (
+        {lookMode === 'locked' && locked && !inventory?.down && (
           <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
         )}
-        {!touch && (lookMode === 'drag' || locked) && playing && (
+        {!touch && (lookMode === 'drag' || locked) && playing && !inventory?.down && (
           <>
             {seatMode === 'walk' && nearSeat && <div className="realism-seat-hint">E to sit</div>}
             {seatMode === 'seated' && (
@@ -588,7 +591,7 @@ function Room({
                 if (touch) setPanel(null)
                 sitRequestRef.current?.()
               }}
-              disabled={(seatMode === 'walk' && !nearSeat) || seatMode === 'sitting-in' || seatMode === 'standing-up'}
+              disabled={inventory?.down || (seatMode === 'walk' && !nearSeat) || seatMode === 'sitting-in' || seatMode === 'standing-up'}
               title={seatMode === 'walk' && !nearSeat ? 'Walk up to your chair to sit' : undefined}
             />
             <ControlButton label="Immersive" onClick={() => enterFullscreen('immersive')} />

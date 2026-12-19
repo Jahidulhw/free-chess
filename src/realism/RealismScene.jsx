@@ -6,6 +6,7 @@ import { BlendFunction } from 'postprocessing'
 import { ACESFilmicToneMapping, Euler } from 'three'
 import { RealismRoom } from './RealismRoom'
 import { FirstPersonItem } from '../online/HeldItems'
+import { DizzyView } from '../online/DizzyView'
 import { RealismBoardMesh } from './RealismBoardMesh'
 import { RealismWalkController } from './RealismWalkController'
 import { RealismSeatController } from './RealismSeatController'
@@ -210,11 +211,12 @@ export function RealismScene({
         onLockStateChange={onLockStateChange}
         onLockKeepsFailing={onLockKeepsFailing}
         seated={seated}
+        down={inventory?.down}
         movement={movement}
       />
       <RealismSeatController
         touch={touch}
-        sitRequestRef={sitRequestRef}
+        sitRequestRef={inventory?.down ? null : sitRequestRef}
         zoomSnapRequestRef={zoomSnapRequestRef}
         onNearSeatChange={onNearSeatChange}
         onModeChange={handleSeatModeChange}
@@ -252,6 +254,9 @@ export function RealismScene({
       />
       {onRadioGain && <RadioGainReporter onRadioGain={onRadioGain} />}
       {poseOutRef && <PoseReporter poseOutRef={poseOutRef} seated={seated} />}
+      {poseOutRef && inventory?.items.includes('geekbar') && (
+        <DizzyView dizzy={inventory.dizzy} poseOutRef={poseOutRef} />
+      )}
       {stage >= 3 && inventory && <FirstPersonItem inventory={inventory} />}
       {stage >= 2 && (
         <group position={BOARD_GROUP_POSITION}>

@@ -31,6 +31,7 @@ export function RealismWalkController({
   onLockStateChange,
   onLockKeepsFailing,
   seated = false,
+  down = false,
   movement,
 }) {
   const { camera, gl } = useThree()
@@ -166,6 +167,7 @@ export function RealismWalkController({
       dom.setPointerCapture?.(e.pointerId)
     }
     function handlePointerMove(e) {
+      if (down) return
       if (!dragStateRef.current.dragging || dragStateRef.current.pointerId !== e.pointerId) return
       const dx = e.clientX - dragLastRef.current.x
       const dy = e.clientY - dragLastRef.current.y
@@ -197,7 +199,7 @@ export function RealismWalkController({
       window.removeEventListener('pointerup', handlePointerUp)
       dom.removeEventListener('lostpointercapture', handlePointerUp)
     }
-  }, [mouseLook, camera, gl, dragStateRef])
+  }, [mouseLook, camera, gl, dragStateRef, down])
 
   // Position/rotation at spawn are set declaratively via the Canvas `camera`
   // prop (RealismScene) — doing it there, instead of here, avoids a race
@@ -222,11 +224,11 @@ export function RealismWalkController({
 
   useFrame(({ camera }, delta) => {
     // Mouse-look feels a bit slower and floaty during the Mad Labs feeling
-    if (controlsRef.current) controlsRef.current.pointerSpeed = 1 - 0.35 * madIntensity()
+    if (controlsRef.current) controlsRef.current.pointerSpeed = down ? 0 : 1 - 0.35 * madIntensity()
     // Seated: RealismSeatController owns camera position/rotation entirely
     // (including during the sit/stand transitions), so walking must not
     // fight it for the camera's position each frame.
-    if (seated) return
+    if (seated || down) return
 
     const keys = keysRef.current
     const forward = forwardRef.current

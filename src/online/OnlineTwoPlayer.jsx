@@ -89,6 +89,8 @@ function mirrorPose(p, character) {
     seated: Boolean(p.seated),
     item,
     using: usable(item) && p.eating === true,
+    lean: character.items?.includes('geekbar') && Number.isFinite(p.lean)
+      ? Math.max(-Math.PI / 2, Math.min(Math.PI / 2, p.lean)) : 0,
     styled: character.items?.includes('spray') && p.styled === true,
   }
 }
@@ -149,6 +151,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
       const p = poseOutRef.current ?? { x: 0, z: 1.55, yaw: 0, pitch: 0, seated: true }
       net.send({
         type: 'pose', x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch, seated: p.seated,
+        ...(p.lean && { lean: p.lean }),
         // Keep the original use flag on the wire for older Rohan clients.
         ...(inventory.items && { item: inventory.item, eating: inventory.using }),
         ...(inventory.styled && { styled: true }),

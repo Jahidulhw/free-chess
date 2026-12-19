@@ -55,7 +55,7 @@ function VapeIcon() {
 }
 
 export function InventoryBar({ inventory, touch }) {
-  const { item, using, items, dispatch } = inventory
+  const { item, using, items, down, dispatch } = inventory
   useEffect(() => {
     function handleKey(event) {
       if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return
@@ -100,13 +100,13 @@ export function InventoryBar({ inventory, touch }) {
     }
   }
 
-  const locked = using && item !== 'mirror'
+  const locked = down || (using && item !== 'mirror')
   return (
     <div className="online-inventory" data-online-inventory="" role="group" aria-label="Inventory">
       {items.map((id, i) => {
         const { action, busy, name, label } = slots[id]
         const active = item === id
-        const verb = active && using ? busy : action
+        const verb = active && down ? 'Dizzy…' : active && using ? busy : action
         const key = usable(id) ? 'G' : i + 1
         const text = touch || locked ? verb : `${verb} · ${key}`
         return (

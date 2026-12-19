@@ -118,6 +118,40 @@
   }
 }
 
+.dizzy-vision {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(ellipse, transparent 34%, #43587966 75%, #060b25cc);
+  backdrop-filter: blur(1.2px);
+  animation: lose-focus 7.3s ease both;
+}
+
+.dizzy-vision[data-level="2"] {
+  backdrop-filter: blur(2px);
+}
+
+.dizzy-vision[data-level="3"] {
+  pointer-events: auto;
+  background: radial-gradient(ellipse, #080f2122, #030512ee);
+  backdrop-filter: blur(3px);
+  animation: floor-impact 5s ease both;
+}
+
+@keyframes lose-focus {
+  0%, 100% { opacity: 0 }
+  10%, 40% { opacity: .8 }
+  26%, 63% { opacity: .32 }
+}
+
+@keyframes floor-impact {
+  0%, 100% { opacity: 0 }
+  17% { opacity: .4 }
+  37% { opacity: 1 }
+  52%, 64% { opacity: .22 }
+}
+
 .mad-feeling,
 .mad-feeling > div {
   position: absolute;

@@ -37,7 +37,7 @@ export function HeldItem({ item, motion }) {
   )
 }
 
-function ViewModel({ item, using }) {
+function ViewModel({ item, using, down }) {
   const nodes = useSceneNodes(grips)
   const view = useRef(null)
   const grip = useRef(null)
@@ -47,12 +47,15 @@ function ViewModel({ item, using }) {
   const vape = vapes[item]
   const hands = pad ? nodes.Gamepad : nodes.Sandwich
 
-  useFrame(({ camera, clock }) => {
+  useFrame(({ camera, clock }, dt) => {
     motion.update(using, item)
     const { lift, size } = motion
     const bob = .002 * Math.sin(clock.elapsedTime * 2.3)
     view.current.position.copy(camera.position)
     view.current.quaternion.copy(camera.quaternion)
+    // The hands sink out of view as Talha loses his balance.
+    const lower = down && !using ? -.22 : 0
+    prop.current.position.y += (lower - prop.current.position.y) * (1 - Math.exp(-dt * 6))
     if (vape) {
       // Up to the lips with the mouthpiece tipped toward you
       const x = Math.min(.063, .1 * camera.aspect) * (1 - lift) + vape.tipOffset * lift
@@ -65,7 +68,7 @@ function ViewModel({ item, using }) {
     prop.current.scale.setScalar(size)
     const pinch = vape ? vape.pinch : (1 - size) * .032
     for (const hand of grip.current.children) {
-      if (hand !== prop.current) hand.position.set(-Math.sign(hand.scale.x) * pinch, vape ? -.031 : 0, 0)
+      if (hand !== prop.current) hand.position.set(-Math.sign(hand.scale.x) * pinch, vape ? prop.current.position.y - .031 : 0, 0)
     }
   })
 
@@ -122,7 +125,7 @@ export function FirstPersonItem({ inventory }) {
         <ItemBoundary key={item}>
           <Suspense fallback={null}>
             {isVape(item) || assets[item]
-              ? <ViewModel item={item} using={using} />
+              ? <ViewModel item={item} using={using} down={inventory.down} />
               : <TahsanView inventory={inventory} grips={grips} />}
           </Suspense>
         </ItemBoundary>
