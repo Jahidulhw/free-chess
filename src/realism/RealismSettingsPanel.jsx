@@ -1,4 +1,5 @@
 import { useRealism } from './RealismContext'
+import { ControlModeButton } from './ControlModeButton'
 
 const QUALITY_OPTIONS = [
   { value: 'low', label: 'Low' },
@@ -28,6 +29,7 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen, touch, 
       </button>
       {open && (
         <div className="realism-settings__panel">
+          <ControlModeButton />
           <div className="realism-settings__row">
             <span>Quality</span>
             <div className="realism-settings__quality">
@@ -53,7 +55,7 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen, touch, 
             />
           </div>
           <div className="realism-settings__row">
-            <span>{touch ? 'Controls' : 'Mouse look'}</span>
+            <span>{touch ? 'Touch' : 'Mouse look'}</span>
             <span>{touch ? 'Drag stick to walk · Swipe to look · Tap to play' : 'Free cursor · Shift for shift lock'}</span>
           </div>
           <div className="realism-settings__row">

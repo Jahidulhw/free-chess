@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { useTheme } from '../theme/ThemeContext'
 import { useRealism } from './RealismContext'
 import { usePieceSelection } from './usePieceSelection'
@@ -16,12 +16,6 @@ import './realism.css'
 const RealismScene = lazy(() =>
   import('./RealismScene').then((m) => ({ default: m.RealismScene })),
 )
-
-const compact = window.matchMedia('(any-pointer: coarse), (max-width: 760px), (max-height: 500px)')
-function subscribeCompact(update) {
-  compact.addEventListener('change', update)
-  return () => compact.removeEventListener('change', update)
-}
 
 // Pointer lock can't work without the API, or inside a framed preview such
 // as VS Code's Simple Browser, whose sandboxed iframe doesn't allow it.
@@ -88,14 +82,11 @@ export function RealismGameShell({
 }) {
   const { selectedTheme } = useTheme()
   const { isPlaying: radioPlaying, setSpatialGain } = useMusic()
-  const touch = useSyncExternalStore(subscribeCompact, () => compact.matches)
   const movement = useRef({ x: 0, forward: 0 })
   const moveStick = useCallback((x, forward) => {
     movement.current.x = x
     movement.current.forward = forward
   }, [])
-  const [panel, setPanel] = useState(touch && showInvite ? 'game' : null)
-  const radioOpen = panel === 'radio'
   function togglePanel(name) {
     setPanel((current) => current === name ? null : name)
   }
@@ -107,6 +98,7 @@ export function RealismGameShell({
     setPanel('radio')
   }
   const {
+    touch,
     quality,
     flicker,
     ambientVolume,
@@ -121,6 +113,8 @@ export function RealismGameShell({
     seatZoomT,
     setSeatZoomT,
   } = useRealism()
+  const [panel, setPanel] = useState(touch && showInvite ? 'game' : null)
+  const radioOpen = panel === 'radio'
   const boardOpen = touch ? panel === 'board' : board2dVisible
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection

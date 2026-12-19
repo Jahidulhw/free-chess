@@ -1,8 +1,20 @@
 const STORAGE_KEY = 'free-chess:realism:v1'
-const touch = typeof window !== 'undefined' && window.matchMedia('(any-pointer: coarse)').matches
+const coarsePointer = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)')
+
+export function detectTouch() {
+  return typeof navigator !== 'undefined' && (navigator.maxTouchPoints > 0 || coarsePointer.matches)
+}
+
+export function subscribeTouch(update) {
+  coarsePointer.addEventListener('change', update)
+  return () => coarsePointer.removeEventListener('change', update)
+}
+
+const touch = detectTouch()
 
 const DEFAULT_STATE = {
   enabled: false,
+  controlMode: 'auto',
   quality: touch ? 'low' : 'medium',
   flicker: true,
   ambientVolume: 50,
@@ -20,7 +32,8 @@ export function loadRealismState() {
     if (!raw) return { ...DEFAULT_STATE }
     const parsed = JSON.parse(raw)
     if (!parsed || typeof parsed !== 'object') return { ...DEFAULT_STATE }
-    return { ...DEFAULT_STATE, ...parsed }
+    const controlMode = ['touch', 'mouse'].includes(parsed.controlMode) ? parsed.controlMode : 'auto'
+    return { ...DEFAULT_STATE, ...parsed, controlMode }
   } catch {
     return { ...DEFAULT_STATE }
   }

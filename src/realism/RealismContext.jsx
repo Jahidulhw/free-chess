@@ -1,11 +1,13 @@
-import { createContext, useContext, useEffect, useState } from 'react'
-import { loadRealismState, saveRealismState } from './realismStorage'
+import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react'
+import { detectTouch, loadRealismState, saveRealismState, subscribeTouch } from './realismStorage'
 
 const RealismContext = createContext(null)
 
 export function RealismProvider({ children }) {
   const initial = useState(loadRealismState)[0]
   const [enabled, setEnabled] = useState(initial.enabled)
+  const [controlMode, setControlMode] = useState(initial.controlMode)
+  const detectedTouch = useSyncExternalStore(subscribeTouch, detectTouch)
   const [quality, setQuality] = useState(initial.quality)
   const [flicker, setFlicker] = useState(initial.flicker)
   const [ambientVolume, setAmbientVolume] = useState(initial.ambientVolume)
@@ -21,6 +23,7 @@ export function RealismProvider({ children }) {
   useEffect(() => {
     saveRealismState({
       enabled,
+      controlMode,
       quality,
       flicker,
       ambientVolume,
@@ -33,6 +36,7 @@ export function RealismProvider({ children }) {
     })
   }, [
     enabled,
+    controlMode,
     quality,
     flicker,
     ambientVolume,
@@ -47,6 +51,9 @@ export function RealismProvider({ children }) {
   const value = {
     enabled,
     setEnabled,
+    controlMode,
+    setControlMode,
+    touch: controlMode === 'auto' ? detectedTouch : controlMode === 'touch',
     quality,
     setQuality,
     flicker,

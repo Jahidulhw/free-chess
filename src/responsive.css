@@ -2,6 +2,28 @@
   display: none;
 }
 
+.control-mode {
+  padding: 6px 10px;
+  min-height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-h);
+  background: var(--panel-bg);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.control-mode span { margin-left: 4px; font-size: 16px; }
+.realism-settings .control-mode { color: #fff; background: #292d30; border-color: #ffffff40; }
+
+/* The switch must stay reachable even in mouse mode on a short phone. */
+.realism-shell:not(.realism-shell--touch) .realism-settings--open {
+  max-height: calc(100% - 20px);
+  max-width: calc(100% - 20px);
+  overflow: auto;
+}
+
 /* Use the live viewport, including browser chrome and safe insets. Long
    pages scroll normally. During play only the controls need to scroll. */
 @media (any-pointer: coarse), (max-width: 960px), (max-height: 700px) {
@@ -171,10 +193,26 @@
   .mini-player__track { flex-basis: 80px; }
 }
 
-/* The room has its own Game panel and radio. Keep the whole remaining
-   viewport available for the canvas, even when a playlist is loaded. */
+/* A touch override or a tablet with a trackpad can have a large viewport
+   and a fine pointer. Give the room a definite height in that case too. */
 .app:has(.realism-shell--touch) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: min(100dvh, var(--visible-height, 100dvh));
   max-width: none;
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+
+.app:has(.realism-shell--touch) main {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.game-layout:has(.realism-shell--touch) {
+  flex: 1;
+  min-height: 0;
 }
 
 .app:has(.realism-shell--touch) .mini-player,

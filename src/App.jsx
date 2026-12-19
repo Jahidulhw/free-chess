@@ -8,6 +8,7 @@ import { ThemeProvider } from './theme/ThemeContext'
 import { MusicProvider, useMusic } from './music/MusicContext'
 import { MiniPlayer } from './music/MiniPlayer'
 import { RealismProvider } from './realism/RealismContext'
+import { ControlModeButton } from './realism/ControlModeButton'
 import './App.css'
 import './responsive.css'
 
@@ -45,6 +46,7 @@ function AppShell() {
     <div ref={app} className={`app${playlist.length > 0 ? ' app--with-player' : ''}`}>
       <header className="app__header">
         <h1>Mahi Chess</h1>
+        {mode === 'home' && <ControlModeButton />}
         <nav className="mode-select" aria-label="Game modes">
           {Object.entries(MODES)
             .filter(([key, { hidden }]) => !hidden || key === mode)
