@@ -238,6 +238,8 @@ export function RealismScene({
         selectedSquare={selectedSquare}
         legalMoves={legalMoves}
         onHoverChange={handleHoverChange}
+        onPieceGrab={selection.selectSquare}
+        onPieceDrop={selection.attemptMove}
       />
       <RealismRoom
         quality={quality}

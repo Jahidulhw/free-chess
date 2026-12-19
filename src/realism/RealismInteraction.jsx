@@ -54,6 +54,8 @@ export function RealismInteraction({
   selectedSquare,
   legalMoves,
   onHoverChange,
+  onPieceGrab,
+  onPieceDrop,
 }) {
   const { camera, gl } = useThree()
   const raycasterRef = useRef(new Raycaster())
@@ -132,6 +134,50 @@ export function RealismInteraction({
     }
     report('none', null)
   })
+
+  // Drag-to-move on the table (free cursor only): press on one of your
+  // pieces, drag, release on the target square. The camera doesn't turn
+  // during a piece drag (RealismWalkController checks pieceDrag).
+  const latest = useRef({})
+  latest.current = { board, turn, canMove, selectedSquare, legalTargets, boardOrientation, onPieceGrab, onPieceDrop }
+  useEffect(() => {
+    if (mouseLook !== 'drag' || !dragStateRef) return undefined
+    const dom = gl.domElement
+    const ray = new Raycaster()
+    const ndc = new Vector2()
+    const scratch = new Vector3()
+    function squareAt(e) {
+      const rect = dom.getBoundingClientRect()
+      ndc.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1)
+      ray.setFromCamera(ndc, camera)
+      return resolveBoardSquare(ray, planeRef, scratch.set(0, 0, 0), latest.current.boardOrientation)
+    }
+    function handleDown(e) {
+      const l = latest.current
+      if (e.button !== 0 || !l.canMove || !l.onPieceGrab) return
+      const square = squareAt(e)
+      const piece = square && l.board?.[square]
+      // Pressing the already-selected piece is left to the click (deselect)
+      if (!piece || piece.color !== l.turn || square === l.selectedSquare) return
+      dragStateRef.current.pieceDrag = square
+      l.onPieceGrab(square)
+    }
+    function handleUp(e) {
+      const from = dragStateRef.current.pieceDrag
+      if (!from) return
+      dragStateRef.current.pieceDrag = null
+      // Swallow the click that follows so it doesn't undo the selection
+      if (e.target === dom) dragStateRef.current.didDrag = true
+      const to = squareAt(e)
+      if (to && to !== from) latest.current.onPieceDrop(from, to)
+    }
+    dom.addEventListener('pointerdown', handleDown, true)
+    window.addEventListener('pointerup', handleUp, true)
+    return () => {
+      dom.removeEventListener('pointerdown', handleDown, true)
+      window.removeEventListener('pointerup', handleUp, true)
+    }
+  }, [mouseLook, dragStateRef, gl, camera])
 
   useEffect(() => {
     function handleClick(e) {

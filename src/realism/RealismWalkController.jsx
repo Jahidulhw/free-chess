@@ -154,14 +154,15 @@ export function RealismWalkController({
     if (mouseLook !== 'drag' || !dragStateRef) return undefined
     const dom = gl.domElement
     function handlePointerDown(e) {
-      if (e.button !== 0) return
+      // A press on one of your pieces drags the piece, not the camera
+      if (e.button !== 0 || dragStateRef.current.pieceDrag) return
       dragStateRef.current.dragging = true
       dragStateRef.current.didDrag = false
       dragLastRef.current = { x: e.clientX, y: e.clientY }
       dom.setPointerCapture?.(e.pointerId)
     }
     function handlePointerMove(e) {
-      if (!dragStateRef.current.dragging) return
+      if (!dragStateRef.current.dragging || dragStateRef.current.pieceDrag) return
       const dx = e.clientX - dragLastRef.current.x
       const dy = e.clientY - dragLastRef.current.y
       dragLastRef.current = { x: e.clientX, y: e.clientY }
