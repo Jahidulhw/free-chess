@@ -82,6 +82,12 @@ const KING_BODY_PROFILE = [
 const KNIGHT_BASE_PROFILE = [...BASE, [0.028, 0.032], [0.03, 0.05], [0.026, 0.054]]
 
 let cache = null
+export function disposePieceGeometries() {
+  if (!cache) return
+  for (const geometry of Object.values(cache)) geometry.dispose()
+  cache = null
+}
+
 export function pieceGeometries() {
   if (cache) return cache
   cache = {

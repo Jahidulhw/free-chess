@@ -3,6 +3,8 @@ import { useTheme } from '../theme/ThemeContext'
 import { useRealism } from './RealismContext'
 import { usePieceSelection } from './usePieceSelection'
 import { PromotionPicker } from '../components/PromotionPicker'
+import { Board } from '../components/Board'
+import { SceneBoundary } from './SceneBoundary'
 import { createAmbientAudio } from './ambientAudio'
 import { RealismSettingsPanel } from './RealismSettingsPanel'
 import { Realism2DBoardOverlay } from './Realism2DBoardOverlay'
@@ -56,7 +58,33 @@ function RealismLoading() {
   )
 }
 
-export function RealismGameShell({
+export function RealismGameShell(props) {
+  const { mobile } = useRealism()
+  return (
+    <SceneBoundary
+      startFlat={mobile && Boolean(props.remotePlayer)}
+      fallback={(retry, stopped, use2D) => (
+        <>
+          <div className="scene-mode">
+            <button type="button" onClick={retry}>
+              {stopped ? '3D view stopped — tap to reload 3D' : 'Try 3D'}
+            </button>
+            {stopped && <button type="button" onClick={use2D}>Stay in 2D</button>}
+          </div>
+          <div className="board-wrapper">
+            <Board {...props} />
+          </div>
+        </>
+      )}
+    >
+      {(controls) => <Room {...props} {...controls} />}
+    </SceneBoundary>
+  )
+}
+
+function Room({
+  canvasRef,
+  onUse2D,
   fen,
   turn,
   checkedKingSquare,
@@ -99,6 +127,7 @@ export function RealismGameShell({
   }
   const {
     touch,
+    mobile,
     quality,
     flicker,
     ambientVolume,
@@ -343,6 +372,8 @@ export function RealismGameShell({
     <div ref={shellRef} className={shellClasses}>
       <Suspense fallback={<RealismLoading />}>
         <RealismScene
+          canvasRef={canvasRef}
+          mobile={mobile}
           movement={movement}
           touch={touch}
           fen={fen}
@@ -506,6 +537,7 @@ export function RealismGameShell({
       )}
       {playing && (
         <RealismSettingsPanel
+          onUse2D={onUse2D}
           touch={touch}
           open={panel === 'settings'}
           onToggle={() => togglePanel('settings')}

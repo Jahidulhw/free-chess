@@ -2,6 +2,29 @@
   display: none;
 }
 
+.scene-mode {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.scene-mode button {
+  min-height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.scene-mode button + button {
+  background: var(--panel-bg);
+  color: var(--text-h);
+  flex: none;
+}
+
 .control-mode {
   padding: 6px 10px;
   min-height: 38px;
@@ -83,6 +106,10 @@
   .game-layout .board-wrapper {
     width: min(100%, max(100px, 100cqh - 34px));
     flex: none;
+  }
+
+  .game-layout .scene-mode + .board-wrapper {
+    width: min(100%, max(100px, 100cqh - 86px));
   }
 
   .game-status {
@@ -178,6 +205,7 @@
   .game-layout { flex-direction: column; align-items: center; gap: 8px; }
   .game-layout__board { width: 100%; height: auto; flex: none; }
   .game-layout .board-wrapper { width: min(100%, 800px, max(100px, 100cqh - clamp(108px, 28cqh, 290px))); }
+  .game-layout .scene-mode + .board-wrapper { width: min(100%, 800px, max(100px, 100cqh - clamp(160px, 33cqh, 340px))); }
   .game-layout__sidebar { width: 100%; max-width: 800px; flex: 1; }
 }
 

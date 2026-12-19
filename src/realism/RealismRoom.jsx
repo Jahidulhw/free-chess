@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { CanvasTexture, DoubleSide } from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
 import { rusticWoodTextures } from './textures'
-import { loadPbrSet, loadWetRoughnessMap, loadLeakDecal } from './pbrTextures'
+import { loadPbrSet, loadWetRoughnessMap, loadLeakDecal, clearPbrTextures } from './pbrTextures'
 import { BotAvatar } from './BotAvatar'
 import { BotAvatarBoundary } from './BotAvatarBoundary'
 import { CharacterAvatar } from '../online/CharacterAvatar'
@@ -54,11 +54,21 @@ export function RealismRoom({
   const sideWallTex = useMemo(() => loadPbrSet('wall', quality, [2.9, 1.5]), [quality])
   const ceilingTex = useMemo(() => loadPbrSet('wall', quality, [2.3, 2.6]), [quality])
   const floorTex = useMemo(() => loadPbrSet('floor', quality, [2.3, 2.6]), [quality])
-  const floorWetRough = useMemo(() => loadWetRoughnessMap('floor', quality, [2.3, 2.6]), [quality])
+  const floorWetRough = useMemo(() => quality === 'low' ? null : loadWetRoughnessMap('floor', quality, [2.3, 2.6]), [quality])
   const metalPipeTex = useMemo(() => loadPbrSet('metal', quality, [1, 8]), [quality])
   const metalSmallTex = useMemo(() => loadPbrSet('metal', quality, [1, 1]), [quality])
   const leakDecal = useMemo(() => loadLeakDecal(), [])
   const aoDecal = useMemo(() => makeAoDecal(), [])
+  useEffect(() => () => {
+    for (const set of [wallTex, sideWallTex, ceilingTex, floorTex, metalPipeTex, metalSmallTex]) {
+      for (const texture of Object.values(set)) texture.dispose()
+    }
+    floorWetRough?.dispose()
+  }, [wallTex, sideWallTex, ceilingTex, floorTex, metalPipeTex, metalSmallTex, floorWetRough])
+  useEffect(() => () => {
+    aoDecal.dispose()
+    clearPbrTextures()
+  }, [aoDecal])
 
   const areaLightRef = useRef(null)
   const fillLightRef = useRef(null)
@@ -386,7 +396,9 @@ export function RealismRoom({
       </BotAvatarBoundary>
       )}
 
-      <RadioMesh isPlaying={radioPlaying} castShadows={castShadows} />
+      <Suspense fallback={null}>
+        <RadioMesh isPlaying={radioPlaying} castShadows={castShadows} />
+      </Suspense>
 
       {/* Light switch, mounted on the right-hand wall near spawn */}
       <LightSwitch on={roomLightOn} />
@@ -449,12 +461,14 @@ function RusticTable({ quality, castShadows }) {
 
   useEffect(
     () => () => {
+      frameTex.map.dispose()
+      frameTex.bumpMap.dispose()
       planks.forEach((p) => {
         p.tex.map.dispose()
         p.tex.bumpMap.dispose()
       })
     },
-    [planks]
+    [planks, frameTex]
   )
 
   const frameMat = (

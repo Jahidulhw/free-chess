@@ -54,7 +54,9 @@ export function RealismProvider({ children }) {
     controlMode,
     setControlMode,
     touch: controlMode === 'auto' ? detectedTouch : controlMode === 'touch',
-    quality,
+    // A paired keyboard or manual control override doesn't change GPU limits.
+    mobile: detectedTouch,
+    quality: detectedTouch ? 'low' : quality,
     setQuality,
     flicker,
     setFlicker,

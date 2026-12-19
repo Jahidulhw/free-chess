@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Html, useGLTF } from '@react-three/drei'
+import { Html } from '@react-three/drei'
+import { useSceneModel } from '../realism/sceneAssets'
 import { AnimationClip, AnimationMixer, DoubleSide, Quaternion } from 'three'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { getCharacter } from './characters'
@@ -183,12 +184,12 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
 }
 
 function RiggedAvatar({ model, motion, name, itemPose }) {
-  const { scene, animations } = useGLTF(model)
+  const { scene, animations } = useSceneModel(model)
   const tag = useRef(null)
   const prop = useRef(null)
   const [item, setItem] = useState(null)
   const rig = useMemo(() => {
-    // useGLTF caches the source. The preview and the room need separate bones.
+    // Animate an instance without changing the source skeleton.
     const avatar = clone(scene)
     const head = avatar.getObjectByName('Head')
     if (!head?.isBone) throw new Error(`Missing Head bone in ${model}`)

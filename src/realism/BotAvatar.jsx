@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useSceneModel } from './sceneAssets'
 import * as THREE from 'three'
 import { BOT_POSITION, CHAIR_FAR_FACING, CHAIR_SEAT_HEIGHT } from './sceneConstants'
 
@@ -136,7 +136,7 @@ totalEmissiveRadiance *= vColor.rgb;`,
 }
 
 export function BotAvatar({ quality, flickerMultiplierRef, scaresEnabled, roomLightOn, lastBotMove, isBlunder }) {
-  const { scene: rawScene } = useGLTF(MODEL)
+  const { scene: rawScene } = useSceneModel(MODEL)
   const { camera } = useThree()
 
   const scene = useMemo(() => rawScene.clone(true), [rawScene])
@@ -290,5 +290,3 @@ export function BotAvatar({ quality, flickerMultiplierRef, scaresEnabled, roomLi
     </group>
   )
 }
-
-useGLTF.preload(MODEL)

@@ -3,6 +3,8 @@ import { useChessGame } from '../game/useChessGame'
 import { MoveList } from '../components/MoveList'
 import { ColorChoice } from '../components/ColorChoice'
 import { RealismGameShell } from '../realism/RealismGameShell'
+import { useRealism } from '../realism/RealismContext'
+import { SceneBoundary } from '../realism/SceneBoundary'
 import { TABLE_CENTER_X, TABLE_CENTER_Z } from '../realism/sceneConstants'
 import { resolvePosition } from '../realism/collision'
 import { CHARACTERS, DEFAULT_CHARACTER_ID, getCharacter } from './characters'
@@ -90,6 +92,7 @@ function mirrorPose(p) {
 }
 
 export function OnlineTwoPlayer({ onPlayLocal }) {
+  const { mobile } = useRealism()
   const game = useChessGame()
   const { fen, turn, checkedKingSquare, history, isGameOver, result, legalMovesFrom } = game
   const [profile, setProfile] = useState(loadProfile)
@@ -141,8 +144,9 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
   useEffect(() => {
     if (!connected) return undefined
     const id = setInterval(() => {
-      const p = poseOutRef.current
-      if (p) net.send({
+      // A player using the 2D board sits across from a friend using 3D.
+      const p = poseOutRef.current ?? { x: 0, z: 1.55, yaw: 0, pitch: 0, seated: true }
+      net.send({
         type: 'pose', x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch, seated: p.seated,
         ...(hasInventory && { item: inventory.item, eating: inventory.eating }),
       })
@@ -417,9 +421,17 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
           </button>
         </div>
         <div className="online-lobby__preview">
-          <Suspense fallback={<div className="online-preview-loading">Loading…</div>}>
-            <CharacterPreview characterId={profile.characterId} />
-          </Suspense>
+          {!mobile && (
+            <SceneBoundary fallback={(retry) => (
+              <button type="button" className="online-link-btn" onClick={retry}>3D view stopped — tap to reload 3D</button>
+            )}>
+              {({ canvasRef }) => (
+                <Suspense fallback={<div className="online-preview-loading">Loading…</div>}>
+                  <CharacterPreview characterId={profile.characterId} canvasRef={canvasRef} />
+                </Suspense>
+              )}
+            </SceneBoundary>
+          )}
           <p className="online-lobby__blurb">
             <strong>{me.name}</strong> — {me.blurb}
           </p>

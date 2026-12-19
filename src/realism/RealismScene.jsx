@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
+import { SceneCanvas } from './SceneCanvas'
 import { EffectComposer, Bloom, Vignette, N8AO, Noise, HueSaturation, BrightnessContrast } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import { ACESFilmicToneMapping, Euler } from 'three'
@@ -22,6 +23,7 @@ const LIT_EXPOSURE = 1.8
 const poseEuler = new Euler(0, 0, 0, 'YXZ')
 function PoseReporter({ poseOutRef, seated }) {
   const camera = useThree((state) => state.camera)
+  useEffect(() => () => { poseOutRef.current = null }, [poseOutRef])
   useFrame(() => {
     poseEuler.setFromQuaternion(camera.quaternion, 'YXZ')
     poseOutRef.current = {
@@ -124,6 +126,8 @@ function RealismFlickerDriver({ flicker, onFlickerSound, multiplierRef }) {
 }
 
 export function RealismScene({
+  canvasRef,
+  mobile,
   fen,
   turn,
   checkedKingSquare,
@@ -191,10 +195,12 @@ export function RealismScene({
   const flickerMultiplierRef = useRef(1)
 
   return (
-    <Canvas
+    <SceneCanvas
+      canvasRef={canvasRef}
+      mobile={mobile}
       className="realism-canvas-wrapper"
       shadows={shadowsOn}
-      dpr={dpr}
+      dpr={mobile ? Math.min(dpr, 1.5) : dpr}
       gl={{ antialias: quality === 'high', toneMapping: ACESFilmicToneMapping, toneMappingExposure: 0.82 }}
       camera={{
         fov: 62,
@@ -287,6 +293,6 @@ export function RealismScene({
           <Vignette eskil={false} offset={0.15} darkness={0.95} />
         </EffectComposer>
       )}
-    </Canvas>
+    </SceneCanvas>
   )
 }

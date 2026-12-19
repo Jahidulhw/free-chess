@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { extend, useFrame, useLoader } from '@react-three/fiber'
-import { CylinderGeometry, Shape, SRGBColorSpace, TextureLoader } from 'three'
+import { extend, useFrame } from '@react-three/fiber'
+import { CylinderGeometry, Shape, SRGBColorSpace } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import radioPhoto from './radio.jpg'
+import mobilePhoto from './radio-mobile.jpg'
+import { useSceneTexture } from './sceneAssets'
 import { rusticWoodTextures } from './textures'
 import { RADIO_POSITION, RADIO_CRATE_HEIGHT } from './sceneConstants'
 
@@ -53,7 +55,7 @@ strap.quadraticCurveTo(0, 108, -450, 38)
 strap.closePath()
 
 export function RadioMesh({ isPlaying, castShadows }) {
-  const source = useLoader(TextureLoader, radioPhoto)
+  const source = useSceneTexture(castShadows ? radioPhoto : mobilePhoto)
   const photo = useMemo(() => {
     const texture = source.clone()
     texture.colorSpace = SRGBColorSpace

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useTexture } from '@react-three/drei'
+import { useSceneTexture } from '../realism/sceneAssets'
 import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
 import face from './madFace.svg'
 
@@ -105,7 +105,7 @@ function Shell({ profile, color, gloss, artwork }) {
 }
 
 export function VapeModel() {
-  const artwork = useTexture(face)
+  const artwork = useSceneTexture(face)
   return (
     <group name="MadLabsVape" scale={SCALE}>
       <Shell profile={body} color="#f69291" gloss={.32} artwork={artwork} />

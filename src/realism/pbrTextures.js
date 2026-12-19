@@ -13,9 +13,13 @@ function mulberry32(seed) {
 
 // Real, photo-scanned CC0 PBR texture sets (Poly Haven / ambientCG) shipped
 // under public/realism/textures. See LICENSES.md there for sources.
-// Loaded once and cached so remounting the scene never re-fetches.
+// Surfaces in one room share source images and use their own UV repeats.
 const loader = new TextureLoader()
 const cache = new Map()
+export function clearPbrTextures() {
+  for (const texture of cache.values()) texture.dispose()
+  cache.clear()
+}
 // TextureLoader leaves `texture.image` undefined until its own onLoad
 // fires (it's not a pending placeholder) — so a clone can't tell "still
 // loading" from "never loading" by checking `.image`. Track load
@@ -73,6 +77,7 @@ export function loadPbrSet(category, quality, repeat = [1, 1]) {
   const base = `/realism/textures/${category}`
   const map = cloneWhenReady(load(`${base}/diff_${res}.jpg`, { srgb: true }), RepeatWrapping, repeat)
   const normalMap = cloneWhenReady(load(`${base}/nor_${res}.jpg`), RepeatWrapping, repeat)
+  if (quality === 'low') return { map, normalMap }
   const roughnessMap = cloneWhenReady(load(`${base}/rough_${res}.jpg`), RepeatWrapping, repeat)
   const aoMap = cloneWhenReady(load(`${base}/ao_${res}.jpg`), RepeatWrapping, repeat)
   return { map, normalMap, roughnessMap, aoMap }

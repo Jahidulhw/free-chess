@@ -1,6 +1,6 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import { CanvasTexture, DoubleSide } from 'three'
-import { Piece3D } from './Piece3D'
+import { Piece3D, disposePieceResources } from './Piece3D'
 import { useAnimatedPieces } from './useAnimatedPieces'
 import {
   SQUARE_SIZE,
@@ -39,6 +39,8 @@ export function RealismBoardMesh({
     }
     return null
   }, [theme])
+  useEffect(() => () => imageTexture?.dispose(), [imageTexture])
+  useEffect(() => disposePieceResources, [])
 
   const legalTargets = useMemo(() => new Set(legalMoves.map((m) => m.to)), [legalMoves])
   const legalCaptures = useMemo(

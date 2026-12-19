@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useSceneNodes } from '../realism/sceneAssets'
 import { MathUtils } from 'three'
 import { madHaunt } from './madFeeling'
 import { playMadScare } from './nomSound'
@@ -85,6 +85,6 @@ function Apparition({ nodes, side, volume }) {
 }
 
 export function MadMonsters({ volume }) {
-  const { nodes } = useGLTF('/realism/models/monster-v2.glb')
+  const nodes = useSceneNodes('/realism/models/monster-v2.glb')
   return [-1, 1].map(side => <Apparition key={side} side={side} nodes={nodes} volume={volume} />)
 }

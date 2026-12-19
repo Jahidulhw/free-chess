@@ -1,6 +1,6 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Suspense, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useSceneModel, useSceneNodes } from '../realism/sceneAssets'
 import { BotAvatarBoundary as ItemBoundary } from '../realism/BotAvatarBoundary'
 import { useRealism } from '../realism/RealismContext'
 import { createBite } from './holdPose'
@@ -17,7 +17,7 @@ function Model({ item }) {
 }
 
 function GltfModel({ item }) {
-  const { scene } = useGLTF(assets[item])
+  const { scene } = useSceneModel(assets[item])
   // Each player can equip the same prop. Only share the GPU resources.
   const instance = useMemo(() => scene.clone(), [scene])
   return <primitive object={instance} />
@@ -34,7 +34,7 @@ export function HeldItem({ item }) {
 }
 
 function ViewModel({ item, eating }) {
-  const { nodes } = useGLTF(grips)
+  const nodes = useSceneNodes(grips)
   const view = useRef(null)
   const grip = useRef(null)
   const prop = useRef(null)
@@ -102,9 +102,6 @@ function LocalExhale({ hitting }) {
 
 export function FirstPersonItem({ inventory }) {
   const { scaresEnabled, ambientVolume } = useRealism()
-  useEffect(() => {
-    for (const url of [grips, ...Object.values(assets)]) useGLTF.preload(url)
-  }, [])
   const hitting = inventory.item === 'vape' && inventory.eating
   return (
     <>

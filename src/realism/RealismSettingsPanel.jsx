@@ -7,9 +7,10 @@ const QUALITY_OPTIONS = [
   { value: 'high', label: 'High' },
 ]
 
-export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen, touch, open, onToggle, onLeave }) {
+export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen, touch, open, onToggle, onLeave, onUse2D }) {
   const {
     quality,
+    mobile,
     setQuality,
     flicker,
     setFlicker,
@@ -29,21 +30,24 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen, touch, 
       </button>
       {open && (
         <div className="realism-settings__panel">
+          <button type="button" className="realism-settings__fullscreen" onClick={onUse2D}>Use 2D board</button>
           <ControlModeButton />
           <div className="realism-settings__row">
             <span>Quality</span>
-            <div className="realism-settings__quality">
-              {QUALITY_OPTIONS.map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  className={quality === opt.value ? 'active' : ''}
-                  onClick={() => setQuality(opt.value)}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
+            {mobile ? <span>Low (mobile)</span> : (
+              <div className="realism-settings__quality">
+                {QUALITY_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    className={quality === opt.value ? 'active' : ''}
+                    onClick={() => setQuality(opt.value)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <div className="realism-settings__row">
             <label htmlFor="realism-flicker">Flicker</label>
