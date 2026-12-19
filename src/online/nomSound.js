@@ -92,13 +92,31 @@ export function playVapeHit(exhaleDelay) {
   breath(ac, t + exhaleDelay, 1.9, 0.16, 1400, 500)
 }
 
-export function playMadScare() {
+export function playMadScare(volume, heartbeat = false) {
   const ac = audioContext()
-  if (!ac || ac.state !== 'running') return
+  if (!ac || ac.state !== 'running' || !volume) return
   const t = ac.currentTime
   const out = ac.createGain()
-  out.gain.value = 0.19
+  out.gain.value = 0.32 * volume
   out.connect(ac.destination)
+  const stop = () => out.gain.setTargetAtTime(0, ac.currentTime, 0.01)
+
+  if (heartbeat) {
+    for (const delay of [0, .19, .86, 1.05]) {
+      const at = t + delay
+      const beat = ac.createOscillator()
+      beat.frequency.setValueAtTime(110, at)
+      beat.frequency.exponentialRampToValueAtTime(39, at + .16)
+      const pulse = ac.createGain()
+      pulse.gain.setValueAtTime(0, at)
+      pulse.gain.linearRampToValueAtTime(.65, at + .016)
+      pulse.gain.exponentialRampToValueAtTime(.001, at + .22)
+      beat.connect(pulse).connect(out)
+      beat.start(at)
+      beat.stop(at + .23)
+    }
+    return stop
+  }
 
   // A short bass impact under the first part of the snarl.
   const thud = ac.createOscillator()
@@ -135,5 +153,5 @@ export function playMadScare() {
     voice.start(t)
     voice.stop(t + 0.76)
   }
-  return () => out.gain.setTargetAtTime(0, ac.currentTime, 0.01)
+  return stop
 }

@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import face from './madFace.svg'
 import './inventory.css'
 
 const keys = {
@@ -11,20 +12,19 @@ const keys = {
 // Little pink-and-red Mad Labs icon for the slot
 function VapeIcon() {
   return (
-    <svg viewBox="0 0 40 90" height="45" aria-hidden="true" className="online-inventory-vape">
-      <path d="M14 2h12l2 10H12z" fill="#ff8fb0" />
-      <rect x="6" y="11" width="28" height="8" rx="2" fill="#d8213d" />
-      <rect x="6" y="18" width="28" height="68" rx="4" fill="url(#madlabs)" />
+    <svg viewBox="0 0 356 675" height="45" aria-hidden="true" className="online-inventory-vape">
       <defs>
-        <linearGradient id="madlabs" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#e8304a" />
-          <stop offset="1" stopColor="#f59ab4" />
+        <linearGradient id="madlabs">
+          <stop stopColor="#ac4e52" />
+          <stop offset=".12" stopColor="#ffb3aa" />
+          <stop offset=".7" stopColor="#ed8586" />
+          <stop offset="1" stopColor="#b75e68" />
         </linearGradient>
       </defs>
-      <rect x="11" y="24" width="18" height="12" rx="2" fill="#120a10" />
-      <text x="20" y="33" fontSize="7" textAnchor="middle" fill="#9dffcf" fontWeight="700">100%</text>
-      <text x="20" y="56" fontSize="8" textAnchor="middle" fill="#fff" fontWeight="900">MAD</text>
-      <text x="20" y="65" fontSize="8" textAnchor="middle" fill="#fff" fontWeight="900">LABS</text>
+      <path d="M1 195h354l-3 402q0 78-72 78H76q-72 0-72-78z" fill="url(#madlabs)" />
+      <path d="M0 198Q0 133 30 113L66 76h134Q206 104 271 105 356 105 356 198Z" fill="#e21529" />
+      <path d="M53 80 65 12Q68 1 80 1h112q15 0 18 12l12 67q-84 14-169 0" fill="#ffbbb1" />
+      <image href={face} x="25" y="253" width="306" height="370" />
     </svg>
   )
 }

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1224" height="1480" viewBox="0 0 306 370">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#a54849"/><stop offset="1" stop-color="#ffb2a2"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1">
+      <stop stop-color="#20131d"/><stop offset=".45" stop-color="#030209"/>
+      <stop offset=".83" stop-color="#080711"/><stop offset="1" stop-color="#160f19"/>
+    </linearGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#996b0a"/><stop offset=".62" stop-color="#c59b31"/>
+      <stop offset=".86" stop-color="#ffda6d"/><stop offset="1" stop-color="#8e4d12"/>
+    </linearGradient>
+    <radialGradient id="led">
+      <stop stop-color="#fff"/><stop offset=".3" stop-color="#00ff6e"/>
+      <stop offset="1" stop-color="#00ed55" stop-opacity="0"/>
+    </radialGradient>
+    <path id="one" d="M0 8v9m0 11v9"/>
+    <g id="zero">
+      <use href="#one"/><use href="#one" x="20"/>
+      <path d="M6 1h8M6 44h8"/>
+    </g>
+    <g id="digits" fill="none" stroke-linecap="round">
+      <use href="#one"/><use href="#zero" x="13"/><use href="#zero" x="46"/>
+    </g>
+  </defs>
+  <!-- Recessed display and the liquid window -->
+  <rect x="2" y="3" width="302" height="153" rx="39" fill="url(#rim)"/>
+  <rect x="9" y="9" width="288" height="140" rx="32" fill="url(#glass)"/>
+  <rect x="36" y="34" width="86" height="89" rx="11" fill="#522010"/>
+  <rect x="39" y="36" width="81" height="84" rx="9" fill="url(#amber)"/>
+  <path d="M42 100q10-9 21-3t55 0v5H42z" fill="#ffecad" opacity=".6"/>
+  <path d="M14 101q90 22 276-10v7Q98 130 14 111z" fill="#fff" opacity=".055"/>
+  <g transform="translate(166 54)">
+    <use href="#digits" stroke="#5632ff" stroke-width="10" opacity=".36"/>
+    <use href="#digits" stroke="#b092ff" stroke-width="5.5"/>
+    <use href="#digits" stroke="#e5dbff" stroke-width="2"/>
+    <g fill="none" stroke="#bf9aff" stroke-width="2.5">
+      <rect x="78" y="1" width="11" height="17" rx="1"/>
+      <path d="M81-1h5m-5 6h5m-5 4h5m-5 4h5m-8 27 11-11"/>
+      <circle cx="79" cy="32" r="2"/><circle cx="88" cy="38" r="2"/>
+    </g>
+    <circle cx="106" cy="41" r="13" fill="url(#led)"/>
+    <path d="M106 33q11 14 0 14t0-14" fill="#52ff91"/>
+  </g>
+  <!-- Angular split M and open crossbar A, as on the shell -->
+  <g fill="#900e20" fill-rule="evenodd">
+    <path d="M36 254l37 36 37-36v24l-37 37-37-37zM39 300l16 15q-7 9-16 2t0-17M107 300l-16 15q7 9 16 2t0-17"/>
+    <path d="M116 318l39-68 39 68h-22l-17-32-18 32z"/>
+    <path d="M200 250h43q29 0 29 29v10q0 29-29 29h-43zm18 18v32h24q12 0 12-12v-8q0-12-12-12z"/>
+    <path d="M110 333h5v16h10v5h-15zM128 354l11-22 11 22h-6l-5-11-5 11zM153 333h14q9 0 5 10 5 11-5 11h-14zm5 5v3h8q4-1 0-3zm0 8v3h9q4-1 0-3zM197 333v5h-14v3h9q6 0 6 6t-6 7h-14v-5h14v-3h-9q-6 0-6-6t6-7z"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 import { useEffect, useReducer } from 'react'
 import { playNomNomNom, playVapeHit } from './nomSound'
-import { addMadHit } from './madFeeling'
+import { addMadHit, clearMadFeeling } from './madFeeling'
 
 export const BITE_MS = 1600
 // Raise, inhale, lower. The exhale starts as it comes down (EXHALE_AT of the way through)
@@ -8,7 +8,7 @@ export const HIT_MS = 2200
 export const EXHALE_AT = 0.62
 export const ITEMS = ['sandwich', 'controller', 'vape']
 export const usable = (item) => item === 'sandwich' || item === 'vape'
-export const useMs = (item) => (item === 'vape' ? HIT_MS : BITE_MS)
+export const itemDurationMs = (item) => (item === 'vape' ? HIT_MS : BITE_MS)
 const initial = { item: null, eating: false }
 
 function changeSlot(state, action) {
@@ -23,8 +23,11 @@ function changeSlot(state, action) {
 export function useInventory() {
   const [state, dispatch] = useReducer(changeSlot, initial)
   useEffect(() => {
+    if (state === initial) clearMadFeeling()
+  }, [state])
+  useEffect(() => {
     if (!state.eating) return
-    const ms = useMs(state.item)
+    const ms = itemDurationMs(state.item)
     let feel
     if (state.item === 'vape') {
       playVapeHit((ms * EXHALE_AT) / 1000)

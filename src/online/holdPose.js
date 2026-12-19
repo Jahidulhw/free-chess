@@ -1,5 +1,6 @@
 import { Euler, MathUtils, Quaternion, Vector3 } from 'three'
-import { useMs } from './useInventory'
+import { itemDurationMs } from './useInventory'
+import { TIP_OFFSET } from './VapeModel'
 
 // Two bites (or one vape hit), timed from the first eating packet on each client.
 // No clocks need to agree.
@@ -10,7 +11,7 @@ export function createBite() {
     update(eating, item) {
       const now = performance.now()
       start = eating ? start ?? now : null
-      const t = eating ? (now - start) / useMs(item) : 0
+      const t = eating ? (now - start) / itemDurationMs(item) : 0
       const step = (a, b) => MathUtils.smootherstep(t, a, b)
       if (item === 'vape') {
         // Up to the lips, hold for the pull, then down while breathing out
@@ -92,7 +93,7 @@ export function createHoldPose(avatar) {
       center.y -= pad ? .067 : .015
       center.z += .326
       if (bite.lift) {
-        mouth.set(0, vape ? -.005 : .023, vape ? .1 : .108 + .055 * bite.size)
+        mouth.set(vape ? -TIP_OFFSET : 0, vape ? -.005 : .023, vape ? .1 : .108 + .055 * bite.size)
         avatar.worldToLocal(head.localToWorld(mouth))
         center.lerp(mouth, bite.lift)
       }

@@ -1,75 +1,116 @@
 import { useMemo } from 'react'
-import { CanvasTexture, SRGBColorSpace } from 'three'
+import { useTexture } from '@react-three/drei'
+import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
+import face from './madFace.svg'
 
-// The pink-and-red Mad Labs disposable, built in code: a red top, a pink
-// body and mouthpiece, and a small screen reading 100%. About 10 cm tall,
-// centred on its middle. The front (screen) faces +z, toward the holder.
-const W = .034, D = .017, H = .085
+// Dimensions in the front photo, scaled to a 116 mm prop. Origin at the grip.
+// Each row is the height from the top, left and right edges, and half depth.
+// The neck is offset to the left, with a long sloping shoulder on its right.
+const SCALE = .116 / 675
+export const TIP_OFFSET = 41 * SCALE
+const body = [
+  [197, 4, 352, 78], [199, 1, 355, 81], [203, 1, 355, 82],
+  [385, 2, 354, 82], [599, 4, 352, 81], [626, 7, 349, 79],
+  [643, 12, 344, 75], [657, 21, 335, 68], [666, 34, 322, 57],
+  [672, 51, 305, 44], [675, 80, 276, 28],
+]
+const cap = [
+  [73, 75, 194, 52], [85, 61, 203, 56], [95, 52, 213, 62],
+  [101, 45, 229, 67], [105, 40, 263, 71], [109, 35, 299, 74],
+  [115, 28, 318, 77], [125, 18, 333, 79], [138, 9, 345, 81],
+  [151, 4, 351, 82], [169, 1, 355, 83], [193, 0, 356, 83],
+  [196, 1, 355, 81], [198, 5, 351, 78],
+]
+const tip = [
+  [0, 87, 187, 33], [2, 74, 199, 41], [6, 68, 206, 46],
+  [14, 64, 210, 49], [60, 58, 216, 54], [77, 52, 222, 57],
+  [81, 52, 222, 56], [86, 67, 207, 51],
+]
 
-function makeFront() {
-  const canvas = document.createElement('canvas')
-  canvas.width = 128
-  canvas.height = 320
-  const g = canvas.getContext('2d')
-  const body = g.createLinearGradient(0, 0, 0, 320)
-  body.addColorStop(0, '#e8304a')
-  body.addColorStop(.42, '#ee4d6c')
-  body.addColorStop(1, '#f59ab4')
-  g.fillStyle = body
-  g.fillRect(0, 0, 128, 320)
-  // Screen
-  g.fillStyle = '#120a10'
-  g.beginPath()
-  g.roundRect(30, 44, 68, 50, 8)
-  g.fill()
-  g.fillStyle = '#9dffcf'
-  g.shadowColor = '#5dffb0'
-  g.shadowBlur = 8
-  g.font = 'bold 26px system-ui, sans-serif'
-  g.textAlign = 'center'
-  g.textBaseline = 'middle'
-  g.fillText('100%', 64, 70)
-  g.shadowBlur = 0
-  // Brand text, plain letters
-  g.fillStyle = '#ffffff'
-  g.font = '900 30px system-ui, sans-serif'
-  g.fillText('MAD', 64, 172)
-  g.fillText('LABS', 64, 206)
-  g.font = '600 13px system-ui, sans-serif'
-  g.fillStyle = 'rgba(255,255,255,.8)'
-  g.fillText('DISPOSABLE', 64, 238)
-  const tex = new CanvasTexture(canvas)
-  tex.colorSpace = SRGBColorSpace
-  tex.anisotropy = 4
-  return tex
+// Join rounded rectangular cross sections. Keep the central front flat for the print.
+function shellGeometry(profile) {
+  const vertices = [], indices = []
+  const steps = 8
+  const ring = 4 * (steps + 1)
+  for (const [y, left, right, depth] of profile) {
+    const radius = Math.min(40, depth * .76)
+    for (let corner = 0; corner < 4; corner++) {
+      const x = corner === 0 || corner === 3 ? right - radius : left + radius
+      const z = (corner < 2 ? 1 : -1) * (depth - radius)
+      for (let i = 0; i <= steps; i++) {
+        const angle = (corner + i / steps) * Math.PI / 2
+        vertices.push(x - 178 + radius * Math.cos(angle), 400 - y, z + radius * Math.sin(angle))
+      }
+    }
+  }
+  const end = (profile.length - 1) * ring
+  for (let i = 0; i < ring; i++) {
+    const j = (i + 1) % ring
+    for (let row = 0; row < end; row += ring) {
+      const a = row + i, b = row + j
+      indices.push(a, b, a + ring, b, b + ring, a + ring)
+    }
+    if (i > 0 && j > 0) indices.push(0, j, i, end, end + i, end + j)
+  }
+  const geometry = new BufferGeometry()
+  geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3))
+  geometry.setIndex(indices)
+  geometry.computeVertexNormals()
+  return geometry
 }
 
-export function VapeModel() {
-  const front = useMemo(makeFront, [])
+const vertexShader = `
+  varying vec3 vNormal;
+  varying vec3 vPosition;
+  void main() {
+    vNormal = normalMatrix * normal;
+    vPosition = position;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+  }`
+
+// Softbox reflections stay visible even with the room light switched off.
+const fragmentShader = `
+  varying vec3 vNormal;
+  varying vec3 vPosition;
+  uniform vec3 paint;
+  uniform float gloss;
+  uniform sampler2D artwork;
+  void main() {
+    vec3 n = normalize(vNormal);
+    float diffuse = max(dot(n, normalize(vec3(-.45, .75, .7))), 0.);
+    float edge = pow(1. - abs(n.z), 3.);
+    float shine = pow(max(dot(n, normalize(vec3(-.35, .45, .8))), 0.), 85.);
+    float strip = pow(max(dot(n, normalize(vec3(.7, .18, .65))), 0.), 48.);
+    vec3 color = paint * (.44 + .78 * diffuse) + vec3(.19, .11, .10) * edge;
+    color += gloss * (shine + .48 * strip);
+    vec2 uv = vec2(vPosition.x / 306., (vPosition.y + 38.) / 370.) + .5;
+    vec4 ink = sRGBTransferEOTF(texture2D(artwork, uv));
+    if (vPosition.z > 67. && all(lessThan(abs(uv - .5), vec2(.5)))) {
+      color = mix(color, ink.rgb, ink.a);
+    }
+    gl_FragColor = vec4(color, 1.);
+    #include <colorspace_fragment>
+  }`
+
+function Shell({ profile, color, gloss, artwork }) {
+  const geometry = useMemo(() => shellGeometry(profile), [profile])
+  const uniforms = useMemo(() => ({
+    paint: { value: new Color(color) }, gloss: { value: gloss }, artwork: { value: artwork },
+  }), [color, gloss, artwork])
   return (
-    <group name="MadLabsVape">
-      <mesh castShadow>
-        <boxGeometry args={[W, H, D]} />
-        <meshStandardMaterial attach="material-0" color="#ef5d7c" roughness={.35} />
-        <meshStandardMaterial attach="material-1" color="#ef5d7c" roughness={.35} />
-        <meshStandardMaterial attach="material-2" color="#e3344f" roughness={.35} />
-        <meshStandardMaterial attach="material-3" color="#f7a8bf" roughness={.35} />
-        <meshStandardMaterial attach="material-4" map={front} roughness={.3} emissive="#ffffff"
-          emissiveMap={front} emissiveIntensity={.12} />
-        <meshStandardMaterial attach="material-5" color="#ef5d7c" roughness={.35} />
-      </mesh>
-      {/* Red cap and pink mouthpiece */}
-      <mesh position={[0, H / 2 + .006, 0]} castShadow>
-        <boxGeometry args={[W * .96, .012, D * .96]} />
-        <meshStandardMaterial color="#d8213d" roughness={.3} />
-      </mesh>
-      <mesh position={[0, H / 2 + .02, 0]} scale={[1, 1, .55]} castShadow>
-        <cylinderGeometry args={[.0085, .0115, .018, 18]} />
-        <meshStandardMaterial color="#ff8fb0" roughness={.25} />
-      </mesh>
-    </group>
+    <mesh geometry={geometry} castShadow>
+      <shaderMaterial uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} />
+    </mesh>
   )
 }
 
-// How far the mouthpiece tip sits above the model's centre
-export const VAPE_TIP = H / 2 + .029
+export function VapeModel() {
+  const artwork = useTexture(face)
+  return (
+    <group name="MadLabsVape" scale={SCALE}>
+      <Shell profile={body} color="#f69291" gloss={.32} artwork={artwork} />
+      <Shell profile={cap} color="#e01522" gloss={1.15} artwork={artwork} />
+      <Shell profile={tip} color="#ffc0b4" gloss={.16} artwork={artwork} />
+    </group>
+  )
+}
