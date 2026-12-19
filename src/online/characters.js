@@ -69,6 +69,19 @@ export const CHARACTERS = [
     headwear: 'none',
     eyes: 'normal',
   },
+  {
+    id: 'fahim',
+    name: 'Fahim',
+    blurb: 'Dark rectangular glasses, a white open-collar shirt and loose brown trousers.',
+    model: '/realism/models/players/Fahim.glb',
+    skin: '#804f3e',
+    shirt: '#e4e2db',
+    pants: '#664934',
+    shoes: '#241715',
+    accent: '#161314',
+    headwear: 'none',
+    eyes: 'normal',
+  },
 ]
 
 export const DEFAULT_CHARACTER_ID = CHARACTERS[0].id
