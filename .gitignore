@@ -16,6 +16,9 @@ dist-ssr
 .env
 .env.*
 
+# Local avatar photo references and projection work files
+/scripts/source/players/
+
 # Validator caches (regenerated on demand; see scripts/validate-lessons.mjs)
 scripts/.engine-cache.json
 scripts/.tb-cache.json

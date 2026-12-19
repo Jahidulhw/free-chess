@@ -63,6 +63,20 @@ export const CHARACTERS = [
     headwear: 'none',
     eyes: 'normal',
   },
+  {
+    id: 'tahsan',
+    name: 'Tahsan',
+    blurb: 'Black fringe, a purple argyle sweater and cream trousers.',
+    model: '/realism/models/players/Tahsan.glb',
+    hasInventory: false,
+    skin: '#bc714d',
+    shirt: '#887c9e',
+    pants: '#e8d6bc',
+    shoes: '#f5f1e9',
+    accent: '#19171d',
+    headwear: 'none',
+    eyes: 'normal',
+  },
 ]
 
 export const DEFAULT_CHARACTER_ID = CHARACTERS[0].id
