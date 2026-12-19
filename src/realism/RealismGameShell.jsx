@@ -61,6 +61,10 @@ function RealismLoading() {
 
 export function RealismGameShell(props) {
   const { mobile } = useRealism()
+  // SceneBoundary releases WebGL when the app is backgrounded. Keep the
+  // player's view with the game so a fresh renderer can restore it.
+  const [screenMode, setScreenMode] = useState('normal')
+  const [seated, setSeated] = useState(false)
   return (
     <SceneBoundary
       staged={test3D}
@@ -68,7 +72,13 @@ export function RealismGameShell(props) {
       fallback={(retry, stopped, use2D) => (
         <>
           <div className="scene-mode">
-            <button type="button" onClick={retry}>
+            <button type="button" onClick={() => {
+              if (!stopped) {
+                setScreenMode('normal')
+                setSeated(false)
+              }
+              retry()
+            }}>
               {stopped ? '3D view stopped — tap to reload 3D' : 'Try 3D'}
             </button>
             {stopped && <button type="button" onClick={use2D}>Stay in 2D</button>}
@@ -79,7 +89,16 @@ export function RealismGameShell(props) {
         </>
       )}
     >
-      {(controls) => <Room {...props} {...controls} />}
+      {(controls) => (
+        <Room
+          {...props}
+          {...controls}
+          screenMode={screenMode}
+          setScreenMode={setScreenMode}
+          seated={seated}
+          setSeated={setSeated}
+        />
+      )}
     </SceneBoundary>
   )
 }
@@ -110,6 +129,10 @@ function useTestStage() {
 function Room({
   canvasRef,
   onUse2D,
+  screenMode,
+  setScreenMode,
+  seated,
+  setSeated,
   fen,
   turn,
   checkedKingSquare,
@@ -168,7 +191,7 @@ function Room({
     seatZoomT,
     setSeatZoomT,
   } = useRealism()
-  const [panel, setPanel] = useState(touch && showInvite ? 'game' : null)
+  const [panel, setPanel] = useState(touch && showInvite && screenMode === 'normal' ? 'game' : null)
   const radioOpen = panel === 'radio'
   const boardOpen = board2dVisible && (!touch || !panel || panel === 'board')
   function toggleBoard() {
@@ -199,8 +222,16 @@ function Room({
   const [nearSeat, setNearSeat] = useState(false)
   // 'walk' | 'sitting-in' | 'seated' | 'standing-up'
   const [seatMode, setSeatMode] = useState('walk')
+  const handleSeatModeChange = useCallback((mode) => {
+    setSeatMode(mode)
+    setSeated(mode === 'seated' || mode === 'sitting-in')
+  }, [setSeated])
+  // The camera always spawns standing. Wait for the chair and controller
+  // before using the normal sit transition, which also saves the return pose.
+  useEffect(() => {
+    if (seated && nearSeat && seatMode === 'walk') sitRequestRef.current?.()
+  }, [seated, nearSeat, seatMode])
   const shellRef = useRef(null)
-  const [screenMode, setScreenMode] = useState('normal')
   const isFullscreen = screenMode !== 'normal'
   const immersive = screenMode === 'immersive'
   const [overlayHidden, setOverlayHidden] = useState(false)
@@ -274,7 +305,7 @@ function Room({
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange)
       navigator.keyboard?.unlock?.()
     }
-  }, [])
+  }, [setScreenMode])
 
   // Q releases the mouse (pointer lock). Esc does too where the browser
   // passes it on, but nothing needs Esc, and it never exits full screen
@@ -428,7 +459,7 @@ function Room({
           onHoverChange={setHoverStatus}
           sitRequestRef={sitRequestRef}
           onNearSeatChange={setNearSeat}
-          onSeatModeChange={setSeatMode}
+          onSeatModeChange={handleSeatModeChange}
           zoomSnapRequestRef={zoomSnapRequestRef}
           initialZoomT={seatZoomT}
           onZoomCommit={setSeatZoomT}

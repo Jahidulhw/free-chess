@@ -82,7 +82,7 @@ export function Realism2DBoardOverlay({ onExpand, enlarged, size, onSizeChange, 
       {onExpand && (
         <button type="button" className="touch-board-size" onClick={onExpand}
           aria-label={enlarged ? 'Shrink board' : 'Enlarge board'}>
-          {enlarged ? '?' : '+'}
+          {enlarged ? '−' : '+'}
         </button>
       )}
       <div className="realism-2d-board__inner">
