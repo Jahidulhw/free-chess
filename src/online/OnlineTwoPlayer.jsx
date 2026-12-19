@@ -8,7 +8,7 @@ import { SceneBoundary } from '../realism/SceneBoundary'
 import { TABLE_CENTER_X, TABLE_CENTER_Z } from '../realism/sceneConstants'
 import { resolvePosition } from '../realism/collision'
 import { CHARACTERS, DEFAULT_CHARACTER_ID, getCharacter } from './characters'
-import { ITEMS, usable, useInventory } from './useInventory'
+import { usable, useInventory } from './useInventory'
 import { usePeerGame, joinLinkFor } from './usePeerGame'
 import { useMusic } from '../music/MusicContext'
 import './online.css'
@@ -78,16 +78,18 @@ function clearJoinParam() {
 // back wall can land past this player's wall after the turn. The result
 // is always put back inside the walls and outside the table and chairs,
 // whatever an older or broken client sends.
-function mirrorPose(p) {
+function mirrorPose(p, character) {
   const spot = resolvePosition(2 * TABLE_CENTER_X - p.x, 2 * TABLE_CENTER_Z - p.z)
+  const item = character.items?.includes(p.item) ? p.item : null
   return {
     x: spot.x,
     z: spot.z,
     facing: Number.isFinite(p.yaw) ? p.yaw : 0,
     pitch: Number.isFinite(p.pitch) ? p.pitch : 0,
     seated: Boolean(p.seated),
-    item: ITEMS.includes(p.item) ? p.item : null,
-    eating: usable(p.item) && p.eating === true,
+    item,
+    using: usable(item) && p.eating === true,
+    styled: character.items?.includes('spray') && p.styled === true,
   }
 }
 
@@ -96,8 +98,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
   const game = useChessGame()
   const { fen, turn, checkedKingSquare, history, isGameOver, result, legalMovesFrom } = game
   const [profile, setProfile] = useState(loadProfile)
-  const inventory = useInventory()
-  const { hasInventory } = getCharacter(profile.characterId)
+  const inventory = useInventory(getCharacter(profile.characterId))
   const [hostColor, setHostColor] = useState('w')
   const [resignedBy, setResignedBy] = useState(null)
   const [opponent, setOpponent] = useState(null)
@@ -148,11 +149,13 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
       const p = poseOutRef.current ?? { x: 0, z: 1.55, yaw: 0, pitch: 0, seated: true }
       net.send({
         type: 'pose', x: p.x, z: p.z, yaw: p.yaw, pitch: p.pitch, seated: p.seated,
-        ...(hasInventory && { item: inventory.item, eating: inventory.eating }),
+        // Keep the original use flag on the wire for older Rohan clients.
+        ...(inventory.items && { item: inventory.item, eating: inventory.using }),
+        ...(inventory.styled && { styled: true }),
       })
     }, POSE_SEND_MS)
     return () => clearInterval(id)
-  }, [connected, net, hasInventory, inventory.item, inventory.eating])
+  }, [connected, net, inventory.items, inventory.item, inventory.using, inventory.styled])
 
   function radioMessage() {
     const t = music.currentTrack
@@ -263,7 +266,9 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
         }
         break
       case 'pose':
-        if (Number.isFinite(msg.x) && Number.isFinite(msg.z)) remotePoseRef.current = mirrorPose(msg)
+        if (Number.isFinite(msg.x) && Number.isFinite(msg.z)) {
+          remotePoseRef.current = mirrorPose(msg, getCharacter(opponent?.characterId))
+        }
         break
       case 'radio':
         applyRadio(msg)
@@ -531,7 +536,7 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
           lastMove={history.length ? { from: history.at(-1).from, to: history.at(-1).to } : null}
           remotePlayer={remotePlayer}
           poseOutRef={poseOutRef}
-          inventory={hasInventory ? inventory : null}
+          inventory={inventory.items ? inventory : null}
           radioNote="Links you play are shared with your friend and saved for them too."
         />
         <p className="game-status">{statusText}</p>

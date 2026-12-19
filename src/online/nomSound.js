@@ -92,6 +92,43 @@ export function playVapeHit(exhaleDelay) {
   breath(ac, t + exhaleDelay, 1.9, 0.16, 1400, 500)
 }
 
+// Two turns of the plates at the top of a curl, or two pump strokes.
+export function playEquipment(item, ms, volume = 1) {
+  if (!volume) return
+  const ac = audioContext()
+  if (!ac) return
+  function ring(at, hz, peak, decay) {
+    const tone = ac.createOscillator()
+    const amp = ac.createGain()
+    tone.frequency.value = hz
+    amp.gain.setValueAtTime(0, at)
+    amp.gain.linearRampToValueAtTime(peak * volume, at + .003)
+    amp.gain.exponentialRampToValueAtTime(.0001, at + decay)
+    tone.connect(amp).connect(ac.destination)
+    tone.start(at)
+    tone.stop(at + decay)
+  }
+  if (item === 'weights') {
+    for (const peak of [.25, .75]) {
+      const t = ac.currentTime + peak * ms / 1000
+      breath(ac, t - .37, .45, .085 * volume, 340, 960)
+      ring(t, 105, .15, .22)
+      for (const hz of [570, 957, 1635, 2541]) {
+        ring(t, hz, .038, .37)
+        ring(t + .043, hz * 1.024, .018, .21)
+      }
+    }
+  } else if (item === 'spray') {
+    for (const press of [.30, .54]) {
+      const t = ac.currentTime + press * ms / 1000
+      ring(t, 1230, .065, .04)
+      breath(ac, t, .44, .21 * volume, 7600, 3300)
+      breath(ac, t + .02, .31, .12 * volume, 2400, 5200)
+      ring(t + .19, 820, .04, .05)
+    }
+  }
+}
+
 export function playMadScare(volume, heartbeat = false) {
   const ac = audioContext()
   if (!ac || ac.state !== 'running' || !volume) return

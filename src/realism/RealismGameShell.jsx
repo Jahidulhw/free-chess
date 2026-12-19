@@ -490,7 +490,7 @@ function Room({
           <button type="button" className="touch-backdrop" aria-label="Close panel" onClick={() => setPanel(null)} />
         )}
         {radioOpen && playing && <RadioPanel onClose={() => setPanel(null)} sharedNote={radioNote} />}
-        {inventory && <MadFeelingOverlay shellRef={shellRef} />}
+        {inventory?.items.includes('vape') && <MadFeelingOverlay shellRef={shellRef} />}
         {inventory && !panel && playing && (
           <InventoryBar inventory={inventory} touch={touch} />
         )}

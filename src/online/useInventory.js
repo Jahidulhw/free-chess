@@ -1,46 +1,56 @@
 import { useEffect, useReducer } from 'react'
-import { playNomNomNom, playVapeHit } from './nomSound'
+import { playEquipment, playNomNomNom, playVapeHit } from './nomSound'
 import { addMadHit, clearMadFeeling } from './madFeeling'
 
 export const BITE_MS = 1600
-// Raise, inhale, lower. The exhale starts as it comes down (EXHALE_AT of the way through)
 export const HIT_MS = 2200
 export const EXHALE_AT = 0.62
-export const ITEMS = ['sandwich', 'controller', 'vape']
-export const usable = (item) => item === 'sandwich' || item === 'vape'
-export const itemDurationMs = (item) => (item === 'vape' ? HIT_MS : BITE_MS)
-const initial = { item: null, eating: false }
+const durations = { sandwich: BITE_MS, vape: HIT_MS, weights: 2400, spray: 2000 }
+export const usable = item => item === 'mirror' || Object.hasOwn(durations, item)
+export const itemDurationMs = item => durations[item]
+const initial = { item: null, using: false, styled: false }
 
-function changeSlot(state, action) {
+function changeSlot(state, action, items) {
   if (action === 'reset') return initial
-  // Nothing runs out: after a bite or a hit you're still holding a whole one
-  if (state.eating) return action === 'finish' ? { ...state, eating: false } : state
-  if (action === 'eat' && usable(state.item)) return { ...state, eating: true }
-  if (!ITEMS.includes(action)) return state
-  return { ...state, item: state.item === action ? null : action }
+  if (action === 'style') return { ...state, styled: true }
+  if (action === 'fade') return { ...state, styled: false }
+  if (action === 'finish') return { ...state, using: false }
+  // Mirror inspection is a toggle. It can be stowed or switched out at any time.
+  if (state.using && state.item !== 'mirror') return state
+  if (action === 'use' && usable(state.item)) return { ...state, using: !state.using }
+  if (!items?.includes(action)) return state
+  return { ...state, item: state.item === action ? null : action, using: false }
 }
 
-export function useInventory() {
-  const [state, dispatch] = useReducer(changeSlot, initial)
+export function useInventory(character) {
+  const { items } = character
+  const [state, dispatch] = useReducer((s, action) => changeSlot(s, action, items), initial)
+  const { item, using, styled } = state
+  const spraying = using && item === 'spray'
   useEffect(() => {
     if (state === initial) clearMadFeeling()
   }, [state])
   useEffect(() => {
-    if (!state.eating) return
-    const ms = itemDurationMs(state.item)
-    let feel
-    if (state.item === 'vape') {
+    if (!styled || spraying) return
+    const id = setTimeout(() => dispatch('fade'), 20000)
+    return () => clearTimeout(id)
+  }, [styled, spraying])
+  useEffect(() => {
+    if (!using || item === 'mirror') return
+    const ms = itemDurationMs(item)
+    let effect
+    if (item === 'vape') {
       playVapeHit((ms * EXHALE_AT) / 1000)
-      feel = setTimeout(() => addMadHit(), ms * EXHALE_AT)
-    } else {
-      // Noms land on the two chomps of the bite animation (holdPose.js)
+      effect = setTimeout(() => addMadHit(), ms * EXHALE_AT)
+    } else if (item === 'sandwich') {
       playNomNomNom(BITE_MS * 0.0003)
       playNomNomNom(BITE_MS * 0.00078)
+    } else {
+      playEquipment(item, ms)
+      if (item === 'spray') effect = setTimeout(() => dispatch('style'), ms * .4)
     }
     const id = setTimeout(() => dispatch('finish'), ms)
-    return () => { clearTimeout(id); clearTimeout(feel) }
-    // The item can't change mid-use (the reducer ignores it)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.eating])
-  return { ...state, dispatch }
+    return () => { clearTimeout(id); clearTimeout(effect) }
+  }, [using, item])
+  return { ...state, items, character, dispatch }
 }

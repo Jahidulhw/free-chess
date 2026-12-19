@@ -2,17 +2,36 @@ import { Euler, MathUtils, Quaternion, Vector3 } from 'three'
 import { itemDurationMs } from './useInventory'
 import { TIP_OFFSET } from './VapeModel'
 
-// Two bites (or one vape hit), timed from the first eating packet on each client.
-// No clocks need to agree.
-export function createBite() {
+// Start on the first use packet on each client. No clocks need to agree.
+export function createItemMotion() {
   let start = null
+  let previous
   return {
-    lift: 0, size: 1,
-    update(eating, item) {
+    lift: 0, size: 1, progress: 0,
+    update(using, item, dt = 0) {
+      if (item !== previous) {
+        previous = item
+        start = null
+        this.lift = 0
+        this.size = 1
+      }
+      if (item === 'mirror') {
+        this.lift = MathUtils.damp(this.lift, using ? 1 : 0, 10, dt)
+        return
+      }
       const now = performance.now()
-      start = eating ? start ?? now : null
-      const t = eating ? (now - start) / itemDurationMs(item) : 0
+      start = using ? start ?? now : null
+      const t = using ? Math.min(1, (now - start) / itemDurationMs(item)) : 0
+      this.progress = t
       const step = (a, b) => MathUtils.smootherstep(t, a, b)
+      if (item === 'weights') {
+        this.lift = Math.sin(t * 2 * Math.PI) ** 2
+        return
+      }
+      if (item === 'spray') {
+        this.lift = step(0, .29) - step(.74, 1)
+        return
+      }
       if (item === 'vape') {
         // Up to the lips, hold for the pull, then down while breathing out
         this.lift = step(0, .25) - step(.55, .85)
@@ -26,7 +45,7 @@ export function createBite() {
   }
 }
 
-// Place Rohan's wrists against the prop while keeping the animated shoulders,
+// Place the wrists against the prop while keeping the animated shoulders,
 // torso and legs. Solve the elbow on a circle around the shoulder-to-wrist line.
 function makeArm(avatar, side) {
   const prefix = side > 0 ? 'Left' : 'Right'
@@ -51,10 +70,16 @@ function makeArm(avatar, side) {
   return {
     // The animation mixer skips unchanged tracks. Undo the last overlay first.
     restore() { bones.forEach((bone, i) => bone.quaternion.copy(base[i])) },
-    apply(center, pad, size, rootRotation, weight) {
+    apply(center, item, size, rootRotation, weight) {
       bones.forEach((bone, i) => base[i].copy(bone.quaternion))
+      const oneHand = item === 'spray' || item === 'mirror'
+      if (oneHand && side > 0) return
       avatar.worldToLocal(upper.getWorldPosition(shoulder))
-      wrist.set(side * (pad ? .107 : .048 + size * .059), pad ? -.026 : -.032, pad ? -.081 : -.095).add(center)
+      if (oneHand) wrist.set(-.042, -.042, -.058)
+      else if (item === 'weights') wrist.set(side * WEIGHT_SPACING, -.04, -.06)
+      else if (item === 'controller') wrist.set(side * .107, -.026, -.081)
+      else wrist.set(side * (.048 + size * .059), -.032, -.095)
+      wrist.add(center)
       axis.subVectors(wrist, shoulder)
       const distance = MathUtils.clamp(axis.length(), .02, a + b - .001)
       axis.normalize()
@@ -71,39 +96,59 @@ function makeArm(avatar, side) {
   }
 }
 
+export const WEIGHT_SPACING = .215
+
 export function createHoldPose(avatar) {
   const arms = [makeArm(avatar, 1), makeArm(avatar, -1)]
   const chest = avatar.getObjectByName('Chest')
   const center = new Vector3(), mouth = new Vector3()
-  const bite = createBite()
+  const motion = createItemMotion()
   let weight = 0
-  let pad = false
-  let vape = false
+  let item
   return {
+    motion,
     beforeMix(pose, dt) {
       if (weight) arms.forEach(arm => arm.restore())
-      if (pose?.item) { pad = pose.item === 'controller'; vape = pose.item === 'vape' }
+      if (pose?.item) item = pose.item
       weight = MathUtils.clamp(weight + (pose?.item ? 1 : -1) * dt * 6, 0, 1)
-      bite.update(pose?.eating, pose?.item)
-      return bite.lift
+      motion.update(pose?.using, pose?.item, dt)
+      return item === 'weights' ? 0 : motion.lift
     },
     apply(prop, head, rootRotation) {
       if (!weight) return
+      const { lift, size } = motion
+      const pad = item === 'controller'
+      const vape = item === 'vape'
+      let tilt = pad ? .58 : vape ? -.09 + 1.25 * lift : -.09
+      let turn = Math.PI
       avatar.worldToLocal(chest.getWorldPosition(center))
       center.y -= pad ? .067 : .015
       center.z += .326
-      if (bite.lift) {
-        mouth.set(vape ? -TIP_OFFSET : 0, vape ? -.005 : .023, vape ? .1 : .108 + .055 * bite.size)
+      if (item === 'weights') {
+        center.y += -.14 + .365 * lift
+        center.z += -.06 + Math.sin(lift * Math.PI) * .125 - .055 * lift
+        tilt = .7 - 1.1 * lift
+      } else if (item === 'spray' || item === 'mirror') {
+        const mirror = item === 'mirror'
+        center.x -= .185
+        center.y -= .05
+        mouth.set(mirror ? -.025 : -.115, mirror ? -.065 : -.085, mirror ? .35 : .29)
         avatar.worldToLocal(head.localToWorld(mouth))
-        center.lerp(mouth, bite.lift)
+        center.lerp(mouth, lift)
+        turn -= mirror ? .42 * (1 - lift) : .43
+        tilt = mirror ? -.32 * (1 - lift) : -.18
+      } else if (lift) {
+        mouth.set(vape ? -TIP_OFFSET : 0, vape ? -.005 : .023, vape ? .1 : .108 + .055 * size)
+        avatar.worldToLocal(head.localToWorld(mouth))
+        center.lerp(mouth, lift)
       }
       if (prop) {
         prop.position.copy(center)
-        prop.rotation.set(pad ? .58 : vape ? -.09 + 1.25 * bite.lift : -.09, Math.PI, 0, 'YXZ')
-        prop.scale.setScalar(bite.size * weight)
+        prop.rotation.set(tilt, turn, 0, 'YXZ')
+        prop.scale.setScalar(size * weight)
       }
       // A vape is small: both hands close together around it
-      arms.forEach(arm => arm.apply(center, pad, vape ? -.4 : bite.size, rootRotation, weight))
+      arms.forEach(arm => arm.apply(center, item, vape ? -.4 : size, rootRotation, weight))
     },
   }
 }

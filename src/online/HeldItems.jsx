@@ -3,7 +3,8 @@ import { useFrame, useThree } from '@react-three/fiber'
 import { useSceneModel, useSceneNodes } from '../realism/sceneAssets'
 import { BotAvatarBoundary as ItemBoundary } from '../realism/BotAvatarBoundary'
 import { useRealism } from '../realism/RealismContext'
-import { createBite } from './holdPose'
+import { createItemMotion } from './holdPose'
+import { TahsanItem, TahsanView } from './TahsanItems'
 import { TIP_OFFSET, VapeModel } from './VapeModel'
 import { GasCloud } from './GasCloud'
 import { MadMonsters } from './MadMonsters'
@@ -23,11 +24,13 @@ function GltfModel({ item }) {
   return <primitive object={instance} />
 }
 
-export function HeldItem({ item }) {
+export function HeldItem({ item, motion }) {
   return (
     <ItemBoundary key={item}>
       <Suspense fallback={null}>
-        <Model item={item} />
+        {item === 'vape' || assets[item]
+          ? <Model item={item} />
+          : <TahsanItem item={item} motion={motion} />}
       </Suspense>
     </ItemBoundary>
   )
@@ -38,7 +41,7 @@ function ViewModel({ item, eating }) {
   const view = useRef(null)
   const grip = useRef(null)
   const prop = useRef(null)
-  const bite = useMemo(() => createBite(), [])
+  const bite = useMemo(createItemMotion, [])
   const pad = item === 'controller'
   const vape = item === 'vape'
   const hands = pad ? nodes.Gamepad : nodes.Sandwich
@@ -102,11 +105,12 @@ function LocalExhale({ hitting }) {
 
 export function FirstPersonItem({ inventory }) {
   const { scaresEnabled, ambientVolume } = useRealism()
-  const hitting = inventory.item === 'vape' && inventory.eating
+  const hitting = inventory.item === 'vape' && inventory.using
+  const rohan = inventory.items.includes('vape')
   return (
     <>
-      <LocalExhale hitting={hitting} />
-      {scaresEnabled && (
+      {rohan && <LocalExhale hitting={hitting} />}
+      {rohan && scaresEnabled && (
         <ItemBoundary>
           <Suspense fallback={null}>
             <MadMonsters volume={ambientVolume / 100} />
@@ -116,7 +120,9 @@ export function FirstPersonItem({ inventory }) {
       {inventory.item && (
         <ItemBoundary key={inventory.item}>
           <Suspense fallback={null}>
-            <ViewModel item={inventory.item} eating={inventory.eating} />
+            {rohan
+              ? <ViewModel item={inventory.item} eating={inventory.using} />
+              : <TahsanView inventory={inventory} grips={grips} />}
           </Suspense>
         </ItemBoundary>
       )}

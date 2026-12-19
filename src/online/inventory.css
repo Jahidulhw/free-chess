@@ -30,7 +30,7 @@
   transition: border-color 140ms, background-color 140ms;
 }
 
-.online-inventory img {
+.online-inventory :is(img, svg) {
   height: 45px;
   width: 100%;
   object-fit: contain;
@@ -72,7 +72,7 @@
   cursor: default;
 }
 
-.online-inventory button:disabled[aria-pressed=false] img {
+.online-inventory button:disabled[aria-pressed=false] :is(img, svg) {
   filter: grayscale(1);
   opacity: .28;
 }
@@ -106,7 +106,7 @@
     font-size: 11px;
     padding: 3px 4px;
   }
-  .online-inventory img {
+  .online-inventory :is(img, svg) {
     height: 33px;
   }
   .realism-shell:has(.online-inventory) .realism-drag-caption {
@@ -116,11 +116,6 @@
     bottom: 64px;
     font-size: 11px;
   }
-}
-
-.online-inventory-vape {
-  pointer-events: none;
-  filter: drop-shadow(0 3px 3px #0009);
 }
 
 .mad-feeling,

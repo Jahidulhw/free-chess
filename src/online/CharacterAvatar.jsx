@@ -8,6 +8,9 @@ import { getCharacter } from './characters'
 import { HeldItem } from './HeldItems'
 import { GasCloud } from './GasCloud'
 import { createHoldPose } from './holdPose'
+import { useStyledHair } from './useStyledHair'
+import { itemDurationMs } from './useInventory'
+import { playEquipment } from './nomSound'
 import { BotAvatarBoundary as AvatarBoundary } from '../realism/BotAvatarBoundary'
 import { CHAIR_FAR_POSITION, CHAIR_FAR_FACING } from '../realism/sceneConstants'
 
@@ -175,7 +178,7 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
       {c.model ? (
         <AvatarBoundary key={c.model} fallback={simple}>
           <Suspense fallback={null}>
-            <RiggedAvatar model={c.model} motion={motion} name={name} itemPose={c.hasInventory ? poseRef : null} />
+            <RiggedAvatar character={c} motion={motion} name={name} itemPose={c.items ? poseRef : null} />
           </Suspense>
         </AvatarBoundary>
       ) : simple}
@@ -252,10 +255,12 @@ function NameTag({ name, position }) {
   )
 }
 
-function RiggedAvatar({ model, motion, name, itemPose }) {
+function RiggedAvatar({ character, motion, name, itemPose }) {
+  const { model, items } = character
   const { scene, animations } = useSceneModel(model)
   const tag = useRef(null)
   const prop = useRef(null)
+  const sounding = useRef(null)
   const [item, setItem] = useState(null)
   const rig = useMemo(() => {
     // Animate an instance without changing the source skeleton.
@@ -274,8 +279,9 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
     }
   }, [scene, animations, model])
   const grip = useMemo(() => itemPose && createHoldPose(rig.avatar), [itemPose, rig])
-  const exhale = useMemo(() => itemPose && {
-    hitting: () => itemPose.current?.item === 'vape' && itemPose.current.eating === true,
+  useStyledHair(rig.avatar, () => itemPose?.current?.styled)
+  const exhale = useMemo(() => itemPose && items.includes('vape') && {
+    hitting: () => itemPose.current?.item === 'vape' && itemPose.current.using === true,
     // Lips in the Head bone's space, breathing out along the face
     source: (pos, dir) => {
       rig.head.localToWorld(pos.set(0, -.01, .11))
@@ -284,7 +290,7 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
       dir.normalize()
       return true
     },
-  }, [itemPose, rig])
+  }, [itemPose, items, rig])
 
   useEffect(() => () => {
     rig.avatar.traverse((node) => {
@@ -292,11 +298,18 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
     })
   }, [rig])
 
-  useFrame((_, dt) => {
+  useFrame(({ camera }, dt) => {
     const { sitT, walk, speed, headYaw, headPitch } = motion.current
     const { avatar, head, parentRotation, rootRotation } = rig
     const held = itemPose?.current?.item ?? null
     if (held !== item) setItem(held)
+    // The same use arrives in several pose packets. Play the sound once.
+    const sound = itemPose?.current?.using && (held === 'weights' || held === 'spray') ? held : null
+    if (sound && sound !== sounding.current) {
+      const distance = Math.hypot(camera.position.x - motion.current.x, camera.position.z - motion.current.z)
+      playEquipment(sound, itemDurationMs(sound), .7 / Math.max(1, distance))
+    }
+    sounding.current = sound
     const lift = grip?.beforeMix(itemPose.current, dt) ?? 0
     rig.idle.setEffectiveWeight(1 - sitT - walk)
     // Each one-second cycle plants two 0.58 m steps.
@@ -316,7 +329,7 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
     if (tag.current) {
       const pos = tag.current.position
       avatar.worldToLocal(head.getWorldPosition(pos))
-      pos.y += 0.29
+      pos.y += itemPose?.current?.styled ? .33 : .29
     }
   })
 
@@ -325,7 +338,7 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
       {exhale && <GasCloud hitting={exhale.hitting} source={exhale.source} />}
       {item && (
         <group ref={prop} name="RemoteHeldItem">
-          <HeldItem item={item} />
+          <HeldItem item={item} motion={grip.motion} />
         </group>
       )}
       {name && (
