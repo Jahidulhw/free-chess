@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo, useRef } from 'react'
+import { Suspense, use, useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { CanvasTexture, DoubleSide } from 'three'
 import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js'
@@ -8,6 +8,7 @@ import { BotAvatar } from './BotAvatar'
 import { BotAvatarBoundary } from './BotAvatarBoundary'
 import { CharacterAvatar } from '../online/CharacterAvatar'
 import { RadioMesh } from './RadioMesh'
+import { AssetContext } from './sceneAssets'
 import {
   ROOM_WIDTH,
   ROOM_DEPTH,
@@ -39,6 +40,7 @@ const FIXTURE_Y = ROOM_HEIGHT - 0.4
 const FIXTURE_Z = -ROOM_DEPTH / 2 + 0.08
 
 export function RealismRoom({
+  showCharacters,
   quality,
   flicker,
   flickerMultiplierRef,
@@ -50,14 +52,15 @@ export function RealismRoom({
   remotePlayer,
   radioPlaying,
 }) {
-  const wallTex = useMemo(() => loadPbrSet('wall', quality, [2.6, 1.5]), [quality])
-  const sideWallTex = useMemo(() => loadPbrSet('wall', quality, [2.9, 1.5]), [quality])
-  const ceilingTex = useMemo(() => loadPbrSet('wall', quality, [2.3, 2.6]), [quality])
-  const floorTex = useMemo(() => loadPbrSet('floor', quality, [2.3, 2.6]), [quality])
-  const floorWetRough = useMemo(() => quality === 'low' ? null : loadWetRoughnessMap('floor', quality, [2.3, 2.6]), [quality])
-  const metalPipeTex = useMemo(() => loadPbrSet('metal', quality, [1, 8]), [quality])
-  const metalSmallTex = useMemo(() => loadPbrSet('metal', quality, [1, 1]), [quality])
-  const leakDecal = useMemo(() => loadLeakDecal(), [])
+  const { diagnostics } = use(AssetContext)
+  const wallTex = useMemo(() => loadPbrSet(diagnostics, 'wall', quality, [2.6, 1.5]), [diagnostics, quality])
+  const sideWallTex = useMemo(() => loadPbrSet(diagnostics, 'wall', quality, [2.9, 1.5]), [diagnostics, quality])
+  const ceilingTex = useMemo(() => loadPbrSet(diagnostics, 'wall', quality, [2.3, 2.6]), [diagnostics, quality])
+  const floorTex = useMemo(() => loadPbrSet(diagnostics, 'floor', quality, [2.3, 2.6]), [diagnostics, quality])
+  const floorWetRough = useMemo(() => quality === 'low' ? null : loadWetRoughnessMap(diagnostics, 'floor', quality, [2.3, 2.6]), [diagnostics, quality])
+  const metalPipeTex = useMemo(() => loadPbrSet(diagnostics, 'metal', quality, [1, 8]), [diagnostics, quality])
+  const metalSmallTex = useMemo(() => loadPbrSet(diagnostics, 'metal', quality, [1, 1]), [diagnostics, quality])
+  const leakDecal = useMemo(() => loadLeakDecal(diagnostics), [diagnostics])
   const aoDecal = useMemo(() => makeAoDecal(), [])
   useEffect(() => () => {
     for (const set of [wallTex, sideWallTex, ceilingTex, floorTex, metalPipeTex, metalSmallTex]) {
@@ -374,7 +377,7 @@ export function RealismRoom({
           mid-game GLB swap (e.g. on a quality change) only hides the bot
           itself, never the whole scene — the outer Suspense in
           RealismGameShell is for the initial chunk load, not this. */}
-      {remotePlayer ? (
+      {showCharacters && (remotePlayer ? (
         <CharacterAvatar
           poseRef={remotePlayer.poseRef}
           characterId={remotePlayer.characterId}
@@ -382,19 +385,19 @@ export function RealismRoom({
           castShadows={castShadows}
         />
       ) : (
-              <BotAvatarBoundary>
-        <Suspense fallback={null}>
-          <BotAvatar
-            quality={quality}
-            flickerMultiplierRef={flickerMultiplierRef}
-            scaresEnabled={scaresEnabled}
-            roomLightOn={roomLightOn}
-            lastBotMove={lastBotMove}
-            isBlunder={isBlunder}
-          />
-        </Suspense>
-      </BotAvatarBoundary>
-      )}
+        <BotAvatarBoundary>
+          <Suspense fallback={null}>
+            <BotAvatar
+              quality={quality}
+              flickerMultiplierRef={flickerMultiplierRef}
+              scaresEnabled={scaresEnabled}
+              roomLightOn={roomLightOn}
+              lastBotMove={lastBotMove}
+              isBlunder={isBlunder}
+            />
+          </Suspense>
+        </BotAvatarBoundary>
+      ))}
 
       <Suspense fallback={null}>
         <RadioMesh isPlaying={radioPlaying} castShadows={castShadows} />

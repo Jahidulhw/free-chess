@@ -11,6 +11,21 @@ try {
   const canvas = page.locator('.realism-shell canvas')
   const moves = page.locator('.game-layout__sidebar .move-list')
   const roomReady = () => page.locator('.realism-controls button:enabled:has-text("Sit")').waitFor()
+  const readDevice = el => {
+    const gl = el.getContext('webgl2')
+    return { maxSize: gl.getParameter(gl.MAX_TEXTURE_SIZE), version: gl.getParameter(gl.VERSION) }
+  }
+  const checkMobileRendering = async () => {
+    const { settings, uploads, offscreen } = await page.evaluate(() => ({
+      settings: window.settings, uploads: window.uploads, offscreen: window.offscreen,
+    }))
+    assert.equal(settings.powerPreference, 'low-power')
+    assert.equal(settings.antialias, false)
+    assert.ok(await canvas.evaluate(el => el.width / el.clientWidth <= 1.5))
+    assert.ok(uploads.length && uploads.every(([w, h]) => w <= 1024 && h <= 1024))
+    assert.equal(offscreen, false, 'Unexpected shadow map or post-processing target')
+    assert.ok(![...resources].some(path => /_[24]k\./i.test(path) || (path.endsWith('.glb') && !path.includes('/mobile/'))))
+  }
   const resources = new Set()
   page.on('request', (request) => resources.add(new URL(request.url()).pathname))
 
@@ -53,7 +68,30 @@ try {
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText: async text => { window.report = text } },
     })
+    // Include detached canvases and WebGL probes, not just visible elements.
+    const contexts = new Set()
+    window.liveCount = () => [...contexts].filter(gl => !gl.isContextLost()).length
+    window.peak = 0
+    for (const proto of [HTMLCanvasElement.prototype, window.OffscreenCanvas?.prototype].filter(Boolean)) {
+      const get = proto.getContext
+      proto.getContext = function (type, options) {
+        const gl = get.apply(this, arguments)
+        if (type.includes('webgl') && gl && !contexts.has(gl)) {
+          contexts.add(gl)
+          window.peak = Math.max(window.peak, window.liveCount())
+          window.settings = options
+        }
+        return gl
+      }
+    }
     const proto = WebGL2RenderingContext.prototype
+    // Shadow maps and EffectComposer both require an offscreen draw target.
+    const bind = proto.bindFramebuffer
+    window.offscreen = false
+    proto.bindFramebuffer = function (target, framebuffer) {
+      if (framebuffer && target !== this.READ_FRAMEBUFFER) window.offscreen = true
+      return bind.apply(this, arguments)
+    }
     window.uploads = []
     const allocate = proto.texStorage2D
     proto.texStorage2D = function (target, levels, format, width, height) {
@@ -79,19 +117,14 @@ try {
   await tap('[data-square=e4]')
   await tap('.scene-mode button:has-text("Try 3D")')
   await roomReady()
-  assert.ok(await canvas.evaluate(el => el.width / el.clientWidth <= 1.5))
   await tap('.realism-settings__toggle')
   assert.match(await page.locator('.realism-settings__panel').innerText(), /Low \(mobile\)/)
   assert.ok(resources.has('/realism/models/mobile/players/Rohan.glb'))
-  assert.ok(![...resources].some(path => path.includes('_2k.') || (path.endsWith('.glb') && !path.includes('/mobile/'))))
 
   const old = await canvas.elementHandle()
-  const device = await old.evaluate(el => {
-    const gl = el.getContext('webgl2')
-    return { maxSize: gl.getParameter(gl.MAX_TEXTURE_SIZE), version: gl.getParameter(gl.VERSION) }
-  })
+  const device = await old.evaluate(readDevice)
   await page.waitForFunction(() => window.uploads.some(([w, h]) => w === 1024 && h === 640))
-  assert.ok(await page.evaluate(() => window.uploads.every(([w, h]) => w <= 1024 && h <= 1024)))
+  await checkMobileRendering()
   await old.evaluate(el => el.dispatchEvent(new WebGLContextEvent('webglcontextlost', {
     cancelable: true, statusMessage: 'Simulated GPU reset',
   })))
@@ -102,6 +135,8 @@ try {
   assert.ok(report.includes('Max texture size: ' + device.maxSize + ' px'))
   assert.ok(report.includes('WebGL version: ' + device.version))
   assert.match(report, /Step: WebGL context loss/)
+  assert.match(report, /Time since 3D start: \d+\.\d{2} s/)
+  assert.match(report, /WebGL canvases at failure: 1/)
   await page.evaluate(() => window.receive({ type: 'move', from: 'e7', to: 'e5', ply: 1 }))
   await tap('[data-square=g1]')
   await tap('[data-square=f3]')
@@ -135,7 +170,48 @@ try {
   await canvas.waitFor({ state: 'detached' })
   assert.match(await moves.textContent(), /e4e5.*Nf3/)
   assert.ok(await page.evaluate(() => window.connections === 1 && !window.disconnected))
+  await page.waitForFunction(() => window.liveCount() === 0)
+  assert.equal(await page.evaluate(() => window.peak), 1)
   console.log('Mobile WebKit recovery and online continuity passed')
+
+  // Delay the last asset so context loss has a known outstanding filename.
+  let resume
+  const held = new Promise(resolve => { resume = resolve })
+  await page.route('**/mobile/monster-v2.glb', async route => {
+    await held
+    await route.abort()
+  })
+  resources.clear()
+  await page.goto('http://localhost:5173/?3dtest=1')
+  const label = page.locator('.scene-test')
+  const stage = text => label.filter({ hasText: text }).waitFor()
+  await stage('Empty scene')
+  await canvas.waitFor()
+  const original = await canvas.elementHandle()
+  assert.ok(![...resources].some(path => path.startsWith('/realism/')))
+  await Promise.all([stage('Room'), page.waitForRequest('**/wall/diff_1k.jpg')])
+  assert.ok(![...resources].some(path => path.endsWith('.glb')))
+  const [, pawn] = await Promise.all([stage('Board + pieces'), page.waitForResponse('**/mobile/pieces/pawn.glb')])
+  assert.ok(pawn.ok())
+  assert.ok(![...resources].some(path => path.endsWith('monster-v2.glb')))
+  await Promise.all([stage('Characters / monster'), page.waitForRequest('**/mobile/monster-v2.glb')])
+  assert.ok(await original.evaluate(el => el.isConnected))
+  assert.equal(await page.evaluate(() => window.peak), 1)
+  assert.ok(resources.has('/realism/models/mobile/monster-v2.glb'))
+  await checkMobileRendering()
+  const stagedDevice = await original.evaluate(readDevice)
+  await original.evaluate(el => el.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext())
+  await tap('button:has-text("Copy error details")')
+  resume()
+  const details = await page.evaluate(() => window.report)
+  assert.match(details, /Step: WebGL context loss/)
+  assert.match(details, /Test stage: 4\/4 .*Characters \/ monster/)
+  assert.match(details, /In progress: .*monster-v2\.glb/)
+  assert.ok(details.includes('Max texture size: ' + stagedDevice.maxSize + ' px'))
+  assert.ok(details.includes('WebGL version: ' + stagedDevice.version))
+  assert.ok(!details.includes('Unavailable'))
+  assert.ok(!details.includes('data:image'))
+  console.log('Staged loading and WebGL loss diagnostics passed\n' + details)
 } finally {
   await browser.close()
 }

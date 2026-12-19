@@ -127,6 +127,7 @@ function RealismFlickerDriver({ flicker, onFlickerSound, multiplierRef }) {
 
 export function RealismScene({
   canvasRef,
+  stage,
   mobile,
   fen,
   turn,
@@ -165,8 +166,8 @@ export function RealismScene({
   movement,
   touch,
 }) {
-  const shadowsOn = quality !== 'low'
-  const highQuality = quality === 'high'
+  const shadowsOn = !mobile && quality !== 'low'
+  const highQuality = !mobile && quality === 'high'
   const dpr = quality === 'low' ? 1 : quality === 'high' ? Math.min(2, window.devicePixelRatio) : 1.3
   const dragStateRef = useRef({ dragging: false, didDrag: false })
   const [hoveredSquare, setHoveredSquare] = useState(null)
@@ -194,23 +195,8 @@ export function RealismScene({
   )
   const flickerMultiplierRef = useRef(1)
 
-  return (
-    <SceneCanvas
-      canvasRef={canvasRef}
-      mobile={mobile}
-      className="realism-canvas-wrapper"
-      shadows={shadowsOn}
-      dpr={mobile ? Math.min(dpr, 1.5) : dpr}
-      gl={{ antialias: quality === 'high', toneMapping: ACESFilmicToneMapping, toneMappingExposure: 0.82 }}
-      camera={{
-        fov: 62,
-        near: 0.05,
-        far: 20,
-        position: WALK_SPAWN_POSITION,
-        rotation: [WALK_SPAWN_PITCH, 0, 0],
-      }}
-    >
-      <color attach="background" args={['#020403']} />
+  const room = stage >= 1 && (
+    <>
       <fog attach="fog" args={['#01100f', 1.6, 6]} />
       <ambientLight intensity={0.04} color="#9fc2c6" />
       <RealismExposureController roomLightOn={roomLightOn} />
@@ -252,6 +238,7 @@ export function RealismScene({
         onPieceDrop={selection.attemptMove}
       />
       <RealismRoom
+        showCharacters={stage >= 3}
         quality={quality}
         flicker={flicker}
         flickerMultiplierRef={flickerMultiplierRef}
@@ -265,19 +252,21 @@ export function RealismScene({
       />
       {onRadioGain && <RadioGainReporter onRadioGain={onRadioGain} />}
       {poseOutRef && <PoseReporter poseOutRef={poseOutRef} seated={seated} />}
-      {inventory && <FirstPersonItem inventory={inventory} />}
-      <group position={BOARD_GROUP_POSITION}>
-        <RealismBoardMesh
-          fen={fen}
-          checkedKingSquare={checkedKingSquare}
-          boardOrientation={boardOrientation}
-          quality={quality}
-          theme={theme}
-          selection={selection}
-          hoveredSquare={hoveredSquare}
-        />
-      </group>
-      {quality !== 'low' && (
+      {stage >= 3 && inventory && <FirstPersonItem inventory={inventory} />}
+      {stage >= 2 && (
+        <group position={BOARD_GROUP_POSITION}>
+          <RealismBoardMesh
+            fen={fen}
+            checkedKingSquare={checkedKingSquare}
+            boardOrientation={boardOrientation}
+            quality={quality}
+            theme={theme}
+            selection={selection}
+            hoveredSquare={hoveredSquare}
+          />
+        </group>
+      )}
+      {!mobile && quality !== 'low' && (
         <EffectComposer multisampling={0}>
           <N8AO
             aoRadius={highQuality ? 0.6 : 0.4}
@@ -293,6 +282,27 @@ export function RealismScene({
           <Vignette eskil={false} offset={0.15} darkness={0.95} />
         </EffectComposer>
       )}
+    </>
+  )
+
+  return (
+    <SceneCanvas
+      canvasRef={canvasRef}
+      mobile={mobile}
+      className="realism-canvas-wrapper"
+      shadows={shadowsOn}
+      dpr={mobile ? Math.min(dpr, 1.5) : dpr}
+      gl={{ antialias: highQuality, toneMapping: ACESFilmicToneMapping, toneMappingExposure: BASE_EXPOSURE }}
+      camera={{
+        fov: 62,
+        near: 0.05,
+        far: 20,
+        position: WALK_SPAWN_POSITION,
+        rotation: [WALK_SPAWN_PITCH, 0, 0],
+      }}
+    >
+      <color attach="background" args={['#020403']} />
+      {room}
     </SceneCanvas>
   )
 }

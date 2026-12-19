@@ -2,7 +2,7 @@ import { createContext, use, useMemo } from 'react'
 import { buildGraph } from '@react-three/fiber'
 import { TextureLoader } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { MOBILE_TEXTURE_LIMIT, sceneError } from './sceneDiagnostics'
+import { assetName, MOBILE_TEXTURE_LIMIT, sceneError, trackAsset } from './sceneDiagnostics'
 
 export const AssetContext = createContext(null)
 
@@ -32,18 +32,18 @@ export function createSceneAssets(mobile, diagnostics) {
 
   async function fetchAsset(url, loader) {
     const step = loader === models ? 'Loading models' : 'Loading textures'
-    diagnostics.pending.set(url, step)
+    const finish = trackAsset(diagnostics, url, step)
     try {
       const asset = await loader.loadAsync(url)
       if (mobile && asset.isTexture) limitImage(asset)
       return asset
     } catch (cause) {
-      const name = url.startsWith('data:') ? 'Board picture' : url.split('?')[0].split('/').pop()
+      const name = assetName(url)
       // ImageLoader can reject with a DOM event instead of an Error.
       const reason = cause?.message || 'The browser could not load or decode this asset.'
       throw sceneError(step, name + ': ' + reason, cause)
     } finally {
-      diagnostics.pending.delete(url)
+      finish()
     }
   }
 
@@ -53,6 +53,7 @@ export function createSceneAssets(mobile, diagnostics) {
   }
 
   return {
+    diagnostics,
     model(url) {
       const path = mobile ? url.replace('/models/', '/models/mobile/') : url
       return load(path, models)

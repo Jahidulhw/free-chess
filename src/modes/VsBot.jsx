@@ -8,6 +8,7 @@ import { StrengthSlider } from '../components/StrengthSlider'
 import { ColorChoice } from '../components/ColorChoice'
 import { useRealism } from '../realism/RealismContext'
 import { RealismGameShell } from '../realism/RealismGameShell'
+import { test3D } from '../realism/sceneDiagnostics'
 
 const MIN_MOVE_TIME_MS = 150
 const MAX_MOVE_TIME_MS = 1200
@@ -144,7 +145,7 @@ export function VsBot() {
   return (
     <div className="game-layout">
       <div className="game-layout__board">
-        {realismEnabled ? (
+        {realismEnabled || test3D ? (
           <RealismGameShell
             fen={fen}
             turn={turn}

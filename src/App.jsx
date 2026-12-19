@@ -8,6 +8,7 @@ import { ThemeProvider } from './theme/ThemeContext'
 import { MusicProvider, useMusic } from './music/MusicContext'
 import { MiniPlayer } from './music/MiniPlayer'
 import { RealismProvider } from './realism/RealismContext'
+import { test3D } from './realism/sceneDiagnostics'
 import { ControlModeButton } from './realism/ControlModeButton'
 import './App.css'
 import './responsive.css'
@@ -23,7 +24,7 @@ const MODES = {
 function AppShell() {
   // A join link (?join=code) opens straight into online play
   const [mode, setMode] = useState(() =>
-    new URLSearchParams(window.location.search).has('join') ? 'online' : 'home',
+    new URLSearchParams(window.location.search).has('join') ? 'online' : test3D ? 'bot' : 'home',
   )
   const { Component } = MODES[mode]
   const { playlist } = useMusic()

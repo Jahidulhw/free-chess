@@ -1,9 +1,8 @@
 import { Component, useState } from 'react'
-import { describeFailure, SceneDiagnostics, sceneError } from './sceneDiagnostics'
+import { createDiagnostics, describeFailure, SceneDiagnostics, sceneError } from './sceneDiagnostics'
 
-function ErrorDetails({ error, diagnostics }) {
-  // Keep the same report even if outstanding downloads finish later.
-  const [{ message, report }] = useState(() => describeFailure(error, diagnostics))
+function ErrorDetails({ failure, error, diagnostics }) {
+  const [{ message, report }] = useState(() => failure ?? describeFailure(error, diagnostics))
   const [status, setStatus] = useState('idle')
   async function copy() {
     try {
@@ -28,7 +27,7 @@ function ErrorDetails({ error, diagnostics }) {
 // Only the renderer lives below this boundary. The game, bot and peer
 // connection stay mounted even when WebKit takes the GPU context away.
 export class SceneBoundary extends Component {
-  diagnostics = { pending: new Map() }
+  diagnostics = createDiagnostics(this.props.staged)
 
   state = {
     view: this.props.startFlat ? 'flat' : 'scene',
@@ -90,22 +89,25 @@ export class SceneBoundary extends Component {
       if (this.state.generation === generation && this.state.view === 'lost') this.retry()
     }, { once: true })
     const reason = event.statusMessage || 'The browser supplied no reason.'
-    this.setState({ view: 'lost', error: sceneError('WebGL context loss', 'WebGL context lost. ' + reason) })
+    // Snapshot the pending files at the event, before teardown or a download
+    // completing on the next tick changes the evidence.
+    const error = sceneError('WebGL context loss', 'WebGL context lost. ' + reason)
+    this.setState({ view: 'lost', failure: describeFailure(error, this.diagnostics) })
   }
 
   retry = () => {
-    this.diagnostics = { pending: new Map() }
+    this.diagnostics = createDiagnostics(this.props.staged)
     this.setState(({ generation }) => ({
-      view: 'scene', hidden: document.hidden, generation: generation + 1, error: null,
+      view: 'scene', hidden: document.hidden, generation: generation + 1, error: null, failure: null,
     }))
   }
-  use2D = () => this.setState({ view: 'flat', error: null })
+  use2D = () => this.setState({ view: 'flat', error: null, failure: null })
 
   render() {
     const { view, hidden, generation, error } = this.state
     if (view !== 'scene') return (
       <>
-        {view !== 'flat' && <ErrorDetails error={error} diagnostics={this.diagnostics} />}
+        {view !== 'flat' && <ErrorDetails failure={this.state.failure} error={error} diagnostics={this.diagnostics} />}
         {this.props.fallback(this.retry, view !== 'flat', this.use2D)}
       </>
     )

@@ -1,4 +1,5 @@
 import { Texture, TextureLoader, CanvasTexture, RepeatWrapping, ClampToEdgeWrapping, SRGBColorSpace } from 'three'
+import { trackAsset } from './sceneDiagnostics'
 
 function mulberry32(seed) {
   let a = seed
@@ -26,15 +27,17 @@ export function clearPbrTextures() {
 // completion per base texture instead, so clones can ask for it directly.
 const readyState = new WeakMap()
 
-function load(url, { srgb = false, wrap = RepeatWrapping } = {}) {
+function load(diagnostics, url, { srgb = false, wrap = RepeatWrapping } = {}) {
   const key = `${url}|${srgb}|${wrap}`
   if (cache.has(key)) return cache.get(key)
   const state = { ready: false, waiters: [] }
+  const finish = trackAsset(diagnostics, url)
   const tex = loader.load(url, () => {
+    finish()
     state.ready = true
     for (const notify of state.waiters) notify()
     state.waiters = []
-  })
+  }, undefined, finish)
   tex.wrapS = tex.wrapT = wrap
   if (srgb) tex.colorSpace = SRGBColorSpace
   readyState.set(tex, state)
@@ -72,21 +75,21 @@ function cloneWhenReady(base, wrap, repeat) {
 // `repeat` is independent per surface since each mesh instance needs its own
 // tiling, so each call returns a fresh texture-object set (same underlying
 // cached Image, cheap) rather than sharing one repeat value across uses.
-export function loadPbrSet(category, quality, repeat = [1, 1]) {
+export function loadPbrSet(diagnostics, category, quality, repeat = [1, 1]) {
   const res = RES_FOR_QUALITY[quality] ?? '1k'
   const base = `/realism/textures/${category}`
-  const map = cloneWhenReady(load(`${base}/diff_${res}.jpg`, { srgb: true }), RepeatWrapping, repeat)
-  const normalMap = cloneWhenReady(load(`${base}/nor_${res}.jpg`), RepeatWrapping, repeat)
+  const map = cloneWhenReady(load(diagnostics, `${base}/diff_${res}.jpg`, { srgb: true }), RepeatWrapping, repeat)
+  const normalMap = cloneWhenReady(load(diagnostics, `${base}/nor_${res}.jpg`), RepeatWrapping, repeat)
   if (quality === 'low') return { map, normalMap }
-  const roughnessMap = cloneWhenReady(load(`${base}/rough_${res}.jpg`), RepeatWrapping, repeat)
-  const aoMap = cloneWhenReady(load(`${base}/ao_${res}.jpg`), RepeatWrapping, repeat)
+  const roughnessMap = cloneWhenReady(load(diagnostics, `${base}/rough_${res}.jpg`), RepeatWrapping, repeat)
+  const aoMap = cloneWhenReady(load(diagnostics, `${base}/ao_${res}.jpg`), RepeatWrapping, repeat)
   return { map, normalMap, roughnessMap, aoMap }
 }
 
 // Starts from the real scanned roughness map, then multiply-blends a few
 // soft irregular blotches onto it so reflections read as patchy wetness
 // (lower roughness = more reflective) instead of an evenly dry floor.
-export function loadWetRoughnessMap(category, quality, repeat = [1, 1], seed = 11) {
+export function loadWetRoughnessMap(diagnostics, category, quality, repeat = [1, 1], seed = 11) {
   const res = RES_FOR_QUALITY[quality] ?? '1k'
   const url = `/realism/textures/${category}/rough_${res}.jpg`
   const size = 1024
@@ -102,7 +105,10 @@ export function loadWetRoughnessMap(category, quality, repeat = [1, 1], seed = 1
   tex.repeat.set(repeat[0], repeat[1])
 
   const img = new Image()
+  const finish = trackAsset(diagnostics, url)
+  img.onerror = finish
   img.onload = () => {
+    finish()
     ctx.clearRect(0, 0, size, size)
     ctx.drawImage(img, 0, 0, size, size)
     ctx.globalCompositeOperation = 'multiply'
@@ -127,8 +133,8 @@ export function loadWetRoughnessMap(category, quality, repeat = [1, 1], seed = 1
   return tex
 }
 
-export function loadLeakDecal() {
-  const map = load('/realism/textures/decals/leak/color.png', { srgb: true, wrap: ClampToEdgeWrapping })
-  const alphaMap = load('/realism/textures/decals/leak/opacity.png', { wrap: ClampToEdgeWrapping })
+export function loadLeakDecal(diagnostics) {
+  const map = load(diagnostics, '/realism/textures/decals/leak/color.png', { srgb: true, wrap: ClampToEdgeWrapping })
+  const alphaMap = load(diagnostics, '/realism/textures/decals/leak/opacity.png', { wrap: ClampToEdgeWrapping })
   return { map, alphaMap }
 }

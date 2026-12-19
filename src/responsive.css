@@ -2,6 +2,24 @@
   display: none;
 }
 
+.scene-test {
+  position: absolute;
+  z-index: 120;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #101714ed;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
 .scene-mode {
   display: flex;
   gap: 6px;

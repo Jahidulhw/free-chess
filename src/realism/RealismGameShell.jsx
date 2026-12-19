@@ -1,10 +1,11 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, use, useCallback, useEffect, useRef, useState } from 'react'
 import { useTheme } from '../theme/ThemeContext'
 import { useRealism } from './RealismContext'
 import { usePieceSelection } from './usePieceSelection'
 import { PromotionPicker } from '../components/PromotionPicker'
 import { Board } from '../components/Board'
 import { SceneBoundary } from './SceneBoundary'
+import { SceneDiagnostics, stageLabel, stages, test3D } from './sceneDiagnostics'
 import { createAmbientAudio } from './ambientAudio'
 import { RealismSettingsPanel } from './RealismSettingsPanel'
 import { Realism2DBoardOverlay } from './Realism2DBoardOverlay'
@@ -62,6 +63,7 @@ export function RealismGameShell(props) {
   const { mobile } = useRealism()
   return (
     <SceneBoundary
+      staged={test3D}
       startFlat={mobile && Boolean(props.remotePlayer)}
       fallback={(retry, stopped, use2D) => (
         <>
@@ -80,6 +82,29 @@ export function RealismGameShell(props) {
       {(controls) => <Room {...props} {...controls} />}
     </SceneBoundary>
   )
+}
+
+// Give each stage several seconds of actual rendering with no downloads
+// outstanding. Slow networks and a stalled first frame must not skip a test.
+function useTestStage() {
+  const diagnostics = use(SceneDiagnostics)
+  const [stage, setStage] = useState(diagnostics.stage)
+  useEffect(() => {
+    if (stage == null || stage === stages.length - 1) return
+    let frames = diagnostics.frames
+    let stableSince = performance.now()
+    const timer = setInterval(() => {
+      const now = performance.now()
+      if (diagnostics.frames === frames || diagnostics.pending.size) stableSince = now
+      frames = diagnostics.frames
+      if (now - stableSince < 4000) return
+      clearInterval(timer)
+      diagnostics.stage = stage + 1
+      setStage(stage + 1)
+    }, 250)
+    return () => clearInterval(timer)
+  }, [stage, diagnostics])
+  return stage
 }
 
 function Room({
@@ -109,6 +134,7 @@ function Room({
   showInvite,
 }) {
   const { selectedTheme } = useTheme()
+  const stage = useTestStage()
   const { isPlaying: radioPlaying, setSpatialGain } = useMusic()
   const movement = useRef({ x: 0, forward: 0 })
   const moveStick = useCallback((x, forward) => {
@@ -370,8 +396,10 @@ function Room({
 
   return (
     <div ref={shellRef} className={shellClasses}>
+      {stage != null && <div className="scene-test" role="status">3D test · {stageLabel(stage)}</div>}
       <Suspense fallback={<RealismLoading />}>
         <RealismScene
+          stage={stage ?? stages.length - 1}
           canvasRef={canvasRef}
           mobile={mobile}
           movement={movement}
