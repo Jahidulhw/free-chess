@@ -12,8 +12,8 @@ const slots = {
   weights: { label: 'Weights', name: 'Dumbbells', action: 'Lift', busy: 'Lifting…' },
   spray: { label: 'BASED', name: 'BASED Santal Sea Salt Spray', action: 'Spray', busy: 'Styling…' },
   mirror: { label: 'Mirror', name: 'Pocket mirror', action: 'Look', busy: 'Lower' },
-  'hot-chicken': { label: 'Hot chicken', name: 'Spicy chicken sandwich', action: 'Eat', busy: 'Crunch…' },
-  cologne: { label: 'Le Male', name: 'Le Male in Blue cologne', action: 'Spray', busy: 'Spraying…' },
+  'hot-chicken': { label: "Dave's Hot Chicken", name: "Dave's Hot Chicken sandwich", action: 'Eat', busy: 'Crunch…' },
+  cologne: { label: 'Le Male in Blue', name: 'Jean Paul Gaultier Le Male in Blue Eau de Parfum', action: 'Spray', busy: 'Spraying…' },
   sneakers: { label: 'Balenciaga', name: 'Balenciaga sneakers', action: 'Wear', busy: 'Lacing…' },
 }
 
@@ -105,7 +105,7 @@ export function InventoryBar({ inventory, touch }) {
 
   const locked = down || (using && item !== 'mirror')
   return (
-    <div className="online-inventory" data-online-inventory="" role="group" aria-label="Inventory">
+    <div className="online-inventory" data-online-inventory={inventory.character.id} role="group" aria-label="Inventory">
       {items.map((id, i) => {
         const { action, busy, name, label } = slots[id]
         const worn = id === 'sneakers' && inventory.sneakersOn

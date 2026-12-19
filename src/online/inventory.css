@@ -30,6 +30,17 @@
   transition: border-color 140ms, background-color 140ms;
 }
 
+/* Keep the icons aligned when Fahim's product names take two lines. */
+[data-online-inventory="fahim"] [data-slot] {
+  min-width: 6.5em;
+  grid-template-rows: auto 2.4em;
+  text-wrap: balance;
+}
+
+[data-online-inventory="fahim"] ~ :is(.realism-seat-hint, .realism-drag-caption) {
+  margin-bottom: 15px;
+}
+
 .online-inventory :is(img, svg) {
   height: 45px;
   width: 100%;
