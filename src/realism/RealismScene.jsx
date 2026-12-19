@@ -212,6 +212,7 @@ export function RealismScene({
         onLockKeepsFailing={onLockKeepsFailing}
         seated={seated}
         down={inventory?.down}
+        speedMultiplier={inventory?.sneakersOn ? 1.3 : 1}
         movement={movement}
       />
       <RealismSeatController
@@ -257,7 +258,7 @@ export function RealismScene({
       {poseOutRef && inventory?.items.includes('geekbar') && (
         <DizzyView dizzy={inventory.dizzy} poseOutRef={poseOutRef} />
       )}
-      {stage >= 3 && inventory && <FirstPersonItem inventory={inventory} seated={seated} />}
+      {stage >= 3 && inventory && <FirstPersonItem inventory={inventory} />}
       {stage >= 2 && (
         <group position={BOARD_GROUP_POSITION}>
           <RealismBoardMesh

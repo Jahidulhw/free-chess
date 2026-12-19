@@ -25,13 +25,17 @@ function changeSlot(state, action, items) {
   if (action === 'style') return { ...state, styled: true }
   if (action === 'fade') return { ...state, styled: false }
   if (action === 'finish') {
-    const sneakersOn = state.item === 'sneakers' ? !state.sneakersOn : state.sneakersOn
-    return { ...state, using: false, sneakersOn }
+    if (state.item === 'sneakers') {
+      return { ...state, item: null, using: false, sneakersOn: !state.sneakersOn }
+    }
+    return { ...state, using: false }
   }
   // Mirror inspection is a toggle. It can be stowed or switched out at any time.
   if (state.dizzy?.level === 3 || (state.using && state.item !== 'mirror')) return state
   if (action === 'use' && usable(state.item)) return { ...state, using: !state.using }
   if (!items?.includes(action)) return state
+  // Shoes only occupy the hands during the lacing or unlacing animation.
+  if (action === 'sneakers') return { ...state, item: action, using: true }
   return { ...state, item: state.item === action ? null : action, using: false }
 }
 

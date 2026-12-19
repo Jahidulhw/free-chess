@@ -6,7 +6,6 @@ import { useRealism } from '../realism/RealismContext'
 import { createItemMotion } from './holdPose'
 import { EquipmentItem, EquipmentView } from './EquipmentItems'
 import { useEquipment } from './useEquipment'
-import { SneakerView } from './Sneakers'
 import { VapeModel } from './VapeModel'
 import { isVape, vapes } from './vapes'
 import { GasCloud } from './GasCloud'
@@ -124,7 +123,7 @@ function LocalExhale({ hitting }) {
   return <GasCloud hitting={hitting} source={source} local />
 }
 
-export function FirstPersonItem({ inventory, seated }) {
+export function FirstPersonItem({ inventory }) {
   const { scaresEnabled, ambientVolume } = useRealism()
   const { item, using, hasVape } = inventory
   return (
@@ -135,11 +134,6 @@ export function FirstPersonItem({ inventory, seated }) {
           <Suspense fallback={null}>
             <MadMonsters volume={ambientVolume / 100} />
           </Suspense>
-        </ItemBoundary>
-      )}
-      {(item === 'sneakers' || (!item && !seated && inventory.sneakersOn)) && (
-        <ItemBoundary>
-          <Suspense fallback={null}><SneakerView inventory={inventory} grips={grips} /></Suspense>
         </ItemBoundary>
       )}
       {item && item !== 'sneakers' && (

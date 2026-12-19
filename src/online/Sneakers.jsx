@@ -1,79 +1,16 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Euler, MathUtils, Quaternion, Vector3 } from 'three'
-import { useSceneNodes } from '../realism/sceneAssets'
-import { createItemMotion } from './holdPose'
 import { useEquipment } from './useEquipment'
 
 const sides = [-1, 1]
-const { lerp, smootherstep } = MathUtils
 
 // The two soles land in time with the two taps in playEquipment.
 function fit(side, worn, using, progress) {
   if (!using) return worn ? 1 : 0
   const start = side < 0 ? .03 : .35
-  const t = smootherstep(progress, start, start + .34)
+  const t = MathUtils.smootherstep(progress, start, start + .34)
   return worn ? 1 - t : t
-}
-
-function LocalShoe({ side, motion, inventory, hand }) {
-  const { model } = useEquipment('sneakers')
-  const shoe = useRef(null)
-  const palm = useRef(null)
-  const cuff = useRef(null)
-  useFrame(({ camera, clock }) => {
-    const selected = inventory.item === 'sneakers'
-    const t = fit(side, inventory.sneakersOn, selected && inventory.using, motion.progress)
-    const arc = Math.sin(Math.PI * t)
-    const bob = .003 * Math.sin(clock.elapsedTime * 2.3 + side * .4)
-    const x = side * lerp(.122, .096, t)
-    const y = -.157 + bob - .16 * arc - .04 * t
-    const z = -Math.max(.625, .5 / camera.aspect) + .142 * t
-    shoe.current.position.set(x, y, z)
-    shoe.current.rotation.set(lerp(.26, 1, t), Math.PI / 2 - side * lerp(2.22, .15, t), -side * .07 * (1 - t))
-    palm.current.position.set(side * .098, y + .009 - .21 * t, z + .049)
-    palm.current.visible = t < .87
-    cuff.current.position.set(x, y - .142, z + .153)
-    cuff.current.visible = t > .82
-  })
-  return (
-    <>
-      <group ref={shoe} name="LocalSneaker">
-        <primitive object={model} />
-      </group>
-      <mesh ref={palm} geometry={hand} scale={[side * .76, .88, .7]}>
-        <meshMatcapMaterial vertexColors color="#9abcca" />
-      </mesh>
-      <mesh ref={cuff} rotation-x={-.44} visible={false}>
-        <cylinderGeometry args={[.059, .081, .29, 24]} />
-        <meshMatcapMaterial color="#664934" />
-      </mesh>
-    </>
-  )
-}
-
-export function SneakerView({ inventory, grips }) {
-  const { Sandwich } = useSceneNodes(grips)
-  const view = useRef(null)
-  const motion = useMemo(() => createItemMotion(), [])
-  const direction = useMemo(() => new Vector3(), [])
-  useFrame(({ camera }) => {
-    const selected = inventory.item === 'sneakers'
-    motion.update(selected && inventory.using, 'sneakers')
-    // Slot 3 inspects the pair. Once stowed, they only come into view looking down.
-    const look = selected ? 1 : smootherstep(-camera.getWorldDirection(direction).y, .83, 1)
-    view.current.visible = look > 0
-    view.current.position.copy(camera.position)
-    view.current.quaternion.copy(camera.quaternion)
-    view.current.translateY((look - 1) * .22)
-  })
-  return (
-    <group ref={view} name="SneakerView" scale={.54}>
-      {sides.map(side => (
-        <LocalShoe key={side} side={side} motion={motion} inventory={inventory} hand={Sandwich.geometry} />
-      ))}
-    </group>
-  )
 }
 
 function AvatarShoe({ avatar, side, prop, motion, pose }) {

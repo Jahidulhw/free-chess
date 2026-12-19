@@ -108,25 +108,27 @@ export function InventoryBar({ inventory, touch }) {
     <div className="online-inventory" data-online-inventory={inventory.character.id} role="group" aria-label="Inventory">
       {items.map((id, i) => {
         const { action, busy, name, label } = slots[id]
-        const worn = id === 'sneakers' && inventory.sneakersOn
+        const shoes = id === 'sneakers'
+        const worn = shoes && inventory.sneakersOn
         const active = item === id
         const verb = active && down ? 'Dizzy…' : active && using
           ? (worn ? 'Unlacing…' : busy)
           : (worn ? 'Remove' : action)
-        const key = usable(id) ? 'G' : i + 1
-        const text = touch || locked ? verb : `${verb} · ${key}`
+        const handheld = !shoes && usable(id)
+        const text = touch || (active && locked) ? verb : `${verb} · ${handheld ? 'G' : i + 1}`
+        const toggle = shoes ? verb : active ? 'Stow' : 'Equip'
+        const title = active && handheld ? `${verb} (G) or stow (${i + 1})` : `${toggle} ${name} (${i + 1})`
         return (
-          <button key={id} type="button" data-slot={i + 1} aria-pressed={active} disabled={locked}
-            aria-label={`${name}, ${active ? text : worn ? 'worn, inspect' : 'equip'}`}
-            title={active && usable(id) ? `${verb} (G) or stow (${i + 1})` : `${active ? 'Stow' : worn ? 'Inspect' : 'Equip'} ${name} (${i + 1})`}
-            {...(usable(id) ? slot(id) : { onClick: () => dispatch(id) })}>
+          <button key={id} type="button" data-slot={i + 1} aria-pressed={active || worn} disabled={locked}
+            aria-label={`${name}, ${active || shoes ? text : 'equip'}`} title={title}
+            {...(handheld ? slot(id) : { onClick: () => dispatch(id) })}>
             <kbd>{i + 1}</kbd>
             <ItemIcon item={id} />
-            <span aria-live="polite">{active ? text : worn ? 'Worn' : label}</span>
+            <span aria-live="polite">{active || worn ? text : label}</span>
           </button>
         )
       })}
-      {touch && usable(item) && (
+      {touch && item !== 'sneakers' && usable(item) && (
         <div className="touch-actions">
           <button type="button" disabled={locked} onClick={() => dispatch('use')}>Use</button>
           <button type="button" disabled={locked} onClick={() => dispatch(item)}>Stow</button>

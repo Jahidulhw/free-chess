@@ -32,6 +32,7 @@ export function RealismWalkController({
   onLockKeepsFailing,
   seated = false,
   down = false,
+  speedMultiplier = 1,
   movement,
 }) {
   const { camera, gl } = useThree()
@@ -260,7 +261,7 @@ export function RealismWalkController({
 
     const len = Math.hypot(moveX, moveZ)
     if (len > 0.0001) {
-      const step = MOVE_SPEED * Math.min(delta, 0.1) * Math.min(1, len)
+      const step = MOVE_SPEED * speedMultiplier * Math.min(delta, 0.1) * Math.min(1, len)
       // Shared room rules (walls, table, chairs) — same code for both
       // mouse-look modes, standing up, and the online avatar
       const next = stepWithCollision(
