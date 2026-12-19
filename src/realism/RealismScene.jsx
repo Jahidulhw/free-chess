@@ -257,7 +257,7 @@ export function RealismScene({
       {poseOutRef && inventory?.items.includes('geekbar') && (
         <DizzyView dizzy={inventory.dizzy} poseOutRef={poseOutRef} />
       )}
-      {stage >= 3 && inventory && <FirstPersonItem inventory={inventory} />}
+      {stage >= 3 && inventory && <FirstPersonItem inventory={inventory} seated={seated} />}
       {stage >= 2 && (
         <group position={BOARD_GROUP_POSITION}>
           <RealismBoardMesh

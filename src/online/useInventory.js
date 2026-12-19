@@ -6,10 +6,13 @@ import { isVape } from './vapes'
 export const BITE_MS = 1600
 export const HIT_MS = 2200
 export const EXHALE_AT = 0.62
-const durations = { sandwich: BITE_MS, weights: 2400, spray: 2000 }
+const durations = {
+  sandwich: BITE_MS, weights: 2400, spray: 2000,
+  'hot-chicken': BITE_MS, cologne: 1950, sneakers: 2200,
+}
 export const usable = item => item === 'mirror' || isVape(item) || Object.hasOwn(durations, item)
 export const itemDurationMs = item => isVape(item) ? HIT_MS : durations[item]
-const initial = { item: null, using: false, styled: false, dizzy: null }
+const initial = { item: null, using: false, styled: false, dizzy: null, sneakersOn: false }
 export const RECOVERY_MS = 5000
 
 function changeSlot(state, action, items) {
@@ -21,7 +24,10 @@ function changeSlot(state, action, items) {
   if (action === 'recover') return { ...state, dizzy: null }
   if (action === 'style') return { ...state, styled: true }
   if (action === 'fade') return { ...state, styled: false }
-  if (action === 'finish') return { ...state, using: false }
+  if (action === 'finish') {
+    const sneakersOn = state.item === 'sneakers' ? !state.sneakersOn : state.sneakersOn
+    return { ...state, using: false, sneakersOn }
+  }
   // Mirror inspection is a toggle. It can be stowed or switched out at any time.
   if (state.dizzy?.level === 3 || (state.using && state.item !== 'mirror')) return state
   if (action === 'use' && usable(state.item)) return { ...state, using: !state.using }

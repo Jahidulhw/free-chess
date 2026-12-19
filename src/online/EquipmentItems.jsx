@@ -62,8 +62,9 @@ const mistFragment = `
     #include <colorspace_fragment>
   }`
 
-function SeaSaltSpray({ motion }) {
-  const { model } = useEquipment('spray')
+function SprayBottle({ item, motion }) {
+  const { model } = useEquipment(item)
+  const cologne = item === 'cologne'
   const pump = model.getObjectByName('Pump')
   const mist = useRef(null)
   const drops = useMemo(() => {
@@ -81,14 +82,14 @@ function SeaSaltSpray({ motion }) {
     const t = motion.progress
     const press = start => MathUtils.smoothstep(t, start - .04, start) - MathUtils.smoothstep(t, start + .05, start + .1)
     pump.position.y = -.006 * (press(.30) + press(.54))
-    mist.current.position.y = .132 + pump.position.y
+    mist.current.position.y = (cologne ? .106 : .132) + pump.position.y
     mist.current.visible = t > .3 && t < .9
     // Fiber copies the initial uniforms onto the material.
     mist.current.material.uniforms.progress.value = t
     mist.current.material.uniforms.height.value = gl.domElement.height
   })
   return (
-    <group name="BasedSantal">
+    <group name={cologne ? 'LeMaleInBlue' : 'BasedSantal'}>
       <primitive object={model} />
       <points ref={mist} geometry={drops} position={[0, .132, .012]} frustumCulled={false}>
         <shaderMaterial vertexShader={mistVertex} fragmentShader={mistFragment} uniforms={uniforms}
@@ -98,18 +99,18 @@ function SeaSaltSpray({ motion }) {
   )
 }
 
-export function TahsanItem({ item, motion, inventory, view }) {
+export function EquipmentItem({ item, motion, inventory, view }) {
   if (item === 'mirror') return <PocketMirror inventory={inventory} motion={motion} view={view} />
-  if (item === 'spray') return <SeaSaltSpray motion={motion} />
+  if (item === 'spray' || item === 'cologne') return <SprayBottle item={item} motion={motion} />
   return [-1, 1].map(side => <Dumbbell key={side} side={side} local={!!inventory} motion={motion} />)
 }
 
-export function TahsanView({ inventory, grips }) {
+export function EquipmentView({ inventory, grips }) {
   const { item, using } = inventory
   const { Gamepad, Sandwich } = useSceneNodes(grips)
   const view = useRef(null)
   const grip = useRef(null)
-  const motion = useMemo(createItemMotion, [])
+  const motion = useMemo(() => createItemMotion(), [])
   const weights = item === 'weights'
   const mirror = item === 'mirror'
 
@@ -131,15 +132,16 @@ export function TahsanView({ inventory, grips }) {
       rotation.set(-.06 * (1 - lift), -.27 * (1 - lift), .07 * (1 - lift), 'YXZ')
     } else {
       const x = Math.min(.112, .13 * camera.aspect)
-      position.set(x, -.146 + .057 * lift + bob, -.408 + .084 * lift)
-      rotation.set(-.18 * lift, -.13 - .37 * lift, .12 * (1 - lift), 'YXZ')
+      const cologne = item === 'cologne'
+      position.set(x, (cologne ? -.116 : -.146) + .057 * lift + bob, -.408 + .084 * lift)
+      rotation.set((cologne ? .08 : -.18) * lift, -.13 - .37 * lift, .12 * (1 - lift), 'YXZ')
     }
   })
 
   return (
     <group ref={view} scale={.54}>
       <group ref={grip}>
-        <group name="LocalHeldItem"><TahsanItem item={item} inventory={inventory} motion={motion} view={view} /></group>
+        <group name="LocalHeldItem"><EquipmentItem item={item} inventory={inventory} motion={motion} view={view} /></group>
         {weights ? [-1, 1].map(side => (
           <mesh key={side} geometry={Gamepad.geometry} position={[side * .08, .004, 0]}
             rotation-x={.72} scale={[side, 1, 1]}>
@@ -147,8 +149,8 @@ export function TahsanView({ inventory, grips }) {
           </mesh>
         )) : (
           <mesh geometry={Sandwich.geometry} position={mirror ? [-.043, .023, .003] : [-.043, -.027, -.01]}
-            scale={mirror ? [.75, .92, .65] : [.98, .91, .92]}>
-            <meshMatcapMaterial vertexColors color="#7d8386" />
+            scale={mirror ? [.75, .92, .65] : item === 'cologne' ? [.96, .88, .65] : [.98, .91, .92]}>
+            <meshMatcapMaterial vertexColors color={item === 'cologne' ? '#9abcca' : '#7d8386'} />
           </mesh>
         )}
       </group>

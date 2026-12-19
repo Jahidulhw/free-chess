@@ -14,10 +14,10 @@ function audioContext() {
   return ctx
 }
 
-function nom(ac, at, pitch) {
+function nom(ac, at, pitch, volume = 1) {
   const out = ac.createGain()
   out.gain.setValueAtTime(0, at)
-  out.gain.linearRampToValueAtTime(0.35, at + 0.02)
+  out.gain.linearRampToValueAtTime(0.35 * volume, at + 0.02)
   out.gain.exponentialRampToValueAtTime(0.001, at + 0.17)
   out.connect(ac.destination)
 
@@ -47,7 +47,7 @@ function nom(ac, at, pitch) {
   crunch.frequency.value = 2400
   crunch.Q.value = 0.8
   const crunchGain = ac.createGain()
-  crunchGain.gain.value = 0.25
+  crunchGain.gain.value = 0.25 * volume
   noise.connect(crunch).connect(crunchGain).connect(ac.destination)
   noise.start(at)
 }
@@ -92,7 +92,7 @@ export function playVapeHit(exhaleDelay) {
   breath(ac, t + exhaleDelay, 1.9, 0.16, 1400, 500)
 }
 
-// Two turns of the plates at the top of a curl, or two pump strokes.
+// Use the same timed sounds for the player and their distance-attenuated peer.
 export function playEquipment(item, ms, volume = 1) {
   if (!volume) return
   const ac = audioContext()
@@ -117,6 +117,32 @@ export function playEquipment(item, ms, volume = 1) {
         ring(t, hz, .038, .37)
         ring(t + .043, hz * 1.024, .018, .21)
       }
+    }
+  } else if (item === 'hot-chicken') {
+    for (const bite of [.27, .76]) {
+      const t = ac.currentTime + bite * ms / 1000
+      // A brittle crust breaks in several quick snaps before each chew.
+      for (let i = 0; i < 5; i++) {
+        breath(ac, t + i * .023, .085, .28 * volume, 4700 - i * 500, 750)
+      }
+      nom(ac, t + .07, 132, .54 * volume)
+      nom(ac, t + .23, 108, .36 * volume)
+    }
+  } else if (item === 'sneakers') {
+    for (const foot of [.22, .54]) {
+      const t = ac.currentTime + foot * ms / 1000
+      breath(ac, t - .15, .28, .21 * volume, 470, 1950)
+      breath(ac, t + .04, .21, .15 * volume, 2600, 640)
+      ring(t + .27, 102, .16, .17)
+      breath(ac, t + .27, .13, .44 * volume, 580, 110)
+    }
+  } else if (item === 'cologne') {
+    for (const press of [.30, .54]) {
+      const t = ac.currentTime + press * ms / 1000
+      ring(t, 2350, .037, .042)
+      breath(ac, t, .29, .29 * volume, 7200, 3100)
+      breath(ac, t + .025, .35, .075 * volume, 2600, 1400)
+      ring(t + .21, 1420, .022, .055)
     }
   } else if (item === 'spray') {
     for (const press of [.30, .54]) {

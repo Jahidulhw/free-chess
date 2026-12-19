@@ -500,7 +500,7 @@ function Room({
         {lookMode === 'locked' && locked && !inventory?.down && (
           <div className={`realism-crosshair realism-crosshair--${hoverStatus}`} />
         )}
-        {!touch && (lookMode === 'drag' || locked) && playing && !inventory?.down && (
+        {!touch && (lookMode === 'drag' || locked) && playing && !inventory?.item && (
           <>
             {seatMode === 'walk' && nearSeat && <div className="realism-seat-hint">E to sit</div>}
             {seatMode === 'seated' && (

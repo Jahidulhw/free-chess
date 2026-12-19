@@ -12,6 +12,9 @@ const slots = {
   weights: { label: 'Weights', name: 'Dumbbells', action: 'Lift', busy: 'Lifting…' },
   spray: { label: 'BASED', name: 'BASED Santal Sea Salt Spray', action: 'Spray', busy: 'Styling…' },
   mirror: { label: 'Mirror', name: 'Pocket mirror', action: 'Look', busy: 'Lower' },
+  'hot-chicken': { label: 'Hot chicken', name: 'Spicy chicken sandwich', action: 'Eat', busy: 'Crunch…' },
+  cologne: { label: 'Le Male', name: 'Le Male in Blue cologne', action: 'Spray', busy: 'Spraying…' },
+  sneakers: { label: 'Balenciaga', name: 'Balenciaga sneakers', action: 'Wear', busy: 'Lacing…' },
 }
 
 function ItemIcon({ item }) {
@@ -105,18 +108,21 @@ export function InventoryBar({ inventory, touch }) {
     <div className="online-inventory" data-online-inventory="" role="group" aria-label="Inventory">
       {items.map((id, i) => {
         const { action, busy, name, label } = slots[id]
+        const worn = id === 'sneakers' && inventory.sneakersOn
         const active = item === id
-        const verb = active && down ? 'Dizzy…' : active && using ? busy : action
+        const verb = active && down ? 'Dizzy…' : active && using
+          ? (worn ? 'Unlacing…' : busy)
+          : (worn ? 'Remove' : action)
         const key = usable(id) ? 'G' : i + 1
         const text = touch || locked ? verb : `${verb} · ${key}`
         return (
           <button key={id} type="button" data-slot={i + 1} aria-pressed={active} disabled={locked}
-            aria-label={`${name}, ${active ? text : 'equip'}`}
-            title={active && usable(id) ? `${verb} (G) or stow (${i + 1})` : `${active ? 'Stow' : 'Equip'} ${name} (${i + 1})`}
+            aria-label={`${name}, ${active ? text : worn ? 'worn, inspect' : 'equip'}`}
+            title={active && usable(id) ? `${verb} (G) or stow (${i + 1})` : `${active ? 'Stow' : worn ? 'Inspect' : 'Equip'} ${name} (${i + 1})`}
             {...(usable(id) ? slot(id) : { onClick: () => dispatch(id) })}>
             <kbd>{i + 1}</kbd>
             <ItemIcon item={id} />
-            <span aria-live="polite">{active ? text : label}</span>
+            <span aria-live="polite">{active ? text : worn ? 'Worn' : label}</span>
           </button>
         )
       })}

@@ -4,7 +4,9 @@ import { useSceneModel, useSceneNodes } from '../realism/sceneAssets'
 import { BotAvatarBoundary as ItemBoundary } from '../realism/BotAvatarBoundary'
 import { useRealism } from '../realism/RealismContext'
 import { createItemMotion } from './holdPose'
-import { TahsanItem, TahsanView } from './TahsanItems'
+import { EquipmentItem, EquipmentView } from './EquipmentItems'
+import { useEquipment } from './useEquipment'
+import { SneakerView } from './Sneakers'
 import { VapeModel } from './VapeModel'
 import { isVape, vapes } from './vapes'
 import { GasCloud } from './GasCloud'
@@ -16,8 +18,14 @@ const grips = base + 'grips.glb'
 
 function Model({ item, motion }) {
   if (isVape(item)) return <VapeModel item={item} motion={motion} />
+  if (item === 'hot-chicken') return <HotChicken />
   if (assets[item]) return <GltfModel item={item} />
-  return <TahsanItem item={item} motion={motion} />
+  return <EquipmentItem item={item} motion={motion} />
+}
+
+function HotChicken() {
+  const { model } = useEquipment('hot-chicken')
+  return <primitive object={model} name="HotChicken" rotation={[.12, -.08, .18]} />
 }
 
 function GltfModel({ item }) {
@@ -45,6 +53,7 @@ function ViewModel({ item, using, down }) {
   const motion = useMemo(() => createItemMotion(), [])
   const pad = item === 'controller'
   const vape = vapes[item]
+  const hot = item === 'hot-chicken'
   const hands = pad ? nodes.Gamepad : nodes.Sandwich
 
   useFrame(({ camera, clock }, dt) => {
@@ -61,14 +70,17 @@ function ViewModel({ item, using, down }) {
       const x = Math.min(.063, .1 * camera.aspect) * (1 - lift) + vape.tipOffset * lift
       grip.current.position.set(x, -.087 + bob, -.305 + .13 * lift)
       grip.current.rotation.set(.16 + 1.09 * lift, vape.yaw * (1 - lift), -.045 * (1 - lift))
+    } else if (hot) {
+      grip.current.position.set(-.012 * (1 - lift), -.088 + bob + .042 * lift, -.39 + .211 * lift)
     } else {
       grip.current.position.set(.035 * (1 - lift), -.128 + bob + .092 * lift, -.394 + .257 * lift)
       grip.current.rotation.x = pad ? .56 : .04 + .09 * lift
     }
     prop.current.scale.setScalar(size)
-    const pinch = vape ? vape.pinch : (1 - size) * .032
+    const pinch = vape ? vape.pinch : (1 - size) * .032 - (hot ? .009 * size : 0)
+    const height = vape ? prop.current.position.y - .031 : hot ? -.025 * size : 0
     for (const hand of grip.current.children) {
-      if (hand !== prop.current) hand.position.set(-Math.sign(hand.scale.x) * pinch, vape ? prop.current.position.y - .031 : 0, 0)
+      if (hand !== prop.current) hand.position.set(-Math.sign(hand.scale.x) * pinch, height, 0)
     }
   })
 
@@ -80,6 +92,10 @@ function ViewModel({ item, using, down }) {
         {[-1, 1].map(side => vape ? (
           <mesh key={side} geometry={hands.geometry} scale={[side * .75, .86, .39]}>
             <meshMatcapMaterial vertexColors color={item === 'vape' ? '#c39b9c' : '#7d8386'} />
+          </mesh>
+        ) : hot ? (
+          <mesh key={side} geometry={hands.geometry} scale={[side, 1, 1]}>
+            <meshMatcapMaterial vertexColors color="#9abcca" />
           </mesh>
         ) : (
           <mesh key={side} geometry={hands.geometry} material={hands.material}
@@ -108,7 +124,7 @@ function LocalExhale({ hitting }) {
   return <GasCloud hitting={hitting} source={source} local />
 }
 
-export function FirstPersonItem({ inventory }) {
+export function FirstPersonItem({ inventory, seated }) {
   const { scaresEnabled, ambientVolume } = useRealism()
   const { item, using, hasVape } = inventory
   return (
@@ -121,12 +137,17 @@ export function FirstPersonItem({ inventory }) {
           </Suspense>
         </ItemBoundary>
       )}
-      {item && (
+      {(item === 'sneakers' || (!item && !seated && inventory.sneakersOn)) && (
+        <ItemBoundary>
+          <Suspense fallback={null}><SneakerView inventory={inventory} grips={grips} /></Suspense>
+        </ItemBoundary>
+      )}
+      {item && item !== 'sneakers' && (
         <ItemBoundary key={item}>
           <Suspense fallback={null}>
-            {isVape(item) || assets[item]
+            {isVape(item) || assets[item] || item === 'hot-chicken'
               ? <ViewModel item={item} using={using} down={inventory.down} />
-              : <TahsanView inventory={inventory} grips={grips} />}
+              : <EquipmentView inventory={inventory} grips={grips} />}
           </Suspense>
         </ItemBoundary>
       )}

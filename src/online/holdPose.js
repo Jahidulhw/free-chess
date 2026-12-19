@@ -28,7 +28,11 @@ export function createItemMotion() {
         this.lift = Math.sin(t * 2 * Math.PI) ** 2
         return
       }
-      if (item === 'spray') {
+      if (item === 'sneakers') {
+        this.lift = step(0, .34) - step(.72, 1)
+        return
+      }
+      if (item === 'spray' || item === 'cologne') {
         this.lift = step(0, .29) - step(.74, 1)
         return
       }
@@ -72,10 +76,11 @@ function makeArm(avatar, side) {
     restore() { bones.forEach((bone, i) => bone.quaternion.copy(base[i])) },
     apply(center, item, size, rootRotation, weight) {
       bones.forEach((bone, i) => base[i].copy(bone.quaternion))
-      const oneHand = item === 'spray' || item === 'mirror'
+      const oneHand = item === 'spray' || item === 'cologne' || item === 'mirror'
       if (oneHand && side > 0) return
       avatar.worldToLocal(upper.getWorldPosition(shoulder))
       if (oneHand) wrist.set(-.042, -.042, -.058)
+      else if (item === 'sneakers') wrist.set(side * .143, -.04, -.112)
       else if (item === 'weights') wrist.set(side * WEIGHT_SPACING, -.04, -.06)
       else if (item === 'controller') wrist.set(side * .107, -.026, -.081)
       else wrist.set(side * (.048 + size * .059), -.032, -.095)
@@ -110,7 +115,8 @@ export function createHoldPose(avatar) {
     beforeMix(pose, dt) {
       if (weight) arms.forEach(arm => arm.restore())
       if (pose?.item) item = pose.item
-      weight = MathUtils.clamp(weight + (pose?.item ? 1 : -1) * dt * 6, 0, 1)
+      const holding = pose?.item && !(item === 'sneakers' && pose.sneakersOn && !pose.using)
+      weight = MathUtils.clamp(weight + (holding ? 1 : -1) * dt * 6, 0, 1)
       motion.update(pose?.using, pose?.item, dt)
       return item === 'weights' ? 0 : motion.lift
     },
@@ -128,11 +134,17 @@ export function createHoldPose(avatar) {
         center.y += -.14 + .365 * lift
         center.z += -.06 + Math.sin(lift * Math.PI) * .125 - .055 * lift
         tilt = .7 - 1.1 * lift
-      } else if (item === 'spray' || item === 'mirror') {
+      } else if (item === 'sneakers') {
+        center.y -= .08 + .28 * lift
+        center.z += .066 - .11 * lift
+        turn = 0
+        tilt = .16 + .34 * lift
+      } else if (item === 'spray' || item === 'cologne' || item === 'mirror') {
         const mirror = item === 'mirror'
         center.x -= .185
         center.y -= .05
-        mouth.set(mirror ? -.025 : -.115, mirror ? -.065 : -.085, mirror ? .35 : .29)
+        const height = item === 'cologne' ? -.18 : mirror ? -.065 : -.085
+        mouth.set(mirror ? -.025 : -.115, height, mirror ? .35 : .29)
         avatar.worldToLocal(head.localToWorld(mouth))
         center.lerp(mouth, lift)
         turn -= mirror ? .42 * (1 - lift) : .43

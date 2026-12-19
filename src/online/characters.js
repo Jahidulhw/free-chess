@@ -74,6 +74,7 @@ export const CHARACTERS = [
     name: 'Fahim',
     blurb: 'Dark rectangular glasses, a white open-collar shirt and loose brown trousers.',
     model: '/realism/models/players/Fahim.glb',
+    items: ['hot-chicken', 'cologne', 'sneakers'],
     skin: '#804f3e',
     shirt: '#e4e2db',
     pants: '#664934',

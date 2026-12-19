@@ -6,6 +6,7 @@ import { AnimationClip, AnimationMixer, DoubleSide, Quaternion, Vector3 } from '
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { getCharacter } from './characters'
 import { HeldItem } from './HeldItems'
+import { AvatarSneakers } from './Sneakers'
 import { GasCloud } from './GasCloud'
 import { createHoldPose } from './holdPose'
 import { useStyledHair } from './useStyledHair'
@@ -267,7 +268,7 @@ function RiggedAvatar({ character, motion, name, itemPose }) {
   const tag = useRef(null)
   const prop = useRef(null)
   const sounding = useRef(null)
-  const [item, setItem] = useState(null)
+  const [{ item, worn }, setEquipment] = useState({ item: null, worn: false })
   const rig = useMemo(() => {
     // Animate an instance without changing the source skeleton.
     const avatar = clone(scene)
@@ -308,9 +309,10 @@ function RiggedAvatar({ character, motion, name, itemPose }) {
     const { sitT, walk, speed, headYaw, headPitch } = motion.current
     const { avatar, head, parentRotation, rootRotation } = rig
     const held = itemPose?.current?.item ?? null
-    if (held !== item) setItem(held)
+    const wearing = !!itemPose?.current?.sneakersOn && !(held === 'sneakers' && itemPose.current.using)
+    if (held !== item || worn !== wearing) setEquipment({ item: held, worn: wearing })
     // The same use arrives in several pose packets. Play the sound once.
-    const sound = itemPose?.current?.using && (held === 'weights' || held === 'spray') ? held : null
+    const sound = itemPose?.current?.using && held !== 'sandwich' && !isVape(held) && itemDurationMs(held) ? held : null
     if (sound && sound !== sounding.current) {
       const distance = Math.hypot(camera.position.x - motion.current.x, camera.position.z - motion.current.z)
       playEquipment(sound, itemDurationMs(sound), .7 / Math.max(1, distance))
@@ -329,7 +331,7 @@ function RiggedAvatar({ character, motion, name, itemPose }) {
     // Cancel the animated spine's lean so look angles stay relative to the player.
     head.parent.getWorldQuaternion(parentRotation)
     avatar.getWorldQuaternion(rootRotation)
-    head.rotation.set(lerp(headPitch, .15, lift), headYaw * (1 - lift), 0, 'YXZ')
+    head.rotation.set(lerp(headPitch, held === 'sneakers' ? .55 : .15, lift), headYaw * (1 - lift), 0, 'YXZ')
     head.quaternion.premultiply(rootRotation).premultiply(parentRotation.invert())
     grip?.apply(prop.current, head, rootRotation)
     if (tag.current) {
@@ -344,8 +346,15 @@ function RiggedAvatar({ character, motion, name, itemPose }) {
       {exhale && <GasCloud hitting={exhale.hitting} source={exhale.source} />}
       {item && (
         <group ref={prop} name="RemoteHeldItem">
-          <HeldItem item={item} motion={grip.motion} />
+          {item !== 'sneakers' && <HeldItem item={item} motion={grip.motion} />}
         </group>
+      )}
+      {(item === 'sneakers' || worn) && (
+        <AvatarBoundary>
+          <Suspense fallback={null}>
+            <AvatarSneakers avatar={rig.avatar} prop={prop} motion={grip.motion} pose={itemPose} worn={worn} />
+          </Suspense>
+        </AvatarBoundary>
       )}
       {name && (
         <group ref={tag}>

@@ -92,6 +92,7 @@ function mirrorPose(p, character) {
     lean: character.items?.includes('geekbar') && Number.isFinite(p.lean)
       ? Math.max(-Math.PI / 2, Math.min(Math.PI / 2, p.lean)) : 0,
     styled: character.items?.includes('spray') && p.styled === true,
+    sneakersOn: character.items?.includes('sneakers') && p.sneakersOn === true,
   }
 }
 
@@ -155,10 +156,11 @@ export function OnlineTwoPlayer({ onPlayLocal }) {
         // Keep the original use flag on the wire for older Rohan clients.
         ...(inventory.items && { item: inventory.item, eating: inventory.using }),
         ...(inventory.styled && { styled: true }),
+        ...(inventory.sneakersOn && { sneakersOn: true }),
       })
     }, POSE_SEND_MS)
     return () => clearInterval(id)
-  }, [connected, net, inventory.items, inventory.item, inventory.using, inventory.styled])
+  }, [connected, net, inventory.items, inventory.item, inventory.using, inventory.styled, inventory.sneakersOn])
 
   function radioMessage() {
     const t = music.currentTrack
