@@ -1,16 +1,43 @@
-import { Component, Fragment } from 'react'
+import { Component, useState } from 'react'
+import { describeFailure, SceneDiagnostics, sceneError } from './sceneDiagnostics'
+
+function ErrorDetails({ error, diagnostics }) {
+  // Keep the same report even if outstanding downloads finish later.
+  const [{ message, report }] = useState(() => describeFailure(error, diagnostics))
+  const [status, setStatus] = useState('idle')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(report)
+      setStatus('copied')
+    } catch {
+      setStatus('manual')
+    }
+  }
+  return (
+    <div className="scene-error">
+      {status === 'manual' ? (
+        <textarea readOnly aria-label="Error details" value={report} onFocus={e => e.target.select()} />
+      ) : <span role="alert">{message}</span>}
+      {status === 'manual' ? <small>Tap text to select and copy</small> : (
+        <button type="button" onClick={copy}>{status === 'copied' ? 'Copied' : 'Copy error details'}</button>
+      )}
+    </div>
+  )
+}
 
 // Only the renderer lives below this boundary. The game, bot and peer
 // connection stay mounted even when WebKit takes the GPU context away.
 export class SceneBoundary extends Component {
+  diagnostics = { pending: new Map() }
+
   state = {
     view: this.props.startFlat ? 'flat' : 'scene',
     hidden: document.hidden,
     generation: 0,
   }
 
-  static getDerivedStateFromError() {
-    return { view: 'failed' }
+  static getDerivedStateFromError(error) {
+    return { view: 'failed', error }
   }
 
   componentDidCatch(error) {
@@ -38,17 +65,20 @@ export class SceneBoundary extends Component {
   }
 
   resume = () => {
-    this.setState(({ view, generation }) => ({
-      hidden: false,
-      view: view === 'lost' ? 'scene' : view,
-      generation: generation + 1,
-    }))
+    if (this.state.view === 'lost' || this.state.view === 'scene') this.retry()
+    else this.setState({ hidden: false })
   }
 
   attach = (canvas) => {
     this.canvas?.removeEventListener('webglcontextlost', this.lost)
+    this.canvas?.removeEventListener('webglcontextcreationerror', this.creationError)
     this.canvas = canvas
     canvas?.addEventListener('webglcontextlost', this.lost)
+    canvas?.addEventListener('webglcontextcreationerror', this.creationError)
+  }
+
+  creationError = (event) => {
+    if (event.statusMessage) this.diagnostics.creationMessage = event.statusMessage
   }
 
   lost = (event) => {
@@ -59,20 +89,31 @@ export class SceneBoundary extends Component {
     event.target.addEventListener('webglcontextrestored', () => {
       if (this.state.generation === generation && this.state.view === 'lost') this.retry()
     }, { once: true })
-    this.setState({ view: 'lost' })
+    const reason = event.statusMessage || 'The browser supplied no reason.'
+    this.setState({ view: 'lost', error: sceneError('WebGL context loss', 'WebGL context lost. ' + reason) })
   }
 
-  retry = () => this.setState(({ generation }) => ({ view: 'scene', generation: generation + 1 }))
-  use2D = () => this.setState({ view: 'flat' })
+  retry = () => {
+    this.diagnostics = { pending: new Map() }
+    this.setState(({ generation }) => ({
+      view: 'scene', hidden: document.hidden, generation: generation + 1, error: null,
+    }))
+  }
+  use2D = () => this.setState({ view: 'flat', error: null })
 
   render() {
-    const { view, hidden, generation } = this.state
-    if (view !== 'scene') return this.props.fallback(this.retry, view !== 'flat', this.use2D)
+    const { view, hidden, generation, error } = this.state
+    if (view !== 'scene') return (
+      <>
+        {view !== 'flat' && <ErrorDetails error={error} diagnostics={this.diagnostics} />}
+        {this.props.fallback(this.retry, view !== 'flat', this.use2D)}
+      </>
+    )
     if (hidden) return null
     return (
-      <Fragment key={generation}>
+      <SceneDiagnostics.Provider key={generation} value={this.diagnostics}>
         {this.props.children({ canvasRef: this.attach, onUse2D: this.use2D })}
-      </Fragment>
+      </SceneDiagnostics.Provider>
     )
   }
 }

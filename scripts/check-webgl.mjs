@@ -39,7 +39,27 @@ try {
   }))
   await page.addInitScript(() => {
     localStorage.setItem('free-chess:realism:v1', JSON.stringify({ enabled: true, quality: 'high' }))
+    // A saved theme can bypass the image editor's normal crop.
+    const photo = document.createElement('canvas')
+    photo.width = 2048
+    photo.height = 1280
+    localStorage.setItem('free-chess:theme:v1', JSON.stringify({
+      selectedThemeId: 'photo',
+      customThemes: [{
+        id: 'photo', kind: 'custom', mode: 'image', image: photo.toDataURL(),
+        light: '#ffffff', dark: '#333333',
+      }],
+    }))
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async text => { window.report = text } },
+    })
     const proto = WebGL2RenderingContext.prototype
+    window.uploads = []
+    const allocate = proto.texStorage2D
+    proto.texStorage2D = function (target, levels, format, width, height) {
+      window.uploads.push([width, height])
+      return allocate.apply(this, arguments)
+    }
     const draw = proto.drawElements
     proto.drawElements = function (...args) {
       if (window.failDraw) throw new Error('Simulated WebGL rendering failure')
@@ -66,8 +86,22 @@ try {
   assert.ok(![...resources].some(path => path.includes('_2k.') || (path.endsWith('.glb') && !path.includes('/mobile/'))))
 
   const old = await canvas.elementHandle()
-  await old.evaluate(el => el.dispatchEvent(new Event('webglcontextlost', { cancelable: true })))
+  const device = await old.evaluate(el => {
+    const gl = el.getContext('webgl2')
+    return { maxSize: gl.getParameter(gl.MAX_TEXTURE_SIZE), version: gl.getParameter(gl.VERSION) }
+  })
+  await page.waitForFunction(() => window.uploads.some(([w, h]) => w === 1024 && h === 640))
+  assert.ok(await page.evaluate(() => window.uploads.every(([w, h]) => w <= 1024 && h <= 1024)))
+  await old.evaluate(el => el.dispatchEvent(new WebGLContextEvent('webglcontextlost', {
+    cancelable: true, statusMessage: 'Simulated GPU reset',
+  })))
   await page.locator('.scene-mode:has-text("3D view stopped")').waitFor()
+  assert.match(await page.locator('.scene-error').innerText(), /WebGL context lost. Simulated GPU reset/)
+  await tap('button:has-text("Copy error details")')
+  const report = await page.evaluate(() => window.report)
+  assert.ok(report.includes('Max texture size: ' + device.maxSize + ' px'))
+  assert.ok(report.includes('WebGL version: ' + device.version))
+  assert.match(report, /Step: WebGL context loss/)
   await page.evaluate(() => window.receive({ type: 'move', from: 'e7', to: 'e5', ply: 1 }))
   await tap('[data-square=g1]')
   await tap('[data-square=f3]')
@@ -87,6 +121,12 @@ try {
   await roomReady()
   await page.evaluate(() => { window.failDraw = true })
   await page.locator('.scene-mode:has-text("3D view stopped")').waitFor()
+  assert.match(await page.locator('.scene-error').innerText(), /Simulated WebGL rendering failure/)
+  await tap('button:has-text("Copy error details")')
+  assert.match(await page.evaluate(() => window.report), /Simulated WebGL rendering failure\nStep: Rendering 3D scene/)
+  await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('Denied') } })
+  await tap('.scene-error button')
+  assert.equal(await page.locator('.scene-error textarea').inputValue(), await page.evaluate(() => window.report))
   await page.evaluate(() => { window.failDraw = false })
   await tap('.scene-mode button:has-text("reload 3D")')
   await roomReady()

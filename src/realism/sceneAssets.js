@@ -2,19 +2,53 @@ import { createContext, use, useMemo } from 'react'
 import { buildGraph } from '@react-three/fiber'
 import { TextureLoader } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { MOBILE_TEXTURE_LIMIT, sceneError } from './sceneDiagnostics'
 
 export const AssetContext = createContext(null)
 
+// Resize before handing the texture to a material, including legacy themes
+// saved before uploads were cropped. Keep the original 2D theme intact.
+function limitImage(texture) {
+  const { width, height } = texture.image
+  const scale = MOBILE_TEXTURE_LIMIT / Math.max(width, height)
+  if (scale >= 1) return
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.max(1, Math.round(width * scale))
+  canvas.height = Math.max(1, Math.round(height * scale))
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Could not allocate canvas to resize texture')
+  context.drawImage(texture.image, 0, 0, canvas.width, canvas.height)
+  texture.image = canvas
+  texture.needsUpdate = true
+}
+
 // The room and the preview have independent lifetimes. Share geometry and
 // textures within a canvas, without retaining a global loader cache on exit.
-export function createSceneAssets(mobile) {
+export function createSceneAssets(mobile, diagnostics) {
   const cache = new Map()
   const models = new GLTFLoader()
   const textures = new TextureLoader()
   let retained = false
 
+  async function fetchAsset(url, loader) {
+    const step = loader === models ? 'Loading models' : 'Loading textures'
+    diagnostics.pending.set(url, step)
+    try {
+      const asset = await loader.loadAsync(url)
+      if (mobile && asset.isTexture) limitImage(asset)
+      return asset
+    } catch (cause) {
+      const name = url.startsWith('data:') ? 'Board picture' : url.split('?')[0].split('/').pop()
+      // ImageLoader can reject with a DOM event instead of an Error.
+      const reason = cause?.message || 'The browser could not load or decode this asset.'
+      throw sceneError(step, name + ': ' + reason, cause)
+    } finally {
+      diagnostics.pending.delete(url)
+    }
+  }
+
   function load(url, loader) {
-    if (!cache.has(url)) cache.set(url, loader.loadAsync(url))
+    if (!cache.has(url)) cache.set(url, fetchAsset(url, loader))
     return cache.get(url)
   }
 

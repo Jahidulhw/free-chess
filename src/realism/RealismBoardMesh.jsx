@@ -1,5 +1,6 @@
-import { useEffect, useMemo } from 'react'
-import { CanvasTexture, DoubleSide } from 'three'
+import { use, useEffect, useMemo } from 'react'
+import { DoubleSide } from 'three'
+import { AssetContext } from './sceneAssets'
 import { Piece3D, disposePieceResources } from './Piece3D'
 import { useAnimatedPieces } from './useAnimatedPieces'
 import {
@@ -10,16 +11,6 @@ import {
   squareLocalPosition,
   squareFromRowCol,
 } from './boardGeometry'
-
-function imageTextureFromDataUrl(dataUrl) {
-  const img = new Image()
-  img.src = dataUrl
-  const texture = new CanvasTexture(img)
-  img.onload = () => {
-    texture.needsUpdate = true
-  }
-  return texture
-}
 
 export function RealismBoardMesh({
   fen,
@@ -33,13 +24,10 @@ export function RealismBoardMesh({
   const { selectedSquare, legalMoves } = selection
   const pieces = useAnimatedPieces(fen, boardOrientation)
 
-  const imageTexture = useMemo(() => {
-    if (theme?.kind === 'custom' && theme?.mode === 'image' && theme.image) {
-      return imageTextureFromDataUrl(theme.image)
-    }
-    return null
-  }, [theme])
-  useEffect(() => () => imageTexture?.dispose(), [imageTexture])
+  const assets = use(AssetContext)
+  const imageTexture = theme?.kind === 'custom' && theme.mode === 'image' && theme.image
+    ? use(assets.texture(theme.image))
+    : null
   useEffect(() => disposePieceResources, [])
 
   const legalTargets = useMemo(() => new Set(legalMoves.map((m) => m.to)), [legalMoves])
