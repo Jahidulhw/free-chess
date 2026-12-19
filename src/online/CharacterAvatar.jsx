@@ -2,7 +2,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import { useSceneModel } from '../realism/sceneAssets'
-import { AnimationClip, AnimationMixer, DoubleSide, Quaternion } from 'three'
+import { AnimationClip, AnimationMixer, DoubleSide, Quaternion, Vector3 } from 'three'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { getCharacter } from './characters'
 import { HeldItem } from './HeldItems'
@@ -183,6 +183,75 @@ export function CharacterAvatar({ poseRef, characterId, name }) {
   )
 }
 
+// Measure only when the UI changes. Test the projected label before Html
+// moves it so a fast camera turn can't flash the name across the buttons.
+function createNameTagLayout() {
+  const point = new Vector3()
+  let layout
+
+  function watchNameTag(label) {
+    const viewport = label.closest('.realism-canvas-wrapper')
+    const shell = viewport?.closest('.realism-shell')
+    const ui = shell?.querySelector('.realism-ui')
+    if (!ui) return
+
+    let obstacles
+    function measure() {
+      const { left, top } = viewport.getBoundingClientRect()
+      const { width, height } = label.getBoundingClientRect()
+      const boxes = obstacles.map(el => el.getBoundingClientRect()).filter(r => r.width && r.height)
+      layout = { label, left, top, width, height, boxes }
+    }
+    const resize = new ResizeObserver(measure)
+    function watchControls() {
+      // The toolbar can wrap. Include buttons outside their panels, such
+      // as the touch mini board's expand button.
+      obstacles = Array.from(ui.querySelectorAll(
+        ':scope > :not(.mad-feeling, .realism-enter-hint, .realism-controls), ' +
+        '.realism-controls > *, .realism-enter-hint p, .realism-settings__panel, .touch-board-size, .touch-actions'
+      ))
+      resize.disconnect()
+      for (const el of [viewport, label, ...obstacles]) resize.observe(el)
+      measure()
+    }
+    const changes = new MutationObserver(watchControls)
+    changes.observe(ui, { childList: true, subtree: true })
+    changes.observe(shell, { attributes: true, attributeFilter: ['class'] })
+    watchControls()
+    return () => {
+      changes.disconnect()
+      resize.disconnect()
+      layout = null
+    }
+  }
+
+  function calculatePosition(anchor, camera, size) {
+    if (!layout) return [0, 0]
+    point.setFromMatrixPosition(anchor.matrixWorld).project(camera)
+    const { label, left, top, width, height, boxes } = layout
+    const x = (point.x + 1) * size.width / 2
+    const bottom = (1 - point.y) * size.height / 2 - 4
+    const fits = x >= width / 2 && x <= size.width - width / 2 && bottom >= height && bottom <= size.height
+    const blocked = boxes.some(r =>
+      left + x + width / 2 > r.left - 3 && left + x - width / 2 < r.right + 3 &&
+      top + bottom > r.top - 3 && top + bottom - height < r.bottom + 3
+    )
+    label.style.visibility = fits && !blocked ? 'visible' : 'hidden'
+    return [x, bottom - height / 2]
+  }
+
+  return { watchNameTag, calculatePosition }
+}
+
+function NameTag({ name, position }) {
+  const { watchNameTag, calculatePosition } = useMemo(createNameTagLayout, [])
+  return (
+    <Html position={position} center calculatePosition={calculatePosition} zIndexRange={[0, 0]} wrapperClass="online-nametag-anchor">
+      <div ref={watchNameTag} className="online-nametag">{name}</div>
+    </Html>
+  )
+}
+
 function RiggedAvatar({ model, motion, name, itemPose }) {
   const { scene, animations } = useSceneModel(model)
   const tag = useRef(null)
@@ -247,7 +316,7 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
     if (tag.current) {
       const pos = tag.current.position
       avatar.worldToLocal(head.getWorldPosition(pos))
-      pos.y += 0.4
+      pos.y += 0.29
     }
   })
 
@@ -261,9 +330,7 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
       )}
       {name && (
         <group ref={tag}>
-          <Html center distanceFactor={5} zIndexRange={[10, 0]}>
-            <div className="online-nametag">{name}</div>
-          </Html>
+          <NameTag name={name} />
         </group>
       )}
     </primitive>
@@ -348,17 +415,13 @@ function SimpleAvatar({ c, motion, name }) {
             </mesh>
             <Eyes c={c} />
             <Headwear c={c} />
-            {name && (
-              <Html position={[0, 0.3, 0]} center distanceFactor={5} zIndexRange={[10, 0]}>
-                <div className="online-nametag">{name}</div>
-              </Html>
-            )}
+            {name && <NameTag position={[0, 0.17, 0]} name={name} />}
           </group>
           {arms.map(([armRef, elbowRef, x, z]) => (
             <group key={x} ref={armRef} position={[x, 0.47, 0]} rotation-z={z}>
               <Limb radius={0.045} length={0.22} color={c.shirt} />
               <group ref={elbowRef} position={[0, -0.3, 0]}>
-                <Limb radius={0.04} length={0.2} color={c.shirt} />
+                <Limb radius={0.04} length={0.2} color={c.shortSleeves ? c.skin : c.shirt} />
                 <mesh position={[0, -0.3, 0]} castShadow>
                   <sphereGeometry args={[0.045, 10, 8]} />
                   <meshStandardMaterial color={c.skin} roughness={0.8} />
