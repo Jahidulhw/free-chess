@@ -1,16 +1,23 @@
 import { Euler, MathUtils, Quaternion, Vector3 } from 'three'
-import { BITE_MS } from './useInventory'
+import { useMs } from './useInventory'
 
-// Two bites, timed from the first eating packet on each client. No clocks need to agree.
+// Two bites (or one vape hit), timed from the first eating packet on each client.
+// No clocks need to agree.
 export function createBite() {
   let start = null
   return {
     lift: 0, size: 1,
-    update(eating) {
+    update(eating, item) {
       const now = performance.now()
       start = eating ? start ?? now : null
-      const t = eating ? (now - start) / BITE_MS : 0
+      const t = eating ? (now - start) / useMs(item) : 0
       const step = (a, b) => MathUtils.smootherstep(t, a, b)
+      if (item === 'vape') {
+        // Up to the lips, hold for the pull, then down while breathing out
+        this.lift = step(0, .25) - step(.55, .85)
+        this.size = 1
+        return
+      }
       this.lift = step(0, .26) - .66 * step(.33, .53) + .66 * step(.53, .75) - step(.86, 1)
       // Two chomps, then it grows back whole on the way down: it never runs out
       this.size = 1 - .32 * step(.26, .36) - .36 * step(.76, .86) + .68 * step(.88, 1)
@@ -70,12 +77,13 @@ export function createHoldPose(avatar) {
   const bite = createBite()
   let weight = 0
   let pad = false
+  let vape = false
   return {
     beforeMix(pose, dt) {
       if (weight) arms.forEach(arm => arm.restore())
-      if (pose?.item) pad = pose.item === 'controller'
+      if (pose?.item) { pad = pose.item === 'controller'; vape = pose.item === 'vape' }
       weight = MathUtils.clamp(weight + (pose?.item ? 1 : -1) * dt * 6, 0, 1)
-      bite.update(pose?.eating)
+      bite.update(pose?.eating, pose?.item)
       return bite.lift
     },
     apply(prop, head, rootRotation) {
@@ -84,16 +92,17 @@ export function createHoldPose(avatar) {
       center.y -= pad ? .067 : .015
       center.z += .326
       if (bite.lift) {
-        mouth.set(0, .023, .108 + .055 * bite.size)
+        mouth.set(0, vape ? -.005 : .023, vape ? .1 : .108 + .055 * bite.size)
         avatar.worldToLocal(head.localToWorld(mouth))
         center.lerp(mouth, bite.lift)
       }
       if (prop) {
         prop.position.copy(center)
-        prop.rotation.set(pad ? .58 : -.09, Math.PI, 0, 'YXZ')
+        prop.rotation.set(pad ? .58 : vape ? -.09 + 1.25 * bite.lift : -.09, Math.PI, 0, 'YXZ')
         prop.scale.setScalar(bite.size * weight)
       }
-      arms.forEach(arm => arm.apply(center, pad, bite.size, rootRotation, weight))
+      // A vape is small: both hands close together around it
+      arms.forEach(arm => arm.apply(center, pad, vape ? -.4 : bite.size, rootRotation, weight))
     },
   }
 }

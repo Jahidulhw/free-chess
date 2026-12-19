@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { PointerLockControls } from '@react-three/drei'
+import { madIntensity } from '../online/madFeeling'
 import { Euler, Vector3 } from 'three'
 import { EYE_HEIGHT } from './sceneConstants'
 import { stepWithCollision } from './collision'
@@ -170,8 +171,9 @@ export function RealismWalkController({
       if (!dragStateRef.current.didDrag) return
       const euler = dragEulerRef.current
       euler.setFromQuaternion(camera.quaternion, 'YXZ')
-      euler.y -= dx * LOOK_SPEED
-      euler.x -= dy * LOOK_SPEED
+      const look = LOOK_SPEED * (1 - 0.35 * madIntensity())
+      euler.y -= dx * look
+      euler.x -= dy * look
       euler.x = Math.max(-Math.PI / 2 + 0.02, Math.min(Math.PI / 2 - 0.02, euler.x))
       camera.quaternion.setFromEuler(euler)
     }
@@ -211,6 +213,8 @@ export function RealismWalkController({
   }, [])
 
   useFrame((_, delta) => {
+    // Mouse-look feels a bit slower and floaty during the Mad Labs feeling
+    if (controlsRef.current) controlsRef.current.pointerSpeed = 1 - 0.35 * madIntensity()
     // Seated: RealismSeatController owns camera position/rotation entirely
     // (including during the sit/stand transitions), so walking must not
     // fight it for the camera's position each frame.

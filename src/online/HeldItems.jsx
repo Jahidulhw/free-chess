@@ -1,14 +1,20 @@
 import { Suspense, useEffect, useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { BotAvatarBoundary as ItemBoundary } from '../realism/BotAvatarBoundary'
 import { createBite } from './holdPose'
+import { VapeModel } from './VapeModel'
+import { GasCloud } from './GasCloud'
 
 const base = '/realism/models/items/'
 const assets = { sandwich: base + 'chicken-sandwich.glb', controller: base + 'controller.glb' }
 const grips = base + 'grips.glb'
 
 function Model({ item }) {
+  return item === 'vape' ? <VapeModel /> : <GltfModel item={item} />
+}
+
+function GltfModel({ item }) {
   const { scene } = useGLTF(assets[item])
   // Each player can equip the same prop. Only share the GPU resources.
   const instance = useMemo(() => scene.clone(), [scene])
@@ -32,19 +38,27 @@ function ViewModel({ item, eating }) {
   const prop = useRef(null)
   const bite = useMemo(() => createBite(), [])
   const pad = item === 'controller'
+  const vape = item === 'vape'
   const hands = pad ? nodes.Gamepad : nodes.Sandwich
 
   useFrame(({ camera, clock }) => {
-    bite.update(eating)
+    bite.update(eating, item)
     const { lift, size } = bite
     const bob = .002 * Math.sin(clock.elapsedTime * 2.3)
     view.current.position.copy(camera.position)
     view.current.quaternion.copy(camera.quaternion)
-    grip.current.position.set(.035 * (1 - lift), -.128 + bob + .092 * lift, -.394 + .257 * lift)
-    grip.current.rotation.x = pad ? .56 : .04 + .09 * lift
+    if (vape) {
+      // Up to the lips with the mouthpiece tipped toward you
+      grip.current.position.set(.05 * (1 - lift), -.118 + bob + .02 * lift, -.37 + .2 * lift)
+      grip.current.rotation.x = .1 + 1.15 * lift
+    } else {
+      grip.current.position.set(.035 * (1 - lift), -.128 + bob + .092 * lift, -.394 + .257 * lift)
+      grip.current.rotation.x = pad ? .56 : .04 + .09 * lift
+    }
     prop.current.scale.setScalar(size)
+    const pinch = vape ? .042 : (1 - size) * .032
     for (const hand of grip.current.children) {
-      if (hand !== prop.current) hand.position.x = -Math.sign(hand.scale.x) * (1 - size) * .032
+      if (hand !== prop.current) hand.position.x = -Math.sign(hand.scale.x) * pinch
     }
   })
 
@@ -62,16 +76,39 @@ function ViewModel({ item, eating }) {
   )
 }
 
+// Breath leaves just below and ahead of the eyes, heading the way you look
+function localMouth(camera) {
+  return (pos, dir) => {
+    camera.getWorldDirection(dir)
+    pos.copy(camera.position).addScaledVector(dir, .14)
+    pos.y -= .06
+    dir.y += .12
+    dir.normalize()
+    return true
+  }
+}
+
+function LocalExhale({ hitting }) {
+  const camera = useThree((s) => s.camera)
+  const source = useMemo(() => localMouth(camera), [camera])
+  return <GasCloud hitting={hitting} source={source} />
+}
+
 export function FirstPersonItem({ inventory }) {
   useEffect(() => {
     for (const url of [grips, ...Object.values(assets)]) useGLTF.preload(url)
   }, [])
-  if (!inventory.item) return null
+  const hitting = inventory.item === 'vape' && inventory.eating
   return (
-    <ItemBoundary key={inventory.item}>
-      <Suspense fallback={null}>
-        <ViewModel item={inventory.item} eating={inventory.eating} />
-      </Suspense>
-    </ItemBoundary>
+    <>
+      <LocalExhale hitting={hitting} />
+      {inventory.item && (
+        <ItemBoundary key={inventory.item}>
+          <Suspense fallback={null}>
+            <ViewModel item={inventory.item} eating={inventory.eating} />
+          </Suspense>
+        </ItemBoundary>
+      )}
+    </>
   )
 }

@@ -6,7 +6,7 @@ import { RealismGameShell } from '../realism/RealismGameShell'
 import { TABLE_CENTER_X, TABLE_CENTER_Z } from '../realism/sceneConstants'
 import { resolvePosition } from '../realism/collision'
 import { CHARACTERS, DEFAULT_CHARACTER_ID, getCharacter } from './characters'
-import { useInventory } from './useInventory'
+import { ITEMS, usable, useInventory } from './useInventory'
 import { usePeerGame, joinLinkFor } from './usePeerGame'
 import { useMusic } from '../music/MusicContext'
 import './online.css'
@@ -84,8 +84,8 @@ function mirrorPose(p) {
     facing: Number.isFinite(p.yaw) ? p.yaw : 0,
     pitch: Number.isFinite(p.pitch) ? p.pitch : 0,
     seated: Boolean(p.seated),
-    item: p.item === 'controller' || p.item === 'sandwich' ? p.item : null,
-    eating: p.item === 'sandwich' && p.eating === true,
+    item: ITEMS.includes(p.item) ? p.item : null,
+    eating: usable(p.item) && p.eating === true,
   }
 }
 

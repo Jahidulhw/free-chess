@@ -5,6 +5,7 @@ import { AnimationClip, AnimationMixer, DoubleSide, Quaternion } from 'three'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import { getCharacter } from './characters'
 import { HeldItem } from './HeldItems'
+import { GasCloud } from './GasCloud'
 import { createHoldPose } from './holdPose'
 import { BotAvatarBoundary as AvatarBoundary } from '../realism/BotAvatarBoundary'
 import { CHAIR_FAR_POSITION, CHAIR_FAR_FACING } from '../realism/sceneConstants'
@@ -203,6 +204,17 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
     }
   }, [scene, animations, model])
   const grip = useMemo(() => itemPose && createHoldPose(rig.avatar), [itemPose, rig])
+  const exhale = useMemo(() => itemPose && {
+    hitting: () => itemPose.current?.item === 'vape' && itemPose.current.eating === true,
+    // Lips in the Head bone's space, breathing out along the face
+    source: (pos, dir) => {
+      rig.head.localToWorld(pos.set(0, -.01, .11))
+      rig.head.getWorldDirection(dir)
+      dir.y += .15
+      dir.normalize()
+      return true
+    },
+  }, [itemPose, rig])
 
   useEffect(() => () => {
     rig.avatar.traverse((node) => {
@@ -240,6 +252,7 @@ function RiggedAvatar({ model, motion, name, itemPose }) {
 
   return (
     <primitive object={rig.avatar}>
+      {exhale && <GasCloud hitting={exhale.hitting} source={exhale.source} />}
       {item && (
         <group ref={prop} name="RemoteHeldItem">
           <HeldItem item={item} />

@@ -8,6 +8,7 @@ import { RealismSettingsPanel } from './RealismSettingsPanel'
 import { Realism2DBoardOverlay } from './Realism2DBoardOverlay'
 import { RadioPanel } from './RadioPanel'
 import { InventoryBar } from '../online/Inventory'
+import { MadFeelingOverlay } from '../online/MadFeelingOverlay'
 import { useMusic } from '../music/MusicContext'
 import './realism.css'
 
@@ -330,6 +331,7 @@ export function RealismGameShell({
         />
       </Suspense>
       {radioOpen && <RadioPanel onClose={() => setRadioOpen(false)} sharedNote={radioNote} />}
+      {inventory && <MadFeelingOverlay shellRef={shellRef} />}
       {inventory && !radioOpen && !pendingPromotion && !isGameOver && (
         <InventoryBar inventory={inventory} />
       )}

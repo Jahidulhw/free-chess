@@ -62,3 +62,32 @@ export function playNomNomNom(delay = 0) {
   nom(ac, t + 0.2, base * 1.06)
   nom(ac, t + 0.4, base * 0.95)
 }
+
+function breath(ac, at, length, peak, from, to) {
+  const len = Math.floor(ac.sampleRate * length)
+  const buf = ac.createBuffer(1, len, ac.sampleRate)
+  const data = buf.getChannelData(0)
+  for (let i = 0; i < len; i += 1) data[i] = Math.random() * 2 - 1
+  const noise = ac.createBufferSource()
+  noise.buffer = buf
+  const filter = ac.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.Q.value = 0.7
+  filter.frequency.setValueAtTime(from, at)
+  filter.frequency.exponentialRampToValueAtTime(to, at + length)
+  const gain = ac.createGain()
+  gain.gain.setValueAtTime(0.0001, at)
+  gain.gain.exponentialRampToValueAtTime(peak, at + length * 0.25)
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + length)
+  noise.connect(filter).connect(gain).connect(ac.destination)
+  noise.start(at)
+}
+
+// A vape hit: a thin inhale hiss, then a long soft "hhhaaah" exhale
+export function playVapeHit(exhaleDelay) {
+  const ac = audioContext()
+  if (!ac) return
+  const t = ac.currentTime
+  breath(ac, t + 0.25, 0.9, 0.05, 3200, 4200)
+  breath(ac, t + exhaleDelay, 1.9, 0.16, 1400, 500)
+}

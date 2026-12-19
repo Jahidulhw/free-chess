@@ -117,3 +117,55 @@
     font-size: 11px;
   }
 }
+
+.online-inventory-vape {
+  pointer-events: none;
+  filter: drop-shadow(0 3px 3px #0009);
+}
+
+/* Mad Labs feeling: dreamy blurred edges, a warm soft glow, a calm label */
+.mad-feeling-edges,
+.mad-feeling-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mad-feeling-edges {
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 42%, #000 92%);
+  mask-image: radial-gradient(ellipse at center, transparent 42%, #000 92%);
+}
+
+.mad-feeling-glow {
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse at 50% 45%, #ffd6a033 0%, transparent 60%),
+    radial-gradient(ellipse at center, transparent 50%, #ff9ec455 100%);
+}
+
+.mad-feeling-label {
+  position: absolute;
+  z-index: 16;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #1a1220cc;
+  border: 1px solid #ffb6d066;
+  color: #ffe9f2;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  pointer-events: none;
+  animation: mad-feeling-float 4s ease-in-out infinite;
+}
+
+@keyframes mad-feeling-float {
+  50% { transform: translate(-50%, 4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mad-feeling-label { animation: none; }
+}
