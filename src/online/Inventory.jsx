@@ -7,6 +7,8 @@ const slots = {
   sandwich: { label: 'Popeyes', name: 'Popeyes chicken sandwich', action: 'Eat', busy: 'Nom nom…' },
   controller: { label: 'Xbox', name: 'Xbox controller', action: 'Stow' },
   vape: { label: 'Mad Labs', name: 'Mad Labs vape', action: 'Hit', busy: 'Hhhaaah…' },
+  muha: { label: 'Muha', name: 'Muha Meds Horchata', action: 'Hit', busy: 'Hhhaaah…' },
+  geekbar: { label: 'Geek Bar', name: 'Geek Bar Pulse', action: 'Hit', busy: 'Hhhaaah…' },
   weights: { label: 'Weights', name: 'Dumbbells', action: 'Lift', busy: 'Lifting…' },
   spray: { label: 'BASED', name: 'BASED Santal Sea Salt Spray', action: 'Spray', busy: 'Styling…' },
   mirror: { label: 'Mirror', name: 'Pocket mirror', action: 'Look', busy: 'Lower' },
@@ -14,6 +16,20 @@ const slots = {
 
 function ItemIcon({ item }) {
   if (item === 'vape') return <VapeIcon />
+  if (item === 'muha' || item === 'geekbar') {
+    // Show just the device from the same reference sheet used by the 3D shell.
+    const muha = item === 'muha'
+    const size = muha ? 1600 : 474
+    const outline = muha
+      ? 'M1036 698 Q1030 505 1185 500 Q1335 500 1336 698 L1329 1300 Q1328 1436 1210 1436 H1145 Q1018 1433 1019 1300 L1027 705 Z'
+      : 'M207 68 L211 37 Q214 30 238 34 Q245 35 246 45 L250 72 L280 79 Q295 81 295 100 V222 Q292 243 266 240 L201 228 Q185 224 185 204 V87 Q185 70 207 68Z'
+    return (
+      <svg viewBox={muha ? '1016 496 324 944' : '182 30 116 213'} aria-hidden="true">
+        <clipPath id={item}><path d={outline} /></clipPath>
+        <image href={`/realism/models/items/${item}.webp`} width={size} height={size} clipPath={`url(#${item})`} />
+      </svg>
+    )
+  }
   const file = item === 'sandwich' ? 'chicken-sandwich' : item
   return <img src={`/realism/models/items/${file}.webp`} alt="" draggable="false" />
 }

@@ -79,10 +79,11 @@ export const CHARACTERS = [
     eyes: 'normal',
   },
   {
-    id: 'red-zip',
-    name: 'Red Zip',
+    id: 'talha',
+    name: 'Talha',
     blurb: 'Center-parted hair, a trimmed beard and a red quarter-zip.',
     model: '/realism/models/players/RedZip.glb',
+    items: ['muha', 'geekbar'],
     skin: '#603a27',
     shirt: '#b81a31',
     shortSleeves: true,
@@ -97,7 +98,7 @@ export const CHARACTERS = [
 export const DEFAULT_CHARACTER_ID = CHARACTERS[0].id
 
 export function getCharacter(id) {
-  // Saved profiles and older peers may still use Rohan's original ID.
-  const characterId = id === 'name' ? 'rohan' : id
+  // Saved profiles and older peers may still use the original IDs.
+  const characterId = id === 'name' ? 'rohan' : id === 'red-zip' ? 'talha' : id
   return CHARACTERS.find((c) => c.id === characterId) ?? CHARACTERS[0]
 }

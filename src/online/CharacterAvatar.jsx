@@ -10,6 +10,7 @@ import { GasCloud } from './GasCloud'
 import { createHoldPose } from './holdPose'
 import { useStyledHair } from './useStyledHair'
 import { itemDurationMs } from './useInventory'
+import { isVape } from './vapes'
 import { playEquipment } from './nomSound'
 import { BotAvatarBoundary as AvatarBoundary } from '../realism/BotAvatarBoundary'
 import { CHAIR_FAR_POSITION, CHAIR_FAR_FACING } from '../realism/sceneConstants'
@@ -280,8 +281,8 @@ function RiggedAvatar({ character, motion, name, itemPose }) {
   }, [scene, animations, model])
   const grip = useMemo(() => itemPose && createHoldPose(rig.avatar), [itemPose, rig])
   useStyledHair(rig.avatar, () => itemPose?.current?.styled)
-  const exhale = useMemo(() => itemPose && items.includes('vape') && {
-    hitting: () => itemPose.current?.item === 'vape' && itemPose.current.using === true,
+  const exhale = useMemo(() => itemPose && items.some(isVape) && {
+    hitting: () => isVape(itemPose.current?.item) && itemPose.current.using === true,
     // Lips in the Head bone's space, breathing out along the face
     source: (pos, dir) => {
       rig.head.localToWorld(pos.set(0, -.01, .11))

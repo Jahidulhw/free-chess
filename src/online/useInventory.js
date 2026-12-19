@@ -1,13 +1,14 @@
 import { useEffect, useReducer } from 'react'
 import { playEquipment, playNomNomNom, playVapeHit } from './nomSound'
 import { addMadHit, clearMadFeeling } from './madFeeling'
+import { isVape } from './vapes'
 
 export const BITE_MS = 1600
 export const HIT_MS = 2200
 export const EXHALE_AT = 0.62
-const durations = { sandwich: BITE_MS, vape: HIT_MS, weights: 2400, spray: 2000 }
-export const usable = item => item === 'mirror' || Object.hasOwn(durations, item)
-export const itemDurationMs = item => durations[item]
+const durations = { sandwich: BITE_MS, weights: 2400, spray: 2000 }
+export const usable = item => item === 'mirror' || isVape(item) || Object.hasOwn(durations, item)
+export const itemDurationMs = item => isVape(item) ? HIT_MS : durations[item]
 const initial = { item: null, using: false, styled: false }
 
 function changeSlot(state, action, items) {
@@ -39,7 +40,7 @@ export function useInventory(character) {
     if (!using || item === 'mirror') return
     const ms = itemDurationMs(item)
     let effect
-    if (item === 'vape') {
+    if (isVape(item)) {
       playVapeHit((ms * EXHALE_AT) / 1000)
       effect = setTimeout(() => addMadHit(), ms * EXHALE_AT)
     } else if (item === 'sandwich') {
@@ -52,5 +53,5 @@ export function useInventory(character) {
     const id = setTimeout(() => dispatch('finish'), ms)
     return () => { clearTimeout(id); clearTimeout(effect) }
   }, [using, item])
-  return { ...state, items, character, dispatch }
+  return { ...state, items, hasVape: items?.some(isVape), character, dispatch }
 }

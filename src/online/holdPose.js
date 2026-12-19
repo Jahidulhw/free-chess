@@ -1,6 +1,6 @@
 import { Euler, MathUtils, Quaternion, Vector3 } from 'three'
 import { itemDurationMs } from './useInventory'
-import { TIP_OFFSET } from './VapeModel'
+import { isVape, vapes } from './vapes'
 
 // Start on the first use packet on each client. No clocks need to agree.
 export function createItemMotion() {
@@ -32,7 +32,7 @@ export function createItemMotion() {
         this.lift = step(0, .29) - step(.74, 1)
         return
       }
-      if (item === 'vape') {
+      if (isVape(item)) {
         // Up to the lips, hold for the pull, then down while breathing out
         this.lift = step(0, .25) - step(.55, .85)
         this.size = 1
@@ -118,7 +118,7 @@ export function createHoldPose(avatar) {
       if (!weight) return
       const { lift, size } = motion
       const pad = item === 'controller'
-      const vape = item === 'vape'
+      const vape = vapes[item]
       let tilt = pad ? .58 : vape ? -.09 + 1.25 * lift : -.09
       let turn = Math.PI
       avatar.worldToLocal(chest.getWorldPosition(center))
@@ -138,7 +138,7 @@ export function createHoldPose(avatar) {
         turn -= mirror ? .42 * (1 - lift) : .43
         tilt = mirror ? -.32 * (1 - lift) : -.18
       } else if (lift) {
-        mouth.set(vape ? -TIP_OFFSET : 0, vape ? -.005 : .023, vape ? .1 : .108 + .055 * size)
+        mouth.set(vape ? -vape.tipOffset : 0, vape ? -.005 : .023, vape ? .1 : .108 + .055 * size)
         avatar.worldToLocal(head.localToWorld(mouth))
         center.lerp(mouth, lift)
       }

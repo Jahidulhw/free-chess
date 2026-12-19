@@ -5,7 +5,8 @@ import { BotAvatarBoundary as ItemBoundary } from '../realism/BotAvatarBoundary'
 import { useRealism } from '../realism/RealismContext'
 import { createItemMotion } from './holdPose'
 import { TahsanItem, TahsanView } from './TahsanItems'
-import { TIP_OFFSET, VapeModel } from './VapeModel'
+import { VapeModel } from './VapeModel'
+import { isVape, vapes } from './vapes'
 import { GasCloud } from './GasCloud'
 import { MadMonsters } from './MadMonsters'
 
@@ -13,8 +14,10 @@ const base = '/realism/models/items/'
 const assets = { sandwich: base + 'chicken-sandwich.glb', controller: base + 'controller.glb' }
 const grips = base + 'grips.glb'
 
-function Model({ item }) {
-  return item === 'vape' ? <VapeModel /> : <GltfModel item={item} />
+function Model({ item, motion }) {
+  if (isVape(item)) return <VapeModel item={item} motion={motion} />
+  if (assets[item]) return <GltfModel item={item} />
+  return <TahsanItem item={item} motion={motion} />
 }
 
 function GltfModel({ item }) {
@@ -28,40 +31,39 @@ export function HeldItem({ item, motion }) {
   return (
     <ItemBoundary key={item}>
       <Suspense fallback={null}>
-        {item === 'vape' || assets[item]
-          ? <Model item={item} />
-          : <TahsanItem item={item} motion={motion} />}
+        <Model item={item} motion={motion} />
       </Suspense>
     </ItemBoundary>
   )
 }
 
-function ViewModel({ item, eating }) {
+function ViewModel({ item, using }) {
   const nodes = useSceneNodes(grips)
   const view = useRef(null)
   const grip = useRef(null)
   const prop = useRef(null)
-  const bite = useMemo(createItemMotion, [])
+  const motion = useMemo(() => createItemMotion(), [])
   const pad = item === 'controller'
-  const vape = item === 'vape'
+  const vape = vapes[item]
   const hands = pad ? nodes.Gamepad : nodes.Sandwich
 
   useFrame(({ camera, clock }) => {
-    bite.update(eating, item)
-    const { lift, size } = bite
+    motion.update(using, item)
+    const { lift, size } = motion
     const bob = .002 * Math.sin(clock.elapsedTime * 2.3)
     view.current.position.copy(camera.position)
     view.current.quaternion.copy(camera.quaternion)
     if (vape) {
       // Up to the lips with the mouthpiece tipped toward you
-      grip.current.position.set(.063 * (1 - lift) + TIP_OFFSET * lift, -.087 + bob, -.305 + .13 * lift)
-      grip.current.rotation.set(.16 + 1.09 * lift, -.16 * (1 - lift), -.045 * (1 - lift))
+      const x = Math.min(.063, .1 * camera.aspect) * (1 - lift) + vape.tipOffset * lift
+      grip.current.position.set(x, -.087 + bob, -.305 + .13 * lift)
+      grip.current.rotation.set(.16 + 1.09 * lift, vape.yaw * (1 - lift), -.045 * (1 - lift))
     } else {
       grip.current.position.set(.035 * (1 - lift), -.128 + bob + .092 * lift, -.394 + .257 * lift)
       grip.current.rotation.x = pad ? .56 : .04 + .09 * lift
     }
     prop.current.scale.setScalar(size)
-    const pinch = vape ? .004 : (1 - size) * .032
+    const pinch = vape ? vape.pinch : (1 - size) * .032
     for (const hand of grip.current.children) {
       if (hand !== prop.current) hand.position.set(-Math.sign(hand.scale.x) * pinch, vape ? -.031 : 0, 0)
     }
@@ -71,10 +73,10 @@ function ViewModel({ item, eating }) {
   return (
     <group ref={view} scale={.54}>
       <group ref={grip}>
-        <group ref={prop} name="LocalHeldItem"><Model item={item} /></group>
+        <group ref={prop} name="LocalHeldItem"><Model item={item} motion={motion} /></group>
         {[-1, 1].map(side => vape ? (
           <mesh key={side} geometry={hands.geometry} scale={[side * .75, .86, .39]}>
-            <meshMatcapMaterial vertexColors color="#c39b9c" />
+            <meshMatcapMaterial vertexColors color={item === 'vape' ? '#c39b9c' : '#7d8386'} />
           </mesh>
         ) : (
           <mesh key={side} geometry={hands.geometry} material={hands.material}
@@ -105,23 +107,22 @@ function LocalExhale({ hitting }) {
 
 export function FirstPersonItem({ inventory }) {
   const { scaresEnabled, ambientVolume } = useRealism()
-  const hitting = inventory.item === 'vape' && inventory.using
-  const rohan = inventory.items.includes('vape')
+  const { item, using, hasVape } = inventory
   return (
     <>
-      {rohan && <LocalExhale hitting={hitting} />}
-      {rohan && scaresEnabled && (
+      {hasVape && <LocalExhale hitting={using && isVape(item)} />}
+      {hasVape && scaresEnabled && (
         <ItemBoundary>
           <Suspense fallback={null}>
             <MadMonsters volume={ambientVolume / 100} />
           </Suspense>
         </ItemBoundary>
       )}
-      {inventory.item && (
-        <ItemBoundary key={inventory.item}>
+      {item && (
+        <ItemBoundary key={item}>
           <Suspense fallback={null}>
-            {rohan
-              ? <ViewModel item={inventory.item} eating={inventory.using} />
+            {isVape(item) || assets[item]
+              ? <ViewModel item={item} using={using} />
               : <TahsanView inventory={inventory} grips={grips} />}
           </Suspense>
         </ItemBoundary>
