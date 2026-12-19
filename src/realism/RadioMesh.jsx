@@ -96,21 +96,34 @@ export function RadioMesh({ isPlaying, castShadows }) {
 
   return (
     <group position={RADIO_POSITION} rotation={[0, Math.PI / 2, 0]}>
-      {/* Crate: slatted sides over a dark core */}
-      <mesh position={[0, top / 2, 0]} castShadow={castShadows} receiveShadow={castShadows}>
-        <boxGeometry args={[0.5, top - 0.02, 0.4]} />
-        <meshStandardMaterial color="#120c08" roughness={1} />
-      </mesh>
-      {[0.07, 0.2, 0.33, 0.45].map((y) => (
-        <mesh key={y} position={[0, y, 0]} castShadow={castShadows}>
-          <boxGeometry args={[0.52, 0.09, 0.42]} />
-          {crate}
-        </mesh>
-      ))}
-      <mesh position={[0, top - 0.01, 0]} receiveShadow={castShadows}>
-        <boxGeometry args={[0.52, 0.02, 0.42]} />
+      {/* Overhanging top and a recessed apron above the open shelves. */}
+      <mesh position={[0, top - 0.018, 0]} castShadow={castShadows} receiveShadow={castShadows}>
+        <roundedBoxGeometry args={[0.54, 0.036, 0.44, 2, 0.006]} />
         {crate}
       </mesh>
+      <mesh position={[0, top - 0.062, 0]} castShadow={castShadows}>
+        <roundedBoxGeometry args={[0.468, 0.052, 0.356, 2, 0.003]} />
+        <meshStandardMaterial map={crateTex.map} color="#795442" roughness={0.85} />
+      </mesh>
+      {[-0.224, 0.224].map(x => [-0.17, 0.17].map(z => (
+        <mesh key={x + ',' + z} position={[x, (top - 0.036) / 2, z]}
+          rotation={[0, 0, Math.PI / 2]} castShadow={castShadows} receiveShadow={castShadows}>
+          <roundedBoxGeometry args={[top - 0.036, 0.046, 0.046, 2, 0.004]} />
+          {crate}
+        </mesh>
+      )))}
+      {[0.078, top / 2].map(y => (
+        <group key={y} position={[0, y, 0]}>
+          <mesh castShadow={castShadows} receiveShadow={castShadows}>
+            <roundedBoxGeometry args={[0.49, 0.026, 0.38, 2, 0.003]} />
+            {crate}
+          </mesh>
+          <mesh position={[0, 0.028, -0.175]} castShadow={castShadows}>
+            <roundedBoxGeometry args={[0.412, 0.052, 0.022, 2, 0.003]} />
+            {crate}
+          </mesh>
+        </group>
+      ))}
 
       <group position={[0, top, 0.12]} scale={SCALE}>
         <mesh position={[0, 594, -420]} castShadow={castShadows} receiveShadow={castShadows}>
