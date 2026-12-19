@@ -1,4 +1,4 @@
-.realism-shell:has(.online-inventory) {
+.realism-shell:not(.realism-shell--touch):has(.online-inventory) {
   container-type: inline-size;
 }
 

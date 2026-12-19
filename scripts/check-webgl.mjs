@@ -46,7 +46,10 @@ try {
         return {
           open: true,
           on(type, fn) { listeners[type] = fn },
-          send(data) { if (data.type === 'move') window.lastMove = data }
+          send(data) {
+            if (data.type === 'move') window.lastMove = data
+            if (data.type === 'pose') window.pose = data
+          }
         }
       }
       destroy() { window.disconnected = true }
@@ -107,6 +110,7 @@ try {
   await page.goto('http://localhost:5173/?join=abc123')
   await page.locator('.online-primary').waitFor()
   assert.equal(await page.locator('canvas').count(), 0)
+  await tap('.online-character:has-text("Rohan")')
   await tap('.online-primary')
   await page.waitForFunction(() => window.receive !== undefined)
   await page.evaluate(() => window.receive({ type: 'hello', hostColor: 'b', characterId: 'rohan', name: 'Test' }))
@@ -165,6 +169,37 @@ try {
   await page.evaluate(() => { window.failDraw = false })
   await tap('.scene-mode button:has-text("reload 3D")')
   await roomReady()
+  await tap('[data-slot="1"]')
+  for (const [width, height] of [[390, 844], [844, 390], [568, 320], [320, 568], [390, 844]]) {
+    await page.setViewportSize({ width, height })
+    await page.waitForFunction(([w,h]) => innerWidth === w && innerHeight === h, [width, height])
+    const boxes = await page.evaluate(async () => {
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))
+      const selectors = ['.touch-joystick', '.realism-2d-board', '.touch-board-size', '[data-slot]', '.touch-actions button']
+      return [...document.querySelectorAll(selectors.join(','))].map(el => el.getBoundingClientRect().toJSON())
+    })
+    assert.equal(boxes.length, 8)
+    for (const [i, a] of boxes.entries()) {
+      assert.ok(a.left >= 0 && a.top >= 0 && a.right <= width + 1 && a.bottom <= height + 1, JSON.stringify(a))
+      for (const b of boxes.slice(i + 1)) {
+        assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top,
+          JSON.stringify({ width, height, a, b }))
+      }
+    }
+  }
+  await tap('.touch-actions button:has-text("Use")')
+  await page.waitForFunction(() => window.pose?.item === 'sandwich' && window.pose.eating)
+  await page.waitForFunction(() => !window.pose.eating)
+  await tap('.touch-actions button:has-text("Stow")')
+  await page.waitForFunction(() => window.pose.item === null)
+  await page.locator('[data-slot="3"]').click({ delay: 550 })
+  await page.waitForFunction(() => window.pose?.item === 'vape' && window.pose.eating)
+  await page.waitForFunction(() => !window.pose.eating)
+  await page.evaluate(() => window.receive({ type: 'move', from: 'b8', to: 'c6', ply: 3 }))
+  await tap('[data-square=f1]')
+  await page.waitForFunction(() => document.querySelector('[data-square=c4]').outerHTML.includes('radial-gradient'))
+  await tap('[data-square=c4]')
+  assert.equal(await page.evaluate(() => window.lastMove.to), 'c4')
   await tap('.realism-settings__toggle')
   await tap('button:has-text("Use 2D board")')
   await canvas.waitFor({ state: 'detached' })

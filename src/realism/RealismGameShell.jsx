@@ -170,7 +170,11 @@ function Room({
   } = useRealism()
   const [panel, setPanel] = useState(touch && showInvite ? 'game' : null)
   const radioOpen = panel === 'radio'
-  const boardOpen = touch ? panel === 'board' : board2dVisible
+  const boardOpen = board2dVisible && (!touch || !panel || panel === 'board')
+  function toggleBoard() {
+    if (touch) setPanel(null)
+    setBoard2dVisible(!boardOpen)
+  }
   const selection = usePieceSelection({ legalMovesFrom, onMove, turn })
   const { pendingPromotion, resolvePromotion, cancelPromotion } = selection
   // Whether the pointer is locked right now, read from the browser itself.
@@ -323,8 +327,7 @@ function Room({
         setRoomLightOn((v) => !v)
       } else if (e.code === 'KeyB') {
         e.preventDefault()
-        if (touch) togglePanel('board')
-        else setBoard2dVisible((v) => !v)
+        toggleBoard()
       } else if (e.code === 'KeyR') {
         e.preventDefault()
         if (document.pointerLockElement) document.exitPointerLock()
@@ -343,7 +346,7 @@ function Room({
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
     // eslint-disable-next-line react-hooks/exhaustive-deps -- toggleFullscreen reads shellRef, stable enough
-  }, [isFullscreen, expanded, setRoomLightOn, setBoard2dVisible, seatMode, touch])
+  }, [isFullscreen, expanded, setRoomLightOn, setBoard2dVisible, seatMode, touch, boardOpen])
 
   function handleLightSwitchSound(kind) {
     audio.switchToggle(kind)
@@ -505,6 +508,8 @@ function Room({
       )}
       {boardOpen && playing && (
         <Realism2DBoardOverlay
+          onExpand={touch ? () => togglePanel('board') : undefined}
+          enlarged={panel === 'board'}
           size={board2dSize}
           onSizeChange={setBoard2dSize}
           minimized={lookMode === 'locked' && !locked}
@@ -536,7 +541,7 @@ function Room({
             label={touch ? 'Board' : 'Mini board'}
             hotkey="B"
             pressed={boardOpen}
-            onClick={() => touch ? togglePanel('board') : setBoard2dVisible((v) => !v)}
+            onClick={toggleBoard}
           />
           <ControlButton
             label={seatMode === 'walk' || seatMode === 'standing-up' ? 'Sit' : 'Stand'}

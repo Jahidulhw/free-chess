@@ -13,7 +13,7 @@ function releasePointerLock() {
   if (document.pointerLockElement) document.exitPointerLock()
 }
 
-export function Realism2DBoardOverlay({ size, onSizeChange, minimized = false, fullscreen = false, ...boardProps }) {
+export function Realism2DBoardOverlay({ onExpand, enlarged, size, onSizeChange, minimized = false, fullscreen = false, ...boardProps }) {
   const scale = fullscreen ? FULLSCREEN_SCALE : 1
   const px = Math.round((SIZES[size] ?? SIZES.medium) * scale)
   // While minimized (mouse free / Esc), the board shrinks to a small chip;
@@ -73,11 +73,18 @@ export function Realism2DBoardOverlay({ size, onSizeChange, minimized = false, f
   return (
     <div
       className="realism-2d-board"
+      data-enlarged={enlarged}
       style={{ width: px, height: px }}
       onPointerDownCapture={releasePointerLock}
       onPointerDown={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
     >
+      {onExpand && (
+        <button type="button" className="touch-board-size" onClick={onExpand}
+          aria-label={enlarged ? 'Shrink board' : 'Enlarge board'}>
+          {enlarged ? '?' : '+'}
+        </button>
+      )}
       <div className="realism-2d-board__inner">
         <Board {...boardProps} />
       </div>

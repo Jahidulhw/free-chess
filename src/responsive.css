@@ -395,12 +395,31 @@
 }
 
 .realism-shell--touch .realism-2d-board {
-  --board-size: min(100cqw, 100cqh - var(--bar), 800px);
-  inset: var(--bar) 0 0;
-  margin: auto;
+  --board-size: min(42cqw, 100cqh - 130px, 174px);
+  inset: calc(var(--bar) + 6px) 6px auto auto;
+  box-sizing: border-box;
   width: var(--board-size) !important;
   height: var(--board-size) !important;
   padding: 3px;
+}
+
+.realism-shell--touch .realism-2d-board[data-enlarged="true"] {
+  --board-size: min(100cqw - 58px, 100cqh - var(--bar) - 8px, 600px);
+  inset: var(--bar) 4px 0 50px;
+  margin: auto;
+}
+
+.touch-board-size {
+  position: absolute;
+  right: calc(100% + 5px);
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #ffffff60;
+  color: white;
+  background: #151b22e6;
+  font-size: 24px;
 }
 
 .realism-shell--touch .realism-settings__panel,
@@ -427,12 +446,29 @@
 .realism-shell--touch .online-inventory { bottom: 6px; right: 6px; gap: 3px; }
 .realism-shell--touch .online-inventory button { width: clamp(54px, 18cqw, 80px); padding: 3px; font-size: 11px; }
 .realism-shell--touch .online-inventory :is(img, svg) { height: clamp(24px, 6cqh, 40px); }
-.realism-shell--touch .online-inventory .touch-stow {
+.touch-actions {
+  display: flex;
+  gap: 6px;
   position: absolute;
   right: 0;
-  bottom: calc(100% + 4px);
-  min-height: 38px;
-  font-size: 13px;
+  bottom: calc(100% + 6px);
+}
+
+.realism-shell--touch .touch-actions button {
+  width: 76px;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.realism-shell--touch .touch-actions button:first-child {
+  background: #226344;
+}
+
+.realism-shell--touch [data-slot] { touch-action: none; }
+
+@container (min-width: 450px) and (max-height: 450px) {
+  .realism-shell--touch .online-inventory button { width: 60px; }
+  .touch-actions { position: static; }
 }
 
 /* Keep the last rank clear of Zoom and inventory on near-square tablets. */

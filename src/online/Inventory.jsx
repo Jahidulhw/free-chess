@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useRef, useEffect } from 'react'
 import face from './madFace.svg'
 import './inventory.css'
 
@@ -44,6 +44,36 @@ export function InventoryBar({ inventory, touch }) {
     return () => window.removeEventListener('keydown', handleKey)
   }, [dispatch])
 
+  const timer = useRef(null)
+  const held = useRef(false)
+  function cancelHold() {
+    clearTimeout(timer.current)
+  }
+  useEffect(() => cancelHold, [])
+
+  function slot(name) {
+    return {
+      onPointerDown(event) {
+        if (!touch || !event.isPrimary) return
+        cancelHold()
+        held.current = false
+        event.currentTarget.setPointerCapture(event.pointerId)
+        timer.current = setTimeout(() => {
+          held.current = true
+          if (item !== name) dispatch(name)
+          dispatch('eat')
+        }, 450)
+      },
+      onLostPointerCapture: cancelHold,
+      onPointerCancel: cancelHold,
+      onPointerUp: cancelHold,
+      onClick(event) {
+        if (!held.current || !event.detail) dispatch(item === name ? 'eat' : name)
+        held.current = false
+      },
+    }
+  }
+
   const food = item === 'sandwich'
   const pad = item === 'controller'
   const vape = item === 'vape'
@@ -54,7 +84,7 @@ export function InventoryBar({ inventory, touch }) {
       <button type="button" data-slot="1" aria-pressed={food} disabled={eating}
         aria-label={`Popeyes chicken sandwich, ${food ? foodAction : 'equip'}`}
         title={food ? 'Eat (G) — it never runs out — or stow (1)' : 'Equip Popeyes chicken sandwich (1)'}
-        onClick={() => dispatch(food ? 'eat' : 'sandwich')}>
+        {...slot('sandwich')}>
         <kbd>1</kbd>
         <img src="/realism/models/items/chicken-sandwich.webp" alt="" draggable="false" />
         <span aria-live="polite">{foodAction}</span>
@@ -70,13 +100,16 @@ export function InventoryBar({ inventory, touch }) {
       <button type="button" data-slot="3" aria-pressed={vape} disabled={eating}
         aria-label={`Mad Labs vape, ${vape ? vapeAction : 'equip'}`}
         title={vape ? 'Take a hit (G) — it never runs out — or stow (3)' : 'Equip Mad Labs vape (3)'}
-        onClick={() => dispatch(vape ? 'eat' : 'vape')}>
+        {...slot('vape')}>
         <kbd>3</kbd>
         <VapeIcon />
         <span aria-live="polite">{vapeAction}</span>
       </button>
-      {touch && (food || vape) && !eating && (
-        <button type="button" className="touch-stow" onClick={() => dispatch(item)}>Stow</button>
+      {touch && (food || vape) && (
+        <div className="touch-actions">
+          <button type="button" disabled={eating} onClick={() => dispatch('eat')}>Use</button>
+          <button type="button" disabled={eating} onClick={() => dispatch(item)}>Stow</button>
+        </div>
       )}
     </div>
   )
