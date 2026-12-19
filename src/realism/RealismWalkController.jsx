@@ -149,6 +149,16 @@ export function RealismWalkController({
     }, COOLDOWN_MS)
   }
 
+  // Shift can lock the canvas before the newly mounted controls subscribe
+  // to pointerlockchange. Pick up that first lock from the browser.
+  useEffect(() => {
+    const controls = controlsRef.current
+    if (controls && !controls.isLocked && document.pointerLockElement === gl.domElement) {
+      controls.isLocked = true
+      handleLock()
+    }
+  })
+
   // --- Drag-to-look fallback: no Pointer Lock API involved at all. Hold the
   // mouse button and drag to rotate the camera; WASD keeps working exactly
   // the same either way since it just reads the camera's current facing. ---
@@ -281,6 +291,7 @@ export function RealismWalkController({
   return (
     <PointerLockControls
       ref={controlsRef}
+      domElement={gl.domElement}
       selector=".realism-no-such-element"
       onLock={handleLock}
       onUnlock={handleUnlock}
