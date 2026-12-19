@@ -94,7 +94,6 @@ export function RealismGameShell({
     ambientVolume,
     roomLightOn,
     setRoomLightOn,
-    mouseLook,
     setEnabled,
     board2dVisible,
     setBoard2dVisible,
@@ -113,7 +112,11 @@ export function RealismGameShell({
   // Session-only fallback: never written to saved settings, so opening the
   // game in a full browser later still gets pointer lock.
   const [lockUnavailable, setLockUnavailable] = useState(detectPointerLockUnavailable)
-  const lookMode = lockUnavailable ? 'drag' : mouseLook
+  // The cursor is free by default (drag to look, click or drag pieces, reach
+  // the mini board). Shift turns on shift lock (pointer lock); Shift, Q or Esc
+  // turns it off again.
+  const [shiftLock, setShiftLock] = useState(false)
+  const lookMode = !lockUnavailable && shiftLock ? 'locked' : 'drag'
   const fullscreenAvailable =
     typeof document !== 'undefined' && Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled)
   // 'idle' | 'cooldown' | 'error' — drives the enter-hint's text when not locked
@@ -171,6 +174,7 @@ export function RealismGameShell({
   useEffect(() => {
     function handlePointerLockChange() {
       setLocked(Boolean(document.pointerLockElement))
+      if (!document.pointerLockElement) setShiftLock(false)
     }
     document.addEventListener('pointerlockchange', handlePointerLockChange)
     return () => document.removeEventListener('pointerlockchange', handlePointerLockChange)
@@ -211,6 +215,29 @@ export function RealismGameShell({
     window.addEventListener('keydown', handleReleaseKey)
     return () => window.removeEventListener('keydown', handleReleaseKey)
   }, [])
+
+  // Shift toggles shift lock. Lock right here, inside the key press, so the
+  // browser counts it as a user gesture.
+  useEffect(() => {
+    function handleShift(e) {
+      if (e.repeat || (e.code !== 'ShiftLeft' && e.code !== 'ShiftRight')) return
+      if (e.target.isContentEditable || e.target.closest?.('input, textarea, select')) return
+      if (document.pointerLockElement) {
+        document.exitPointerLock()
+        return
+      }
+      if (lockUnavailable) return
+      setShiftLock(true)
+      const canvas = shellRef.current?.querySelector('canvas')
+      try {
+        canvas?.requestPointerLock()?.catch?.(() => {})
+      } catch {
+        // The browser refused; the Walk in button stays available
+      }
+    }
+    window.addEventListener('keydown', handleShift)
+    return () => window.removeEventListener('keydown', handleShift)
+  }, [lockUnavailable])
 
   useEffect(() => {
     function handleKeyDown(e) {
@@ -359,7 +386,7 @@ export function RealismGameShell({
       )}
       {lookMode === 'drag' && !inventory?.item && !pendingPromotion && !isGameOver && (
         <div className="realism-drag-caption">
-          WASD to move · drag to look · E to sit · click to move a piece · L for lights · R for radio · F for full
+          WASD to move · drag to look · Shift for shift lock · E to sit · click to move a piece · L for lights · R for radio · F for full
           screen · B for mini board
         </div>
       )}
@@ -427,7 +454,7 @@ export function RealismGameShell({
           />
           {lookMode === 'locked' &&
             (locked ? (
-              <ControlButton label="Release mouse" hotkey="Q" onClick={() => document.exitPointerLock()} />
+              <ControlButton label="Shift lock off" hotkey="⇧" onClick={() => document.exitPointerLock()} />
             ) : (
               <ControlButton
                 label="Walk in"

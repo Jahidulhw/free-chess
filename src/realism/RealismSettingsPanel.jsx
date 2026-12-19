@@ -17,8 +17,6 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
     setAmbientVolume,
     roomLightOn,
     setRoomLightOn,
-    mouseLook,
-    setMouseLook,
     setEnabled,
     scaresEnabled,
     setScaresEnabled,
@@ -58,22 +56,7 @@ export function RealismSettingsPanel({ isFullscreen, onToggleFullscreen }) {
           </div>
           <div className="realism-settings__row">
             <span>Mouse look</span>
-            <div className="realism-settings__quality">
-              <button
-                type="button"
-                className={mouseLook === 'locked' ? 'active' : ''}
-                onClick={() => setMouseLook('locked')}
-              >
-                Locked
-              </button>
-              <button
-                type="button"
-                className={mouseLook === 'drag' ? 'active' : ''}
-                onClick={() => setMouseLook('drag')}
-              >
-                Drag
-              </button>
-            </div>
+            <span>Free cursor · Shift for shift lock</span>
           </div>
           <div className="realism-settings__row">
             <label htmlFor="realism-scares">Scares</label>

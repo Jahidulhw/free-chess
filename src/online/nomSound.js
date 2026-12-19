@@ -91,3 +91,49 @@ export function playVapeHit(exhaleDelay) {
   breath(ac, t + 0.25, 0.9, 0.05, 3200, 4200)
   breath(ac, t + exhaleDelay, 1.9, 0.16, 1400, 500)
 }
+
+export function playMadScare() {
+  const ac = audioContext()
+  if (!ac || ac.state !== 'running') return
+  const t = ac.currentTime
+  const out = ac.createGain()
+  out.gain.value = 0.19
+  out.connect(ac.destination)
+
+  // A short bass impact under the first part of the snarl.
+  const thud = ac.createOscillator()
+  thud.frequency.setValueAtTime(185, t)
+  thud.frequency.exponentialRampToValueAtTime(46, t + 0.11)
+  const impact = ac.createGain()
+  impact.gain.setValueAtTime(0, t)
+  impact.gain.linearRampToValueAtTime(1, t + 0.005)
+  impact.gain.exponentialRampToValueAtTime(0.001, t + 0.28)
+  thud.connect(impact).connect(out)
+  thud.start(t)
+  thud.stop(t + 0.29)
+
+  // Two rough voices beat against each other as the mouth opens and closes.
+  const pitch = 85 + Math.random() * 30
+  const mouth = ac.createBiquadFilter()
+  mouth.type = 'bandpass'
+  mouth.frequency.setValueAtTime(650, t)
+  mouth.frequency.exponentialRampToValueAtTime(1600, t + 0.13)
+  mouth.frequency.exponentialRampToValueAtTime(380, t + 0.67)
+  const snarl = ac.createGain()
+  snarl.gain.setValueAtTime(0, t)
+  snarl.gain.linearRampToValueAtTime(0.85, t + 0.035)
+  snarl.gain.linearRampToValueAtTime(0.55, t + 0.29)
+  snarl.gain.exponentialRampToValueAtTime(0.001, t + 0.75)
+  mouth.connect(snarl).connect(out)
+  for (const base of [pitch, pitch * 1.17]) {
+    const voice = ac.createOscillator()
+    voice.type = 'sawtooth'
+    voice.frequency.setValueAtTime(base, t)
+    voice.frequency.exponentialRampToValueAtTime(base * 1.8, t + 0.1)
+    voice.frequency.exponentialRampToValueAtTime(base * 0.55, t + 0.6)
+    voice.connect(mouth)
+    voice.start(t)
+    voice.stop(t + 0.76)
+  }
+  return () => out.gain.setTargetAtTime(0, ac.currentTime, 0.01)
+}
