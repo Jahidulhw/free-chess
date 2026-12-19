@@ -69,7 +69,7 @@ export const CHARACTERS = [
     blurb: 'Black fringe, an oversized VYRAKU tee and cream trousers.',
     model: '/realism/models/players/Tahsan.glb',
     hasInventory: false,
-    skin: '#a35330',
+    skin: '#603a27',
     shirt: '#2c2c2e',
     shortSleeves: true,
     pants: '#e8d6bc',
