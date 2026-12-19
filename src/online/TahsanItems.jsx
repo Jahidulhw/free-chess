@@ -1,21 +1,13 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { AdditiveBlending, BufferAttribute, BufferGeometry, MathUtils, Vector2 } from 'three'
-import { useSceneNodes, useSceneTexture } from '../realism/sceneAssets'
+import { AdditiveBlending, BufferAttribute, BufferGeometry, MathUtils } from 'three'
+import { useSceneNodes } from '../realism/sceneAssets'
 import { createItemMotion, WEIGHT_SPACING } from './holdPose'
 import { PocketMirror } from './PocketMirror'
-import based from './based.svg'
-import polish from './polish.svg'
-
-// Lathed profiles in millimetres, from the bottom to the top of each part.
-const profile = pairs => pairs.map(([r, y]) => new Vector2(r / 1000, y / 1000))
-const plate = profile([[0, 56], [58, 56], [72, 67], [72, 109], [60, 121], [0, 121]])
-const bottle = profile([[0, -48], [31, -48], [35, -46], [36, -42], [36, 74],
-  [35, 81], [33, 86], [28, 91], [21, 95], [14, 97], [0, 97]])
-const nozzle = profile([[0, 0], [10, 0], [10, 23], [9, 25], [0, 25]])
+import { useEquipment } from './useEquipment'
 
 function Dumbbell({ side, motion, local }) {
-  const metal = useSceneTexture(polish)
+  const { model } = useEquipment('weights')
   const pulse = useRef(null)
   const weight = useRef(null)
   useFrame(() => {
@@ -31,30 +23,7 @@ function Dumbbell({ side, motion, local }) {
   })
   return (
     <group ref={weight} position-x={side * (local ? .153 : WEIGHT_SPACING)}>
-      <mesh rotation-z={Math.PI / 2}>
-        <cylinderGeometry args={[.015, .015, .15, 16]} />
-        <meshMatcapMaterial matcap={metal} />
-      </mesh>
-      {[-1, 1].map(end => (
-        <group key={end} rotation-z={-end * Math.PI / 2}>
-          <mesh castShadow>
-            <latheGeometry args={[plate, 8]} />
-            <meshMatcapMaterial flatShading color="#353b42" />
-          </mesh>
-          <mesh position-y={.089}>
-            <cylinderGeometry args={[.0725, .0725, .009, 8, 1, true]} />
-            <meshMatcapMaterial color="#ff901d" toneMapped={false} />
-          </mesh>
-          <mesh position-y={.122}>
-            <cylinderGeometry args={[.035, .035, .005, 32]} />
-            <meshMatcapMaterial color="#d7dfe2" matcap={metal} />
-          </mesh>
-          <mesh position-y={.126}>
-            <cylinderGeometry args={[.017, .017, .006, 6]} />
-            <meshMatcapMaterial color="#17191a" />
-          </mesh>
-        </group>
-      ))}
+      <primitive object={model} />
       <mesh ref={pulse} visible={false}>
         <torusGeometry args={[.112, .003, 6, 48]} />
         <meshBasicMaterial color="#ffb445" transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
@@ -78,10 +47,10 @@ const mistVertex = `
     vec3 p = vec3(position.xy * (.003 + .085 * t), z);
     p.y += .037 * t * t;
     vec4 mv = modelViewMatrix * vec4(p, 1.);
-    float diameter = mix(.012 + .07*t, .003, drop);
+    float diameter = mix(.008 + .052*t, .002, drop);
     gl_PointSize = clamp(.5 * height * diameter * projectionMatrix[1][1] * length(modelViewMatrix[0].xyz) / max(.05, -mv.z), 1., 90.);
     gl_Position = projectionMatrix * mv;
-    alpha = sin(t * 3.14159) * mix(.21, .92, drop);
+    alpha = sin(t * 3.14159) * mix(.11, .75, drop);
   }`
 const mistFragment = `
   varying float alpha;
@@ -93,8 +62,9 @@ const mistFragment = `
     #include <colorspace_fragment>
   }`
 
-function SprayHead({ motion }) {
-  const pump = useRef(null)
+function SeaSaltSpray({ motion }) {
+  const { model } = useEquipment('spray')
+  const pump = model.getObjectByName('Pump')
   const mist = useRef(null)
   const drops = useMemo(() => {
     const seeds = new BufferAttribute(new Float32Array(240 * 3), 3)
@@ -110,20 +80,17 @@ function SprayHead({ motion }) {
   useFrame(({ gl }) => {
     const t = motion.progress
     const press = start => MathUtils.smoothstep(t, start - .04, start) - MathUtils.smoothstep(t, start + .05, start + .1)
-    pump.current.position.y = .117 - .006 * (press(.30) + press(.54))
+    pump.position.y = -.006 * (press(.30) + press(.54))
+    mist.current.position.y = .132 + pump.position.y
     mist.current.visible = t > .3 && t < .9
     // Fiber copies the initial uniforms onto the material.
     mist.current.material.uniforms.progress.value = t
     mist.current.material.uniforms.height.value = gl.domElement.height
   })
   return (
-    <group ref={pump}>
-      <mesh><latheGeometry args={[nozzle, 24]} /><meshMatcapMaterial color="#252529" /></mesh>
-      <mesh position={[0, .015, .01]} rotation-x={Math.PI / 2}>
-        <cylinderGeometry args={[.0033, .0033, .002, 16]} />
-        <meshMatcapMaterial color="#e7d7b9" />
-      </mesh>
-      <points ref={mist} geometry={drops} position={[0, .015, .012]} frustumCulled={false}>
+    <group name="BasedSantal">
+      <primitive object={model} />
+      <points ref={mist} geometry={drops} position={[0, .132, .012]} frustumCulled={false}>
         <shaderMaterial vertexShader={mistVertex} fragmentShader={mistFragment} uniforms={uniforms}
           transparent depthWrite={false} blending={AdditiveBlending} />
       </points>
@@ -131,30 +98,8 @@ function SprayHead({ motion }) {
   )
 }
 
-function SeaSaltSpray({ motion }) {
-  const logo = useSceneTexture(based)
-  const metal = useSceneTexture(polish)
-  return (
-    <group name="BasedSantal">
-      <mesh castShadow>
-        <latheGeometry args={[bottle, 40]} />
-        <meshMatcapMaterial color="#454043" />
-      </mesh>
-      <mesh position-y={.018}>
-        <cylinderGeometry args={[.03625, .03625, .105, 28, 1, true, -.93, 1.86]} />
-        <meshBasicMaterial map={logo} transparent depthWrite={false} toneMapped={false} />
-      </mesh>
-      <mesh position-y={.106}>
-        <cylinderGeometry args={[.015, .016, .022, 32]} />
-        <meshMatcapMaterial color="#403c3c" matcap={metal} />
-      </mesh>
-      <SprayHead motion={motion} />
-    </group>
-  )
-}
-
-export function TahsanItem({ item, motion, inventory }) {
-  if (item === 'mirror') return <PocketMirror inventory={inventory} motion={motion} />
+export function TahsanItem({ item, motion, inventory, view }) {
+  if (item === 'mirror') return <PocketMirror inventory={inventory} motion={motion} view={view} />
   if (item === 'spray') return <SeaSaltSpray motion={motion} />
   return [-1, 1].map(side => <Dumbbell key={side} side={side} local={!!inventory} motion={motion} />)
 }
@@ -182,7 +127,7 @@ export function TahsanView({ inventory, grips }) {
       rotation.x = .12 - .45 * lift
     } else if (mirror) {
       const x = .108 * (1 - lift)
-      position.set(x, -.17 + .034 * lift + bob, -Math.max(.44 - .196 * lift, (x + .092) / (.58 * camera.aspect)))
+      position.set(x, -.158 + .041 * lift + bob, -Math.max(.44 - .196 * lift, (x + .092) / (.58 * camera.aspect)))
       rotation.set(-.06 * (1 - lift), -.27 * (1 - lift), .07 * (1 - lift), 'YXZ')
     } else {
       const x = Math.min(.112, .13 * camera.aspect)
@@ -194,15 +139,15 @@ export function TahsanView({ inventory, grips }) {
   return (
     <group ref={view} scale={.54}>
       <group ref={grip}>
-        <group name="LocalHeldItem"><TahsanItem item={item} inventory={inventory} motion={motion} /></group>
+        <group name="LocalHeldItem"><TahsanItem item={item} inventory={inventory} motion={motion} view={view} /></group>
         {weights ? [-1, 1].map(side => (
           <mesh key={side} geometry={Gamepad.geometry} position={[side * .08, .004, 0]}
             rotation-x={.72} scale={[side, 1, 1]}>
             <meshMatcapMaterial vertexColors color="#7d8386" />
           </mesh>
         )) : (
-          <mesh geometry={Sandwich.geometry} position={[-.043, mirror ? -.008 : -.027, -.01]}
-            scale={mirror ? [.76, .92, .6] : [.98, .91, .92]}>
+          <mesh geometry={Sandwich.geometry} position={mirror ? [-.043, .023, .003] : [-.043, -.027, -.01]}
+            scale={mirror ? [.75, .92, .65] : [.98, .91, .92]}>
             <meshMatcapMaterial vertexColors color="#7d8386" />
           </mesh>
         )}

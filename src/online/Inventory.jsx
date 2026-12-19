@@ -1,6 +1,5 @@
 import { useRef, useEffect } from 'react'
 import { usable } from './useInventory'
-import based from './based.svg'
 import face from './madFace.svg'
 import './inventory.css'
 
@@ -15,47 +14,8 @@ const slots = {
 
 function ItemIcon({ item }) {
   if (item === 'vape') return <VapeIcon />
-  if (item === 'sandwich' || item === 'controller') {
-    const file = item === 'sandwich' ? 'chicken-sandwich' : 'controller'
-    return <img src={`/realism/models/items/${file}.webp`} alt="" draggable="false" />
-  }
-  return (
-    <svg aria-hidden="true" viewBox="0 0 64 52" height="45">
-      <defs>
-        <linearGradient id={item + '-metal'} x2="1" y2=".5">
-          <stop stopColor="#76838f" /><stop offset=".35" stopColor="#fff" />
-          <stop offset=".65" stopColor="#9aadb5" /><stop offset="1" stopColor="#455461" />
-        </linearGradient>
-      </defs>
-      {item === 'weights' && (
-        <g transform="rotate(-30 32 26)">
-          <rect x="4" y="22" width="56" height="8" rx="3" fill="url(#weights-metal)" />
-          {[13, 51].map(x => (
-            <g key={x} transform={`translate(${x} 26)`}>
-              <path d="M-8-12 -4-17H5L9-12V12L5 17H-4L-8 12Z" fill="#191e22" stroke="#929ba2" />
-              <path d="M-7-10H8M-7 10H8" stroke="#fa982b" strokeWidth="3" />
-              <text textAnchor="middle" y="4" fontSize="10" fontWeight="bold" fill="white">20</text>
-            </g>
-          ))}
-        </g>
-      )}
-      {item === 'spray' && (
-        <g transform="rotate(-12 32 26)">
-          <path d="M28 13V2h8v11" fill="#19191d" stroke="#878388" />
-          <rect x="26" y="9" width="12" height="6" fill="#454448" />
-          <rect x="21" y="14" width="22" height="36" rx="6" fill="#151416" stroke="#999293" />
-          <image href={based} x="23" y="18" width="18" height="30" />
-        </g>
-      )}
-      {item === 'mirror' && (
-        <g transform="rotate(24 32 26)">
-          <rect x="29" y="29" width="6" height="23" rx="3" fill="#e3ae60" />
-          <circle cx="32" cy="18" r="16" fill="url(#mirror-metal)" stroke="#f2c67c" strokeWidth="3" />
-          <path d="m24 20 9-11m-4 16L40 12" stroke="#fff" strokeWidth="2" opacity=".8" />
-        </g>
-      )}
-    </svg>
-  )
+  const file = item === 'sandwich' ? 'chicken-sandwich' : item
+  return <img src={`/realism/models/items/${file}.webp`} alt="" draggable="false" />
 }
 
 // Little pink-and-red Mad Labs icon for the slot

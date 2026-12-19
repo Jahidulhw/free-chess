@@ -1,62 +1,96 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import {
   AnimationClip, AnimationMixer, DirectionalLight, Euler, HemisphereLight,
-  MathUtils, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Scene, Vector3, WebGLRenderTarget,
+  MathUtils, PerspectiveCamera, Scene, Vector3, WebGLRenderTarget,
 } from 'three'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
-import { useSceneModel, useSceneTexture } from '../realism/sceneAssets'
+import { useSceneModel } from '../realism/sceneAssets'
 import { useRealism } from '../realism/RealismContext'
 import { useStyledHair } from './useStyledHair'
-import polish from './polish.svg'
+import { useEquipment } from './useEquipment'
 
-// The local camera has hands but no visible body. Render the player's own
-// rig from across the glass, on the room's WebGL context, only while equipped.
-function Reflection({ inventory, motion }) {
+function createMirror(scene, animations, resolution) {
+  // In first person the room has no local body. Draw the player's rig over
+  // the reflected room, using the same target and a tighter portrait lens.
+  const avatar = clone(scene)
+  const head = avatar.getObjectByName('Head')
+  const mixer = new AnimationMixer(avatar)
+  mixer.clipAction(AnimationClip.findByName(animations, 'Idle')).play()
+  const portrait = new Scene()
+  const key = new DirectionalLight('#fff2db', 2)
+  key.position.set(-1, 1.8, 2)
+  const rim = new DirectionalLight('#b7e3ff', 3)
+  rim.position.set(1, 1, -1)
+  portrait.add(avatar, key, rim, new HemisphereLight('#d8efff', '#9e806d', 1.05))
+
+  const target = new WebGLRenderTarget(resolution, resolution)
+  target.texture.repeat.x = -1
+  target.texture.offset.x = 1
+  return {
+    target, avatar, head, mixer, portrait, key,
+    lens: new PerspectiveCamera(40, 1, .03, 2),
+    roomCamera: new PerspectiveCamera(58, 1, .05, 20),
+    center: new Vector3(), normal: new Vector3(), ray: new Vector3(),
+    angles: new Euler(), focus: new Vector3(), lastYaw: null, turn: 0, elapsed: 0,
+  }
+}
+
+function capture(gl, scene, view, glass, mirror) {
+  const { target, center, normal, ray, roomCamera, portrait, lens } = mirror
+  glass.getWorldPosition(center)
+  glass.getWorldDirection(normal)
+  // Reflect the eye-to-glass ray about the actual surface, including the
+  // handle's tilt and bob. A wide field of view leaves room around the face.
+  const distance = ray.subVectors(center, view.position).length()
+  ray.normalize().reflect(normal)
+  roomCamera.position.copy(center).addScaledVector(ray, -distance)
+  roomCamera.up.setFromMatrixColumn(glass.matrixWorld, 1).normalize()
+  roomCamera.lookAt(center)
+  roomCamera.near = Math.max(.02, distance)
+  roomCamera.updateProjectionMatrix()
+
+  const previous = gl.getRenderTarget()
+  const { autoClear } = gl
+  const shadows = gl.shadowMap.autoUpdate
+  const visible = view.visible
+  try {
+    view.visible = false
+    gl.shadowMap.autoUpdate = false
+    gl.setRenderTarget(target)
+    gl.autoClear = true
+    gl.render(scene, roomCamera)
+    gl.autoClear = false
+    gl.clearDepth()
+    gl.render(portrait, lens)
+  } finally {
+    view.visible = visible
+    gl.autoClear = autoClear
+    gl.shadowMap.autoUpdate = shadows
+    gl.setRenderTarget(previous)
+  }
+}
+
+function Reflection({ inventory, motion, view }) {
   const { scene, animations } = useSceneModel(inventory.character.model)
-  const concrete = useSceneTexture('/realism/textures/wall/diff_1k.jpg')
   const { mobile, roomLightOn } = useRealism()
-  const mirror = useMemo(() => {
-    const avatar = clone(scene)
-    const head = avatar.getObjectByName('Head')
-    const mixer = new AnimationMixer(avatar)
-    mixer.clipAction(AnimationClip.findByName(animations, 'Idle')).play()
-    const stage = new Scene()
-    const wall = new Mesh(new PlaneGeometry(1.5, 1.5), new MeshBasicMaterial({ map: concrete }))
-    wall.position.set(0, 1.5, -.8)
-    stage.add(wall)
-    const key = new DirectionalLight('#fff2db', 2)
-    key.position.set(-1, 1.8, 2)
-    const rim = new DirectionalLight('#b7e3ff', 3)
-    rim.position.set(1, 1, -1)
-    stage.add(avatar, key, rim, new HemisphereLight('#d8efff', '#9e806d', 1.05))
-    const lens = new PerspectiveCamera(40, 1, .03, 2)
-    const res = mobile ? 256 : 384
-    const target = new WebGLRenderTarget(res, res)
-    target.texture.repeat.x = -1
-    target.texture.offset.x = 1
-    return {
-      avatar, head, mixer, stage, lens, key, target, wall,
-      angles: new Euler(), focus: new Vector3(), lastYaw: null, turn: 0, elapsed: 0,
-    }
-  }, [scene, animations, mobile, concrete])
+  const glass = useRef(null)
+  const mirror = useMemo(() => createMirror(scene, animations, mobile ? 320 : 512), [scene, animations, mobile])
   useStyledHair(mirror.avatar, inventory.styled)
   useEffect(() => () => {
     mirror.target.dispose()
-    mirror.wall.geometry.dispose()
-    mirror.wall.material.dispose()
     mirror.avatar.traverse(node => { if (node.isSkinnedMesh) node.skeleton.dispose() })
   }, [mirror])
 
-  useFrame(({ camera, gl }, dt) => {
-    const { stage, key, lens, head, angles, focus, mixer, target } = mirror
+  useFrame(({ camera, gl, scene: room }, dt) => {
+    if (!view.current || !glass.current) return
+    const { lens, head, angles, focus, mixer } = mirror
     mirror.elapsed += dt
-    if (mirror.lastYaw !== null && mirror.elapsed < 1 / (mobile ? 24 : 40)) return
+    if (mirror.lastYaw !== null && mirror.elapsed < 1 / (mobile ? 20 : 30)) return
     const delta = Math.min(mirror.elapsed, .1)
     mirror.elapsed = 0
     mixer.update(delta)
     angles.setFromQuaternion(camera.quaternion, 'YXZ')
-    // A little lag as the player turns gives the reflection parallax.
     const yaw = angles.y - (mirror.lastYaw ?? angles.y)
     mirror.lastYaw = angles.y
     mirror.turn = MathUtils.damp(MathUtils.clamp(mirror.turn + Math.sin(yaw), -.5, .5), 0, 4, delta)
@@ -65,59 +99,32 @@ function Reflection({ inventory, motion }) {
     focus.y += .078 + (inventory.styled ? .014 : 0)
     lens.position.copy(focus)
     lens.position.x += .07 * (1 - motion.lift)
-    lens.position.z += .76 - .125 * motion.lift
+    lens.position.z += .81 - .135 * motion.lift
     lens.lookAt(focus)
-    key.intensity = roomLightOn ? 2.5 : 1.45
-    mirror.wall.position.x = -.17 * mirror.turn
-    mirror.wall.material.color.set(roomLightOn ? '#647975' : '#293935')
-
-    const previous = gl.getRenderTarget()
-    try {
-      gl.setRenderTarget(target)
-      gl.clear()
-      gl.render(stage, lens)
-    } finally {
-      gl.setRenderTarget(previous)
-    }
+    mirror.key.intensity = roomLightOn ? 2.5 : 1.45
+    capture(gl, room, view.current, glass.current, mirror)
   })
 
-  return <meshBasicMaterial map={mirror.target.texture} toneMapped={false} />
+  return (
+    <mesh ref={glass}>
+      <circleGeometry args={[.0716, 72]} />
+      <meshBasicMaterial map={mirror.target.texture} toneMapped={false} />
+    </mesh>
+  )
 }
 
-export function PocketMirror({ inventory, motion }) {
-  const metal = useSceneTexture(polish)
+export function PocketMirror({ inventory, motion, view }) {
+  const { model, studio } = useEquipment('mirror')
   return (
     <group name="PocketMirror">
-      <mesh position-y={-.006}>
-        <capsuleGeometry args={[.013, .135, 6, 16]} />
-        <meshMatcapMaterial color="#e7ad62" matcap={metal} />
-      </mesh>
-      <mesh>
-        <cylinderGeometry args={[.014, .014, .092, 20]} />
-        <meshMatcapMaterial color="#194846" />
-      </mesh>
-      <group position-y={.131}>
-        <mesh rotation-x={Math.PI / 2}>
-          <cylinderGeometry args={[.078, .074, .012, 56]} />
-          <meshMatcapMaterial color="#c79550" matcap={metal} />
-        </mesh>
-        <mesh position-z={-.0065} rotation-y={Math.PI}>
-          <circleGeometry args={[.069, 56]} />
-          <meshMatcapMaterial color="#17423f" />
-        </mesh>
-        <mesh position-z={.006}>
-          <torusGeometry args={[.075, .004, 10, 64]} />
-          <meshMatcapMaterial color="#ffca80" matcap={metal} />
-        </mesh>
-        <mesh position-z={.0065}>
-          <circleGeometry args={[.072, 56]} />
-          {inventory
-            ? <Reflection inventory={inventory} motion={motion} />
-            : <meshMatcapMaterial matcap={metal} />}
-        </mesh>
-        <mesh position-z={.0068}>
-          <circleGeometry args={[.072, 56]} />
-          <meshBasicMaterial map={metal} transparent opacity={.045} depthWrite={false} />
+      <primitive object={model} />
+      <group position={[0, .131, .0047]}>
+        {inventory && <Reflection inventory={inventory} motion={motion} view={view} />}
+        <mesh position-z={.0002}>
+          <circleGeometry args={[.0716, 72]} />
+          <meshStandardMaterial color="#dae8ee" metalness={.96} roughness={.08}
+            envMap={studio}
+            transparent={!!inventory} opacity={inventory ? .055 : 1} depthWrite={!inventory} />
         </mesh>
       </group>
     </group>
