@@ -73,22 +73,43 @@ export function useEndgameDrill(lesson) {
   // Checks the tablebase after one of my moves and reports whether I'm still
   // on track for the goal, degrading silently if the position isn't covered
   // or the request fails.
+  // `reachedMoveLimit`, when given the count reached, means this was also
+  // the lesson's final allowed move — a confirmed on-track result ends the
+  // drill in success instead of just reporting progress, since there's no
+  // next move to check.
   const checkOutcome = useCallback(
-    async (fenBeforeMove, postMoveFen, token) => {
+    async (fenBeforeMove, postMoveFen, token, reachedMoveLimit = null) => {
       // Checkmate/stalemate is handled by the game-over effect instead.
       if (new Chess(postMoveFen).isGameOver()) return
-      if (!isTablebaseEligible(postMoveFen)) return
+      const declareSurvived = () => {
+        setDrillStatus('success')
+        setFeedback({ kind: 'progress', message: `Survived ${reachedMoveLimit} moves — drill complete.` })
+      }
+      if (!isTablebaseEligible(postMoveFen)) {
+        // Outside tablebase range we can't confirm the final move held the
+        // goal — degrade the same way the mid-drill check does, and still
+        // let a move-limit finish succeed rather than hang forever.
+        if (reachedMoveLimit !== null) declareSurvived()
+        return
+      }
       setVerdictLoading(true)
       const response = await queryTablebase(postMoveFen)
       if (attemptTokenRef.current !== token) return
       setVerdictLoading(false)
-      if (!response) return
+      if (!response) {
+        if (reachedMoveLimit !== null) declareSurvived()
+        return
+      }
 
       const myCategory = invertCategory(response.category)
       const isDrawGoal = currentPosition.goal === 'draw'
       const stillOnTrack = resultPreservesGoal(myCategory, currentPosition.goal)
 
       if (stillOnTrack) {
+        if (reachedMoveLimit !== null) {
+          declareSurvived()
+          return
+        }
         const message = isDrawGoal
           ? myCategory === 'draw'
             ? 'Still a draw.'
@@ -135,18 +156,17 @@ export function useEndgameDrill(lesson) {
       }
 
       const moveLimit = currentPosition.moveLimit ?? Infinity
-      if (nextMoveCount >= moveLimit) {
-        if (currentPosition.goal === 'draw') {
-          setDrillStatus('success')
-          setFeedback({ kind: 'progress', message: `Survived ${moveLimit} moves — drill complete.` })
-        } else {
-          setDrillStatus('failed')
-          setFeedback({ kind: 'mistake', message: 'Ran out of moves — that ends the drill.' })
-        }
+      const reachedLimit = nextMoveCount >= moveLimit
+      if (reachedLimit && currentPosition.goal !== 'draw') {
+        setDrillStatus('failed')
+        setFeedback({ kind: 'mistake', message: 'Ran out of moves — that ends the drill.' })
         return true
       }
 
-      checkOutcome(fenBeforeMove, fenAfter(fenBeforeMove, result.san), token)
+      // For a draw goal, reaching the move limit isn't itself success — the
+      // final move still has to be checked, same as every other move, so a
+      // blunder on the very last move doesn't get waved through as "survived".
+      checkOutcome(fenBeforeMove, fenAfter(fenBeforeMove, result.san), token, reachedLimit ? nextMoveCount : null)
       return true
     },
     [drillStatus, currentPosition, turn, fen, move, moveCount, checkOutcome],
