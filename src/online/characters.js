@@ -83,6 +83,19 @@ export const CHARACTERS = [
     headwear: 'none',
     eyes: 'normal',
   },
+  {
+    id: 'guappo',
+    name: 'Guappo',
+    blurb: 'Short waves, a black gaming headset and a navy windbreaker.',
+    model: '/realism/models/players/Guappo.glb',
+    skin: '#bd7e58',
+    shirt: '#323647',
+    pants: '#2d2e36',
+    shoes: '#25262e',
+    accent: '#18181e',
+    headwear: 'none',
+    eyes: 'normal',
+  },
 ]
 
 export const DEFAULT_CHARACTER_ID = CHARACTERS[0].id
